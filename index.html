@@ -2,844 +2,1032 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#4A90D9">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="iTaukei">
   <title>iTaukei | Na Vosa Vaka-Viti</title>
   <style>
     /* ============================================================
-       iTaukei Language Learning App — Duolingo-style
-       Single self-contained web app, no external services
+       iTaukei — design system
+       Calm, native-feeling UI: system type, grouped surfaces, depth.
+       Depth scale: the larger a surface, the deeper its shadow
+       (tiles < cards < menus < alerts < sheets). Anything that floats
+       dims and pushes back what is behind it (see Overlay in the JS).
        ============================================================ */
 
     :root {
-      --primary: #1976D2;      /* Light mode: 4.60:1 on white */
-      /* Text versions of the brand colours: the same in light mode,
-         lighter in dark mode so text stays readable (4.5:1 or better). */
-      --primary-text: var(--primary);
-      --secondary-text: var(--secondary);
-      --primary-dark: #1565C0;
-      --secondary: #A85400;    /* Dark orange: 5.34:1 on white, 4.76:1 on --bg */
-      --accent: #2EE59D;
-      --bg: #F0F2F5;
+      color-scheme: light dark;
+
+      /* Brand: ocean blue + hibiscus */
+      --primary: #0066CC;          /* tint for text/icons: 5.6:1 on white */
+      --primary-fill: #0071E3;     /* filled buttons: white text 4.6:1 */
+      --primary-dark: #0058B0;
+      --primary-soft: rgba(0, 113, 227, 0.10);
+      --secondary: #A85400;        /* streak orange as text: 5.3:1 on white */
+      --hibiscus: #E0336B;
+      --accent: #34C759;           /* non-text fills (goal ring, bars) */
+
+      /* Surfaces (grouped style) */
+      --bg: #F2F2F7;
       --surface: #FFFFFF;
-      --surface-alt: #F8F9FA;
-      --text: #1A1A1A;
-      --text-secondary: #333333;  /* Darker for better contrast on light backgrounds */
-      --border: #E5E7EB;
-      --correct: #0F6B4E;        /* Darker green for 5.36:1 on correct tint bg*/
-      --incorrect: #C62828;      /* Darker red for 4.5+ contrast on light bg */
-      --shadow: 0 2px 8px rgba(0,0,0,0.08);
-      --shadow-lg: 0 4px 20px rgba(0,0,0,0.12);
+      --surface-alt: #F2F2F7;      /* fills inside cards */
+      --surface-raised: #FFFFFF;   /* floating panels */
+      --fill: rgba(118, 118, 128, 0.12);
+      --fill-strong: rgba(118, 118, 128, 0.20);
+      --material: rgba(249, 249, 251, 0.78);  /* translucent bars */
+
+      /* Text */
+      --text: #111114;
+      --text-secondary: #5C5C63;   /* 6.3:1 on white, 5.6:1 on --bg */
+      --text-tertiary: #8A8A90;    /* decorative only */
+      --border: rgba(60, 60, 67, 0.16);
+      --separator: rgba(60, 60, 67, 0.18);
+
+      /* Feedback */
+      --correct: #1E7B34;          /* 5.3:1 on white */
+      --correct-soft: rgba(52, 199, 89, 0.14);
+      --incorrect: #C4001A;        /* 6.0:1 on white */
+      --incorrect-soft: rgba(255, 59, 48, 0.12);
+
+      /* Depth: one step per surface size */
+      --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.04);
+      --shadow-2: 0 2px 10px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-3: 0 12px 32px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.05);
+      --shadow-4: 0 24px 60px rgba(0,0,0,0.22), 0 6px 16px rgba(0,0,0,0.08);
+      --shadow-5: 0 -12px 60px rgba(0,0,0,0.22), 0 -2px 12px rgba(0,0,0,0.06);
+      /* kept for older inline uses */
+      --shadow: var(--shadow-2);
+      --shadow-lg: var(--shadow-3);
+
+      --radius-s: 10px;
+      --radius-m: 14px;
+      --radius-l: 20px;
+      --radius-xl: 28px;
+
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --tabbar-h: 56px;
+      --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #4DA3FF;        /* 6.6:1 on #1C1C1E */
+        --primary-fill: #0A6FDB;   /* white text 5.0:1 */
+        --primary-dark: #2E8BF0;
+        --primary-soft: rgba(77, 163, 255, 0.16);
+        --secondary: #FF9F0A;
+        --hibiscus: #FF5C8A;
+        --accent: #30D158;
+
+        --bg: #000000;
+        --surface: #1C1C1E;
+        --surface-alt: #2C2C2E;
+        --surface-raised: #2C2C2E;
+        --fill: rgba(118, 118, 128, 0.24);
+        --fill-strong: rgba(118, 118, 128, 0.36);
+        --material: rgba(28, 28, 30, 0.74);
+
+        --text: #F5F5F7;
+        --text-secondary: #A1A1A8;  /* 7.0:1 on #1C1C1E */
+        --text-tertiary: #6E6E75;
+        --border: rgba(84, 84, 88, 0.55);
+        --separator: rgba(84, 84, 88, 0.55);
+
+        --correct: #4CD964;
+        --correct-soft: rgba(48, 209, 88, 0.18);
+        --incorrect: #FF6961;
+        --incorrect-soft: rgba(255, 69, 58, 0.18);
+
+        --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
+        --shadow-2: 0 2px 10px rgba(0,0,0,0.35);
+        --shadow-3: 0 14px 36px rgba(0,0,0,0.55), 0 0 0 0.5px rgba(255,255,255,0.08);
+        --shadow-4: 0 26px 64px rgba(0,0,0,0.65), 0 0 0 0.5px rgba(255,255,255,0.08);
+        --shadow-5: 0 -14px 64px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(255,255,255,0.08);
+      }
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html, body { height: 100%; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      /* What shows behind the app when it is pushed back by a sheet */
+      background: #000;
       color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      text-size-adjust: 100%;
     }
 
-    /* Header */
-    header {
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+    button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+    button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
-    header h1 {
-      font-size: 1.6rem;
-      color: var(--primary-text);
-    }
-
-    header h1#home-logo {
-      font-size: 1.6rem;
-      cursor: pointer;
-      user-select: none;
-      border-radius: 8px;
-      padding: 2px 6px;
-      margin: -2px -6px;
-      /* Removed outline: none to allow visible focus ring */
-    }
-
-    header h1#home-logo button.home-btn {
-      all: unset;
-      font-size: inherit;
-      font-weight: inherit;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    header h1#home-logo button.home-btn:focus-visible,
-    header h1#home-logo button.home-btn:hover {
-      outline: 2px solid var(--primary);
+    :focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
       outline-offset: 2px;
     }
 
-    .header-stats {
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ---------- App frame ---------- */
+    /* #stage is the whole app. Overlays scale it back and round its
+       corners; #scroller is the page that scrolls. */
+    #stage {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      overflow: hidden;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    #scroller {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      background: var(--bg);
+      z-index: 1;
+      touch-action: pan-y;
+    }
+
+    #scroller.is-moving { box-shadow: -10px 0 30px rgba(0,0,0,0.12); }
+
+    #transition-host {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #transition-host.above { z-index: 40; }
+
+    /* ---------- Navigation bar ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: calc(48px + var(--safe-top));
+      padding: var(--safe-top) 12px 0;
+      background: transparent;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      background: var(--material);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      box-shadow: 0 0.5px 0 var(--separator);
+    }
+
+    .navbar-title {
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+    }
+    .navbar.scrolled .navbar-title { opacity: 1; transform: none; }
+
+    .navbar-leading { justify-self: start; min-width: 0; }
+    .navbar-trailing { justify-self: end; }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 44px;
+      padding: 0 8px 0 2px;
+      border: 0;
+      background: none;
+      color: var(--primary);
+      font-size: 17px;
+      cursor: pointer;
+      border-radius: var(--radius-s);
+      transition: opacity 0.15s;
+    }
+    .nav-back:active { opacity: 0.45; }
+    .nav-back svg { width: 13px; height: 21px; margin-right: 4px; }
+    .nav-back[hidden] { display: none; }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--shadow-1);
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s;
+    }
+    .stats-pill:active { transform: scale(0.94); }
+    .stat-item { display: inline-flex; align-items: center; gap: 4px; }
+    .stat-item .emoji { font-size: 14px; }
+    .stat-value { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+    .stat-value.streak-active { color: var(--secondary); }
+
+    /* ---------- Page container ---------- */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 16px calc(var(--tabbar-h) + var(--safe-bottom) + 32px);
+    }
+
+    .immersive .container { padding-bottom: calc(var(--safe-bottom) + 24px); }
+    .immersive .navbar { display: none; }
+
+    .screen-enter { animation: screenFade 0.28s var(--ease-out); }
+    @keyframes screenFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .page-head { padding: 4px 4px 18px; }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+    .large-title {
+      font-size: 34px;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .page-subtitle { margin-top: 6px; color: var(--text-secondary); font-size: 15px; }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 28px 4px 10px;
+    }
+
+    .group-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      margin: 26px 16px 7px;
+    }
+    .group-footer {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 7px 16px 0;
+      line-height: 1.4;
+    }
+
+    /* ---------- Grouped lists (Settings-style) ---------- */
+    .group {
+      background: var(--surface);
+      border-radius: var(--radius-m);
+      overflow: hidden;
+      box-shadow: var(--shadow-1);
+    }
+
+    .group + .group, .group + .group-footer + .group { margin-top: 26px; }
+    .completion-screen .sources-note { background: var(--surface); box-shadow: var(--shadow-1); }
+    .exercise-card { display: flex; flex-direction: column; }
+    .exercise-card > .sources-note {
+      order: 3;
+      background: none;
+      padding: 0;
+      margin-top: 18px;
+      font-size: 13px;
+    }
+    .exercise-card > .sources-note strong { color: var(--text-secondary); }
+
+    .row {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.95rem;
+      gap: 12px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      background: none;
+      border: 0;
+      text-align: left;
+      color: var(--text);
+      font-size: 17px;
+    }
+    .row + .row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 16px;
+      border-top: 0.5px solid var(--separator);
+    }
+    .row.has-icon + .row::before, .row + .row.has-icon::before { left: 60px; }
+    button.row, .row[role="button"] { cursor: pointer; transition: background-color 0.2s; }
+    button.row:active, .row[role="button"]:active { background: var(--fill); transition: none; }
+    .row-main { flex: 1; min-width: 0; }
+    .row-title { display: block; font-size: 17px; overflow-wrap: anywhere; }
+    .row-sub { display: block; font-size: 14px; color: var(--text-secondary); margin-top: 1px; }
+    .intro-card .btn { min-height: 40px; margin-top: 12px; font-size: 15px; }
+    .stepper button:disabled { opacity: 0.35; }
+    .review-banner .row-title strong { font-weight: 600; }
+    .row-value { color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .row-tint { color: var(--primary); }
+    .row-destructive { color: var(--incorrect); }
+    .chevron { width: 8px; height: 13px; flex: none; color: var(--text-tertiary); }
+    .row-icon {
+      width: 32px; height: 32px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      font-size: 18px;
+      background: var(--fill);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: inline-flex;
+      background: var(--fill);
+      border-radius: 9px;
+      overflow: hidden;
+      flex: none;
+    }
+    .stepper button {
+      width: 46px; height: 32px;
+      border: 0; background: none;
+      font-size: 22px; line-height: 1;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .stepper button:active { background: var(--fill-strong); }
+    .stepper button + button { border-left: 0.5px solid var(--separator); }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-l);
+      box-shadow: var(--shadow-2);
+      padding: 20px;
+    }
+
+    .today-card { display: flex; flex-direction: column; gap: 18px; }
+    .today-top { display: flex; align-items: center; gap: 18px; }
+    .ring { position: relative; width: 76px; height: 76px; flex: none; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring .ring-track { stroke: var(--fill); }
+    .ring .ring-fill { stroke: var(--accent); transition: stroke-dashoffset 0.8s var(--ease-out); }
+    .ring-label {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .today-text h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+    .today-text p { color: var(--text-secondary); font-size: 15px; margin-top: 2px; }
+    .streak-freeze-indicator { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--primary); font-weight: 600; margin-top: 4px; }
+
+    .review-banner {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%;
+      padding: 14px 16px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: var(--radius-m);
+      background: var(--surface);
+      box-shadow: var(--shadow-1);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out);
+    }
+    .review-banner:active { transform: scale(0.98); }
+
+    /* Learning path rows (units) */
+    .skill-tree { display: block; }
+    .skill-node {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .skill-node .skill-icon {
+      width: 44px; height: 44px; flex: none;
+      display: grid; place-items: center;
+      font-size: 24px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+    }
+    .skill-node.completed .skill-icon { background: var(--correct-soft); }
+    .skill-node.locked .skill-icon { background: var(--fill); filter: grayscale(1); opacity: 0.6; }
+    .skill-node .skill-title { font-size: 17px; font-weight: 600; }
+    .skill-node .skill-desc {
+      font-size: 14px; color: var(--text-secondary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .skill-node.locked .skill-title { color: var(--text-secondary); }
+    .skill-node .skill-xp { font-size: 13px; color: var(--text-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .skill-node.row + .skill-node.row::before { left: 74px; }
+    .mini-ring { width: 26px; height: 26px; flex: none; transform: rotate(-90deg); }
+    .mini-ring .ring-track { stroke: var(--fill-strong); }
+    .mini-ring .ring-fill { stroke: var(--accent); }
+    .lock-glyph { width: 16px; height: 16px; color: var(--text-tertiary); flex: none; }
+
+    .footnote {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      margin: 18px 16px 0;
+    }
+    .link-btn {
+      border: 0; background: none; padding: 0;
+      color: var(--primary); font: inherit; cursor: pointer;
+    }
+
+    /* Note card: intro, lesson notes, sources (kept as .sources-note) */
+    .sources-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-s);
+      font-size: 14px;
+      line-height: 1.45;
       color: var(--text-secondary);
     }
-
-    .stat-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stat-value {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Main content */
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 24px 16px 80px;
-    }
-
-    /* Home / Skill Tree */
-    .home-screen {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .user-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    .sources-note strong { color: var(--text); font-weight: 600; }
+    .sources-note.intro-card,
+    .lesson-screen > .sources-note {
+      background: var(--surface);
+      box-shadow: var(--shadow-1);
+      border-radius: var(--radius-m);
       padding: 16px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      border-radius: 16px;
-      color: white;
+      margin: 0 0 14px;
     }
 
-    .user-header .avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.25);
-      display: flex;
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 700;
-    }
-
-    .user-info h2 {
-      font-size: 1.2rem;
-    }
-
-    .user-info p {
-      font-size: 0.9rem;
-      opacity: 0.85;
-    }
-
-    /* Skill Tree Grid */
-    .skill-tree {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 16px;
-    }
-
-    .skill-node {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
+      gap: 6px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: var(--radius-m);
+      font-size: 17px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow);
+      border: 0;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s, opacity 0.2s;
+      margin-top: 12px;
+      user-select: none;
     }
+    .btn:active { transform: scale(0.97); transition-duration: 0.08s; }
+    .btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
-    .skill-node:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .btn-primary { background: var(--primary-fill); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    @media (prefers-color-scheme: dark) { .btn-primary:hover { background: #0A64C6; } }
 
-    .skill-node.locked {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .btn-secondary { background: var(--primary-soft); color: var(--primary); }
+    .btn-secondary:hover { background: color-mix(in srgb, var(--primary-soft) 100%, var(--primary) 6%); }
+    .btn-plain { background: none; color: var(--primary); }
+    .btn-destructive { background: var(--incorrect-soft); color: var(--incorrect); }
 
-    .skill-node.completed .skill-icon {
-      color: var(--accent);
-    }
+    .btn-block { width: 100%; }
 
-    .skill-node .skill-icon {
-      font-size: 2.2rem;
-      margin-bottom: 8px;
-    }
-
-    .skill-node .skill-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .skill-node .skill-desc {
-      font-size: 0.75rem;
+    .icon-btn {
+      width: 36px; height: 36px; flex: none;
+      display: grid; place-items: center;
+      border: 0; border-radius: 50%;
+      background: var(--fill);
       color: var(--text-secondary);
-      margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s;
     }
+    .icon-btn:active { transform: scale(0.9); background: var(--fill-strong); }
+    .icon-btn svg { width: 14px; height: 14px; }
 
-    .skill-node .skill-xp {
-      font-size: 0.8rem;
-      color: var(--primary-text);
-      font-weight: 600;
+    /* ---------- Tab bar ---------- */
+    .tabbar {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      padding: 0 8px var(--safe-bottom);
+      background: var(--material);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      box-shadow: 0 -0.5px 0 var(--separator);
+      transition: transform 0.35s var(--ease-out), opacity 0.2s;
     }
+    .tabbar-inner { display: flex; width: 100%; max-width: 520px; }
+    #stage.immersive .tabbar { transform: translateY(110%); opacity: 0; pointer-events: none; }
 
-    .skill-node.locked .skill-icon {
-      color: var(--text-secondary);
-    }
-
-    /* Lesson Screen */
-    .lesson-screen {
+    .tab {
+      position: relative;
+      flex: 1;
+      height: var(--tabbar-h);
       display: flex;
       flex-direction: column;
-      gap: 20px;
-    }
-
-    .lesson-header {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 16px 0;
-      border-bottom: 2px solid var(--border);
+      justify-content: center;
+      gap: 3px;
+      border: 0;
+      background: none;
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: color 0.2s;
     }
-
-    .lesson-title {
-      font-size: 1.5rem;
+    .tab svg { width: 26px; height: 26px; transition: transform 0.3s var(--ease-out); }
+    .tab:active svg { transform: scale(0.86); transition-duration: 0.08s; }
+    .tab[aria-current="page"] { color: var(--primary); }
+    .tab-badge {
+      position: absolute;
+      top: 5px;
+      left: calc(50% + 6px);
+      min-width: 18px; height: 18px;
+      padding: 0 5px;
+      border-radius: 9px;
+      background: #E5383B;
+      color: #fff;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--primary-text);
+      display: grid; place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-badge:empty { display: none; }
+
+    /* ---------- Lesson ---------- */
+    .lesson-screen { display: flex; flex-direction: column; min-height: 100%; }
+    .lesson-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 -16px;
+      padding: calc(var(--safe-top) + 10px) 16px 10px;
+      background: var(--material);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+    .lesson-count { font-size: 13px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; }
+    .lesson-header { padding: 18px 4px 12px; }
+    .lesson-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
     }
 
     .lesson-progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-alt);
-      border-radius: 4px;
+      flex: 1;
+      height: 6px;
+      background: var(--fill);
+      border-radius: 3px;
       overflow: hidden;
     }
-
     .lesson-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      border-radius: 4px;
-      transition: width 0.3s ease;
+      background: var(--primary-fill);
+      border-radius: 3px;
+      transition: width 0.5s var(--ease-out);
     }
 
-    /* Exercise Cards */
     .exercise-card {
       background: var(--surface);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-l);
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow-2);
+      animation: cardIn 0.45s var(--ease-out);
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: none; }
     }
 
     .exercise-prompt {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-      text-align: center;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 18px;
       color: var(--text);
     }
 
-    /* Matching Exercise */
-    .matching-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .match-column {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .match-item {
-      padding: 12px 16px;
-      border: 2px dashed var(--border);
-      border-radius: 12px;
+    /* Multiple choice */
+    .choice-list { display: flex; flex-direction: column; gap: 10px; }
+    .choice-btn {
+      min-height: 54px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: var(--radius-m);
       background: var(--surface-alt);
+      box-shadow: inset 0 0 0 1.5px transparent;
+      color: var(--text);
+      font-size: 17px;
+      text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s, box-shadow 0.2s;
+    }
+    .choice-btn:hover { box-shadow: inset 0 0 0 1.5px var(--border); }
+    .choice-btn:active { transform: scale(0.98); transition-duration: 0.08s; }
+    .choice-btn.selected { background: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+    .choice-btn.correct { background: var(--correct-soft); box-shadow: inset 0 0 0 2px var(--correct); color: var(--text); }
+    .choice-btn.incorrect { background: var(--incorrect-soft); box-shadow: inset 0 0 0 2px var(--incorrect); animation: shake 0.4s; }
+    .choice-btn:disabled { pointer-events: none; }
+    .choice-btn:disabled:not(.correct):not(.incorrect) { opacity: 0.55; }
+
+    /* Matching */
+    .matching-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-column { display: flex; flex-direction: column; gap: 10px; }
+    .match-item {
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      padding: 10px 12px;
+      border-radius: var(--radius-m);
+      background: var(--surface-alt);
+      box-shadow: inset 0 0 0 1.5px transparent;
+      cursor: pointer;
       text-align: center;
       font-weight: 500;
+      user-select: none;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s, box-shadow 0.2s, opacity 0.3s;
+    }
+    .match-item:hover { box-shadow: inset 0 0 0 1.5px var(--border); }
+    .match-item:active { transform: scale(0.96); transition-duration: 0.08s; }
+    .match-item.selected { background: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); transform: scale(1.02); }
+    .match-item.correct { background: var(--correct-soft); box-shadow: none; color: var(--correct); cursor: default; animation: pop 0.35s var(--ease-out); }
+    .match-item.incorrect { background: var(--incorrect-soft); box-shadow: inset 0 0 0 2px var(--incorrect); animation: shake 0.4s; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(2px); }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.05); }
+      100% { transform: scale(1); }
     }
 
-    .sentence-word {
-      cursor: pointer;
-    }
-
-    .match-item:hover {
-      background: var(--bg);
-    }
-
-    .match-item.selected {
-      border-color: var(--primary);
-      background: rgba(74, 144, 217, 0.1);
-    }
-
-    .match-item.correct {
-      border-color: var(--correct);
-      background: rgba(16, 185, 135, 0.1);
-    }
-
-    .match-item.incorrect {
-      border-color: var(--incorrect);
-      background: rgba(239, 68, 68, 0.1);
-    }
-
-    /* Multiple Choice */
-    .choice-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .choice-btn {
-      padding: 16px 20px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 1.05rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: left;
-    }
-
-    .choice-btn:hover {
-      background: var(--bg);
-      border-color: var(--primary);
-    }
-
-    .choice-btn.selected {
-      border-color: var(--primary);
-      background: rgba(74, 144, 217, 0.1);
-    }
-
-    .choice-btn.correct {
-      border-color: var(--correct);
-      background: rgba(16, 185, 135, 0.1);
-    }
-
-    .choice-btn.incorrect {
-      border-color: var(--incorrect);
-      background: rgba(239, 68, 68, 0.1);
-    }
-
-    .choice-btn:disabled {
-      pointer-events: none;
-    }
-
-    /* Sentence Builder */
-    .sentence-builder {
-      margin-top: 16px;
-    }
-
+    /* Sentence builder */
     .sentence-target {
-      min-height: 60px;
-      padding: 16px 20px;
-      border: 2px dashed var(--border);
-      border-radius: 12px;
+      min-height: 64px;
+      padding: 10px;
+      border-radius: var(--radius-m);
       background: var(--surface-alt);
+      box-shadow: inset 0 0 0 1.5px transparent;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      font-size: 1.2rem;
-      font-weight: 500;
+      font-size: 17px;
+      transition: box-shadow 0.2s, background-color 0.2s;
     }
-
-    .sentence-target.drag-over {
-      border-color: var(--primary);
-      background: rgba(74, 144, 217, 0.05);
+    .sentence-target:empty::before {
+      content: "Tap words to build the sentence";
+      color: var(--text-tertiary);
+      font-size: 15px;
+      padding-left: 6px;
     }
+    .sentence-target.drag-over { box-shadow: inset 0 0 0 2px var(--primary); background: var(--primary-soft); }
+    .sentence-target.correct { box-shadow: inset 0 0 0 2px var(--correct); background: var(--correct-soft); }
+    .sentence-target.incorrect { box-shadow: inset 0 0 0 2px var(--incorrect); animation: shake 0.4s; }
 
-    .sentence-target.correct {
-      border-color: var(--correct);
-    }
-
-    .sentence-target.incorrect {
-      border-color: var(--incorrect);
-    }
-
-    .drag-words {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .drag-word {
-      padding: 12px 18px;
-      background: var(--primary);
-      color: white;
-      border-radius: 20px;
-      font-weight: 600;
-      cursor: grab;
-      transition: all 0.2s ease;
-      font-size: 1.05rem;
-    }
-
-    .drag-word:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .drag-word.dragging {
-      opacity: 0.5;
-      transform: rotate(5deg);
-    }
-
-    /* Typing Exercise */
-    .typing-container {
-      margin-top: 16px;
-    }
-
-    .typing-input {
-      width: 100%;
-      padding: 14px 18px;
-      border: 2px solid var(--border);
+    .sentence-word, .drag-word {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 16px;
       border-radius: 12px;
       background: var(--surface);
       color: var(--text);
-      font-size: 1.2rem;
-      text-align: center;
-      margin-top: 16px;
-      transition: border-color 0.2s;
+      box-shadow: var(--shadow-1), inset 0 0 0 1px var(--border);
+      font-weight: 600;
+      font-size: 17px;
     }
+    .drag-words { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .drag-word {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.2s;
+    }
+    .drag-word:hover { box-shadow: var(--shadow-2), inset 0 0 0 1px var(--border); }
+    .drag-word:active { transform: scale(0.94); transition-duration: 0.08s; }
+    .drag-word.dragging { opacity: 0.4; }
 
-    .typing-input:focus {
-      outline: none;
-      border-color: var(--primary);
+    /* Typing */
+    .typing-input {
+      width: 100%;
+      min-height: 54px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: var(--radius-m);
+      background: var(--surface-alt);
+      box-shadow: inset 0 0 0 1.5px transparent;
+      color: var(--text);
+      font-size: 19px;
+      transition: box-shadow 0.2s, background-color 0.2s;
     }
-
-    .typing-input.correct {
-      border-color: var(--correct);
-      background: rgba(16, 185, 135, 0.1);
-    }
-
-    .typing-input.incorrect {
-      border-color: var(--incorrect);
-      background: rgba(239, 68, 68, 0.1);
-    }
+    .typing-input::placeholder { color: var(--text-tertiary); }
+    .typing-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 4px var(--primary-soft); background: var(--surface); }
+    .typing-input.correct { box-shadow: inset 0 0 0 2px var(--correct); background: var(--correct-soft); }
+    .typing-input.incorrect { box-shadow: inset 0 0 0 2px var(--incorrect); background: var(--incorrect-soft); animation: shake 0.4s; }
 
     /* Feedback */
     .feedback {
       margin-top: 16px;
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-size: 1rem;
-      text-align: center;
-      animation: fadeIn 0.3s ease;
+      padding: 14px 16px;
+      border-radius: var(--radius-m);
+      font-size: 16px;
+      line-height: 1.45;
+      animation: feedbackIn 0.4s var(--ease-out);
+    }
+    .feedback:focus { outline: none; }
+    .feedback.correct { background: var(--correct-soft); color: var(--correct); }
+    .feedback.incorrect { background: var(--incorrect-soft); color: var(--incorrect); }
+    .feedback strong, .feedback .correct-answer { color: var(--text); }
+    .feedback .correct-answer { font-weight: 700; }
+    @keyframes feedbackIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: none; }
     }
 
-    .feedback.correct {
-      background: rgba(21, 138, 101, 0.15);
-      color: var(--correct);
-      border: 1px solid var(--correct);
-    }
-
-    .feedback.incorrect {
-      background: rgba(239, 68, 68, 0.15);
-      color: var(--incorrect);
-      border: 1px solid var(--incorrect);
-    }
-
-    .feedback .correct-answer {
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    /* Action Buttons */
-    .btn {
-      padding: 14px 28px;
-      border-radius: 30px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
-      margin-top: 16px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--primary-text);
-      border: 2px solid var(--primary);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(74, 144, 217, 0.1);
-    }
-
-    .header-btn {
-      padding: 6px 16px;
-      font-size: 0.85rem;
-    }
-
-    .btn-block {
-      width: 100%;
-      margin-top: 8px;
+    .pronunciation-hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-style: normal;
     }
 
     .nav-buttons {
+      position: sticky;
+      bottom: 0;
+      margin: auto -16px 0;
+      padding: 16px 16px calc(var(--safe-bottom) + 16px);
+      background: linear-gradient(to top, var(--bg) 70%, transparent);
       display: flex;
       gap: 12px;
-      margin-top: 24px;
     }
+    .nav-buttons .btn { margin-top: 0; }
 
-    /* Completion Screen */
+    /* ---------- Completion ---------- */
     .completion-screen {
       text-align: center;
-      padding: 40px 20px;
+      padding: calc(var(--safe-top) + 48px) 4px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-
     .completion-icon {
-      font-size: 5rem;
-      margin-bottom: 20px;
-    }
-
-    .completion-title {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--primary-text);
-      margin-bottom: 12px;
-    }
-
-    .completion-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
+      width: 112px; height: 112px;
+      display: grid; place-items: center;
+      font-size: 56px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--shadow-3);
       margin-bottom: 24px;
+      animation: celebrate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-
-    .xp-gain {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--secondary-text);
-      margin-bottom: 24px;
+    @keyframes celebrate {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
+    .completion-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+    .completion-subtitle { font-size: 17px; color: var(--text-secondary); margin-top: 4px; }
+    .stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin: 28px 0 4px; }
+    .stat-tile { background: var(--surface); border-radius: var(--radius-m); box-shadow: var(--shadow-1); padding: 14px 8px; }
+    .stat-tile .num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .stat-tile .lbl { font-size: 12px; color: var(--text-secondary); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+    .xp-gain { color: var(--secondary); }
+    .completion-screen .sources-note { width: 100%; text-align: left; }
+    .completion-actions { width: 100%; display: flex; flex-direction: column; margin-top: 16px; }
+    .completion-actions .btn { width: 100%; margin-top: 10px; }
 
-    /* Source attribution */
-    .sources-note {
-      margin-top: 16px;
-      padding: 12px 16px;
-      background: var(--surface-alt);
-      border-radius: 12px;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
+    /* ---------- Empty states ---------- */
+    .empty-state { text-align: center; padding: 56px 24px; }
+    .empty-state .empty-icon {
+      width: 88px; height: 88px; margin: 0 auto 18px;
+      display: grid; place-items: center;
+      font-size: 42px; border-radius: 50%;
+      background: var(--surface); box-shadow: var(--shadow-2);
     }
+    .empty-state h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+    .empty-state p { color: var(--text-secondary); margin-top: 6px; font-size: 15px; }
 
-    .sources-note strong {
-      color: var(--text);
+    /* ---------- Pronunciation ---------- */
+    .pronounce-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    .pronounce-table th, .pronounce-table td { padding: 12px 16px; text-align: left; }
+    .pronounce-table tr + tr td { border-top: 0.5px solid var(--separator); }
+    .pronounce-table th {
+      font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+      color: var(--text-secondary); background: var(--surface-alt);
     }
+    .pronounce-table td:first-child { font-size: 20px; width: 64px; }
+    .pronounce-table .sound-cell { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; color: var(--secondary); }
+    .pronounce-tips { list-style: none; }
+    .pronounce-tips li { padding: 12px 16px 12px 48px; position: relative; font-size: 15px; line-height: 1.45; }
+    .pronounce-tips li + li { border-top: 0.5px solid var(--separator); }
+    .pronounce-tips li::before { content: "💡"; position: absolute; left: 16px; top: 12px; }
 
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ---------- Sources ---------- */
+    .sources-list { list-style: none; }
+    .sources-list li { padding: 12px 16px; font-size: 15px; line-height: 1.45; color: var(--text-secondary); }
+    .sources-list li + li { border-top: 0.5px solid var(--separator); }
+    .sources-list li strong { color: var(--primary); margin-right: 4px; }
+
+    .mastered-list { max-height: 320px; overflow-y: auto; }
+
+    /* ---------- Auth ---------- */
+    .auth-screen { padding: 8px 0 0; }
+    .auth-card { background: none; padding: 0; }
+    .auth-card h2 { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; margin: 4px 4px 8px; }
+    .auth-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.45; margin: 0 4px 22px; }
+    .auth-form { display: flex; flex-direction: column; gap: 10px; }
+    .auth-form label { font-size: 13px; color: var(--text-secondary); margin: 6px 4px -4px; }
+    .auth-form input {
+      min-height: 50px; padding: 0 16px;
+      border: 0; border-radius: var(--radius-m);
+      background: var(--surface); box-shadow: var(--shadow-1);
+      color: var(--text); font-size: 17px;
     }
-
-    /* Streak flame */
-    .streak-active {
-      color: var(--secondary-text);
-      animation: flameFlicker 2s infinite;
+    .auth-form input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 4px var(--primary-soft); }
+    .auth-btn {
+      min-height: 50px; padding: 0 16px;
+      border: 0; border-radius: var(--radius-m);
+      font-size: 17px; font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out), opacity 0.2s;
     }
+    .auth-btn:active { transform: scale(0.97); transition-duration: 0.08s; }
+    .auth-btn:disabled { opacity: 0.4; cursor: default; }
+    .email-btn { background: var(--primary-fill); color: #fff; }
+    .email-btn + .email-btn { background: var(--primary-soft); color: var(--primary); }
+    .google-btn { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--border); }
+    .skip-btn { width: 100%; background: none; color: var(--primary); margin-top: 14px; }
+    .auth-error { color: var(--incorrect); font-size: 14px; margin: 4px 4px 0; }
 
-    @keyframes flameFlicker {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.8; }
-    }
+    /* ---------- Overlays: sheets, menus, alerts ---------- */
+    #overlay-root { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+    .overlay { position: absolute; inset: 0; pointer-events: auto; }
+    .overlay.closing { pointer-events: none; }
+    .scrim { position: absolute; inset: 0; background: #000; opacity: 0; }
 
-    /* Pronunciation hint (inline phonetic guide) */
-    .pronunciation-hint {
-      margin-top: 8px;
-      padding: 6px 10px;
-      background: var(--surface-alt);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      font-style: italic;
-    }
-
-    /* Review badge */
-    .review-badge {
+    .sheet {
       position: absolute;
-      top: -6px;
-      right: -6px;
-      background: var(--secondary);
-      color: white;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 10px;
-      min-width: 18px;
-      height: 18px;
+      left: 0; right: 0; bottom: 0;
+      margin: 0 auto;
+      max-width: 640px;
+      max-height: calc(100% - var(--safe-top) - 24px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-raised);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      box-shadow: var(--shadow-5);
+      will-change: transform;
+      outline: none;
+    }
+    @media (min-width: 700px) {
+      .sheet { bottom: 24px; border-radius: var(--radius-xl); max-height: calc(100% - 48px); }
+    }
+    .sheet-grabber {
+      flex: none;
+      padding: 8px 0 4px;
+      display: flex;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+    }
+    .sheet-grabber::before { content: ""; width: 36px; height: 5px; border-radius: 3px; background: var(--fill-strong); }
+    .sheet-head {
+      flex: none;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 16px 8px 20px;
+      touch-action: none;
+    }
+    .sheet-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+    .sheet-body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px 20px calc(var(--safe-bottom) + 20px);
+    }
+    .sheet.fits { touch-action: none; }
+
+    .lesson-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .lesson-hero .skill-icon {
+      width: 64px; height: 64px; font-size: 34px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 18px; background: var(--primary-soft);
+    }
+    .lesson-hero p { color: var(--text-secondary); font-size: 15px; margin-top: 2px; }
+    .lesson-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .lesson-meta div { background: var(--surface-alt); border-radius: 12px; padding: 12px 8px; text-align: center; }
+    .lesson-meta b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+    .lesson-meta span { font-size: 12px; color: var(--text-secondary); }
+    .locked-note { margin-top: 16px; color: var(--text-secondary); font-size: 15px; text-align: center; }
+
+    /* Popover menu */
+    .menu {
+      position: absolute;
+      width: 264px;
+      background: var(--surface-raised);
+      border-radius: var(--radius-m);
+      box-shadow: var(--shadow-3);
+      overflow: hidden;
+      transform-origin: top right;
+      will-change: transform, opacity;
+      outline: none;
+    }
+    .menu .row { min-height: 44px; font-size: 16px; }
+    .menu .row-icon { width: 28px; height: 28px; font-size: 16px; background: none; }
+    .menu-goal { padding: 12px 16px 14px; }
+    .menu-goal .goal-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+    .goal-bar { height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+    .goal-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+    .menu-sep { height: 8px; background: var(--surface-alt); }
+
+    /* Alerts and action sheets */
+    .alert {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 280px;
+      margin: 0 0 0 -140px;
+      background: var(--surface-raised);
+      border-radius: var(--radius-m);
+      box-shadow: var(--shadow-4);
+      overflow: hidden;
+      text-align: center;
+      will-change: transform, opacity;
+      outline: none;
+    }
+    .alert-text { padding: 20px 18px 18px; }
+    .alert-text h2 { font-size: 17px; font-weight: 600; }
+    .alert-text p { font-size: 14px; line-height: 1.4; color: var(--text-secondary); margin-top: 4px; white-space: pre-line; }
+    .alert-actions { display: flex; border-top: 0.5px solid var(--separator); }
+    .alert-actions.stacked { flex-direction: column; }
+    .alert-actions button {
+      flex: 1;
+      min-height: 46px;
+      border: 0;
+      background: none;
+      color: var(--primary);
+      font-size: 17px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .alert-actions button:active { background: var(--fill); }
+    .alert-actions button + button { border-left: 0.5px solid var(--separator); }
+    .alert-actions.stacked button + button { border-left: 0; border-top: 0.5px solid var(--separator); }
+    .alert-actions .is-default { font-weight: 600; }
+    .alert-actions .is-destructive { color: var(--incorrect); }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 380px) {
+      .large-title { font-size: 30px; }
+      .stat-item .emoji { display: none; }
     }
 
-    /* Dark mode */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0F1012;
-        --surface: #1A1B1E;
-        --surface-alt: #25262A;
-        --text: #F0F0F0;
-        --text-secondary: #A0A0A8;
-        --border: #33353A;
-        --shadow: 0 2px 8px rgba(0,0,0,0.2);
-        --shadow-lg: 0 4px 20px rgba(0,0,0,0.3);
-        --primary-text: #6AB0F3;   /* 7.5:1 on --surface */
-        --secondary-text: #FFAA5C; /* 9.2:1 on --surface */
-        --correct: #4ADE80;        /* 9.9:1 on --surface */
-        --incorrect: #F87171;      /* 6.2:1 on --surface */
-      }
-    }
-
-    /* Reduced motion preference */
+    /* ---------- Reduced motion ---------- */
     @media (prefers-reduced-motion: reduce) {
-      .streak-active {
-        animation: none;
-      }
-      * {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-    }
-
-    /* Streak freeze indicator */
-    .streak-freeze-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.8rem;
-      color: var(--secondary-text);
-      font-weight: 600;
-    }
-
-    /* Daily goal progress bar */
-    .goal-container {
-      margin-bottom: 24px;
-    }
-    .goal-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-    .goal-bar {
-      width: 100%;
-      height: 10px;
-      background: var(--surface-alt);
-      border-radius: 5px;
-      overflow: hidden;
-    }
-    .goal-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 5px;
-      transition: width 0.3s ease;
-    }
-
-    /* Responsive */
-    @media (max-width: 480px) {
-      .container { padding: 16px 8px 80px; }
-      header { padding: 8px 8px; }
-      .header-stats { gap: 10px; }
-      .stat-item span:last-child { display: none; }
-      .btn-label { display: none; }
-      #review-btn, #sync-btn, #settings-btn { padding: 8px 10px; font-size: 0.8rem; }
-      .nav-buttons { flex-direction: column; }
-    }
-
-    /* Pronunciation Guide */
-    .pronounce-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 16px;
-      font-size: 0.95rem;
-    }
-
-    .pronounce-table th, .pronounce-table td {
-      padding: 12px 16px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pronounce-table th {
-      background: var(--surface-alt);
-      font-weight: 600;
-      color: var(--primary-text);
-    }
-
-    .pronounce-table .sound-cell {
-      font-family: monospace;
-      font-weight: 700;
-      color: var(--secondary-text);
-    }
-
-    .pronounce-tips {
-      list-style: none;
-      padding: 0;
-      margin-top: 16px;
-    }
-
-    .pronounce-tips li {
-      padding: 10px 16px;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      padding-left: 40px;
-      position: relative;
-    }
-
-    .pronounce-tips li:before {
-      content: "💡";
-      position: absolute;
-      left: 12px;
-      top: 10px;
-    }
-
-    /* Sources Page */
-    .sources-list {
-      list-style: none;
-      padding: 0;
-      margin-top: 16px;
-    }
-
-    /* Firebase auth screen */
-    .auth-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .auth-card {
-      background: var(--surface-alt);
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 360px;
-      width: 100%;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    .auth-card h2 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
-      color: var(--text);
-    }
-
-    .auth-card p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin: 0 0 24px;
-      line-height: 1.5;
-    }
-
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .auth-form input {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .auth-form input:focus {
-      outline: 2px solid var(--primary);
-      border-color: var(--primary);
-    }
-
-    .auth-btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .auth-btn:hover { opacity: 0.9; }
-    .auth-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .google-btn { background: #4285f4; color: white; }
-    .google-btn:hover { background: #3367d6; }
-
-    .email-btn { background: var(--primary); color: white; }
-    .email-btn:hover { background: var(--primary-dark); }
-
-    .skip-btn {
-      background: transparent;
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      margin-top: 16px;
-    }
-
-    .skip-btn:hover { color: var(--text); }
-
-    .auth-error {
-      color: var(--incorrect);
-      font-size: 0.85rem;
-      margin-top: 8px;
-    }
-
-    .sources-list li {
-      padding: 10px 16px;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      border-left: 3px solid var(--primary);
     }
   </style>
 
@@ -859,33 +1047,49 @@
 <body>
   <!-- Permanent aria-live region for screen reader announcements -->
   <div id="live-region" aria-live="polite" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;"></div>
-  <header>
-    <h1 id="home-logo">
-        <button class="home-btn" type="button" aria-label="Go to home screen">🌺 iTaukei</button>
-      </h1>
-    <div class="header-stats">
-      <div class="stat-item" aria-label="0 day streak">
-        <span>🔥</span>
-        <span class="stat-value" id="streak-count">0</span>
-        <span>day streak</span>
-      </div>
-      <div class="stat-item" aria-label="0 XP">
-        <span>⭐</span>
-        <span class="stat-value" id="xp-count">0</span>
-        <span>XP</span>
-      </div>
-      <button id="review-btn" class="btn btn-secondary header-btn" aria-label="Review">
-        📚<span class="btn-label"> Review</span></button>
-      <button id="sync-btn" class="btn btn-secondary header-btn" aria-label="Sync">
-        ☁️<span class="btn-label"> Sync</span></button>
-      <button id="settings-btn" class="btn btn-secondary header-btn" aria-label="Settings">
-        ⚙️<span class="btn-label"> Settings</span></button>
+  <div id="stage">
+    <div id="transition-host" aria-hidden="true"></div>
+    <div id="scroller">
+      <header class="navbar" id="navbar">
+        <div class="navbar-leading">
+          <button id="nav-back" class="nav-back" type="button" hidden>
+            <svg viewBox="0 0 13 21" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="nav-back-label">Back</span>
+          </button>
+        </div>
+        <div class="navbar-title" id="navbar-title" aria-hidden="true"></div>
+        <div class="navbar-trailing">
+          <button id="stats-btn" class="stats-pill" type="button" aria-haspopup="dialog" aria-label="Your progress">
+            <span class="stat-item"><span class="emoji" aria-hidden="true">🔥</span><span class="stat-value" id="streak-count">0</span></span>
+            <span class="stat-item"><span class="emoji" aria-hidden="true">⭐</span><span class="stat-value" id="xp-count">0</span></span>
+          </button>
+        </div>
+      </header>
+      <main class="container" id="app-container">
+        <!-- Content rendered by App.render() -->
+      </main>
     </div>
-  </header>
-
-  <div class="container" id="app-container">
-    <!-- Content loaded by app.js -->
+    <nav class="tabbar" id="tabbar" aria-label="Main">
+      <div class="tabbar-inner">
+        <button class="tab" type="button" data-tab="home" id="tab-home">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5c0-.8-.7-1.5-1.5-1.5H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
+          <span>Learn</span>
+        </button>
+        <button class="tab" type="button" data-tab="review" id="review-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+          <span>Review</span><span class="tab-badge" id="review-badge"></span>
+        </button>
+        <button class="tab" type="button" data-tab="pronunciation" id="tab-sounds">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+          <span>Sounds</span>
+        </button>
+        <button class="tab" type="button" data-tab="settings" id="settings-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </nav>
   </div>
+  <div id="overlay-root"></div>
 
   <script src="data.js"></script>
   <script>
@@ -1695,6 +1899,641 @@
     }
     window.normalizeSentence = normalizeSentence;
 
+    // ============================================================
+    // UI kit — motion, overlays and screen transitions
+    // ------------------------------------------------------------
+    // Three rules drive everything here:
+    //  1. Interruptible: every animation is a spring that can be retargeted
+    //     mid-flight. Closing something that is still opening reverses it
+    //     on the spot, keeping its current velocity, and the closing layer
+    //     stops catching taps immediately, so nobody waits on an animation.
+    //  2. Momentum: drags hand their release velocity to the spring, and
+    //     the decision to dismiss uses where a flick WOULD land, so a fast
+    //     flick finishes faster (and with less travel) than a slow drag.
+    //  3. Depth: sheets, menus and alerts float above the app. What is
+    //     behind them is dimmed and scaled back; the bigger the surface,
+    //     the deeper its shadow and the further the content recedes.
+    // ============================================================
+
+    const Motion = {
+      _rm: window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null,
+      get reduced() { return !!(this._rm && this._rm.matches); },
+      // Apple-style spring description (response in seconds, damping ratio)
+      // converted to stiffness/damping for a unit mass.
+      params(response, dampingRatio) {
+        const w = 2 * Math.PI / response;
+        return { k: w * w, c: 2 * dampingRatio * w };
+      },
+      // Where a flick at `velocity` (units/s) would come to rest, using the
+      // standard scroll-view deceleration rate.
+      project(velocity, rate = 0.998) {
+        return (velocity / 1000) * rate / (1 - rate);
+      },
+      // Velocity (px/s) from recent pointer samples [{t, x, y}]
+      velocity(samples, axis) {
+        if (samples.length < 2) return 0;
+        const last = samples[samples.length - 1];
+        let first = samples[0];
+        for (const s of samples) { if (last.t - s.t <= 100) { first = s; break; } }
+        const dt = (last.t - first.t) / 1000;
+        return dt > 0 ? (last[axis] - first[axis]) / dt : 0;
+      },
+      rubber(overshoot, dimension, c = 0.55) {
+        return (1 - 1 / (overshoot * c / dimension + 1)) * dimension;
+      },
+      // A spring sampled into a CSS linear() easing for one-shot effects.
+      springEasing: (() => {
+        try {
+          if (!(window.CSS && CSS.supports('animation-timing-function', 'linear(0, 1)'))) throw 0;
+          const { k, c } = { k: Math.pow(2 * Math.PI / 0.42, 2), c: 2 * 0.82 * (2 * Math.PI / 0.42) };
+          let x = 0, v = 0; const pts = [];
+          const total = 0.6, n = 48;
+          for (let i = 0; i <= n; i++) {
+            pts.push(x.toFixed(3));
+            for (let j = 0; j < 20; j++) { const h = total / n / 20; v += (-k * (x - 1) - c * v) * h; x += v * h; }
+          }
+          pts[pts.length - 1] = '1';
+          return { easing: 'linear(' + pts.join(', ') + ')', duration: total * 1000 };
+        } catch (e) {
+          return { easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', duration: 450 };
+        }
+      })()
+    };
+
+    // A value animated by a damped spring. to() can be called at any time:
+    // the spring simply heads for the new target from where it is now,
+    // carrying its velocity, so reversals are instant and seamless.
+    class Spring {
+      constructor(value, onUpdate) {
+        this.value = value;
+        this.target = value;
+        this.velocity = 0;
+        this.onUpdate = onUpdate;
+        this.onRest = null;
+        this.raf = 0;
+        this.tick = this.tick.bind(this);
+      }
+      get running() { return this.raf !== 0; }
+      set(value) {
+        this.stop();
+        this.value = value;
+        this.target = value;
+        this.velocity = 0;
+        this.onUpdate(value);
+      }
+      to(target, opts = {}) {
+        const { response = 0.42, damping = 1, velocity, onRest } = opts;
+        const p = Motion.params(response, damping);
+        this.k = p.k; this.c = p.c;
+        this.target = target;
+        if (velocity !== undefined) this.velocity = velocity;
+        this.onRest = onRest || null;
+        if (Motion.reduced) {
+          this.set(target);
+          const done = this.onRest; this.onRest = null;
+          if (done) done();
+          return this;
+        }
+        if (!this.raf) {
+          this.last = performance.now();
+          this.raf = requestAnimationFrame(this.tick);
+        }
+        return this;
+      }
+      stop() {
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.raf = 0;
+      }
+      tick(now) {
+        const dt = Math.min(Math.max((now - this.last) / 1000, 0), 0.064);
+        this.last = now;
+        const steps = Math.max(1, Math.ceil(dt * 240));
+        const h = dt / steps;
+        for (let i = 0; i < steps; i++) {
+          const a = -this.k * (this.value - this.target) - this.c * this.velocity;
+          this.velocity += a * h;
+          this.value += this.velocity * h;
+        }
+        if (Math.abs(this.velocity) < 0.01 && Math.abs(this.value - this.target) < 0.0008) {
+          this.value = this.target;
+          this.velocity = 0;
+          this.raf = 0;
+          this.onUpdate(this.value);
+          const done = this.onRest; this.onRest = null;
+          if (done) done();
+          return;
+        }
+        this.onUpdate(this.value);
+        this.raf = requestAnimationFrame(this.tick);
+      }
+    }
+
+    const ICONS = {
+      chevron: '<svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      close: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+      lock: '<svg class="lock-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+      ring(pct, size = 26, stroke = 3.5, cls = 'mini-ring') {
+        const r = (size - stroke) / 2;
+        const circ = 2 * Math.PI * r;
+        const off = circ * (1 - Math.max(0, Math.min(100, pct)) / 100);
+        return `<svg class="${cls}" viewBox="0 0 ${size} ${size}" aria-hidden="true">` +
+          `<circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}"/>` +
+          `<circle class="ring-fill" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/></svg>`;
+      }
+    };
+
+    // ─── Overlay stack: sheets, menus and alerts ─────────────────
+    const Overlay = {
+      stack: [],
+      pushers: new Map(), // element -> Map(layer -> amount)
+
+      stage() { return document.getElementById('stage'); },
+
+      // Scale/dim what is underneath a layer. Several layers may push the
+      // same element (one closing while another opens), so use the max.
+      push(target, layer, amount) {
+        if (!target) return;
+        let m = this.pushers.get(target);
+        if (!m) { m = new Map(); this.pushers.set(target, m); }
+        if (amount <= 0.0001) m.delete(layer); else m.set(layer, amount);
+        let depth = 0;
+        m.forEach(v => { depth = Math.max(depth, v); });
+        if (target === this.stage()) {
+          target.style.transform = depth ? `scale(${1 - depth})` : '';
+          target.style.borderRadius = depth ? `${Math.min(1, depth * 14) * 14}px` : '';
+        } else if (target._layer) {
+          target._layer.pushed = depth;
+          target._layer.paint();
+        }
+        if (!m.size) this.pushers.delete(target);
+      },
+
+      syncInert() {
+        const open = this.stack.filter(l => !l.closing);
+        const stage = this.stage();
+        if (stage) stage.inert = open.length > 0;
+        this.stack.forEach(l => { l.el.inert = l.closing || l !== open[open.length - 1]; });
+      },
+
+      // kind: 'sheet' | 'menu' | 'alert'
+      open(opts) {
+        const root = document.getElementById('overlay-root');
+        const below = this.stack.filter(l => !l.closing).pop();
+        const layer = {
+          kind: opts.kind,
+          depth: opts.depth,
+          dim: opts.dim,
+          pushed: 0,
+          closing: false,
+          onClose: opts.onClose,
+          restoreFocus: document.activeElement,
+          belowEl: below ? below.panel : this.stage()
+        };
+        const el = document.createElement('div');
+        el.className = 'overlay overlay-' + opts.kind;
+        const scrim = document.createElement('div');
+        scrim.className = 'scrim';
+        el.appendChild(scrim);
+        el.appendChild(opts.panel);
+        opts.panel._layer = layer;
+        layer.el = el; layer.scrim = scrim; layer.panel = opts.panel;
+
+        layer.paint = () => {
+          const p = layer.spring.value;
+          const base = opts.transform(p, layer);
+          const s = layer.pushed ? ` scale(${1 - layer.pushed})` : '';
+          opts.panel.style.transform = base + s;
+          if (opts.opacity) opts.panel.style.opacity = String(Math.max(0, Math.min(1, opts.opacity(p))));
+          scrim.style.opacity = String(Math.max(0, Math.min(1, p)) * layer.dim);
+          Overlay.push(layer.belowEl, layer, Math.max(0, Math.min(1.05, p)) * layer.depth);
+        };
+        layer.spring = new Spring(0, () => layer.paint());
+
+        layer.close = (velocity) => {
+          if (layer.closing) return;
+          layer.closing = true;
+          el.classList.add('closing'); // stop catching taps right away
+          this.syncInert();
+          const back = layer.restoreFocus;
+          if (back && document.contains(back) && back.focus) {
+            try { back.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+          }
+          // Closing while still opening: drop the outward velocity so the
+          // panel turns around on this very frame instead of coasting on.
+          if (velocity === undefined) velocity = Math.min(0, layer.spring.velocity);
+          layer.spring.to(0, {
+            response: opts.closeResponse || 0.34,
+            damping: 1,
+            velocity,
+            onRest: () => {
+              Overlay.push(layer.belowEl, layer, 0);
+              el.remove();
+              this.stack = this.stack.filter(l => l !== layer);
+              this.syncInert();
+            }
+          });
+          if (layer.onClose) layer.onClose();
+        };
+
+        if (opts.dismissible !== false) {
+          scrim.addEventListener('click', () => layer.close());
+        }
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && opts.dismissible !== false) { e.stopPropagation(); layer.close(); }
+          if (e.key === 'Tab') Overlay.trapTab(e, opts.panel);
+        });
+
+        root.appendChild(el);
+        this.stack.push(layer);
+        if (opts.mounted) opts.mounted(layer);
+        layer.paint();
+        this.syncInert();
+        const focusTarget = opts.panel.querySelector('[data-autofocus]') || opts.panel;
+        try { focusTarget.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+        layer.spring.to(1, { response: opts.response || 0.42, damping: opts.damping || 1 });
+        return layer;
+      },
+
+      trapTab(e, panel) {
+        const items = Array.from(panel.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'))
+          .filter(n => !n.disabled && n.offsetParent !== null);
+        if (!items.length) { e.preventDefault(); return; }
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      },
+
+      closeAll() { this.stack.slice().forEach(l => l.close()); }
+    };
+
+    let overlaySeq = 0;
+
+    // Bottom sheet that can be flicked away. Dims the app and pushes it back.
+    const Sheet = {
+      open({ title, body, label }) {
+        const id = 'sheet-title-' + (++overlaySeq);
+        const panel = document.createElement('div');
+        panel.className = 'sheet';
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-modal', 'true');
+        panel.setAttribute('aria-labelledby', id);
+        panel.tabIndex = -1;
+        panel.innerHTML = `<div class="sheet-grabber" aria-hidden="true"></div>
+          <div class="sheet-head"><h2 id="${id}">${title || ''}</h2>
+          <button type="button" class="icon-btn sheet-close" aria-label="Close">${ICONS.close}</button></div>
+          <div class="sheet-body"></div>`;
+        if (!title) panel.querySelector('h2').classList.add('visually-hidden');
+        if (label) panel.setAttribute('aria-label', label);
+        panel.querySelector('.sheet-body').appendChild(body);
+
+        const layer = Overlay.open({
+          kind: 'sheet',
+          panel,
+          depth: 0.07,
+          dim: 0.4,
+          response: 0.44,
+          damping: 1,
+          closeResponse: 0.36,
+          transform: (p, l) => {
+            const h = (l.height || panel.offsetHeight) + 32;
+            return `translate3d(0, ${((1 - p) * h).toFixed(2)}px, 0)`;
+          },
+          mounted: (l) => {
+            l.height = panel.offsetHeight;
+            const b = panel.querySelector('.sheet-body');
+            if (b.scrollHeight <= b.clientHeight + 1) panel.classList.add('fits');
+          }
+        });
+        panel.querySelector('.sheet-close').addEventListener('click', () => layer.close());
+        Sheet.enableDrag(layer);
+        return layer;
+      },
+
+      // Drag down to dismiss. Release velocity decides the outcome and is
+      // handed to the spring, so a quick flick leaves faster than a slow pull.
+      enableDrag(layer) {
+        const panel = layer.panel;
+        let start = null, samples = [], dragging = false, justDragged = false;
+
+        panel.addEventListener('pointerdown', (e) => {
+          if (layer.closing || e.button > 0) return;
+          const handle = e.target.closest('.sheet-grabber, .sheet-head');
+          if (!handle && !panel.classList.contains('fits')) return;
+          start = { y: e.clientY, p: layer.spring.value, id: e.pointerId, h: panel.offsetHeight };
+          samples = [{ t: e.timeStamp, y: e.clientY }];
+          dragging = false;
+        });
+        panel.addEventListener('pointermove', (e) => {
+          if (!start || e.pointerId !== start.id) return;
+          const dy = e.clientY - start.y;
+          if (!dragging) {
+            if (Math.abs(dy) < 6) return;
+            dragging = true;
+            try { panel.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+            layer.spring.stop();
+          }
+          let y = dy + (1 - start.p) * start.h; // offset from fully open
+          if (y < 0) y = -Motion.rubber(-y, start.h, 0.35);
+          layer.spring.set(1 - y / start.h);
+          samples.push({ t: e.timeStamp, y: e.clientY });
+          if (samples.length > 12) samples.shift();
+        });
+        const end = (e) => {
+          if (!start || e.pointerId !== start.id) return;
+          const h = start.h;
+          start = null;
+          if (!dragging) return;
+          dragging = false;
+          justDragged = true;
+          setTimeout(() => { justDragged = false; }, 0);
+          const vy = Motion.velocity(samples, 'y'); // px/s, positive = down
+          const p = layer.spring.value;
+          const projected = p - Motion.project(vy) / h;
+          const v = -vy / h; // progress units per second
+          if (projected < 0.5 && e.type !== 'pointercancel') layer.close(v);
+          else layer.spring.to(1, { velocity: v, response: 0.4, damping: 0.86 });
+        };
+        panel.addEventListener('pointerup', end);
+        panel.addEventListener('pointercancel', end);
+        panel.addEventListener('click', (e) => {
+          if (justDragged) { e.stopPropagation(); e.preventDefault(); }
+        }, true);
+      }
+    };
+
+    // Popover menu anchored to a control; springs out from the anchor.
+    const Menu = {
+      open({ anchor, body, label }) {
+        const panel = document.createElement('div');
+        panel.className = 'menu';
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-modal', 'true');
+        panel.setAttribute('aria-label', label || 'Menu');
+        panel.tabIndex = -1;
+        panel.appendChild(body);
+        const r = anchor.getBoundingClientRect();
+        const vw = document.documentElement.clientWidth;
+        panel.style.top = Math.round(r.bottom + 8) + 'px';
+        panel.style.right = Math.max(8, Math.round(vw - r.right)) + 'px';
+        return Overlay.open({
+          kind: 'menu',
+          panel,
+          depth: 0.025,
+          dim: 0.14,
+          response: 0.36,
+          damping: 0.78,
+          closeResponse: 0.26,
+          transform: (p) => `scale(${(0.5 + 0.5 * p).toFixed(4)})`,
+          opacity: (p) => p * 1.6
+        });
+      }
+    };
+
+    // Centered alert with up to a few buttons. Returns a promise.
+    const Dialog = {
+      show({ title, message, actions, stacked }) {
+        return new Promise(resolve => {
+          const id = 'alert-title-' + (++overlaySeq);
+          const panel = document.createElement('div');
+          panel.className = 'alert';
+          panel.setAttribute('role', 'alertdialog');
+          panel.setAttribute('aria-modal', 'true');
+          panel.setAttribute('aria-labelledby', id);
+          panel.tabIndex = -1;
+          const text = document.createElement('div');
+          text.className = 'alert-text';
+          const h = document.createElement('h2');
+          h.id = id;
+          h.textContent = title;
+          text.appendChild(h);
+          if (message) {
+            const p = document.createElement('p');
+            p.textContent = message;
+            text.appendChild(p);
+          }
+          panel.appendChild(text);
+          const row = document.createElement('div');
+          row.className = 'alert-actions' + (stacked || actions.length > 2 ? ' stacked' : '');
+          let result = actions.find(a => a.cancel) ? actions.find(a => a.cancel).value : undefined;
+          let layer;
+          actions.forEach(a => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = a.label;
+            if (a.default) { b.classList.add('is-default'); b.dataset.autofocus = ''; }
+            if (a.destructive) b.classList.add('is-destructive');
+            b.addEventListener('click', () => { result = a.value; layer.close(); });
+            row.appendChild(b);
+          });
+          panel.appendChild(row);
+          layer = Overlay.open({
+            kind: 'alert',
+            panel,
+            depth: 0.03,
+            dim: 0.4,
+            response: 0.3,
+            damping: 0.86,
+            closeResponse: 0.22,
+            transform: (p) => `scale(${(1.15 - 0.15 * p).toFixed(4)})`,
+            opacity: (p) => p * 1.4,
+            onClose: () => resolve(result)
+          });
+        });
+      },
+      alert(title, message) {
+        return this.show({ title, message, actions: [{ label: 'OK', value: true, default: true, cancel: true }] });
+      },
+      confirm({ title, message, confirmLabel = 'OK', cancelLabel = 'Cancel', destructive = false }) {
+        return this.show({
+          title, message,
+          actions: [
+            { label: cancelLabel, value: false, cancel: true, default: destructive },
+            { label: confirmLabel, value: true, destructive, default: !destructive }
+          ]
+        });
+      }
+    };
+
+    // ─── Screen transitions ──────────────────────────────────────
+    // App.render() swaps #app-container synchronously (tests rely on
+    // that). For an animated change we first snapshot the old page into
+    // a shadow root (so it never shows up in document queries), render
+    // the new page for real, then spring the two apart.
+    //   push / pop     : sideways, for drill-down pages like Sources
+    //   cover / uncover: from the bottom, for full-screen lessons
+    const Nav = {
+      active: null,
+      root: null,
+
+      shadow() {
+        if (this.root) return this.root;
+        const host = document.getElementById('transition-host');
+        if (!host || !host.attachShadow) return null;
+        this.root = host.attachShadow({ mode: 'open' });
+        document.querySelectorAll('head style').forEach(s => this.root.appendChild(s.cloneNode(true)));
+        return this.root;
+      },
+
+      canAnimate() {
+        const stage = document.getElementById('stage');
+        return !Motion.reduced && stage && stage.offsetWidth > 0 && !document.hidden && !!this.shadow();
+      },
+
+      snapshot(withTabbar) {
+        const scroller = document.getElementById('scroller');
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'position:absolute;inset:0;overflow:hidden;background:var(--bg);will-change:transform;';
+        const clone = scroller.cloneNode(true);
+        clone.style.transform = '';
+        clone.classList.remove('is-moving');
+        wrap.appendChild(clone);
+        const tabbar = document.getElementById('tabbar');
+        const stage = document.getElementById('stage');
+        if (withTabbar && tabbar && !stage.classList.contains('immersive')) {
+          wrap.appendChild(tabbar.cloneNode(true));
+        }
+        return { wrap, clone, scrollTop: scroller.scrollTop };
+      },
+
+      reverseOf: { push: 'pop', pop: 'push', cover: 'uncover', uncover: 'cover' },
+
+      // Called by App.render() with the snapshot of the old page.
+      start(kind, snap, { interactive = false } = {}) {
+        let startQ = 0, startV = 0;
+        if (this.active) {
+          // Interrupted: if this is the reverse move, pick up from where the
+          // current one is (e.g. Back tapped while a page is still sliding in).
+          const a = this.active;
+          if (this.reverseOf[a.kind] === kind) {
+            startQ = 1 - a.spring.value;
+            startV = Math.max(0, -a.spring.velocity); // head back right away
+          }
+          this.finish();
+        }
+        const root = this.shadow();
+        const host = document.getElementById('transition-host');
+        const scroller = document.getElementById('scroller');
+        const above = kind === 'pop' || kind === 'uncover';
+        host.classList.toggle('above', above);
+        const scrim = document.createElement('div');
+        scrim.style.cssText = 'position:absolute;inset:0;background:#000;opacity:0;';
+        if (above) { root.appendChild(scrim); root.appendChild(snap.wrap); }
+        else { root.appendChild(snap.wrap); root.appendChild(scrim); }
+        snap.clone.scrollTop = snap.scrollTop;
+        if (kind === 'push' || kind === 'pop') {
+          (above ? snap.wrap : scroller).style.boxShadow = '-10px 0 30px rgba(0,0,0,0.14)';
+        }
+
+        const t = { kind, snap, scrim, interactive };
+        const stage = document.getElementById('stage');
+        t.paint = (q) => {
+          const W = stage.clientWidth, H = stage.clientHeight;
+          const x = Math.max(-0.05, Math.min(1.05, q));
+          if (kind === 'push') {
+            scroller.style.transform = `translate3d(${((1 - x) * W).toFixed(1)}px,0,0)`;
+            snap.wrap.style.transform = `translate3d(${(-0.3 * W * x).toFixed(1)}px,0,0)`;
+            scrim.style.opacity = String(0.1 * x);
+          } else if (kind === 'pop') {
+            snap.wrap.style.transform = `translate3d(${(x * W).toFixed(1)}px,0,0)`;
+            scroller.style.transform = `translate3d(${(-0.3 * W * (1 - x)).toFixed(1)}px,0,0)`;
+            scrim.style.opacity = String(0.1 * (1 - x));
+          } else if (kind === 'cover') {
+            scroller.style.transform = `translate3d(0,${((1 - x) * H).toFixed(1)}px,0)`;
+            snap.wrap.style.transform = `scale(${(1 - 0.06 * x).toFixed(4)})`;
+            snap.wrap.style.borderRadius = `${(14 * x).toFixed(1)}px`;
+            scrim.style.opacity = String(0.3 * x);
+          } else if (kind === 'uncover') {
+            snap.wrap.style.transform = `translate3d(0,${(x * H).toFixed(1)}px,0)`;
+            scroller.style.transform = `scale(${(0.94 + 0.06 * x).toFixed(4)})`;
+            scroller.style.borderRadius = `${(14 * (1 - x)).toFixed(1)}px`;
+            scrim.style.opacity = String(0.3 * (1 - x));
+          }
+        };
+        t.spring = new Spring(startQ, (q) => t.paint(q));
+        t.paint(startQ);
+        this.active = t;
+        if (!interactive) {
+          const cover = kind === 'cover' || kind === 'uncover';
+          t.spring.to(1, {
+            velocity: startV,
+            response: cover ? 0.5 : 0.44,
+            damping: 1,
+            onRest: () => { if (this.active === t) this.finish(); }
+          });
+        }
+        return t;
+      },
+
+      finish() {
+        const t = this.active;
+        if (!t) return;
+        t.spring.stop();
+        this.active = null;
+        const scroller = document.getElementById('scroller');
+        scroller.style.transform = '';
+        scroller.style.boxShadow = '';
+        scroller.style.borderRadius = '';
+        const root = this.root;
+        if (root) Array.from(root.childNodes).forEach(n => { if (n.tagName !== 'STYLE') n.remove(); });
+        const host = document.getElementById('transition-host');
+        if (host) host.classList.remove('above');
+      },
+
+      // Interactive "swipe from the left edge to go back" on drill-down pages.
+      enableEdgeSwipe() {
+        const scroller = document.getElementById('scroller');
+        const stage = document.getElementById('stage');
+        let g = null;
+        scroller.addEventListener('pointerdown', (e) => {
+          if (e.button > 0 || !App.isPushedScreen() || !Nav.canAnimate()) return;
+          const left = stage.getBoundingClientRect().left;
+          if (e.clientX - left > 24) return;
+          g = { x: e.clientX, y: e.clientY, id: e.pointerId, samples: [{ t: e.timeStamp, x: e.clientX }], t: null, from: App.currentScreen };
+        });
+        scroller.addEventListener('pointermove', (e) => {
+          if (!g || e.pointerId !== g.id) return;
+          const dx = e.clientX - g.x, dy = e.clientY - g.y;
+          if (!g.t) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            if (Math.abs(dy) > Math.abs(dx) || dx < 0) { g = null; return; }
+            try { scroller.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+            g.t = App.back({ interactive: true });
+            if (!g.t) { g = null; return; }
+          }
+          const W = stage.clientWidth;
+          g.t.spring.set(Math.max(0, dx) / W);
+          g.samples.push({ t: e.timeStamp, x: e.clientX });
+          if (g.samples.length > 12) g.samples.shift();
+        });
+        const end = (e) => {
+          if (!g || e.pointerId !== g.id) return;
+          const cur = g; g = null;
+          if (!cur.t) return;
+          const W = stage.clientWidth;
+          const vx = Motion.velocity(cur.samples, 'x');
+          const q = cur.t.spring.value;
+          const projected = q + Motion.project(vx) / W;
+          const commit = e.type !== 'pointercancel' && projected > 0.5;
+          cur.t.spring.to(commit ? 1 : 0, {
+            velocity: vx / W,
+            response: 0.4,
+            damping: 1,
+            onRest: () => {
+              if (Nav.active !== cur.t) return;
+              if (!commit) App.restoreScreen(cur.from); // page swiped back into place
+              Nav.finish();
+            }
+          });
+        };
+        scroller.addEventListener('pointerup', end);
+        scroller.addEventListener('pointercancel', end);
+      }
+    };
+
+    window.Motion = Motion;
+    window.Overlay = Overlay;
+    window.Dialog = Dialog;
+
     // ─── App Router ────────────────────────────────────────────
     const App = {
       currentScreen: 'home',
@@ -1721,31 +2560,306 @@
       updateHeader() {
         const p = DataManager.progress;
         const streakEl = document.getElementById('streak-count');
-        streakEl.textContent = p.streak;
-        streakEl.className = p.streak > 0 ? 'streak-active' : '';
         const xpEl = document.getElementById('xp-count');
-        xpEl.textContent = p.xp;
-        // Update aria-labels on stat items for screen reader accessibility
-        const streakItem = streakEl.closest('.stat-item');
-        const xpItem = xpEl.closest('.stat-item');
-        if (streakItem) streakItem.setAttribute('aria-label', p.streak + ' day streak');
-        if (xpItem) xpItem.setAttribute('aria-label', p.xp + ' XP');
-        document.getElementById('review-btn').style.display =
-          DataManager.getReviewCount() > 0 ? 'inline-block' : 'none';
-
-        // Update sync button label based on auth state
-        // Preserve the span structure: ☁️<span class="btn-label">...</span>
-        const syncBtn = document.getElementById('sync-btn');
-        if (syncBtn) {
-          const labelSpan = syncBtn.querySelector('.btn-label');
-          if (window.FirebaseSync && FirebaseSync.isSignedIn()) {
-            const user = FirebaseSync.currentUser;
-            const displayName = user.displayName || user.email.split('@')[0];
-            if (labelSpan) labelSpan.textContent = ' ' + displayName;
-          } else {
-            if (labelSpan) labelSpan.textContent = ' Sync';
-          }
+        if (streakEl) {
+          streakEl.textContent = p.streak;
+          streakEl.className = 'stat-value' + (p.streak > 0 ? ' streak-active' : '');
         }
+        if (xpEl) xpEl.textContent = p.xp;
+        const statsBtn = document.getElementById('stats-btn');
+        if (statsBtn) statsBtn.setAttribute('aria-label', `${p.streak} day streak, ${p.xp} XP. Show progress`);
+        // Review tab badge
+        const due = DataManager.getReviewCount();
+        const badge = document.getElementById('review-badge');
+        if (badge) badge.textContent = due > 0 ? (due > 99 ? '99+' : String(due)) : '';
+        const reviewTab = document.getElementById('review-btn');
+        if (reviewTab) reviewTab.setAttribute('aria-label', due > 0 ? `Review, ${due} due` : 'Review');
+      },
+
+      // ---- Navigation ------------------------------------------------------
+      // Four tabs (Learn, Review, Sounds, Settings) are the top level.
+      // Sources and Cloud Sync are drill-down pages with a Back button and
+      // swipe-from-the-left-edge to go back. Lessons and their results
+      // cover the whole screen.
+      SCREENS: {
+        home: { title: 'Learn', tab: 'home' },
+        review: { title: 'Review', tab: 'review' },
+        pronunciation: { title: 'Sounds', tab: 'pronunciation' },
+        settings: { title: 'Settings', tab: 'settings' },
+        sources: { title: 'Sources', pushed: true },
+        auth: { title: 'Cloud Sync', pushed: true },
+        lesson: { immersive: true },
+        completion: { immersive: true }
+      },
+      parentScreen: 'settings',
+      _transition: null,
+      _renderedKey: null,
+
+      isPushedScreen() {
+        const m = this.SCREENS[this.currentScreen];
+        return !!(m && m.pushed);
+      },
+
+      // Navigate with an optional transition: 'push', 'pop', 'cover', 'uncover'.
+      go(screen, transition) {
+        if (transition === 'push') this.parentScreen = this.currentScreen;
+        this._transition = transition || null;
+        this.currentScreen = screen;
+        this.render();
+      },
+
+      back({ interactive = false } = {}) {
+        if (!this.isPushedScreen()) return null;
+        const parent = this.SCREENS[this.parentScreen] && this.SCREENS[this.parentScreen].tab
+          ? this.parentScreen : 'home';
+        this._transition = interactive ? 'pop-interactive' : 'pop';
+        this.currentScreen = parent;
+        this.render();
+        return interactive ? Nav.active : null;
+      },
+
+      // Used when a swipe-back is abandoned: put the page back as it was.
+      restoreScreen(screen) {
+        this.currentScreen = screen;
+        this.render();
+      },
+
+      switchTab(tab) {
+        const meta = this.SCREENS[this.currentScreen] || {};
+        if (this.currentScreen === tab) {
+          const scroller = document.getElementById('scroller');
+          if (scroller) scroller.scrollTo({ top: 0, behavior: Motion.reduced ? 'auto' : 'smooth' });
+          return;
+        }
+        if (meta.pushed && this.parentScreen === tab) { this.back(); return; }
+        this.go(tab);
+      },
+
+      openLesson(lessonId) {
+        this._transition = 'cover';
+        this.startLesson(lessonId); // startLesson renders
+      },
+
+      exitLesson() {
+        this.go(this.reviewMode ? 'review' : 'home', 'uncover');
+      },
+
+      async confirmExitLesson() {
+        if (this.exerciseResults.length > 0) {
+          const ok = await Dialog.confirm({
+            title: this.reviewMode ? 'End this review?' : 'End this lesson?',
+            message: 'Answers so far still count toward review, but the lesson won’t be marked complete.',
+            confirmLabel: 'End',
+            cancelLabel: 'Keep Going',
+            destructive: true
+          });
+          if (!ok || this.currentScreen !== 'lesson') return;
+        }
+        this.exitLesson();
+      },
+
+      // Navigation bar, tab bar and scroll position for the current screen.
+      applyChrome(fadeIn) {
+        const stage = document.getElementById('stage');
+        const scroller = document.getElementById('scroller');
+        if (!stage || !scroller) return;
+        const meta = this.SCREENS[this.currentScreen] || {};
+        const immersive = !!meta.immersive;
+        stage.classList.toggle('immersive', immersive);
+        scroller.classList.toggle('immersive', immersive);
+        document.getElementById('navbar-title').textContent = meta.title || '';
+        const backBtn = document.getElementById('nav-back');
+        backBtn.hidden = !meta.pushed;
+        if (meta.pushed) {
+          const parent = this.SCREENS[this.parentScreen] && this.SCREENS[this.parentScreen].tab
+            ? this.SCREENS[this.parentScreen] : this.SCREENS.home;
+          document.getElementById('nav-back-label').textContent = (parent && parent.title) || 'Back';
+        }
+        const tab = meta.tab || (meta.pushed ? this.parentScreen : null);
+        document.querySelectorAll('#tabbar .tab').forEach(t => {
+          if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page');
+          else t.removeAttribute('aria-current');
+        });
+        const key = this.currentScreen + ':' + (immersive ? this.currentExerciseIndex : '');
+        if (key !== this._renderedKey) {
+          scroller.scrollTop = 0;
+          const page = document.getElementById('app-container').firstElementChild;
+          if (fadeIn && this._renderedKey && !immersive && page) page.classList.add('screen-enter');
+          this._renderedKey = key;
+        }
+        this.updateNavbarScroll();
+      },
+
+      updateNavbarScroll() {
+        const scroller = document.getElementById('scroller');
+        const navbar = document.getElementById('navbar');
+        if (scroller && navbar) navbar.classList.toggle('scrolled', scroller.scrollTop > 36);
+      },
+
+      // ---- Small view helpers ---------------------------------------------
+      pageHead(title, subtitle, eyebrow) {
+        const head = document.createElement('div');
+        head.className = 'page-head';
+        if (eyebrow) {
+          const e = document.createElement('div');
+          e.className = 'eyebrow';
+          e.textContent = eyebrow;
+          head.appendChild(e);
+        }
+        const h = document.createElement('h1');
+        h.className = 'large-title';
+        h.textContent = title;
+        head.appendChild(h);
+        if (subtitle) {
+          const s = document.createElement('p');
+          s.className = 'page-subtitle';
+          s.textContent = subtitle;
+          head.appendChild(s);
+        }
+        return head;
+      },
+
+      makeGroup(parent, label, rows, footer) {
+        if (label) {
+          const l = document.createElement('h2');
+          l.className = 'group-label';
+          l.textContent = label;
+          parent.appendChild(l);
+        }
+        const g = document.createElement('div');
+        g.className = 'group';
+        rows.forEach(r => g.appendChild(r));
+        parent.appendChild(g);
+        if (footer) {
+          const f = document.createElement('p');
+          f.className = 'group-footer';
+          f.textContent = footer;
+          parent.appendChild(f);
+        }
+        return g;
+      },
+
+      makeRow({ title, sub, value, icon, onClick, tint, destructive, chevron, trailing, label }) {
+        const el = document.createElement(onClick ? 'button' : 'div');
+        el.className = 'row' + (icon ? ' has-icon' : '');
+        if (onClick) {
+          el.type = 'button';
+          el.addEventListener('click', onClick);
+        }
+        if (label) el.setAttribute('aria-label', label);
+        if (icon) {
+          const i = document.createElement('span');
+          i.className = 'row-icon';
+          i.setAttribute('aria-hidden', 'true');
+          i.textContent = icon;
+          el.appendChild(i);
+        }
+        const main = document.createElement('span');
+        main.className = 'row-main';
+        const t = document.createElement('span');
+        t.className = 'row-title' + (tint ? ' row-tint' : '') + (destructive ? ' row-destructive' : '');
+        t.textContent = title;
+        main.appendChild(t);
+        if (sub) {
+          const s = document.createElement('span');
+          s.className = 'row-sub';
+          s.textContent = sub;
+          main.appendChild(s);
+        }
+        el.appendChild(main);
+        if (value != null) {
+          const v = document.createElement('span');
+          v.className = 'row-value';
+          v.textContent = value;
+          el.appendChild(v);
+        }
+        if (trailing) el.appendChild(trailing);
+        if (chevron) el.insertAdjacentHTML('beforeend', ICONS.chevron);
+        return el;
+      },
+
+      // Animate a freshly placed element from where its source was.
+      flyFrom(el, from) {
+        if (Motion.reduced || !el.animate || !from || !from.width) return;
+        const to = el.getBoundingClientRect();
+        const dx = from.left - to.left, dy = from.top - to.top;
+        if (!dx && !dy) return;
+        el.animate([
+          { transform: `translate(${dx}px, ${dy}px)` },
+          { transform: 'none' }
+        ], { duration: Motion.springEasing.duration, easing: Motion.springEasing.easing });
+      },
+
+      // First unit to work on: the first unlocked one not yet done, else the
+      // unlocked one with the lowest best score.
+      nextSkill() {
+        const open = SKILL_TREE.filter(s => s.unlocked);
+        const fresh = open.find(s => !s.completed);
+        if (fresh) return fresh;
+        const m = DataManager.progress.lessonMastery;
+        return open.slice().sort((a, b) => (m[a.id] || 0) - (m[b.id] || 0))[0] || null;
+      },
+
+      showLessonSheet(skill) {
+        const p = DataManager.progress;
+        const mastery = p.lessonMastery[skill.id];
+        const body = document.createElement('div');
+        const status = !skill.unlocked ? 'Locked' : skill.completed ? 'Done' : 'New';
+        body.innerHTML = `
+          <div class="lesson-hero">
+            <div class="skill-icon" aria-hidden="true">${skill.icon}</div>
+            <p>${skill.description}</p>
+          </div>
+          <div class="lesson-meta">
+            <div><b>${mastery != null ? mastery + '%' : '–'}</b><span>Best score</span></div>
+            <div><b>${skill.xp}</b><span>XP</span></div>
+            <div><b>${status}</b><span>Status</span></div>
+          </div>`;
+        let layer;
+        if (skill.unlocked) {
+          const start = document.createElement('button');
+          start.type = 'button';
+          start.className = 'btn btn-primary btn-block';
+          start.style.marginTop = '20px';
+          start.textContent = skill.completed ? 'Practice' : 'Start Lesson';
+          start.dataset.autofocus = '';
+          start.addEventListener('click', () => {
+            layer.close();
+            this.openLesson(skill.id);
+          });
+          body.appendChild(start);
+        } else {
+          const needs = skill.prerequisites
+            .filter(id => !p.completedLessons.includes(id))
+            .map(id => (SKILL_TREE.find(s => s.id === id) || {}).title || id);
+          const note = document.createElement('p');
+          note.className = 'locked-note';
+          note.textContent = `Finish ${needs.join(' and ')} to unlock this unit.`;
+          body.appendChild(note);
+        }
+        layer = Sheet.open({ title: skill.title, body });
+      },
+
+      showStatsMenu() {
+        const anchor = document.getElementById('stats-btn');
+        const p = DataManager.progress;
+        const dailyXP = DataManager.getDailyXP();
+        const goal = DataManager.getDailyGoal();
+        const pct = Math.min(100, Math.round((dailyXP / goal) * 100));
+        const body = document.createElement('div');
+        body.appendChild(this.makeRow({ icon: '🔥', title: 'Streak', value: `${p.streak} day${p.streak === 1 ? '' : 's'}` }));
+        body.appendChild(this.makeRow({ icon: '⭐', title: 'Total XP', value: String(p.xp) }));
+        body.appendChild(this.makeRow({ icon: '❄️', title: 'Streak freezes', value: String(p.streakFreezes) }));
+        body.insertAdjacentHTML('beforeend', `<div class="menu-sep"></div>
+          <div class="menu-goal"><div class="goal-label"><span>Daily goal</span><span>${dailyXP} / ${goal} XP</span></div>
+          <div class="goal-bar"><div class="goal-fill" style="width:${pct}%"></div></div></div>
+          <div class="menu-sep"></div>`);
+        let layer;
+        body.appendChild(this.makeRow({
+          title: 'Change Daily Goal', tint: true, chevron: true,
+          onClick: () => { layer.close(); this.switchTab('settings'); }
+        }));
+        layer = Menu.open({ anchor, body, label: 'Your progress' });
       },
 
       checkUnlocks() {
@@ -1849,7 +2963,12 @@
       },
 
       render() {
+        let transition = this._transition;
+        this._transition = null;
         const container = document.getElementById('app-container');
+        let snap = null;
+        if (transition && Nav.canAnimate()) snap = Nav.snapshot(transition === 'cover');
+        else transition = null;
         container.innerHTML = '';
 
         if (this.currentScreen === 'home') {
@@ -1869,21 +2988,25 @@
         } else if (this.currentScreen === 'settings') {
           container.appendChild(this.renderSettings());
         }
+
+        this.applyChrome(!transition);
+        if (snap) {
+          const interactive = transition === 'pop-interactive';
+          Nav.start(interactive ? 'pop' : transition, snap, { interactive });
+        }
       },
 
       renderIntroCard() {
         const card = this.renderNoteCard(
           '<strong>Welcome to iTaukei!</strong><br>' +
-          '<small style="color:var(--text-secondary)">' +
-          'Tap a lesson to start. Wrong answers come back later for review. ' +
-          'Progress saves automatically on this device — signing in is ' +
-          'optional, only needed for cross-device sync.' +
-          '</small>'
+          'Tap a unit to start. Wrong answers come back later for review. ' +
+          'Progress saves automatically on this device. Signing in is ' +
+          'optional and only needed for sync across devices.'
         );
+        card.classList.add('intro-card');
         const dismissBtn = document.createElement('button');
         dismissBtn.className = 'btn btn-secondary';
         dismissBtn.textContent = 'Got it';
-        dismissBtn.style.marginTop = '8px';
         dismissBtn.onclick = () => {
           localStorage.setItem('taukei_intro_dismissed', 'true');
           card.remove();
@@ -1895,6 +3018,9 @@
       renderHome() {
         const div = document.createElement('div');
         div.className = 'home-screen';
+        const p = DataManager.progress;
+
+        div.appendChild(this.pageHead('Learn', 'Na Vosa Vaka-Viti, the language of Fiji', 'Bula! 🌺'));
 
         // First-run intro card: shown only when there's no saved progress
         // (checked via localStorage directly to avoid lazily creating
@@ -1905,147 +3031,91 @@
           div.appendChild(this.renderIntroCard());
         }
 
-        const p = DataManager.progress;
-
-        // User header
-        const userHeader = document.createElement('div');
-        userHeader.className = 'user-header';
-        userHeader.innerHTML = `
-          <div class="avatar">🌺</div>
-          <div class="user-info">
-            <h2>iTaukei Learner</h2>
-            <p>${p.xp} XP • ${p.streak} day streak</p>
-            ${p.streakFreezes > 0 ? `<span class="streak-freeze-indicator">❄️${p.streakFreezes} freeze${p.streakFreezes > 1 ? 's' : ''}</span>` : ''}
-          </div>
-        `;
-        div.appendChild(userHeader);
-
-        // Title
-        const title = document.createElement('h2');
-        title.textContent = 'Learn iTaukei (Na Vosa Vaka-Viti)';
-        title.style.marginBottom = '8px';
-        div.appendChild(title);
-
-        const subtitle = document.createElement('p');
-        subtitle.textContent = 'The indigenous language of Fiji';
-        subtitle.style.color = 'var(--text-secondary)';
-        subtitle.style.marginBottom = '20px';
-        div.appendChild(subtitle);
-
-        // Daily goal progress
+        // Today: daily goal ring, streak, and one button to carry on.
         const dailyXP = DataManager.getDailyXP();
         const dailyGoal = DataManager.getDailyGoal();
-        const goalProgress = Math.min(100, Math.round((dailyXP / dailyGoal) * 100));
-        const goalContainer = document.createElement('div');
-        goalContainer.className = 'goal-container';
-        goalContainer.innerHTML = `
-          <div class="goal-label">
-            <span>Daily Goal</span>
-            <span>${dailyXP}/${dailyGoal} XP</span>
-          </div>
-          <div class="goal-bar">
-            <div class="goal-fill" style="width: ${goalProgress}%"></div>
-          </div>
-        `;
+        const pct = Math.min(100, Math.round((dailyXP / dailyGoal) * 100));
+        const today = document.createElement('section');
+        today.className = 'card today-card';
+        today.setAttribute('aria-label', 'Today');
+        today.innerHTML = `
+          <div class="today-top">
+            <div class="ring" role="img" aria-label="Daily goal: ${dailyXP} of ${dailyGoal} XP">${ICONS.ring(pct, 76, 8, 'goal-ring')}<div class="ring-label" aria-hidden="true">${pct}%</div></div>
+            <div class="today-text">
+              <h2>${dailyXP >= dailyGoal ? 'Goal reached' : 'Today'}</h2>
+              <p>${dailyXP} / ${dailyGoal} XP · ${p.streak} day streak</p>
+              ${p.streakFreezes > 0 ? `<span class="streak-freeze-indicator">❄️ ${p.streakFreezes} streak freeze${p.streakFreezes > 1 ? 's' : ''}</span>` : ''}
+            </div>
+          </div>`;
+        const next = this.nextSkill();
+        if (next) {
+          const go = document.createElement('button');
+          go.type = 'button';
+          go.className = 'btn btn-primary btn-block';
+          go.style.marginTop = '0';
+          go.textContent = next.completed ? `Practice ${next.title}`
+            : (p.completedLessons.length ? `Continue: ${next.title}` : `Start: ${next.title}`);
+          go.addEventListener('click', () => this.openLesson(next.id));
+          today.appendChild(go);
+        }
+        div.appendChild(today);
 
-        div.appendChild(goalContainer);
+        const due = DataManager.getReviewCount();
+        if (due > 0) {
+          const banner = document.createElement('button');
+          banner.type = 'button';
+          banner.className = 'review-banner';
+          banner.innerHTML = `<span class="row-icon" aria-hidden="true">🔄</span>
+            <span class="row-main"><span class="row-title"><strong>${due} to review</strong></span>
+            <span class="row-sub">Words you missed are due again</span></span>${ICONS.chevron}`;
+          banner.addEventListener('click', () => this.go('review'));
+          div.appendChild(banner);
+        }
 
-        // Skill tree title
-        const skillTitle = document.createElement('h3');
-        skillTitle.textContent = 'Learning Path';
-        skillTitle.style.fontSize = '1.2rem';
-        skillTitle.style.marginBottom = '12px';
-        div.appendChild(skillTitle);
+        const pathTitle = document.createElement('h2');
+        pathTitle.className = 'section-title';
+        pathTitle.textContent = 'Learning Path';
+        div.appendChild(pathTitle);
 
-        // Skill tree
         const tree = document.createElement('div');
-        tree.className = 'skill-tree';
-
+        tree.className = 'skill-tree group';
         SKILL_TREE.forEach(skill => {
           const node = document.createElement('div');
-          node.className = `skill-node ${skill.completed ? 'completed' : ''} ${!skill.unlocked ? 'locked' : ''}`;
-          const mastery = DataManager.progress.lessonMastery[skill.id];
-          const masteryText = mastery != null ? `Best: ${mastery}%` : `${skill.xp} XP`;
+          node.className = `row skill-node${skill.completed ? ' completed' : ''}${!skill.unlocked ? ' locked' : ''}`;
+          const mastery = p.lessonMastery[skill.id];
+          const status = !skill.unlocked ? 'Locked' : mastery != null ? `Best: ${mastery}%` : `${skill.xp} XP`;
+          const trailing = !skill.unlocked ? ICONS.lock
+            : mastery != null ? `<span class="skill-xp">${mastery}%</span>${ICONS.ring(mastery)}`
+            : `<span class="skill-xp">${skill.xp} XP</span>`;
           node.innerHTML = `
-            <div class="skill-icon">${skill.icon}</div>
-            <div class="skill-title">${skill.title}</div>
-            <div class="skill-desc">${skill.description}</div>
-            <div class="skill-xp">${masteryText}</div>
-          `;
-
-          if (skill.unlocked) {
-            // Make keyboard-accessible: role, tabindex, and key handler
-            node.setAttribute('role', 'button');
-            node.setAttribute('tabindex', '0');
-            node.setAttribute('aria-label', `Start lesson: ${skill.title}`);
-            const startNode = () => App.startLesson(skill.id); // startLesson renders
-            node.addEventListener('click', startNode);
-            node.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                startNode();
-              }
-            });
-          } else {
-            node.setAttribute('aria-disabled', 'true');
-          }
+            <div class="skill-icon" aria-hidden="true">${skill.icon}</div>
+            <div class="row-main"><div class="skill-title">${skill.title}</div><div class="skill-desc">${skill.description}</div></div>
+            ${trailing}${ICONS.chevron}`;
+          node.setAttribute('role', 'button');
+          node.setAttribute('tabindex', '0');
+          node.setAttribute('aria-label', `${skill.title}. ${status}`);
+          node.addEventListener('click', () => this.showLessonSheet(skill));
+          node.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              this.showLessonSheet(skill);
+            }
+          });
           tree.appendChild(node);
         });
-
         div.appendChild(tree);
 
-        // Sources note + Quick links
-        const note = document.createElement('div');
-        note.className = 'sources-note';
-        note.innerHTML = '<strong>Note:</strong> All grammar and pronunciation rules come from one source: Schütz &amp; Komaitai, <em>Lessons in Fijian</em> (Peace Corps, 1968). Vocabulary is drawn from that course and the other sources listed under Sources. Click any lesson to review source attributions.';
-
-        div.appendChild(note);
-
-        // Quick links
-        const quickLinks = document.createElement('div');
-        quickLinks.style.display = 'flex';
-        quickLinks.style.flexWrap = 'wrap';
-        quickLinks.style.gap = '12px';
-        quickLinks.style.marginTop = '16px';
-
-        const pronBtn = document.createElement('button');
-        pronBtn.className = 'btn btn-secondary';
-        pronBtn.textContent = '🔤 Pronunciation Guide';
-        pronBtn.onclick = () => { App.currentScreen = 'pronunciation'; App.render(); };
-        quickLinks.appendChild(pronBtn);
-
-        const srcBtn = document.createElement('button');
-        srcBtn.className = 'btn btn-secondary';
-        srcBtn.textContent = '📄 Sources';
-        srcBtn.onclick = () => { App.currentScreen = 'sources'; App.render(); };
-        quickLinks.appendChild(srcBtn);
-
-        // Review button with count badge
-        const reviewCount = DataManager.getReviewCount();
-        const reviewBtn = document.createElement('button');
-        reviewBtn.className = 'btn btn-secondary';
-        reviewBtn.textContent = reviewCount > 0
-          ? `🔄 Review (${reviewCount} due)`
-          : '🔄 Review';
-        reviewBtn.style.position = 'relative';
-        if (reviewCount > 0) {
-          const badge = document.createElement('span');
-          badge.className = 'review-badge';
-          badge.textContent = reviewCount;
-          reviewBtn.appendChild(badge);
-        }
-        reviewBtn.onclick = () => { App.startReview(); };
-        quickLinks.appendChild(reviewBtn);
-
-        div.appendChild(quickLinks);
-
-        // Pointer to Settings screen
-        const settingsBtn = document.createElement('button');
-        settingsBtn.className = 'btn btn-secondary';
-        settingsBtn.textContent = '⚙️ Settings';
-        settingsBtn.style.marginTop = '12px';
-        settingsBtn.onclick = () => { App.currentScreen = 'settings'; App.render(); };
-        div.appendChild(settingsBtn);
+        const foot = document.createElement('p');
+        foot.className = 'footnote';
+        foot.innerHTML = 'Grammar and pronunciation follow Schütz &amp; Komaitai, <em>Lessons in Fijian</em> (Peace Corps, 1968). Vocabulary comes from that course and the works listed in ';
+        const srcLink = document.createElement('button');
+        srcLink.type = 'button';
+        srcLink.className = 'link-btn';
+        srcLink.textContent = 'Sources';
+        srcLink.addEventListener('click', () => this.go('sources', 'push'));
+        foot.appendChild(srcLink);
+        foot.appendChild(document.createTextNode('.'));
+        div.appendChild(foot);
 
         return div;
       },
@@ -2061,89 +3131,83 @@
         return div;
       },
 
-      // Settings screen — consolidates daily goal, streak freezes,
-      // account/sync, backup, and mastered words.
+      // Settings: daily goal, streak freezes, account/sync, backup,
+      // mastered words and links to the guide and sources.
       renderSettings() {
         const div = document.createElement('div');
-        div.className = 'home-screen';
+        div.className = 'home-screen settings-screen';
 
         const p = DataManager.progress;
         const dailyGoal = DataManager.getDailyGoal();
         const dailyXP = DataManager.getDailyXP();
-        const goalProgress = Math.min(100, (dailyXP / dailyGoal) * 100);
+        const signedIn = !!(window.FirebaseSync && FirebaseSync.isSignedIn());
 
-        // Section: Daily Goal
-        div.appendChild(this.renderNoteCard('<strong>Daily Goal: ' + dailyXP + '/' + dailyGoal + ' XP</strong>'));
+        div.appendChild(this.pageHead('Settings'));
 
-        const goalControls = document.createElement('div');
-        goalControls.style.display = 'flex';
-        goalControls.style.justifyContent = 'flex-start';
-        goalControls.style.gap = '12px';
-
+        // Daily Goal
+        const stepper = document.createElement('div');
+        stepper.className = 'stepper';
         const decreaseBtn = document.createElement('button');
-        decreaseBtn.className = 'btn btn-secondary';
+        decreaseBtn.type = 'button';
         decreaseBtn.textContent = '−';
         decreaseBtn.setAttribute('aria-label', 'Decrease daily goal by 10 XP');
+        decreaseBtn.disabled = dailyGoal <= 10;
         decreaseBtn.onclick = () => { this.decreaseDailyGoal(); this.render(); };
-        goalControls.appendChild(decreaseBtn);
-
         const increaseBtn = document.createElement('button');
-        increaseBtn.className = 'btn btn-secondary';
+        increaseBtn.type = 'button';
         increaseBtn.textContent = '+';
         increaseBtn.setAttribute('aria-label', 'Increase daily goal by 10 XP');
+        increaseBtn.disabled = dailyGoal >= MAX_DAILY_GOAL;
         increaseBtn.onclick = () => { this.increaseDailyGoal(); this.render(); };
-        goalControls.appendChild(increaseBtn);
+        stepper.appendChild(decreaseBtn);
+        stepper.appendChild(increaseBtn);
+        this.makeGroup(div, 'Daily Goal', [
+          this.makeRow({ title: `${dailyGoal} XP a day`, sub: `Today: ${dailyXP}/${dailyGoal} XP`, trailing: stepper })
+        ]);
 
-        div.appendChild(goalControls);
+        // Streak Freezes
+        this.makeGroup(div, null, [
+          this.makeRow({ icon: '❄️', title: 'Streak Freezes', value: String(p.streakFreezes) })
+        ], `Each freeze covers one missed day so your streak doesn’t reset. Finish a lesson with 80% or more to earn one (up to ${MAX_STREAK_FREEZES}).`);
 
-        // Section: Streak Freezes
-        div.appendChild(this.renderNoteCard('<strong>Streak Freezes: ' + p.streakFreezes + '</strong>' +
-          '<br><small style="color:var(--text-secondary)">Each freeze covers one missed day so your streak doesn\u0027t reset.</small>'));
-
-        // Section: Account & Sync
-        let accountText;
-        if (window.FirebaseSync && FirebaseSync.isSignedIn()) {
+        // Account & Sync
+        let accountRows;
+        if (signedIn) {
           const user = FirebaseSync.currentUser;
-          accountText = 'Signed in as ' + (user.displayName || user.email);
+          accountRows = [
+            this.makeRow({ icon: '☁️', title: 'Signed in', sub: user.displayName || user.email }),
+            this.makeRow({
+              title: 'Sign Out', destructive: true,
+              onClick: async () => {
+                const ok = await Dialog.confirm({
+                  title: 'Sign out?',
+                  message: 'You will stop syncing to the cloud. Your progress stays on this device.',
+                  confirmLabel: 'Sign Out',
+                  destructive: true
+                });
+                // onSignOut re-renders Settings once sign-out has finished.
+                if (ok) FirebaseSync.signOut();
+              }
+            })
+          ];
         } else {
-          accountText = 'Not signed in — progress is saved locally only';
+          accountRows = [
+            this.makeRow({ icon: '📱', title: 'Not signed in', sub: 'Progress is saved on this device only' }),
+            this.makeRow({
+              title: 'Sign In / Enable Sync', tint: true, chevron: true,
+              onClick: () => {
+                if (!window.FirebaseSync || !FirebaseSync.db) {
+                  Dialog.alert('Sync unavailable', 'Cloud sync needs an internet connection. Your progress is still saved on this device.');
+                  return;
+                }
+                this.go('auth', 'push');
+              }
+            })
+          ];
         }
-        div.appendChild(this.renderNoteCard('<strong>Account & Sync</strong><br><small style="color:var(--text-secondary)">' + accountText + '</small>'));
+        this.makeGroup(div, 'Account & Sync', accountRows);
 
-        const accountBtn = document.createElement('button');
-        accountBtn.className = 'btn btn-secondary';
-        if (window.FirebaseSync && FirebaseSync.isSignedIn()) {
-          accountBtn.textContent = '🔓 Sign Out';
-          accountBtn.onclick = () => {
-            if (confirm('Sign out? You will stop syncing to the cloud.')) {
-              // onSignOut re-renders Settings once sign-out has finished.
-              FirebaseSync.signOut();
-            }
-          };
-        } else {
-          accountBtn.textContent = '☁️ Sign In / Enable Sync';
-          accountBtn.onclick = () => { App.currentScreen = 'auth'; App.render(); };
-        }
-        div.appendChild(accountBtn);
-
-        // Section: Backup
-        div.appendChild(this.renderNoteCard('<strong>Backup</strong><br><small style="color:var(--text-secondary)">Export or import your progress as a JSON file. Useful for switching devices or making a manual backup.</small>'));
-
-        const backupRow = document.createElement('div');
-        backupRow.style.display = 'flex';
-        backupRow.style.flexWrap = 'wrap';
-        backupRow.style.gap = '12px';
-
-        const exportBtn = document.createElement('button');
-        exportBtn.className = 'btn btn-secondary';
-        exportBtn.textContent = '⬇️ Export Progress';
-        exportBtn.onclick = () => { App.exportProgress(); };
-        backupRow.appendChild(exportBtn);
-
-        const importBtn = document.createElement('button');
-        importBtn.className = 'btn btn-secondary';
-        importBtn.textContent = '⬆️ Import Progress';
-
+        // Backup
         const importInput = document.createElement('input');
         importInput.type = 'file';
         importInput.accept = 'application/json';
@@ -2153,49 +3217,34 @@
           importInput.value = '';
           if (file) App.importProgressFile(file);
         });
+        this.makeGroup(div, 'Backup', [
+          this.makeRow({ title: 'Export Progress', tint: true, onClick: () => App.exportProgress() }),
+          this.makeRow({ title: 'Import Progress', tint: true, onClick: () => importInput.click() })
+        ], 'Save your progress as a file, or load one. Useful for switching devices or keeping a backup.');
+        div.appendChild(importInput);
 
-        importBtn.onclick = () => importInput.click();
-        backupRow.appendChild(importBtn);
-        backupRow.appendChild(importInput);
-        div.appendChild(backupRow);
-
-        // Section: Mastered Words
+        // Mastered Words
         const mastered = DataManager.getMasteredWords();
-        div.appendChild(this.renderNoteCard('<strong>Mastered Words (' + mastered.length + ')</strong>'));
-
+        let masteredRows;
         if (mastered.length === 0) {
-          const emptyMsg = document.createElement('div');
-          emptyMsg.style.color = 'var(--text-secondary)';
-          emptyMsg.textContent = '\u2713 Nothing mastered yet — keep practicing!';
-          div.appendChild(emptyMsg);
+          masteredRows = [this.makeRow({ title: 'Nothing mastered yet', sub: 'Words you get right on later reviews appear here.' })];
         } else {
-          const list = document.createElement('div');
-          list.style.maxHeight = '200px';
-          list.style.overflowY = 'auto';
-          mastered.forEach(wa => {
-            const item = document.createElement('div');
-            item.style.padding = '6px 0';
-            item.style.borderBottom = '1px solid var(--border)';
+          masteredRows = mastered.map(wa => {
             // Multiple-choice answers are stored as an index into choices.
             const current = ExerciseIndex.resolve(wa.exerciseId);
             const choices = (current && current.choices) || wa.choices;
             const answer = typeof wa.answer === 'number' && choices ? choices[wa.answer] : wa.answer;
-            const strong = document.createElement('strong');
-            strong.textContent = wa.prompt;
-            item.appendChild(strong);
-            if (answer != null && answer !== '') item.appendChild(document.createTextNode(' \u2192 ' + answer));
-            list.appendChild(item);
+            return this.makeRow({ title: String(wa.prompt), sub: answer != null && answer !== '' ? String(answer) : null });
           });
-          div.appendChild(list);
         }
+        const g = this.makeGroup(div, `Mastered Words (${mastered.length})`, masteredRows);
+        g.classList.add('mastered-list');
 
-        // Back button
-        const backBtn = document.createElement('button');
-        backBtn.className = 'btn btn-secondary';
-        backBtn.textContent = '← Back to Skills';
-        backBtn.style.marginTop = '20px';
-        backBtn.onclick = () => { App.currentScreen = 'home'; App.render(); };
-        div.appendChild(backBtn);
+        // About
+        this.makeGroup(div, 'About', [
+          this.makeRow({ icon: '🔤', title: 'Pronunciation Guide', chevron: true, onClick: () => this.switchTab('pronunciation') }),
+          this.makeRow({ icon: '📄', title: 'Sources', chevron: true, onClick: () => this.go('sources', 'push') })
+        ], 'iTaukei works offline. Progress is saved on this device, and in the cloud if you sign in.');
 
         return div;
       },
@@ -2220,33 +3269,35 @@
       // overwrites current progress), then hands it to DataManager.
       importProgressFile(file) {
         const reader = new FileReader();
-        reader.onload = (evt) => {
+        reader.onload = async (evt) => {
           let parsed;
           try {
             parsed = JSON.parse(evt.target.result);
           } catch (err) {
-            alert("That file isn't valid JSON — import cancelled.");
+            Dialog.alert('Import cancelled', "That file isn't valid JSON.");
             return;
           }
           const looksValid = parsed && typeof parsed === 'object' &&
             typeof parsed.xp === 'number' && Array.isArray(parsed.completedLessons);
           if (!looksValid) {
-            alert("That file doesn't look like a taukei progress export — import cancelled.");
+            Dialog.alert('Import cancelled', "That file doesn't look like an iTaukei progress export.");
             return;
           }
-          const ok = confirm(
-            'Importing will replace your current progress (XP, streak, completed lessons, review queue) ' +
-            'with the contents of this file. This cannot be undone. Continue?'
-          );
+          const ok = await Dialog.confirm({
+            title: 'Replace your progress?',
+            message: 'Your XP, streak, completed lessons and review queue will be replaced with the contents of this file. This can\u2019t be undone.',
+            confirmLabel: 'Replace',
+            destructive: true
+          });
           if (!ok) return;
           DataManager.importProgress(parsed);
           this.checkUnlocks();
           this.updateHeader();
           this.render();
-          alert('Progress imported successfully.');
+          Dialog.alert('Progress imported', 'Your progress has been restored from the file.');
         };
         reader.onerror = () => {
-          alert('Could not read that file — import cancelled.');
+          Dialog.alert('Import cancelled', 'Could not read that file.');
         };
         reader.readAsText(file);
       },
@@ -2649,26 +3700,33 @@
       renderLesson() {
         const lesson = this.currentLesson;
         const exercise = lesson.exercises[this.currentExerciseIndex];
-        const isLast = this.currentExerciseIndex === lesson.exercises.length - 1;
+        const total = lesson.exercises.length;
+        const isLast = this.currentExerciseIndex === total - 1;
 
         const div = document.createElement('div');
         div.className = 'lesson-screen';
 
-        // Header
-        const header = document.createElement('div');
-        header.className = 'lesson-header';
-        header.innerHTML = `
-          <div class="lesson-title">${lesson.title}</div>
-        `;
-
-        // Progress bar
-        const totalExercises = lesson.exercises.length;
-        const progressPercent = ((this.currentExerciseIndex + 1) / totalExercises) * 100;
-        header.innerHTML += `
-          <div class="lesson-progress-bar">
+        // Top bar: close, progress, count
+        const bar = document.createElement('div');
+        bar.className = 'lesson-bar';
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'icon-btn';
+        closeBtn.setAttribute('aria-label', lesson.isReview ? 'Close review' : 'Close lesson');
+        closeBtn.innerHTML = ICONS.close;
+        closeBtn.addEventListener('click', () => this.confirmExitLesson());
+        bar.appendChild(closeBtn);
+        const progressPercent = ((this.currentExerciseIndex + 1) / total) * 100;
+        bar.insertAdjacentHTML('beforeend', `
+          <div class="lesson-progress-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${this.currentExerciseIndex + 1}">
             <div class="lesson-progress-fill" style="width: ${progressPercent}%"></div>
           </div>
-        `;
+          <div class="lesson-count" aria-hidden="true">${this.currentExerciseIndex + 1}/${total}</div>`);
+        div.appendChild(bar);
+
+        const header = document.createElement('div');
+        header.className = 'lesson-header';
+        header.innerHTML = `<div class="lesson-title">${lesson.title}</div>`;
         div.appendChild(header);
 
         // Lesson-level intro note (grammar-heavy units only, first exercise)
@@ -2679,32 +3737,19 @@
           div.appendChild(note);
         }
 
-        // Exercise
-        const exerciseDiv = this.renderExercise(exercise);
-        div.appendChild(exerciseDiv);
+        div.appendChild(this.renderExercise(exercise));
 
-        // Navigation
+        // Navigation, docked to the bottom
         const nav = document.createElement('div');
         nav.className = 'nav-buttons';
-
-        if (isLast) {
-          const completeBtn = document.createElement('button');
-          completeBtn.className = 'btn btn-primary btn-block';
-          completeBtn.textContent = 'Finish Lesson';
-          completeBtn.addEventListener('click', () => {
-            this.finishLesson();
-          });
-          nav.appendChild(completeBtn);
-        } else {
-          const nextBtn = document.createElement('button');
-          nextBtn.className = 'btn btn-primary btn-block';
-          nextBtn.textContent = 'Next';
-          nextBtn.addEventListener('click', () => {
-            this.nextExercise();
-          });
-          nav.appendChild(nextBtn);
-        }
-
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn btn-primary btn-block';
+        nextBtn.textContent = isLast ? 'Finish Lesson' : 'Next';
+        nextBtn.addEventListener('click', () => {
+          if (isLast) this.finishLesson();
+          else this.nextExercise();
+        });
+        nav.appendChild(nextBtn);
         div.appendChild(nav);
 
         return div;
@@ -3024,9 +4069,11 @@
           span.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unplace(entry); }
           });
+          const from = tile.getBoundingClientRect();
           placed.push(entry);
           target.appendChild(span);
           tile.style.visibility = 'hidden';
+          this.flyFrom(span, from);
 
           if (normalizeSentence(placedText()) === answerKey) {
             completed = true;
@@ -3259,33 +4306,33 @@
         const div = document.createElement('div');
         div.className = 'completion-screen';
 
+        const icon = data.accuracy === 100 ? '🏆' : data.accuracy >= 80 ? '🎉' : '🌱';
+        const breakdown = this.renderExerciseTypeBreakdown();
         div.innerHTML = `
-          <div class="completion-icon">🎉</div>
-          <div class="completion-title">Lesson Complete!</div>
-          <div class="completion-subtitle">${data.lessonTitle}</div>
-          <div class="xp-gain">+${data.xpEarned} XP</div>
-          <p style="margin-bottom: 8px; color: var(--text-secondary);">
-            Accuracy: ${data.accuracy}% (${data.correct}/${data.total} correct)
-          </p>
-          <p class="sources-note" style="font-size: 0.85em; margin-bottom: 12px;">
-            ${this.renderExerciseTypeBreakdown()}
-          </p>
+          <div class="completion-icon" aria-hidden="true">${icon}</div>
+          <h1 class="completion-title">${this.reviewMode ? 'Review Complete' : 'Lesson Complete'}</h1>
+          <div class="completion-subtitle">${data.lessonTitle || ''}</div>
+          <div class="stat-tiles">
+            <div class="stat-tile"><div class="num xp-gain">+${data.xpEarned || 0}</div><div class="lbl">XP</div></div>
+            <div class="stat-tile"><div class="num">${data.accuracy}%</div><div class="lbl">Accuracy</div></div>
+            <div class="stat-tile"><div class="num">${data.correct != null ? data.correct : 0}/${data.total != null ? data.total : 0}</div><div class="lbl">Correct</div></div>
+          </div>
+          ${breakdown ? `<p class="sources-note">${breakdown}</p>` : ''}
           <div class="sources-note">
             ${data.accuracy === 100 ? 'Perfect! All answers correct.' :
               data.accuracy >= 80 ? 'Great job! Review the mistakes to improve.' :
-              'Keep practicing! Try reviewing this lesson again.'}
+              'Keep practicing! Try this lesson again.'}
           </div>
         `;
 
+        const actions = document.createElement('div');
+        actions.className = 'completion-actions';
+
         const btn = document.createElement('button');
         btn.className = 'btn btn-primary';
-        btn.textContent = 'Back to Skills';
-        btn.style.marginTop = '20px';
-        btn.addEventListener('click', () => {
-          this.currentScreen = 'home';
-          this.render();
-        });
-        div.appendChild(btn);
+        btn.textContent = 'Done';
+        btn.addEventListener('click', () => this.exitLesson());
+        actions.appendChild(btn);
 
         // Compute session mistakes first - skipped exercises affect accuracy but aren't mistakes
         const sessionMistakes = this.exerciseResults
@@ -3297,8 +4344,6 @@
           const reviewBtn = document.createElement('button');
           reviewBtn.className = 'btn btn-secondary';
           reviewBtn.textContent = 'Review Mistakes';
-          reviewBtn.style.marginTop = '12px';
-          reviewBtn.style.marginLeft = '12px';
           reviewBtn.addEventListener('click', () => {
             // Review this session's mistakes directly, not the scheduled
             // due-queue (those items have nextReviewAt = now + 1 day and
@@ -3319,105 +4364,91 @@
             this.startReviewWith(reviewEntries);
             this.render();
           });
-          div.appendChild(reviewBtn);
+          actions.appendChild(reviewBtn);
         }
 
         if (!this.reviewMode) {
           const practiceBtn = document.createElement('button');
           practiceBtn.className = 'btn btn-secondary';
           practiceBtn.textContent = 'Practice Again';
-          practiceBtn.style.marginTop = '12px';
-          practiceBtn.style.marginLeft = '12px';
           practiceBtn.addEventListener('click', () => {
             this.startLesson(this.completionData.lessonId); // startLesson renders
           });
-          div.appendChild(practiceBtn);
+          actions.appendChild(practiceBtn);
         }
 
+        div.appendChild(actions);
         return div;
       },
 
+      // Review tab: what's due, and a button to start.
       renderReview() {
+        const div = document.createElement('div');
+        div.className = 'home-screen review-screen';
+        div.appendChild(this.pageHead('Review', 'Words you missed come back on a schedule until they stick.'));
+
         const due = DataManager.getWrongAnswersForReview();
         if (due.length === 0) {
-          const div = document.createElement('div');
-          div.className = 'lesson-screen';
-          div.innerHTML = `
-            <div style="text-align: center; padding: 60px 20px;">
-              <div style="font-size: 3rem; margin-bottom: 20px;">✅</div>
-              <h2>No Reviews Due</h2>
-              <p style="color: var(--text-secondary); margin-bottom: 24px;">
-                You have no items scheduled for review today. Keep practicing to build your review queue!
-              </p>
-              <button class="btn btn-primary" onclick="App.currentScreen='home';App.render();">
-                Back to Skills
-              </button>
-            </div>
-          `;
+          const later = (DataManager.progress.wrongAnswers || [])
+            .filter(wa => !wa.mastered && wa.nextReviewAt && wa.nextReviewAt > Date.now()).length;
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = `<div class="empty-icon" aria-hidden="true">✅</div>
+            <h2>All caught up</h2>
+            <p>Nothing is due right now.${later ? ` ${later} word${later > 1 ? 's come' : ' comes'} back later.` : ' Words you miss in lessons will appear here.'}</p>`;
+          const toLessons = document.createElement('button');
+          toLessons.type = 'button';
+          toLessons.className = 'btn btn-secondary';
+          toLessons.style.marginTop = '20px';
+          toLessons.textContent = 'Go to Lessons';
+          toLessons.addEventListener('click', () => this.switchTab('home'));
+          empty.appendChild(toLessons);
+          div.appendChild(empty);
           return div;
         }
 
-        this.startReviewWith(due);
-        return this.renderLesson();
+        const card = document.createElement('section');
+        card.className = 'card today-card';
+        const size = Math.min(due.length, REVIEW_SESSION_MAX);
+        card.innerHTML = `<div class="today-top">
+            <div class="ring" aria-hidden="true">${ICONS.ring(100, 76, 8, 'goal-ring')}<div class="ring-label" style="font-size:22px">${due.length}</div></div>
+            <div class="today-text"><h2>${due.length} due now</h2>
+            <p>${due.length > size ? `This session covers the ${size} most overdue.` : 'One short session clears them all.'}</p></div>
+          </div>`;
+        const start = document.createElement('button');
+        start.type = 'button';
+        start.className = 'btn btn-primary btn-block';
+        start.style.marginTop = '0';
+        start.textContent = 'Start Review';
+        start.addEventListener('click', () => { this._transition = 'cover'; this.startReview(); });
+        card.appendChild(start);
+        div.appendChild(card);
+
+        const preview = this.buildReviewExercises(due.slice(0, 8));
+        const labels = { matching: 'Matching', multiple_choice: 'Multiple choice', typing: 'Typing', sentence_builder: 'Sentence building', cloze: 'Fill in the blank' };
+        this.makeGroup(div, 'Due now', preview.map(ex => this.makeRow({ title: String(ex.prompt), sub: labels[ex.type] || null })),
+          due.length > preview.length ? `And ${due.length - preview.length} more.` : null);
+        return div;
       },
 
       renderPronunciation() {
         const div = document.createElement('div');
         div.className = 'home-screen';
+        div.appendChild(this.pageHead('Sounds', 'How to say Fijian letters, from Lessons in Fijian (Peace Corps, 1968).'));
 
-        const title = document.createElement('h2');
-        title.textContent = 'Pronunciation Guide';
-        title.style.marginBottom = '8px';
-        div.appendChild(title);
-
-        const subtitle = document.createElement('p');
-        subtitle.textContent = 'How to speak Fijian sounds — from Lessons in Fijian (Peace Corps, 1968)';
-        subtitle.style.color = 'var(--text-secondary)';
-        subtitle.style.marginBottom = '20px';
-        div.appendChild(subtitle);
-
-        // Vowels table
-        const vowelTitle = document.createElement('h3');
-        vowelTitle.textContent = 'Vowels';
-        vowelTitle.style.marginBottom = '8px';
-        vowelTitle.style.color = 'var(--primary-text)';
-        div.appendChild(vowelTitle);
-
-        const vowelTable = document.createElement('table');
-        vowelTable.className = 'pronounce-table';
-        vowelTable.innerHTML = '<tr><th>Letter</th><th>Sound</th><th>Example</th></tr>';
-        PRONUNCIATION.vowels.forEach(v => {
-          const row = document.createElement('tr');
-          row.innerHTML = `<td><strong>${v.char}</strong></td><td class="sound-cell">/${v.sound}/</td><td>${v.example}</td>`;
-          vowelTable.appendChild(row);
-        });
-        div.appendChild(vowelTable);
-
-        // Consonants table
-        const consonantTitle = document.createElement('h3');
-        consonantTitle.textContent = 'Consonants';
-        consonantTitle.style.marginTop = '24px';
-        consonantTitle.style.marginBottom = '8px';
-        consonantTitle.style.color = 'var(--primary-text)';
-        div.appendChild(consonantTitle);
-
-        const consonantTable = document.createElement('table');
-        consonantTable.className = 'pronounce-table';
-        consonantTable.innerHTML = '<tr><th>Letter</th><th>Sound</th><th>Example</th></tr>';
-        PRONUNCIATION.consonants.forEach(c => {
-          const row = document.createElement('tr');
-          row.innerHTML = `<td><strong>${c.char}</strong></td><td class="sound-cell">/${c.sound}/</td><td>${c.example}</td>`;
-          consonantTable.appendChild(row);
-        });
-        div.appendChild(consonantTable);
-
-        // Tips
-        const tipsTitle = document.createElement('h3');
-        tipsTitle.textContent = 'Pronunciation Tips';
-        tipsTitle.style.marginTop = '24px';
-        tipsTitle.style.marginBottom = '8px';
-        tipsTitle.style.color = 'var(--primary-text)';
-        div.appendChild(tipsTitle);
+        const table = (items) => {
+          const t = document.createElement('table');
+          t.className = 'pronounce-table';
+          t.innerHTML = '<tr><th>Letter</th><th>Sound</th><th>Example</th></tr>';
+          items.forEach(v => {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td><strong>${v.char}</strong></td><td class="sound-cell">/${v.sound}/</td><td>${v.example}</td>`;
+            t.appendChild(row);
+          });
+          return t;
+        };
+        this.makeGroup(div, 'Vowels', [table(PRONUNCIATION.vowels)]);
+        this.makeGroup(div, 'Consonants', [table(PRONUNCIATION.consonants)]);
 
         const tipsList = document.createElement('ul');
         tipsList.className = 'pronounce-tips';
@@ -3426,58 +4457,28 @@
           li.textContent = tip;
           tipsList.appendChild(li);
         });
-        div.appendChild(tipsList);
-
-        // Back button
-        const backBtn = document.createElement('button');
-        backBtn.className = 'btn btn-secondary';
-        backBtn.textContent = '← Back to Skills';
-        backBtn.style.marginTop = '20px';
-        backBtn.onclick = () => { App.currentScreen = 'home'; App.render(); };
-        div.appendChild(backBtn);
-
+        this.makeGroup(div, 'Tips', [tipsList]);
         return div;
       },
 
       renderSources() {
         const div = document.createElement('div');
         div.className = 'home-screen';
-
-        const title = document.createElement('h2');
-        title.textContent = 'Language Sources';
-        title.style.marginBottom = '8px';
-        div.appendChild(title);
-
-        const subtitle = document.createElement('p');
-        subtitle.textContent = 'All vocabulary verified from these authoritative sources:';
-        subtitle.style.color = 'var(--text-secondary)';
-        subtitle.style.marginBottom = '20px';
-        div.appendChild(subtitle);
+        div.appendChild(this.pageHead('Sources', 'Every word in the app cites one of these works.'));
 
         const list = document.createElement('ul');
         list.className = 'sources-list';
         for (const [key, desc] of Object.entries(SOURCES)) {
           const li = document.createElement('li');
-          li.innerHTML = `<strong>${key}</strong> — ${desc}`;
+          li.innerHTML = `<strong>${key}</strong> ${desc}`;
           list.appendChild(li);
         }
-        div.appendChild(list);
+        this.makeGroup(div, null, [list]);
 
         const disclaimer = document.createElement('p');
-        disclaimer.style.marginTop = '20px';
-        disclaimer.style.fontSize = '0.85rem';
-        disclaimer.style.color = 'var(--text-secondary)';
-        disclaimer.innerHTML = '<strong>Note:</strong> All vocabulary is verified from at least two independent sources where possible. Words that could not be cross-verified are flagged in the sources section.<br><strong>Color discrepancy:</strong> PolyglotClub [4] lists different color words that conflict with cross-verified sources [7,12]. We use the cross-verified set (vulavula=white, loaloa=black, etc.) based on Glosbe confirming drau=leaf, not white.';
+        disclaimer.className = 'footnote';
+        disclaimer.innerHTML = '<strong>Note:</strong> All vocabulary is verified from at least two independent sources where possible. Words that could not be cross-verified are flagged in the sources section.<br><br><strong>Color discrepancy:</strong> PolyglotClub [4] lists different color words that conflict with cross-verified sources [7,12]. We use the cross-verified set (vulavula=white, loaloa=black, etc.) based on Glosbe confirming drau=leaf, not white.';
         div.appendChild(disclaimer);
-
-        // Back button
-        const backBtn = document.createElement('button');
-        backBtn.className = 'btn btn-secondary';
-        backBtn.textContent = '← Back to Skills';
-        backBtn.style.marginTop = '20px';
-        backBtn.onclick = () => { App.currentScreen = 'home'; App.render(); };
-        div.appendChild(backBtn);
-
         return div;
       }
     };
@@ -3487,43 +4488,19 @@
     window.App = App;
 
     // ─── Event Listeners ─────────────────────────────────────────
-    const homeLogo = document.getElementById('home-logo');
-    const goHome = () => { App.currentScreen = 'home'; App.render(); };
-    homeLogo.addEventListener('click', goHome);
-    homeLogo.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        goHome();
-      }
+    document.querySelectorAll('#tabbar .tab').forEach(tab => {
+      tab.addEventListener('click', () => App.switchTab(tab.dataset.tab));
     });
-
-    document.getElementById('review-btn').addEventListener('click', () => {
-      if (DataManager.getWrongAnswersForReview().length > 0) {
-        App.currentScreen = 'review';
-        App.render();
-      }
-    });
-
-    document.getElementById('sync-btn').addEventListener('click', () => {
-          // Check if Firebase SDK is loaded at all
-          if (!window.FirebaseSync || !FirebaseSync.db) {
-            alert('Sync needs a connection. Please check your internet connection.');
-            return;
-          }
-          if (FirebaseSync.isSignedIn()) {
-            // If signed in, show sign-out option
-            if (confirm('Signed in as ' + FirebaseSync.currentUser.email + '\n\nClick OK to sign out, or Cancel to cancel.')) {
-              FirebaseSync.signOut();
-            }
-          } else {
-            App.currentScreen = 'auth';
-            App.render();
-          }
-        });
-
-        document.getElementById('settings-btn').addEventListener('click', () => {
-      App.currentScreen = 'settings';
-      App.render();
+    document.getElementById('nav-back').addEventListener('click', () => App.back());
+    document.getElementById('stats-btn').addEventListener('click', () => App.showStatsMenu());
+    document.getElementById('scroller').addEventListener('scroll', () => App.updateNavbarScroll(), { passive: true });
+    Nav.enableEdgeSwipe();
+    // Escape leaves a lesson (asking first) or a drill-down page. Open
+    // sheets, menus and alerts handle Escape themselves.
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || Overlay.stack.some(l => !l.closing)) return;
+      if (App.currentScreen === 'lesson') App.confirmExitLesson();
+      else if (App.isPushedScreen()) App.back();
     });
 
     // Plain-language text for the Firebase Auth errors a learner can hit.
@@ -3557,7 +4534,7 @@
         card.className = 'auth-card';
 
         const title = document.createElement('h2');
-        title.textContent = '☁️ Sync Progress';
+        title.textContent = 'Cloud Sync';
 
         const desc = document.createElement('p');
         desc.textContent = 'Sign in to sync your progress across devices. Your data is stored securely and only you can access it. The app works offline without an account — sign in only if you want cloud sync.';
@@ -3684,10 +4661,7 @@
         const skipBtn = document.createElement('button');
         skipBtn.className = 'auth-btn skip-btn';
         skipBtn.textContent = 'Continue without an account';
-        skipBtn.onclick = () => {
-          App.currentScreen = 'home';
-          App.render();
-        };
+        skipBtn.onclick = () => App.back();
 
         card.appendChild(form);
         card.appendChild(skipBtn);

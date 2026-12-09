@@ -102,8 +102,8 @@ Sign in with Email/Password or Google to sync your progress across devices.
 This is entirely optional — the app works fully offline without any account.
 
 ### How it works
-- **Sign-in is opt-in**: Click the ☁️ Sync button in the header to open
-  the auth screen. Choose "Continue without an account" to skip forever.
+- **Sign-in is opt-in**: Open Settings, then "Sign In / Enable Sync" to open
+  the sign-in screen. Choose "Continue without an account" to skip forever.
 - **Merge, not overwrite**: Every cloud write reads the cloud copy and merges it
   with this device's progress in a Firestore transaction: completed lessons from
   both are kept, the best score per lesson wins, XP never goes down, and for each
@@ -174,6 +174,13 @@ limits.
 - **Source attributions**: Every vocabulary exercise lists its source(s)
 - **Dark mode**: Automatic via `prefers-color-scheme`, with manual CSS variables
 - **Mobile-responsive**: Works on phones and tablets, with accessible touch targets
+- **Native-feeling interface**: Four tabs (Learn, Review, Sounds, Settings);
+  units open in a bottom sheet; lessons cover the full screen. Sheets, menus,
+  alerts and page changes run on springs that can be interrupted at any time
+  (closing something that is still opening reverses it at once), drags carry
+  their momentum (a fast flick dismisses faster than a slow pull), and anything
+  that floats dims and pushes back what is behind it. Swipe down to dismiss a
+  sheet; swipe from the left edge to go back. Honours reduced-motion settings.
 - **Check Answer button**: Typing exercises have both Enter-to-submit and a
   visible Check button for touch devices
 - **Accessibility**: Basic aria-labels and keyboard handlers for matching and
