@@ -523,7 +523,6 @@
     .review-banner:active { transform: scale(0.98); }
 
     /* Learning path rows (units) */
-    .skill-tree { display: block; }
     .skill-node {
       display: flex;
       align-items: center;
@@ -545,7 +544,70 @@
     }
     .skill-node.locked .skill-title { color: var(--text-secondary); }
     .skill-node .skill-xp { font-size: 13px; color: var(--text-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .skill-node.row + .skill-node.row::before { left: 74px; }
+    .skill-node.row + .skill-node.row::before { display: none; }
+
+    /* Learn: the opening screen fills the first view by itself; the
+       learning path sits below it and each unit card tips forward into
+       place as it scrolls in, like cards in an index box. */
+    .home-hero {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(var(--app-height, 100vh) - var(--safe-top) - var(--safe-bottom) - var(--tabbar-h) - 62px);
+      transform-origin: 50% 0;
+      will-change: transform, opacity;
+    }
+    @supports (height: 100dvh) {
+      .home-hero { min-height: calc(var(--app-height, 100dvh) - var(--safe-top) - var(--safe-bottom) - var(--tabbar-h) - 62px); }
+    }
+    .hero-center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8px 0; }
+    .home-hero .today-card { align-items: stretch; gap: 22px; padding: 28px 20px 20px; }
+    .home-hero .today-top { flex-direction: column; text-align: center; gap: 16px; }
+    .home-hero .ring { width: 136px; height: 136px; }
+    .home-hero .ring-label { font-size: 28px; letter-spacing: -0.02em; }
+    .home-hero .today-text h2 { font-size: 26px; }
+    .home-hero .today-text p { font-size: 16px; margin-top: 4px; }
+    /* Short screens, and the first run with its welcome note, get a
+       smaller ring so the main button stays on the opening screen. */
+    .home-hero.has-intro .ring { width: 84px; height: 84px; }
+    .home-hero.has-intro .ring-label { font-size: 18px; }
+    .home-hero.has-intro .today-card { padding: 18px 20px; gap: 14px; }
+    .home-hero.has-intro .today-top { gap: 10px; }
+    .home-hero.has-intro .today-text h2 { font-size: 22px; }
+    .home-hero.has-intro .intro-card { margin-bottom: 0; }
+    @media (max-height: 640px) {
+      .home-hero .ring { width: 104px; height: 104px; }
+      .home-hero .ring-label { font-size: 22px; }
+      .home-hero .today-card { padding: 20px; gap: 16px; }
+      .home-hero.has-intro .ring { width: 64px; height: 64px; }
+      .home-hero.has-intro .ring-label { font-size: 14px; }
+      .home-hero.has-intro .today-top { flex-direction: row; text-align: left; gap: 16px; }
+    }
+    .path-cue {
+      align-self: center;
+      display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+      min-height: 44px;
+      padding: 6px 18px 10px;
+      border: 0; background: none;
+      color: var(--text-secondary);
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius-m);
+    }
+    .path-cue svg { width: 20px; height: 20px; animation: cueBob 1.8s ease-in-out infinite; }
+    .path-cue:active { opacity: 0.5; }
+    @keyframes cueBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    .home-path .section-title { margin-top: 20px; }
+    .skill-tree { position: relative; display: flex; flex-direction: column; gap: 10px; }
+    .skill-tree .skill-node {
+      background: var(--surface);
+      border-radius: var(--radius-m);
+      box-shadow: var(--shadow-1);
+      padding: 12px 16px;
+      transform-origin: 50% 100%;
+      transition: box-shadow 0.25s ease;
+    }
+    .skill-tree .skill-node.is-front { box-shadow: var(--shadow-2); }
+    .skill-tree .skill-node:active { background: var(--surface-alt); }
     .mini-ring { width: 26px; height: 26px; flex: none; transform: rotate(-90deg); }
     .mini-ring .ring-track { stroke: var(--fill-strong); }
     .mini-ring .ring-fill { stroke: var(--accent); }
@@ -2974,6 +3036,47 @@
         const scroller = document.getElementById('scroller');
         const navbar = document.getElementById('navbar');
         if (scroller && navbar) navbar.classList.toggle('scrolled', scroller.scrollTop > 36);
+        this.updateHomeScroll();
+      },
+
+      // Learn screen: tied directly to the scroll position, so it follows
+      // the finger, keeps its momentum and reverses the moment the
+      // scroll does. The opening screen eases back as the path rises
+      // over it, and each unit card tips forward into place.
+      updateHomeScroll() {
+        if (this.currentScreen !== 'home') return;
+        const scroller = document.getElementById('scroller');
+        const container = document.getElementById('app-container');
+        const hero = container && container.querySelector('.home-hero');
+        const tree = container && container.querySelector('.skill-tree');
+        if (!scroller || !hero || !tree) return;
+        const still = Motion.reduced;
+        const view = scroller.getBoundingClientRect();
+        const heroH = hero.offsetHeight || 1;
+        const p = still ? 0 : Math.max(0, Math.min(1, scroller.scrollTop / heroH));
+        if (hero._p !== p) {
+          hero._p = p;
+          hero.style.opacity = p ? String(1 - 0.65 * p) : '';
+          hero.style.transform = p ? `scale(${1 - 0.06 * p})` : '';
+        }
+        // Cards arrive across the last 170px above the tab bar.
+        const line = view.bottom - 56;
+        const treeTop = tree.getBoundingClientRect().top;
+        for (const node of tree.children) {
+          let t = still ? 1 : (line - (treeTop + node.offsetTop)) / 170;
+          t = Math.max(0, Math.min(1, t));
+          if (node._t === t) continue;
+          node._t = t;
+          const e = 1 - Math.pow(1 - t, 3);
+          if (t >= 1) {
+            node.style.transform = '';
+            node.style.opacity = '';
+          } else {
+            node.style.transform = `perspective(900px) translateY(${(1 - e) * 26}px) rotateX(${(1 - e) * 42}deg) scale(${0.9 + 0.1 * e})`;
+            node.style.opacity = String(0.15 + 0.85 * e);
+          }
+          node.classList.toggle('is-front', t >= 1);
+        }
       },
 
       // ---- Small view helpers ---------------------------------------------
@@ -3333,14 +3436,23 @@
 
         div.appendChild(this.pageHead('Learn'));
 
+        // The opening screen: fills the first view by itself.
+        const hero = document.createElement('section');
+        hero.className = 'home-hero';
+        div.appendChild(hero);
+
         // First-run intro card: shown only when there's no saved progress
         // (checked via localStorage directly to avoid lazily creating
         // default progress inside DataManager.progress getter) and the
         // user hasn't already dismissed it.
         if (localStorage.getItem('taukei_progress') === null &&
             localStorage.getItem('taukei_intro_dismissed') !== 'true') {
-          div.appendChild(this.renderIntroCard());
+          hero.appendChild(this.renderIntroCard());
+          hero.classList.add('has-intro');
         }
+        const center = document.createElement('div');
+        center.className = 'hero-center';
+        hero.appendChild(center);
 
         // Today: daily goal ring, streak, and one button to carry on.
         const dailyXP = DataManager.getDailyXP();
@@ -3351,7 +3463,7 @@
         today.setAttribute('aria-label', 'Today');
         today.innerHTML = `
           <div class="today-top">
-            <div class="ring" role="img" aria-label="Daily goal: ${dailyXP} of ${dailyGoal} XP">${ICONS.ring(pct, 64, 7, 'goal-ring')}<div class="ring-label" aria-hidden="true">${pct}%</div></div>
+            <div class="ring" role="img" aria-label="Daily goal: ${dailyXP} of ${dailyGoal} XP">${ICONS.ring(pct, 136, 11, 'goal-ring')}<div class="ring-label" aria-hidden="true">${pct}%</div></div>
             <div class="today-text">
               <h2>${dailyXP >= dailyGoal ? 'Vinaka! Goal reached' : 'Bula! 🌺'}</h2>
               <p>${dailyXP} / ${dailyGoal} XP today</p>
@@ -3368,7 +3480,7 @@
           go.addEventListener('click', () => this.openLesson(next.id));
           today.appendChild(go);
         }
-        div.appendChild(today);
+        center.appendChild(today);
 
         const due = DataManager.getReviewCount();
         if (due > 0) {
@@ -3379,13 +3491,27 @@
             <span class="row-main"><span class="row-title"><strong>${due} to review</strong></span>
             <span class="row-sub">Words due for another look</span></span>${ICONS.chevron}`;
           banner.addEventListener('click', () => this.go('review'));
-          div.appendChild(banner);
+          center.appendChild(banner);
         }
+
+        const path = document.createElement('div');
+        path.className = 'home-path';
+        const cue = document.createElement('button');
+        cue.type = 'button';
+        cue.className = 'path-cue';
+        cue.innerHTML = '<span>Learning path</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
+        cue.setAttribute('aria-label', 'Scroll to the learning path');
+        cue.addEventListener('click', () => {
+          const scroller = document.getElementById('scroller');
+          const top = path.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 56;
+          scroller.scrollTo({ top, behavior: Motion.reduced ? 'auto' : 'smooth' });
+        });
+        hero.appendChild(cue);
 
         const pathTitle = document.createElement('h2');
         pathTitle.className = 'section-title';
         pathTitle.textContent = 'Learning Path';
-        div.appendChild(pathTitle);
+        path.appendChild(pathTitle);
 
         // Placement test, while there are units left that it could skip.
         const startAt = this.placementStartIndex();
@@ -3396,11 +3522,11 @@
             icon: '🎯', title: 'Know some Fijian already?', sub: 'Take the placement test',
             tint: true, chevron: true, onClick: () => this.startPlacement()
           }));
-          div.appendChild(place);
+          path.appendChild(place);
         }
 
         const tree = document.createElement('div');
-        tree.className = 'skill-tree group';
+        tree.className = 'skill-tree';
         SKILL_TREE.forEach(skill => {
           const node = document.createElement('div');
           node.className = `row skill-node${skill.completed ? ' completed' : ''}${!skill.unlocked ? ' locked' : ''}`;
@@ -3425,7 +3551,8 @@
           });
           tree.appendChild(node);
         });
-        div.appendChild(tree);
+        path.appendChild(tree);
+        div.appendChild(path);
 
         const foot = document.createElement('p');
         foot.className = 'footnote';
