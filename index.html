@@ -1217,7 +1217,7 @@
             const parsed = JSON.parse(raw);
             // Merge parsed progress over defaults to ensure all fields exist
             this._progressCache = { ...this._defaultProgress(), ...parsed };
-            if (this._slimTrackedEntries(this._progressCache)) {
+            if (this._slimTrackedEntries(this._progressCache) | this._foldWordEntries(this._progressCache)) {
               try { localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache)); } catch (e) { /* keep in memory */ }
             }
             return this._progressCache;
@@ -1245,6 +1245,9 @@
           lessonMastery: {},
           exerciseMastery: {},  // Per-exercise mastery: matching needs 5 reps
           wrongAnswers: [],
+          // Word schedule: "unit1|bula" -> { stage, due, reps, lapses, seen,
+          // updatedAt, mastered }. See recordWord.
+          words: {},
           totalXP: {},
           version: 1
         };
@@ -1547,12 +1550,104 @@
         App.updateHeader();
       },
 
+      // ---- Word schedule (spaced repetition) ----------------------------
+      // Every word a learner meets, right or wrong, gets one schedule,
+      // whichever question showed it (multiple choice either way, typing, a
+      // matching pair, a generated question). It comes back after 1 day,
+      // then 3, 7, 14, 30 and 90 days while answered right; a miss sends it
+      // back to the start. A right answer at the 90-day step masters it.
+      // Grammar and sentence questions keep their own per-question schedule
+      // in wrongAnswers.
+      recordWord(wordId, correct) {
+        const p = this.progress;
+        if (!p.words) p.words = {};
+        const now = Date.now();
+        const card = p.words[wordId];
+        const last = REVIEW_INTERVALS_DAYS.length - 1;
+        if (card) delete card._folded;
+        if (!card) {
+          p.words[wordId] = {
+            stage: 0, due: now + REVIEW_INTERVALS_DAYS[0] * DAY_MS, reps: correct ? 1 : 0,
+            lapses: correct ? 0 : 1, seen: now, updatedAt: now
+          };
+        } else if (!correct) {
+          Object.assign(card, { stage: 0, due: now + REVIEW_INTERVALS_DAYS[0] * DAY_MS, lapses: (card.lapses || 0) + 1, mastered: false, updatedAt: now });
+        } else {
+          card.reps = (card.reps || 0) + 1;
+          card.updatedAt = now;
+          // Seeing it again before it's due doesn't move the schedule.
+          if (card.due <= now && !card.mastered) {
+            if (card.stage >= last) {
+              card.mastered = true;
+            } else {
+              card.stage += 1;
+              card.due = now + this.wordInterval(card.stage);
+            }
+          }
+        }
+        this.saveProgress();
+      },
+
+      // Interval for a stage, spread by up to ±10% (from 3 days up) so words
+      // learned together don't all fall due on the same day.
+      wordInterval(stage) {
+        const days = REVIEW_INTERVALS_DAYS[Math.min(stage, REVIEW_INTERVALS_DAYS.length - 1)];
+        const spread = days >= 3 ? 1 + (Math.random() * 0.2 - 0.1) : 1;
+        return Math.round(days * spread * DAY_MS);
+      },
+
+      // The word a tracked question is about ("unit1|bula"), or null.
+      wordIdOfEntry(wa) {
+        if (typeof App === 'undefined' || !wa || !wa.exerciseId) return null;
+        const ex = ExerciseIndex.resolve(wa.exerciseId);
+        return ex ? App.wordIdOf({ ...ex, id: wa.exerciseId }) : null;
+      },
+
+      // Older progress scheduled each vocab question separately. Give each
+      // word a schedule from those records (the least advanced one wins, so
+      // nothing is pushed later than it was). Only adds missing words, so it
+      // is safe to run on every load and after every sync.
+      _foldWordEntries(p) {
+        let changed = false;
+        if (!p.words) p.words = {};
+        (p.wrongAnswers || []).forEach(wa => {
+          const wordId = this.wordIdOfEntry(wa);
+          if (!wordId || (p.words[wordId] && !p.words[wordId]._folded)) return;
+          const card = {
+            stage: Math.max(0, Math.min(wa.intervalIndex || 0, REVIEW_INTERVALS_DAYS.length - 1)),
+            due: wa.nextReviewAt || Date.now(), reps: wa.correctReps || 0, lapses: 0,
+            seen: wa.timestamp || Date.now(), updatedAt: wa.updatedAt || wa.timestamp || 0,
+            mastered: !!wa.mastered, _folded: true
+          };
+          const cur = p.words[wordId];
+          if (!cur || card.stage < cur.stage || (card.stage === cur.stage && card.due < cur.due)) {
+            p.words[wordId] = card;
+            changed = true;
+          }
+        });
+        return changed;
+      },
+
+      // Word schedules due now, as review entries.
+      getDueWords(now = Date.now()) {
+        const words = this.progress.words || {};
+        return Object.keys(words)
+          .filter(id => !words[id].mastered && words[id].due <= now && App.wordEntry(id))
+          .map(id => ({ wordId: id, exerciseId: id, nextReviewAt: words[id].due }));
+      },
+
+      // Everything due: word schedules plus other questions. A question
+      // about a word that has its own schedule is left to that schedule.
       getWrongAnswersForReview() {
         const now = Date.now();
-        return this.progress.wrongAnswers.filter(wa =>
-          !wa.mastered && wa.nextReviewAt && wa.nextReviewAt <= now &&
-          (ExerciseIndex.resolve(wa.exerciseId) || (wa.prompt != null && !ExerciseIndex.isRetired(wa.exerciseId)))
-        );
+        const words = this.progress.words || {};
+        const questions = this.progress.wrongAnswers.filter(wa => {
+          if (wa.mastered || !wa.nextReviewAt || wa.nextReviewAt > now) return false;
+          if (!(ExerciseIndex.resolve(wa.exerciseId) || (wa.prompt != null && !ExerciseIndex.isRetired(wa.exerciseId)))) return false;
+          const wordId = this.wordIdOfEntry(wa);
+          return !(wordId && words[wordId]);
+        });
+        return [...questions, ...this.getDueWords(now)];
       },
 
       getReviewCount() {
@@ -1648,6 +1743,13 @@
         });
         merged.wrongAnswers = [...byId.values()];
 
+        // Word schedules: per word, the most recently updated wins.
+        merged.words = { ...(a.words || {}) };
+        Object.entries(b.words || {}).forEach(([k, v]) => {
+          const cur = merged.words[k];
+          if (!cur || (v.updatedAt || 0) > (cur.updatedAt || 0)) merged.words[k] = v;
+        });
+
         merged.lastModified = Math.max(a.lastModified || 0, b.lastModified || 0);
         // Firestore rejects undefined values; a JSON round trip drops them.
         return JSON.parse(JSON.stringify(merged));
@@ -1657,6 +1759,7 @@
       replaceProgress(newProgress) {
         this._progressCache = { ...this._defaultProgress(), ...newProgress };
         this._slimTrackedEntries(this._progressCache);
+        this._foldWordEntries(this._progressCache);
         try {
           localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache));
         } catch (e) { /* storage full: keep in memory */ }
@@ -1681,10 +1784,15 @@
       // data.js for display.
       getMasteredWords() {
         const p = this.progress;
-        return (p.wrongAnswers || []).filter(wa => wa.mastered).map(wa => {
+        const words = p.words || {};
+        const fromWords = Object.keys(words).filter(id => words[id].mastered).map(id => {
+          const entry = App.wordEntry(id);
+          return entry ? { exerciseId: id, wordId: id, mastered: true, prompt: entry.fijian, answer: entry.english } : null;
+        }).filter(Boolean);
+        return (p.wrongAnswers || []).filter(wa => wa.mastered && !(this.wordIdOfEntry(wa) && words[this.wordIdOfEntry(wa)])).map(wa => {
           const current = ExerciseIndex.resolve(wa.exerciseId);
           return current ? { ...wa, prompt: current.prompt, answer: current.answer } : wa;
-        }).filter(wa => wa.prompt != null);
+        }).filter(wa => wa.prompt != null).concat(fromWords);
       }
     };
 
@@ -2925,24 +3033,9 @@
       // Record a pair result from a matching exercise for spaced repetition
       recordPairResult(exercise, pairIndex, isCorrect) {
         const pair = exercise.pairs[pairIndex];
-        // A generated matching question files each word under the question
-        // that already holds its history (see pairTrackId).
-        if (pair.trackId) {
-          const m = pair.trackId.match(/^(.+)::pair::(\d+)$/);
-          if (m) {
-            const parent = ExerciseIndex.resolve(m[1]);
-            const original = (parent && parent.pairs && parent.pairs[+m[2]]) || pair;
-            if (isCorrect) DataManager.recordPairCorrect(m[1], +m[2], original);
-            else DataManager.recordPairWrong(m[1], +m[2], original);
-            return;
-          }
-          const tracked = ExerciseIndex.resolve(pair.trackId);
-          if (tracked) {
-            if (isCorrect) DataManager.recordCorrectAnswer(tracked);
-            else DataManager.recordWrongAnswer(tracked);
-          }
-          return;
-        }
+        // Each pair is one word on the word schedule.
+        const wordId = this.wordIdOfPair(exercise, pair);
+        if (wordId) { DataManager.recordWord(wordId, isCorrect); return; }
         if (isCorrect) {
           DataManager.recordPairCorrect(exercise.id, pairIndex, pair);
         } else {
@@ -2956,6 +3049,11 @@
       // everywhere instead of needing to be repeated per exercise type.
       recordResult(exercise, isCorrect) {
         this.exerciseResults.push({ exercise, correct: isCorrect });
+        const wordId = this.wordIdOf(exercise);
+        if (wordId) {
+          DataManager.recordWord(wordId, isCorrect);
+          return;
+        }
         if (isCorrect) {
           DataManager.recordCorrectAnswer(exercise); // Feed into spaced repetition
         } else {
@@ -3038,7 +3136,7 @@
       renderIntroCard() {
         const card = this.renderNoteCard(
           '<strong>Welcome to iTaukei!</strong><br>' +
-          'Tap a unit to start. Wrong answers come back later for review. ' +
+          'Tap a unit to start. Words you learn come back for review at growing intervals. ' +
           'Progress saves automatically on this device. Signing in is ' +
           'optional and only needed for sync across devices.'
         );
@@ -3106,7 +3204,7 @@
           banner.className = 'review-banner';
           banner.innerHTML = `<span class="row-icon" aria-hidden="true">🔄</span>
             <span class="row-main"><span class="row-title"><strong>${due} to review</strong></span>
-            <span class="row-sub">Words you missed are due again</span></span>${ICONS.chevron}`;
+            <span class="row-sub">Words due for another look</span></span>${ICONS.chevron}`;
           banner.addEventListener('click', () => this.go('review'));
           div.appendChild(banner);
         }
@@ -3684,32 +3782,13 @@
         };
       },
 
-      // Where a word's review history lives: its pair in an authored matching
-      // question, else an authored vocab question about it, else a generated
-      // vocab question id (which ExerciseIndex can rebuild).
-      pairTrackId(lessonId, exercises, vocabPool, key) {
-        for (const ex of exercises) {
-          if (ex.type !== 'matching' || !ex.id) continue;
-          const i = (ex.pairs || []).findIndex(p => this.vocabKey(p.fijian) === key);
-          if (i !== -1) return `${ex.id}::pair::${i}`;
-        }
-        for (const f of ['mc-f2e', 'mc-e2f', 'typing']) {
-          const ex = vocabPool.authored.get(f + '|' + key);
-          if (ex && ex.id) return ex.id;
-        }
-        return `${lessonId}-vocab-mc-f2e-${key.replace(/\s+/g, '_')}`;
-      },
-
       makeMatching(lessonId, exercises, vocabPool, entries) {
         const sources = [...new Set(entries.flatMap(e => e.sources || []))];
         return {
           id: `${lessonId}-match-${entries.map(e => e.key.replace(/\s+/g, '_')).join('.')}`,
           type: 'matching',
           prompt: 'Match each Fijian word to its English meaning',
-          pairs: entries.map(e => ({
-            fijian: e.fijian, english: e.english,
-            trackId: this.pairTrackId(lessonId, exercises, vocabPool, e.key)
-          })),
+          pairs: entries.map(e => ({ fijian: e.fijian, english: e.english })),
           explanation: entries.map(e => `${e.fijian} = ${e.english}`).join('; ') + '.',
           sources,
           generated: true
@@ -3820,6 +3899,65 @@
           this.saveRecentVocab(allRecent);
         }
         return result;
+      },
+
+      // ---- Words on the review schedule ------------------------------------
+      // A word is identified by its unit and its normalised Fijian form:
+      // "unit7|dalo". The unit's vocabulary pool supplies its meaning and
+      // sources when it comes back for review.
+      _vocabPools: new Map(),
+
+      vocabPoolOf(lessonId) {
+        if (!LESSONS[lessonId]) return null;
+        if (!this._vocabPools.has(lessonId)) this._vocabPools.set(lessonId, this.buildVocabPool(LESSONS[lessonId].exercises));
+        return this._vocabPools.get(lessonId);
+      },
+
+      lessonIdOf(exerciseId) {
+        const m = String(exerciseId || '').match(/^(unit\d+)[-:]/);
+        return m && LESSONS[m[1]] ? m[1] : null;
+      },
+
+      // The word a vocab question (or a matching pair's question) is about.
+      wordIdOf(exercise) {
+        const lessonId = exercise && this.lessonIdOf(exercise.id);
+        const slot = lessonId && this.vocabSlotOf(exercise);
+        if (!slot) return null;
+        const key = this.vocabKey(slot.fijian);
+        return this.vocabPoolOf(lessonId).entries.some(e => e.key === key) ? `${lessonId}|${key}` : null;
+      },
+
+      wordIdOfPair(exercise, pair) {
+        const lessonId = exercise && this.lessonIdOf(exercise.id);
+        if (!lessonId || !pair || !pair.fijian) return null;
+        const key = this.vocabKey(pair.fijian);
+        return this.vocabPoolOf(lessonId).entries.some(e => e.key === key) ? `${lessonId}|${key}` : null;
+      },
+
+      wordEntry(wordId) {
+        const [lessonId, key] = String(wordId).split('|');
+        const pool = this.vocabPoolOf(lessonId);
+        return (pool && pool.entries.find(e => e.key === key)) || null;
+      },
+
+      // The review question for a word gets harder as the word settles in:
+      // recognise it (Fijian to English), then recall it (English to
+      // Fijian), then type it.
+      wordReviewExercise(wordId) {
+        const [lessonId] = String(wordId).split('|');
+        const entry = this.wordEntry(wordId);
+        if (!entry) return null;
+        const pool = this.vocabPoolOf(lessonId);
+        const card = (DataManager.progress.words || {})[wordId] || { stage: 0 };
+        const formats = card.stage >= 4 ? ['typing', 'mc-e2f', 'mc-f2e']
+          : card.stage >= 2 ? ['mc-e2f', 'mc-f2e'] : ['mc-f2e', 'mc-e2f'];
+        for (const format of formats) {
+          const slot = { format, lead: 'Which word means' };
+          if (!this.vocabFitsSlot(entry, slot)) continue;
+          const ex = this.makeVocabExercise(lessonId, slot, entry, pool);
+          if (ex) return ex;
+        }
+        return null;
       },
 
       baseId(id) {
@@ -3950,6 +4088,7 @@
       // from a wrongAnswers record.
       buildReviewExercises(wrongAnswers) {
         return wrongAnswers.map(wa => {
+          if (wa.wordId) return this.wordReviewExercise(wa.wordId);
           // Prefer the current question from data.js; fall back to a stored
           // copy only for questions data.js never had (e.g. test fixtures).
           const current = ExerciseIndex.resolve(wa.exerciseId);
@@ -4693,12 +4832,11 @@
       renderReview() {
         const div = document.createElement('div');
         div.className = 'home-screen review-screen';
-        div.appendChild(this.pageHead('Review', 'Words you missed come back on a schedule until they stick.'));
+        div.appendChild(this.pageHead('Review', 'Every word you learn comes back after 1 day, then 3, 7, 14, 30 and 90 days. Miss it and it starts again.'));
 
         const due = DataManager.getWrongAnswersForReview();
+        const later = this.upcomingReviews().total;
         if (due.length === 0) {
-          const later = (DataManager.progress.wrongAnswers || [])
-            .filter(wa => !wa.mastered && wa.nextReviewAt && wa.nextReviewAt > Date.now()).length;
           const empty = document.createElement('div');
           empty.className = 'empty-state';
           empty.innerHTML = `<div class="empty-icon" aria-hidden="true">✅</div>
@@ -4712,6 +4850,7 @@
           toLessons.addEventListener('click', () => this.switchTab('home'));
           empty.appendChild(toLessons);
           div.appendChild(empty);
+          this.renderUpcoming(div);
           return div;
         }
 
@@ -4736,7 +4875,43 @@
         const labels = { matching: 'Matching', multiple_choice: 'Multiple choice', typing: 'Typing', sentence_builder: 'Sentence building', cloze: 'Fill in the blank' };
         this.makeGroup(div, 'Due now', preview.map(ex => this.makeRow({ title: String(ex.prompt), sub: labels[ex.type] || null })),
           due.length > preview.length ? `And ${due.length - preview.length} more.` : null);
+        this.renderUpcoming(div);
         return div;
+      },
+
+      // Words and questions scheduled after now, bucketed by when they're due.
+      upcomingReviews(now = Date.now()) {
+        const p = DataManager.progress;
+        const words = p.words || {};
+        const dues = Object.keys(words).filter(id => !words[id].mastered && words[id].due > now && this.wordEntry(id))
+          .map(id => words[id].due);
+        (p.wrongAnswers || []).forEach(wa => {
+          if (wa.mastered || !wa.nextReviewAt || wa.nextReviewAt <= now) return;
+          const wordId = DataManager.wordIdOfEntry(wa);
+          if (wordId && words[wordId]) return;
+          if (ExerciseIndex.resolve(wa.exerciseId) || wa.prompt != null) dues.push(wa.nextReviewAt);
+        });
+        const endOfDay = (d) => { const x = new Date(now); x.setHours(24 * d, 0, 0, 0); return x.getTime(); };
+        const out = { tomorrow: 0, week: 0, later: 0, total: dues.length };
+        dues.forEach(t => {
+          if (t < endOfDay(2)) out.tomorrow++;
+          else if (t < endOfDay(8)) out.week++;
+          else out.later++;
+        });
+        return out;
+      },
+
+      renderUpcoming(div) {
+        const up = this.upcomingReviews();
+        const words = DataManager.progress.words || {};
+        const ids = Object.keys(words).filter(id => this.wordEntry(id));
+        if (!ids.length && !up.total) return;
+        const mastered = ids.filter(id => words[id].mastered).length;
+        this.makeGroup(div, 'Coming up', [
+          this.makeRow({ title: 'Today and tomorrow', value: String(up.tomorrow) }),
+          this.makeRow({ title: 'Next 7 days', value: String(up.week) }),
+          this.makeRow({ title: 'Later', value: String(up.later) })
+        ], ids.length ? `${ids.length} word${ids.length === 1 ? '' : 's'} on your schedule, ${mastered} mastered.` : null);
       },
 
       renderPronunciation() {
