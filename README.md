@@ -150,8 +150,9 @@ limits.
 
 ## Features
 
-- **21 skill-tree units** (see Units above); each attempt draws up to 10 questions
-  from the unit's larger pool
+- **21 skill-tree units** (see Units above), unlocked one at a time: finishing a
+  unit opens the next. Each attempt draws up to 10 questions from the unit's
+  larger pool
 - **5 exercise types**: Multiple Choice, Matching, Sentence Builder (tap or drag;
   tap a placed word to take it back), Typing (translation input), Cloze
 - **Immediate feedback**: Right/wrong per question with correct answer shown on miss
@@ -180,7 +181,8 @@ limits.
   (closing something that is still opening reverses it at once), drags carry
   their momentum (a fast flick dismisses faster than a slow pull), and anything
   that floats dims and pushes back what is behind it. Swipe down to dismiss a
-  sheet; swipe from the left edge to go back. Honours reduced-motion settings.
+  sheet; swipe from the left edge to go back. The phone's Back button steps back inside the
+  app (closes a sheet, asks before leaving a lesson) instead of closing it. Honours reduced-motion settings.
 - **Check Answer button**: Typing exercises have both Enter-to-submit and a
   visible Check button for touch devices
 - **Accessibility**: Basic aria-labels and keyboard handlers for matching and

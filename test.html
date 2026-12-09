@@ -557,6 +557,59 @@
           }
         },
         {
+          name: 'units unlock in order: finishing unit N opens unit N+1 only',
+          fn: () => {
+            const tree = win.SKILL_TREE;
+            tree.forEach((s, i) => {
+              const want = i === 0 ? [] : [tree[i - 1].id];
+              assert(JSON.stringify(s.prerequisites) === JSON.stringify(want), `${s.id} should need ${want.join(',') || 'nothing'}, needs ${s.prerequisites.join(',')}`);
+            });
+            win.App.checkUnlocks();
+            assert(tree[0].unlocked && !tree[1].unlocked, 'only unit 1 open at the start');
+            win.DataManager.completeLesson('unit1', 50);
+            win.App.checkUnlocks();
+            assert(tree[1].unlocked && !tree[2].unlocked, 'unit 2 opens after unit 1, unit 3 stays locked');
+            // A unit finished under the old order stays open.
+            win.DataManager.completeLesson('unit15', 80);
+            win.App.checkUnlocks();
+            assert(tree[14].unlocked, 'a unit already finished stays open');
+            resetProgress();
+            win.App.checkUnlocks();
+          }
+        },
+        {
+          name: 'Back button steps back inside the app before leaving it',
+          fn: async () => {
+            const App = win.App, BB = win.BackButton;
+            App.go('settings');
+            App.go('sources', 'push');
+            assert(BB.handle() === true && App.currentScreen === 'settings', 'Back leaves a pushed page');
+            assert(BB.handle() === true && App.currentScreen === 'home', 'Back from another tab returns to Learn');
+            assert(BB.handle() === false, 'on Learn with nothing open, Back leaves the app');
+            App.startLesson('unit1');
+            App.exerciseResults = [{ exercise: {}, correct: true }];
+            assert(BB.handle() === true, 'Back in a lesson is handled');
+            const alertOpen = win.Overlay.stack.some(l => !l.closing && l.kind === 'alert');
+            assert(alertOpen, 'leaving a started lesson asks first');
+            assert(BB.handle() === true && App.currentScreen === 'lesson', 'Back again closes the question and stays in the lesson');
+            await new Promise(r => setTimeout(r, 50));
+            App.exerciseResults = [];
+            App.currentScreen = 'home';
+            App.render();
+          }
+        },
+        {
+          name: 'a vocab prompt about a question gloss has one question mark',
+          fn: () => {
+            const pool = win.App.buildVocabPool(win.LESSONS.unit1.exercises);
+            const entry = pool.entries.find(e => /\?$/.test(e.english) && !pool.authored.has('mc-e2f|' + e.key));
+            assert(entry, 'unit1 should have a gloss ending in ?');
+            const ex = win.App.makeVocabExercise('unit1', { format: 'mc-e2f', lead: 'How do you say' }, entry, pool);
+            assert(!/\?'\?$/.test(ex.prompt), `prompt should not end in ?'?: ${ex.prompt}`);
+            assert(win.App.vocabSlotOf(ex), 'the prompt is still recognised as a vocab question');
+          }
+        },
+        {
           name: '0%-mastery lesson is marked as completed on skill tree',
           fn: () => {
             resetProgress();

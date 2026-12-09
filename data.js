@@ -6739,7 +6739,7 @@ const SKILL_TREE = [
     description: "I, you, he, she, we, they",
     icon: "🙋",
     xp: 100,
-    prerequisites: ["unit1"],
+    prerequisites: ["unit2"],
     unlocked: false
   },
   {
@@ -6748,7 +6748,7 @@ const SKILL_TREE = [
     description: "Family members and relationships",
     icon: "👨‍👩‍👧",
     xp: 120,
-    prerequisites: ["unit2", "unit3"],
+    prerequisites: ["unit3"],
     unlocked: false
   },
   {
@@ -6757,7 +6757,7 @@ const SKILL_TREE = [
     description: "Name parts of the body",
     icon: "💪",
     xp: 110,
-    prerequisites: ["unit1"],
+    prerequisites: ["unit4"],
     unlocked: false
   },
   {
@@ -6766,7 +6766,7 @@ const SKILL_TREE = [
     description: "Basic color vocabulary",
     icon: "🎨",
     xp: 110,
-    prerequisites: ["unit2"],
+    prerequisites: ["unit5"],
     unlocked: false
   },
   {
@@ -6775,7 +6775,7 @@ const SKILL_TREE = [
     description: "Foods, drinks, and meals",
     icon: "🍽️",
     xp: 120,
-    prerequisites: ["unit2", "unit3"],
+    prerequisites: ["unit6"],
     unlocked: false
   },
   {
@@ -6784,7 +6784,7 @@ const SKILL_TREE = [
     description: "Ask 'what', 'who', 'where', 'when'",
     icon: "❓",
     xp: 110,
-    prerequisites: ["unit3"],
+    prerequisites: ["unit7"],
     unlocked: false
   },
   {
@@ -6793,7 +6793,7 @@ const SKILL_TREE = [
     description: "Eat, drink, go, come, see, know",
     icon: "🏃",
     xp: 130,
-    prerequisites: ["unit3", "unit7"],
+    prerequisites: ["unit8"],
     unlocked: false
   },
   {
@@ -6802,7 +6802,7 @@ const SKILL_TREE = [
     description: "Build simple Fijian sentences",
     icon: "📝",
     xp: 140,
-    prerequisites: ["unit4", "unit8", "unit9"],
+    prerequisites: ["unit9"],
     unlocked: false
   },
   {
@@ -6811,7 +6811,7 @@ const SKILL_TREE = [
     description: "Learn animal vocabulary — manumanu, ika, kolī, gata, and more",
     icon: "🐾",
     xp: 110,
-    prerequisites: ["unit5"],
+    prerequisites: ["unit10"],
     unlocked: false
   },
   {
@@ -6820,7 +6820,7 @@ const SKILL_TREE = [
     description: "Learn about the sun, moon, stars, water, rain, and seasons",
     icon: "🌤️",
     xp: 120,
-    prerequisites: ["unit6"],
+    prerequisites: ["unit11"],
     unlocked: false
   },
   {
@@ -6829,7 +6829,7 @@ const SKILL_TREE = [
     description: "Learn descriptive adjectives — big, small, long, short, new, old",
     icon: "📏",
     xp: 120,
-    prerequisites: ["unit9"],
+    prerequisites: ["unit12"],
     unlocked: false
   },
   {
@@ -6838,7 +6838,7 @@ const SKILL_TREE = [
     description: "Learn action verbs — swim, fly, walk, sit, stand, give, hold, throw",
     icon: "🏊",
     xp: 130,
-    prerequisites: ["unit9"],
+    prerequisites: ["unit13"],
     unlocked: false
   },
   {
@@ -6847,7 +6847,7 @@ const SKILL_TREE = [
     description: "Learn words for common household items and objects",
     icon: "🏠",
     xp: 110,
-    prerequisites: ["unit1"],
+    prerequisites: ["unit14"],
     unlocked: false
   },
   {
@@ -6856,7 +6856,7 @@ const SKILL_TREE = [
     description: "Four ways to say 'my'",
     icon: "🔑",
     xp: 140,
-    prerequisites: ["unit4", "unit7"],
+    prerequisites: ["unit15"],
     unlocked: false
   },
   {
@@ -6865,7 +6865,7 @@ const SKILL_TREE = [
     description: "Past, future and ongoing actions",
     icon: "⏳",
     xp: 140,
-    prerequisites: ["unit9"],
+    prerequisites: ["unit16"],
     unlocked: false
   },
   {
@@ -6874,7 +6874,7 @@ const SKILL_TREE = [
     description: "Transitive, passive and vaka-",
     icon: "🔧",
     xp: 150,
-    prerequisites: ["unit14", "unit17"],
+    prerequisites: ["unit17"],
     unlocked: false
   },
   {
@@ -6883,7 +6883,7 @@ const SKILL_TREE = [
     description: "if, that, when, so that, or",
     icon: "🔗",
     xp: 150,
-    prerequisites: ["unit10"],
+    prerequisites: ["unit18"],
     unlocked: false
   },
   {
@@ -6892,7 +6892,7 @@ const SKILL_TREE = [
     description: "to, from, here, there, up, down",
     icon: "🧭",
     xp: 140,
-    prerequisites: ["unit10"],
+    prerequisites: ["unit19"],
     unlocked: false
   },
   {
@@ -6901,7 +6901,7 @@ const SKILL_TREE = [
     description: "bigger, biggest, very, just",
     icon: "⚖️",
     xp: 150,
-    prerequisites: ["unit13", "unit16"],
+    prerequisites: ["unit20"],
     unlocked: false
   }
 ];
