@@ -1608,9 +1608,11 @@
                 if (ex.type === 'cloze') seen.cloze.add(ex.prompt);
               });
             }
+            const all2 = win.LESSONS.unit2.exercises;
+            const clozeSlot = all2.filter(ex => ex.type === 'cloze' && App.groupSizes(all2)[App.baseId(ex.id)] === 1);
+            assert(clozeSlot.length, 'unit2 has a single fill-in question');
             for (let i = 0; i < 12; i++) {
-              App.startLesson('unit2');
-              App.currentLesson.exercises.forEach(ex => { if (ex.type === 'cloze') seen.cloze.add(ex.prompt); });
+              App.varyLessonSentences('unit2', all2, clozeSlot).forEach(ex => seen.cloze.add(ex.prompt));
             }
             assert(seen.matching.size >= 3, `matching should vary, saw ${seen.matching.size}`);
             assert(seen.sentence_builder.size >= 3, `sentence building should vary, saw ${seen.sentence_builder.size}`);
