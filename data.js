@@ -35,6 +35,13 @@ const LESSONS = {
     sessionSize: 9, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [1, 3, 4],
     note: "Greetings come in pairs: Sa bula → Ni sa bula, Sa yadra → Ni sa yadra, Sa moce → Ni sa moce. Ni is the polite or plural 'you'. Add saka ('sir, madam') for respect, and mada or beka to soften a request (Lessons in Fijian, Ch. 1).",
+    // Culture notes: each line cites its numbered source (see SOURCES).
+    culture: [
+      { text: "Bula literally means 'health' or 'life'.", sources: ["[9]"] },
+      { text: "Ni sa bula is respectful: ni speaks to several people, or politely to one. Sa bula is for close friends, much like tu and du in French and German.", sources: ["[9]"] },
+      { text: "Fijian has no everyday 'How are you?'. Friends who meet on the street ask O sā lako i vei? 'Where are you going?', as much a greeting as a question. No rudeness is meant, though it can sound abrupt in English.", sources: ["[9]"] },
+      { text: "Say tulou (or tilou) whenever you pass something, stand, or reach over another person's head.", sources: ["[1]"], ref: "Ch. 1" }
+    ],
     exercises: [
       {
         type: "matching",
@@ -1673,6 +1680,10 @@ const LESSONS = {
     sessionSize: 7, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [1, 4],
     note: "Food and drink have their own words for 'my': kequ for things you eat (na kequ dalo 'my taro') and mequ for things you drink (na mequ wai 'my water'). Want to eat? Au via kana. Want food? Au vinakata na kakana — via takes a verb, vinakata takes a noun (Lessons in Fijian, Ch. 4, 5).",
+    culture: [
+      { text: "Yaqona (kava) has its own drinking house, the vale ni yaqona.", sources: ["[1]"], ref: "Ch. 3" },
+      { text: "It is also a cash crop: Na yaqona e dau volitaki me rawa kina na lavo 'Yaqona is often sold to earn money'.", sources: ["[1]"], ref: "Ch. 7" }
+    ],
     exercises: [
             {
         type: "matching",
@@ -2284,6 +2295,10 @@ const LESSONS = {
     sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [3, 4],
     note: "Questions keep the statement's word order, and yes/no questions just use question intonation. Question words: cava 'what', cei 'who', vei 'where', naica 'when', vica 'how many'. After a noun, cava means 'which': Na koro cava? 'Which village?' (Lessons in Fijian, Ch. 2, 14).",
+    culture: [
+      { text: "Beka softens a question so it doesn't sound abrupt: A cava beka oqō? 'What's this, please?'", sources: ["[1]", "[9]"], ref: "Ch. 1" },
+      { text: "Kai means someone from a place, so E kai vei o koya? asks 'Where is he from?'. It was once said only of men; now it is used for women too.", sources: ["[1]"], ref: "Ch. 2" }
+    ],
     exercises: [
             {
               type: "matching",
@@ -6204,6 +6219,9 @@ const LESSONS = {
     sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
     note: "With an object, a verb takes a transitive ending (usually a consonant + a): gunu → gunuva. Before names and pronouns it ends in -i: Au raici Jone. Change the final -a to -i for the passive: E vaka-yagataka 'He uses it' → E vaka-yagataki 'It is used'. Vaka- often means 'cause to': bera 'late' → vaka-bera 'delay' (Lessons in Fijian, Ch. 6, 9, 18).",
+    culture: [
+      { text: "The book's reading on the coconut quotes the saying vinaka vaka-niu, sega e biu: 'good like the coconut, none of it thrown away'. Its meat is eaten or dried and sold, and other parts are used too.", sources: ["[1]", "[13]"], ref: "Ch. 9" }
+    ],
     exercises: [
       {
         type: "multiple_choice",

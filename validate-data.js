@@ -16,6 +16,7 @@
  *   8. Every cloze exercise: has explanation, translation, blank marker, and prompt does not leak answer.
  *   9. Every exercise has an id, and no two exercises share one (progress is keyed by id).
  *  10. Every exercise cites at least one source.
+ *  11. Every unit's grammar note names its chapter; culture notes cite known sources.
  *
  * Exits non-zero and prints offending ids if any check fails.
  */
@@ -279,6 +280,23 @@ for (const unitId of Object.keys(LESSONS)) {
       failures.push(`exercise ${ex.id}: cites no sources`);
     }
   }
+}
+
+// ─── Check 11: unit notes ──────────────────────────────────────────
+// Every unit has a grammar note that names its chapter of Lessons in
+// Fijian, and every culture note cites numbered sources that exist.
+for (const unitId of Object.keys(LESSONS)) {
+  const unit = LESSONS[unitId];
+  checked++;
+  if (!unit.note || !/Lessons in Fijian, Ch\. \d/.test(unit.note)) {
+    failures.push(`${unitId}: grammar note must cite a chapter of Lessons in Fijian`);
+  }
+  (unit.culture || []).forEach((c, i) => {
+    checked++;
+    if (!c || !c.text || !c.text.trim()) failures.push(`${unitId}: culture note ${i + 1} is empty`);
+    if (!Array.isArray(c.sources) || !c.sources.length) failures.push(`${unitId}: culture note ${i + 1} cites no sources`);
+    else c.sources.forEach(k => { if (!SOURCES[k]) failures.push(`${unitId}: culture note ${i + 1} cites unknown source ${k}`); });
+  });
 }
 
 // ─── Report ────────────────────────────────────────────────────────
