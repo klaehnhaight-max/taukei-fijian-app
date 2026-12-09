@@ -1095,7 +1095,7 @@
           }
         },
         {
-          name: 'three matching exerciseResultOnly calls with a wrong result in between still increments reps on correct',
+          name: 'a wrong matching result between correct ones neither resets reps nor lifts the once-per-day cap',
           fn: () => {
             resetProgress();
             const matchingEx = {
@@ -1109,9 +1109,18 @@
             win.App.recordExerciseResultOnly(matchingEx, true);
             win.App.recordExerciseResultOnly(matchingEx, false);
             win.App.recordExerciseResultOnly(matchingEx, true);
-            
+
+            // Same day: the wrong run in between must not open a second rep,
+            // or a learner could reach 5 reps in one sitting by failing on purpose.
             const em = win.DataManager.progress.exerciseMastery[matchingEx.id];
-            assert(em.reps === 2, `expected 2 reps, got ${em.reps}`);
+            assert(em.reps === 1, `expected 1 rep on the same day, got ${em.reps}`);
+
+            // Next day: a clean run counts again, on top of the earlier rep.
+            em.lastRepDay = new Date(Date.now() - 86400000).toDateString();
+            win.App.recordExerciseResultOnly(matchingEx, false);
+            win.App.recordExerciseResultOnly(matchingEx, true);
+            assert(em.reps === 2, `expected 2 reps after a clean run the next day, got ${em.reps}`);
+            assert(win.App.exerciseResults.length === 5, `expected 5 results, got ${win.App.exerciseResults.length}`);
           }
         },
         {
