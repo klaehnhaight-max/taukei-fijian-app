@@ -1230,6 +1230,240 @@
             const authoredEntry = pool.entries.find(e => 'mc-f2e|' + e.key === authoredKey);
             assert(win.App.makeVocabExercise('unit7', { format: 'mc-f2e' }, authoredEntry, pool) === pool.authored.get(authoredKey), 'should reuse the authored exercise');
           }
+        },
+        {
+          name: 'sentence_builder: a sentence that repeats a word can be completed (unit3-g3, unit17-6, unit19-13, unit21-12)',
+          fn: () => {
+            const doc = win.document;
+            for (const id of ['unit3-g3', 'unit17-6', 'unit19-13', 'unit21-12']) {
+              resetProgress();
+              const ex = win.ExerciseIndex.resolve(id);
+              assert(ex, `${id} not found`);
+              win.App.currentLesson = { id: '__sb_dup__', title: 't', xp: 10, exercises: [ex], isReview: false };
+              win.App.currentExerciseIndex = 0;
+              win.App.exerciseResults = [];
+              win.App.currentScreen = 'lesson';
+              win.App.render();
+              for (const w of ex.answer.replace(/[?.!,]/g, '').split(/\s+/)) {
+                const el = Array.from(doc.querySelectorAll('.drag-word'))
+                  .find(e => e.textContent.toLowerCase() === w.toLowerCase() && e.style.visibility !== 'hidden');
+                assert(el, `${id}: no tile left for "${w}"`);
+                el.click();
+              }
+              assert(doc.querySelector('.sentence-target').classList.contains('correct'), `${id}: should be marked correct`);
+              assert(win.App.exerciseResults.length === 1 && win.App.exerciseResults[0].correct, `${id}: should record one correct result`);
+            }
+          }
+        },
+        {
+          name: 'sentence_builder: tapping a placed word takes it back',
+          fn: () => {
+            const ex = { id: '__test_sb_undo__', type: 'sentence_builder', prompt: 'good morning', answer: 'Ni sa yadra', words: ['Ni', 'sa', 'yadra', 'bula'], explanation: 'x' };
+            win.App.currentLesson = { id: '__sb_undo__', title: 't', xp: 10, exercises: [ex], isReview: false };
+            win.App.currentExerciseIndex = 0;
+            win.App.exerciseResults = [];
+            win.App.currentScreen = 'lesson';
+            win.App.render();
+            const doc = win.document;
+            const tile = (w) => Array.from(doc.querySelectorAll('.drag-word')).find(e => e.textContent === w);
+            tile('bula').click();
+            assert(tile('bula').style.visibility === 'hidden', 'placed tile should be hidden');
+            doc.querySelector('.sentence-word').click();
+            assert(tile('bula').style.visibility !== 'hidden', 'tile should come back after tapping the placed word');
+            assert(doc.querySelectorAll('.sentence-word').length === 0, 'line should be empty again');
+            ['Ni', 'sa', 'yadra'].forEach(w => tile(w).click());
+            assert(win.App.exerciseResults[0].correct === true, 'taking a word back is not a wrong attempt');
+          }
+        },
+        {
+          name: 'progress stores real questions as id + schedule only; review uses the current data.js wording',
+          fn: () => {
+            const ex = win.LESSONS.unit1.exercises.find(e => e.type === 'multiple_choice');
+            win.DataManager.recordWrongAnswer(ex);
+            const wa = win.DataManager.progress.wrongAnswers.find(w => w.exerciseId === ex.id);
+            assert(wa.prompt === undefined && wa.choices === undefined, 'content should not be copied into progress');
+            const original = ex.explanation;
+            ex.explanation = 'CORRECTED EXPLANATION';
+            try {
+              const rebuilt = win.App.buildReviewExercises([wa])[0];
+              assert(rebuilt.explanation === 'CORRECTED EXPLANATION', 'review should show the current explanation');
+              assert(rebuilt.prompt === ex.prompt && rebuilt.id === ex.id, 'review should use the current question');
+            } finally {
+              ex.explanation = original;
+            }
+          }
+        },
+        {
+          name: 'old saved copies are slimmed on load; retired questions are left out of review',
+          fn: () => {
+            const ex = win.LESSONS.unit1.exercises.find(e => e.type === 'multiple_choice');
+            const old = {
+              wrongAnswers: [
+                { exerciseId: ex.id, type: ex.type, prompt: 'OLD WORDING', answer: 0, choices: ['x', 'y'], nextReviewAt: 1, intervalIndex: 0 },
+                { exerciseId: 'unit1-removed-question', type: 'typing', prompt: 'gone', answer: 'x', nextReviewAt: 1, intervalIndex: 0 }
+              ], xp: 0, completedLessons: []
+            };
+            localStorage.setItem('taukei_progress', JSON.stringify(old));
+            win.DataManager._progressCache = null;
+            const p = win.DataManager.progress;
+            assert(p.wrongAnswers[0].prompt === undefined, 'copy of a current question should be dropped');
+            const due = win.DataManager.getWrongAnswersForReview().map(w => w.exerciseId);
+            assert(due.includes(ex.id), 'current question should be due');
+            assert(!due.includes('unit1-removed-question'), 'a question no longer in data.js should not be reviewed');
+            assert(JSON.parse(localStorage.getItem('taukei_progress')).wrongAnswers[0].prompt === undefined, 'slimmed copy should be saved');
+          }
+        },
+        {
+          name: 'pair and generated vocab ids resolve to current questions',
+          fn: () => {
+            const m = win.LESSONS.unit1.exercises.find(e => e.type === 'matching');
+            const pair = win.ExerciseIndex.resolve(m.id + '::pair::0');
+            assert(pair && pair.answer === m.pairs[0].fijian, 'pair id should resolve to its word');
+            const pool = win.App.buildVocabPool(win.LESSONS.unit7.exercises);
+            const entry = pool.entries.find(e => !pool.authored.has('typing|' + e.key));
+            const gen = win.App.makeVocabExercise('unit7', { format: 'typing' }, entry, pool);
+            const back = win.ExerciseIndex.resolve(gen.id);
+            assert(back && back.answer === gen.answer, `generated id ${gen.id} should resolve`);
+          }
+        },
+        {
+          name: 'mergeProgress keeps work from both devices',
+          fn: () => {
+            const a = { xp: 100, completedLessons: ['unit1'], lessonMastery: { unit1: 80 }, lastModified: 2,
+              streak: 3, lastActive: new Date().toDateString(), streakFreezes: 1,
+              wrongAnswers: [{ exerciseId: 'q1', intervalIndex: 3, updatedAt: 50 }, { exerciseId: 'q2', intervalIndex: 1, updatedAt: 10 }] };
+            const b = { xp: 60, completedLessons: ['unit2'], lessonMastery: { unit1: 90, unit2: 70 }, lastModified: 1,
+              streak: 9, lastActive: new Date(Date.now() - 3 * 86400000).toDateString(), streakFreezes: 2,
+              wrongAnswers: [{ exerciseId: 'q2', intervalIndex: 4, updatedAt: 20 }, { exerciseId: 'q3', intervalIndex: 0, updatedAt: 5 }] };
+            const m = win.DataManager.mergeProgress(a, b);
+            assert(m.completedLessons.includes('unit1') && m.completedLessons.includes('unit2'), 'lessons from both devices');
+            assert(m.lessonMastery.unit1 === 90 && m.lessonMastery.unit2 === 70, 'best score per lesson');
+            assert(m.xp === 100, 'xp never goes down');
+            assert(m.streak === 3, 'streak from the device active most recently');
+            const byId = Object.fromEntries(m.wrongAnswers.map(w => [w.exerciseId, w]));
+            assert(byId.q1 && byId.q3, 'review items from both devices');
+            assert(byId.q2.intervalIndex === 4, 'newer record wins for the same question');
+          }
+        },
+        {
+          name: 'a cloud write requested during another write is queued, not dropped',
+          fn: async () => {
+            const FS = win.FirebaseSync;
+            const saved = { currentUser: FS.currentUser, db: FS.db, firebase: win.firebase };
+            const writes = [];
+            let release;
+            const gate = new Promise(r => { release = r; });
+            win.firebase = { firestore: { FieldValue: { serverTimestamp: () => 'ts' } } };
+            FS.currentUser = { uid: 'u1' };
+            FS.db = {
+              collection: () => ({ doc: () => ({}) }),
+              runTransaction: async (fn) => {
+                const first = writes.length === 0;
+                await fn({ get: async () => ({ exists: false }), set: (_ref, data) => writes.push(data.progress.xp) });
+                if (first) await gate;
+              }
+            };
+            try {
+              win.DataManager.progress.xp = 1;
+              const p1 = FS.saveToFirestore();
+              win.DataManager.progress.xp = 2;
+              FS.saveToFirestore(); // arrives while the first is running
+              release();
+              await p1;
+              assert(writes.length === 2 && writes[1] === 2, `expected the latest state to be written, got ${JSON.stringify(writes)}`);
+            } finally {
+              FS.currentUser = saved.currentUser; FS.db = saved.db; win.firebase = saved.firebase;
+              FS.syncInProgress = false; FS._resyncNeeded = false;
+            }
+          }
+        },
+        {
+          name: 'review sessions are capped, most overdue first',
+          fn: () => {
+            const ids = win.LESSONS.unit13.exercises.filter(e => e.type === 'multiple_choice').slice(0, 30).map(e => e.id);
+            const p = win.DataManager.progress;
+            p.wrongAnswers = ids.map((id, i) => ({ exerciseId: id, type: 'multiple_choice', nextReviewAt: 1000 + i, intervalIndex: 0 }));
+            win.App.startReviewWith(win.DataManager.getWrongAnswersForReview());
+            const shown = win.App.currentLesson.exercises.map(e => e.id);
+            assert(shown.length === 20, `expected 20, got ${shown.length}`);
+            assert(ids.slice(0, 20).every(id => shown.includes(id)), 'the 20 most overdue should be shown');
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'streak freezes are capped at 2 without taking away earned ones',
+          fn: () => {
+            const p = win.DataManager.progress;
+            p.streakFreezes = 1;
+            win.DataManager.addStreakFreeze(1);
+            win.DataManager.addStreakFreeze(1);
+            assert(p.streakFreezes === 2, `expected 2, got ${p.streakFreezes}`);
+            p.streakFreezes = 3; // earned before the cap existed
+            win.DataManager.addStreakFreeze(1);
+            assert(p.streakFreezes === 3, `existing freezes should not be removed, got ${p.streakFreezes}`);
+          }
+        },
+        {
+          name: 'skill tree keeps the best score, not the last one',
+          fn: () => {
+            win.DataManager.completeLesson('unit1', 90);
+            win.DataManager.completeLesson('unit1', 40);
+            assert(win.DataManager.progress.lessonMastery.unit1 === 90, `expected 90, got ${win.DataManager.progress.lessonMastery.unit1}`);
+          }
+        },
+        {
+          name: 'every lesson attempt has at most 10 questions (or sessionSize)',
+          fn: () => {
+            for (const lessonId of Object.keys(win.LESSONS)) {
+              const cap = Math.max(10, win.LESSONS[lessonId].sessionSize || 0);
+              for (let i = 0; i < 25; i++) {
+                win.App.startLesson(lessonId);
+                const n = win.App.currentLesson.exercises.length;
+                assert(n <= cap && n > 0, `${lessonId}: attempt had ${n} questions`);
+              }
+            }
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'pressing Next without answering sends the question to review',
+          fn: () => {
+            const ex = { id: '__test_skip__', type: 'typing', prompt: 'p', answer: 'a', explanation: 'x' };
+            win.App.currentLesson = { id: '__skip__', title: 't', xp: 10, exercises: [ex, { ...ex, id: '__test_skip2__' }], isReview: false };
+            win.App.currentExerciseIndex = 0;
+            win.App.exerciseResults = [];
+            win.App.currentScreen = 'lesson';
+            win.App.nextExercise();
+            assert(win.App.exerciseResults.length === 1 && !win.App.exerciseResults[0].correct, 'skip should count as wrong');
+            assert(win.DataManager.progress.wrongAnswers.some(w => w.exerciseId === '__test_skip__'), 'skipped question should be in review');
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'a wrong multiple-choice answer always states the correct answer in words',
+          fn: () => {
+            const ex = { id: '__test_mc_noexp__', type: 'multiple_choice', prompt: 'p', choices: ['alpha', 'beta'], answer: 1 };
+            win.App.currentLesson = { id: '__mc__', title: 't', xp: 10, exercises: [ex], isReview: false };
+            win.App.currentExerciseIndex = 0;
+            win.App.exerciseResults = [];
+            win.App.currentScreen = 'lesson';
+            win.App.render();
+            Array.from(win.document.querySelectorAll('.choice-btn')).find(b => b.textContent === 'alpha').click();
+            const fb = win.document.querySelector('.feedback').textContent;
+            assert(fb.includes('Correct answer') && fb.includes('beta'), `feedback should name the answer, got: ${fb}`);
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'sign-in screen shows a label for the email field',
+          fn: () => {
+            win.App.currentScreen = 'auth';
+            win.App.render();
+            const label = win.document.querySelector('label[for="auth-email"]');
+            assert(label && label.isConnected && win.document.getElementById('auth-email'), 'email label should be on the page');
+            win.App.currentScreen = 'home';
+            win.App.render();
+          }
         }
       ];
 

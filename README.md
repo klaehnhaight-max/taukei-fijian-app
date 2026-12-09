@@ -69,6 +69,13 @@ Every pull request and push to `main` runs two checks on GitHub Actions
 12. Nature & Weather
 13. Descriptive Adjectives
 14. Expanded Verbs
+15. Everyday Objects
+16. Possession
+17. Time & Tense
+18. Verb Endings
+19. Joining Ideas
+20. Directions
+21. Comparing
 
 ## Exercise Types
 
@@ -76,12 +83,13 @@ Every pull request and push to `main` runs two checks on GitHub Actions
 - Word Bank Sentence Building
 - Translation Typing
 - Matching Pairs
+- Cloze (fill in the blank)
 
 ## Progress Tracking
 
-- XP (10 per correct answer in learning, 15 per correct in review)
+- XP per lesson, scaled by accuracy (full XP at 100%, 90% of it at 80%+)
 - Daily streak counter
-- Per-lesson mastery percentage
+- Best score per lesson on the skill tree
 - Wrong-answer tracking for review mode
 
 All progress is saved in browser localStorage — no accounts or external services
@@ -96,14 +104,18 @@ This is entirely optional — the app works fully offline without any account.
 ### How it works
 - **Sign-in is opt-in**: Click the ☁️ Sync button in the header to open
   the auth screen. Choose "Continue without an account" to skip forever.
-- **Most-recent-wins merge**: When you sign in, your local progress and cloud
-  progress are compared by timestamp. The newer one wins and is propagated to
-  the other.
+- **Merge, not overwrite**: Every cloud write reads the cloud copy and merges it
+  with this device's progress in a Firestore transaction: completed lessons from
+  both are kept, the best score per lesson wins, XP never goes down, and for each
+  review item the most recently updated record wins. Using two devices doesn't
+  wipe out either one's work. Importing a backup is the exception: it replaces
+  the cloud copy.
 - **Always writes to localStorage first**: Even when signed in, your progress
   is saved to localStorage immediately so the app works offline. Firestore sync
   happens in the background.
 - **Offline fallback**: If you're signed in but offline, localStorage is used
-  as the source of truth. Sync resumes automatically when connectivity returns.
+  as the source of truth. A write that failed is retried when the connection
+  comes back, and a waiting write is sent when the app is closed or hidden.
 
 ### Firebase setup (for self-hosters)
 If you want to enable cloud sync, create a free Firebase project:
@@ -127,7 +139,8 @@ service cloud.firestore {
 
 ### Firebase free-tier limits
 The Firebase Spark (free) plan is sufficient for personal and family use:
-- 1 GB Firestore storage (you'll use ~1 KB per user)
+- 1 GB Firestore storage (a learner who has answered every question once uses
+  about 250 KB; one document is capped at 1 MB)
 - 50,000 reads/day, 20,000 writes/day, 20,000 deletes/day
 - 10 GB network egress/month
 
@@ -137,23 +150,25 @@ limits.
 
 ## Features
 
-- **14 skill-tree units**: Greetings, Numbers, Pronouns, Family, Body Parts,
-  Colors, Food, Question Words, Basic Verbs, Simple Sentences, Animals,
-  Nature & Weather, Descriptive Adjectives, Expanded Verbs
-- **4 exercise types**: Multiple Choice, Matching, Sentence Builder (drag-and-drop),
-  Typing (translation input)
+- **21 skill-tree units** (see Units above); each attempt draws up to 10 questions
+  from the unit's larger pool
+- **5 exercise types**: Multiple Choice, Matching, Sentence Builder (tap or drag;
+  tap a placed word to take it back), Typing (translation input), Cloze
 - **Immediate feedback**: Right/wrong per question with correct answer shown on miss
-- **Progress tracking**: XP, daily streak (with streak freeze forgiveness), per-lesson
-  mastery percentage (all in localStorage)
+- **Progress tracking**: XP, daily streak (with streak freeze forgiveness), best
+  score per lesson (all in localStorage)
 - **Real spaced repetition**: Leitner-style intervals (1→3→7→14→30→90 days) with
   timestamp-based scheduling — both wrong and correct answers feed into the system
 - **Review queue**: Items due for review are surfaced based on elapsed time,
   not a fixed replay count. Correctly answered items get longer intervals;
-  wrong answers reset to the shortest interval
+  wrong or skipped answers reset to the shortest interval. One session shows up
+  to 20 items, most overdue first. Progress stores only each question's id and
+  schedule; review always shows the current wording from data.js, and a
+  question removed from data.js drops out of review
 - **Daily goal**: Set and track a daily XP goal (default 50 XP) with a progress bar
   on the home screen
-- **Streak freezes**: 3 built-in freezes prevent streak loss on missed days;
-  used automatically before breaking a streak
+- **Streak freezes**: Each covers one missed day and is used automatically. You
+  start with 2, earn one per lesson finished with 80%+, and can hold at most 2
 - **Pronunciation guide**: Inline phonetic respelling on typing and sentence-builder
   exercises (e.g., "moce" → "mo-they"), plus a dedicated Pronunciation Guide screen
 - **Source attributions**: Every vocabulary exercise lists its source(s)

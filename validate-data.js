@@ -14,6 +14,8 @@
  *   6. Every sentence_builder exercise: prompt does not contain the answer.
  *   7. Every matching/typing/sentence_builder exercise: has a non-empty explanation.
  *   8. Every cloze exercise: has explanation, translation, blank marker, and prompt does not leak answer.
+ *   9. Every exercise has an id, and no two exercises share one (progress is keyed by id).
+ *  10. Every exercise cites at least one source.
  *
  * Exits non-zero and prints offending ids if any check fails.
  */
@@ -42,7 +44,8 @@ const SOURCES = namespace.SOURCES;
 // ─── normalizeForCompare — must match index.html exactly ───────────
 function normalizeForCompare(s) {
   return String(s).trim().toLowerCase().replace(/\s+/g, ' ')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\w\s]/g, '');
 }
 
 // ─── normalizeSentence — matches index.html's normalizeSentence ─────
@@ -244,6 +247,36 @@ for (const unitId of Object.keys(LESSONS)) {
       if (!ex.explanation || ex.explanation.trim() === '') {
         failures.push(`${ex.type} ${ex.id}: missing or empty explanation field`);
       }
+    }
+  }
+}
+
+// ─── Check 9: unique, well-formed exercise ids ─────────────────────
+const idOwners = new Map();
+for (const unitId of Object.keys(LESSONS)) {
+  const unit = LESSONS[unitId];
+  if (!unit || !unit.exercises) continue;
+  for (const ex of unit.exercises) {
+    checked++;
+    if (!ex.id || /undefined|null/.test(ex.id)) {
+      failures.push(`${unitId}: exercise "${(ex.prompt || '').slice(0, 40)}" has a missing or malformed id "${ex.id}"`);
+      continue;
+    }
+    if (idOwners.has(ex.id)) {
+      failures.push(`exercise id ${ex.id} is used twice (${idOwners.get(ex.id)} and ${unitId})`);
+    }
+    idOwners.set(ex.id, unitId);
+  }
+}
+
+// ─── Check 10: every exercise cites at least one source ────────────
+for (const unitId of Object.keys(LESSONS)) {
+  const unit = LESSONS[unitId];
+  if (!unit || !unit.exercises) continue;
+  for (const ex of unit.exercises) {
+    checked++;
+    if (!Array.isArray(ex.sources) || ex.sources.length === 0) {
+      failures.push(`exercise ${ex.id}: cites no sources`);
     }
   }
 }

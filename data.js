@@ -4905,7 +4905,7 @@ const LESSONS = {
       },
       {
         type: "matching",
-        id: "unit14-pc1-undefined",
+        id: "unit14-pc1-i",
         prompt: "Match the new Fijian action verbs to their English meaning (Part 9 of 10) — from Lessons in Fijian",
         pairs: [
           { fijian: "dolava", english: "open (it)" },
@@ -4920,7 +4920,7 @@ const LESSONS = {
       },
       {
         type: "matching",
-        id: "unit14-pc1-undefined",
+        id: "unit14-pc1-j",
         prompt: "Match the new Fijian action verbs to their English meaning (Part 10 of 10) — from Lessons in Fijian",
         pairs: [
           { fijian: "vaka-sasaqa", english: "cook, boil" },
