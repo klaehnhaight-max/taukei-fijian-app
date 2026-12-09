@@ -1558,6 +1558,116 @@
             win.App.currentScreen = 'home';
             win.App.render();
           }
+        },
+        {
+          name: 'generated sentence building and fill-in questions are well formed, sourced and resolvable',
+          fn: () => {
+            const App = win.App;
+            let built = 0, blanked = 0;
+            Object.keys(win.LESSONS).forEach(id => {
+              const exercises = win.LESSONS[id].exercises;
+              const vocab = App.buildVocabPool(exercises);
+              App.buildSentencePool(exercises).forEach(s => {
+                const sb = App.makeSentenceBuilder(id, s, vocab);
+                const tiles = sb.words.map(w => win.normalizeSentence(w));
+                App.sentenceTokens(sb.answer).forEach(t => {
+                  const i = tiles.indexOf(win.normalizeSentence(t));
+                  assert(i !== -1, `${sb.id}: tile missing for "${t}"`);
+                  tiles.splice(i, 1);
+                });
+                assert(sb.sources.length && sb.sources.every(k => win.SOURCES[k]), `${sb.id}: needs cited sources`);
+                assert(!win.normalizeForCompare(sb.prompt).includes(win.normalizeForCompare(sb.answer)), `${sb.id}: prompt leaks the answer`);
+                const again = win.ExerciseIndex.resolve(sb.id);
+                assert(again && again.answer === sb.answer, `${sb.id}: does not resolve for review`);
+                built++;
+                App.clozeBlanks(s, vocab).forEach(i => {
+                  const c = App.makeCloze(id, s, i);
+                  assert(c && c.prompt.split('___').length === 2, `${id}: cloze for "${s.fijian}" needs one blank`);
+                  assert(win.normalizeForCompare(c.prompt.replace('___', c.answer)) === win.normalizeForCompare(s.fijian), `${c.id}: blank filled should give the sentence`);
+                  assert(c.sources.every(k => win.SOURCES[k]), `${c.id}: needs cited sources`);
+                  const r = win.ExerciseIndex.resolve(c.id);
+                  assert(r && r.prompt === c.prompt && r.answer === c.answer, `${c.id}: does not resolve for review`);
+                  blanked++;
+                });
+              });
+            });
+            assert(built > 50 && blanked > 20, `expected plenty of generated questions, got ${built} / ${blanked}`);
+          }
+        },
+        {
+          name: 'replaying a lesson varies its matching, sentence-building and fill-in questions',
+          fn: () => {
+            const App = win.App;
+            localStorage.removeItem(App.VOCAB_RECENT_KEY);
+            // Call the variation step directly on each unit's single slots, so
+            // the test doesn't depend on which questions a random draw picks.
+            const slotsOf = (id, type) => {
+              const all = win.LESSONS[id].exercises;
+              const sizes = App.groupSizes(all);
+              return all.filter(ex => ex.type === type && sizes[App.baseId(ex.id)] === 1);
+            };
+            const seen = { matching: new Set(), sentence_builder: new Set(), cloze: new Set() };
+            const m8 = slotsOf('unit8', 'matching').slice(0, 1);
+            const sb8 = slotsOf('unit8', 'sentence_builder');
+            const cz2 = slotsOf('unit2', 'cloze');
+            assert(m8.length && sb8.length >= 2 && cz2.length, 'unit8 / unit2 have the slots this test uses');
+            for (let i = 0; i < 12; i++) {
+              App.varyLessonMatching('unit8', win.LESSONS.unit8.exercises, m8)
+                .forEach(ex => seen.matching.add(ex.pairs.map(p => p.fijian).sort().join('|')));
+              const built = App.varyLessonSentences('unit8', win.LESSONS.unit8.exercises, sb8);
+              built.forEach(ex => seen.sentence_builder.add(ex.answer));
+              // One attempt never shows the same sentence twice across slots.
+              const keys = built.map(ex => win.normalizeForCompare(ex.answer));
+              assert(new Set(keys).size === keys.length, 'a sentence repeats within one attempt');
+              App.varyLessonSentences('unit2', win.LESSONS.unit2.exercises, cz2).forEach(ex => seen.cloze.add(ex.prompt));
+            }
+            assert(seen.matching.size >= 3, `matching should vary, saw ${seen.matching.size}`);
+            assert(seen.sentence_builder.size >= 3, `sentence building should vary, saw ${seen.sentence_builder.size}`);
+            assert(seen.cloze.size >= 3, `fill-in should vary, saw ${seen.cloze.size}`);
+            // And a real lesson start still runs the variation without errors.
+            App.startLesson('unit8');
+            App.currentScreen = 'home';
+            App.render();
+          }
+        },
+        {
+          name: 'generated matching keeps each word\'s review history where it already was',
+          fn: () => {
+            const App = win.App;
+            const exercises = win.LESSONS.unit1.exercises;
+            const pool = App.buildVocabPool(exercises);
+            const bula = pool.entries.find(e => e.key === 'bula');
+            const others = pool.entries.filter(e => !App.glossesOverlap(e.english, bula.english) && e.key !== 'bula').slice(0, 3);
+            const ex = App.makeMatching('unit1', exercises, pool, [bula, ...others]);
+            assert(new Set(ex.pairs.map(p => p.fijian)).size === ex.pairs.length, 'pairs are distinct');
+            assert(ex.pairs[0].trackId === 'unit1-1::pair::0', `Bula should track under unit1-1::pair::0, got ${ex.pairs[0].trackId}`);
+            App.exerciseResults = [];
+            App.recordPairResult(ex, 0, false);
+            const wa = win.DataManager.progress.wrongAnswers;
+            assert(wa.some(w => w.exerciseId === 'unit1-1::pair::0'), 'the miss is filed under the authored pair');
+            assert(!wa.some(w => w.exerciseId.startsWith(ex.id)), 'nothing is filed under the generated id');
+            App.recordExerciseResultOnly(ex, true);
+            assert(!(win.DataManager.progress.exerciseMastery || {})[ex.id], 'generated matching does not add mastery records');
+          }
+        },
+        {
+          name: 'multi-part question sets stay as written',
+          fn: () => {
+            const App = win.App;
+            let checked = 0;
+            Object.keys(win.LESSONS).forEach(id => {
+              const all = win.LESSONS[id].exercises;
+              const sizes = App.groupSizes(all);
+              Object.keys(sizes).filter(b => sizes[b] > 1).forEach(b => {
+                const group = all.filter(ex => App.baseId(ex.id) === b);
+                if (!group.some(ex => ['matching', 'sentence_builder', 'cloze'].includes(ex.type))) return;
+                const out = App.varyLessonSentences(id, all, App.varyLessonMatching(id, all, group));
+                assert(out.every((ex, i) => ex === group[i]), `parts of ${b} were swapped`);
+                checked++;
+              });
+            });
+            assert(checked > 0, 'found multi-part sets to check');
+          }
         }
       ];
 
