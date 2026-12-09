@@ -167,6 +167,17 @@ limits.
   done and moves on, and the first unit not passed is where to start. No XP; the
   answers feed review like any others. It can be ended any time, keeping the
   units passed so far
+- **Progress page** (Settings → Progress, or the streak/XP button): words learned
+  and mastered, units done, streak, and a chart of XP for each of the last 7
+  days against your daily goal. XP per day is kept in progress (`xpByDay`) and
+  merges across devices
+- **Daily reminder** (Settings): pick a time. Add to Calendar downloads a daily
+  repeating event with an alert, which works everywhere. Where the browser allows
+  notifications, the app also notifies at that time while it is open, and
+  installed Chrome/Edge apps check in the background (Periodic Background Sync).
+  No notification is shown if you have already practised that day. A web app
+  can't schedule notifications on iPhone without a push server, which this app
+  doesn't have, so the calendar is the reliable route there
 - **Unit notes**: the first time you open a unit, a short page shows its grammar
   note (from Lessons in Fijian [1]) and, where a cited source supports one,
   culture notes. Every note shows its numbered source. The unit's sheet on the
