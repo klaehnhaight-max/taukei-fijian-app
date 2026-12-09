@@ -1018,7 +1018,6 @@
     /* ---------- Small screens ---------- */
     @media (max-width: 380px) {
       .large-title { font-size: 30px; }
-      .stat-item .emoji { display: none; }
     }
 
     /* ---------- Reduced motion ---------- */
@@ -1736,8 +1735,7 @@
         App.checkUnlocks();
         App.updateHeader();
         if (App.currentScreen === 'auth') {
-          App.currentScreen = 'home';
-          App.render();
+          App.back(); // back to the page that opened sign-in (Settings)
         } else if (App.currentScreen === 'home' || App.currentScreen === 'settings') {
           App.render();
         }
@@ -2873,8 +2871,10 @@
             const prereqsMet = skillNode.prerequisites.every(prereq =>
               p.completedLessons.includes(prereq)
             );
-            skillNode.unlocked = prereqsMet || skillNode.prerequisites.length === 0;
             skillNode.completed = p.completedLessons.includes(lessonId);
+            // A unit already finished stays open even if it was reached
+            // under an older unlock order.
+            skillNode.unlocked = prereqsMet || skillNode.prerequisites.length === 0 || skillNode.completed;
           }
         });
       },
@@ -3320,7 +3320,7 @@
           if ((m = ex.prompt.match(/^What does '(.+)' mean\?$/))) {
             return { format: 'mc-f2e', fijian: m[1], english: ex.choices[ex.answer] };
           }
-          if ((m = ex.prompt.match(/^(Which word means|How do you say) '(.+)'\?$/))) {
+          if ((m = ex.prompt.match(/^(Which word means|How do you say) '(.+)'\??$/))) {
             return { format: 'mc-e2f', lead: m[1], fijian: ex.choices[ex.answer], english: m[2] };
           }
         }
@@ -3459,7 +3459,8 @@
         } else {
           const multiWord = entry.fijian.trim().split(/\s+/).length > 1;
           const lead = slot.lead === 'Which word means' && multiWord ? 'How do you say' : slot.lead;
-          prompt = `${lead} '${entry.english}'?`;
+          // A gloss that is itself a question ('Is it right?') gets no second '?'.
+          prompt = `${lead} '${entry.english}'` + (/[?!.]$/.test(entry.english) ? '' : '?');
         }
         return { ...base, type: 'multiple_choice', prompt, choices, answer: choices.indexOf(entry[field]) };
       },
@@ -4502,6 +4503,34 @@
       if (App.currentScreen === 'lesson') App.confirmExitLesson();
       else if (App.isPushedScreen()) App.back();
     });
+
+    // The phone's Back button (Android) and the browser's Back step back
+    // inside the app (close a sheet, leave a lesson after asking, go back a
+    // page, return to Learn) instead of closing the app. One extra history
+    // entry is kept as a guard; from the Learn tab with nothing open, Back
+    // leaves the app as usual.
+    const BackButton = {
+      init() {
+        if (!window.history || !history.pushState || window.top !== window) return;
+        history.replaceState({ taukei: 'root' }, '');
+        history.pushState({ taukei: 'guard' }, '');
+        window.addEventListener('popstate', () => {
+          if (this.handle()) history.pushState({ taukei: 'guard' }, '');
+          else history.back();
+        });
+      },
+      handle() {
+        const top = Overlay.stack.filter(l => !l.closing).pop();
+        if (top) { top.close(); return true; }
+        if (App.currentScreen === 'lesson') { App.confirmExitLesson(); return true; }
+        if (App.currentScreen === 'completion') { App.exitLesson(); return true; }
+        if (App.isPushedScreen()) { App.back(); return true; }
+        if (App.currentScreen !== 'home') { App.switchTab('home'); return true; }
+        return false;
+      }
+    };
+    window.BackButton = BackButton;
+    BackButton.init();
 
     // Plain-language text for the Firebase Auth errors a learner can hit.
     function friendlyAuthError(e) {
