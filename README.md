@@ -85,6 +85,12 @@ Every pull request and push to `main` runs two checks on GitHub Actions
 - Matching Pairs
 - Cloze (fill in the blank)
 
+Each practice attempt draws fresh content from the unit: vocab questions ask
+about different words, matching questions use a new set of word pairs, and
+sentence-building and fill-in questions use other sentences from the same
+unit. Generated questions keep the numbered sources of the question their
+words or sentence came from, and multi-part question sets stay as written.
+
 ## Progress Tracking
 
 - XP per lesson, scaled by accuracy (full XP at 100%, 90% of it at 80%+)

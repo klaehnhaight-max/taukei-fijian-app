@@ -1168,6 +1168,26 @@
           this._generated.set(id, made);
           return made;
         }
+
+        // Generated sentence-building and fill-in questions (see
+        // varyLessonSentences): rebuilt from the unit sentence they use.
+        m = id.match(/^(.+?)-(sb|cloze)-(.+)$/);
+        if (m && LESSONS[m[1]] && typeof App !== 'undefined') {
+          if (this._generated.has(id)) return this._generated.get(id);
+          const exercises = LESSONS[m[1]].exercises;
+          let made = null;
+          if (m[2] === 'sb') {
+            const entry = App.buildSentencePool(exercises).find(e => e.key.replace(/\s+/g, '_') === m[3]);
+            if (entry) made = App.makeSentenceBuilder(m[1], entry, App.buildVocabPool(exercises));
+          } else {
+            const c = m[3].match(/^(.+)-(\d+)$/);
+            const entry = c && App.buildSentencePool(exercises).find(e => e.key.replace(/\s+/g, '_') === c[1]);
+            const pool = App.buildVocabPool(exercises);
+            if (entry && App.clozeBlanks(entry, pool).includes(+c[2])) made = App.makeCloze(m[1], entry, +c[2]);
+          }
+          this._generated.set(id, made);
+          return made;
+        }
         return null;
       },
 
@@ -1674,6 +1694,7 @@
     window.DataManager = DataManager;
     window.SKILL_TREE = SKILL_TREE;
     window.LESSONS = LESSONS;
+    window.SOURCES = SOURCES;
 
     // Listen for storage events from other tabs (multi-tab sync)
     window.addEventListener('storage', (e) => {
@@ -2887,7 +2908,7 @@
         this.exerciseResults.push({ exercise, correct: isCorrect });
 
         // Matching mastery: count clean runs (zero mis-matches), once per day
-        if (isCorrect && exercise.type === 'matching') {
+        if (isCorrect && exercise.type === 'matching' && !exercise.generated) {
           const p = DataManager.progress;           // NOT this.progress — App has no progress getter
           if (!p.exerciseMastery) p.exerciseMastery = {};
           const today = new Date().toDateString();  // LOCAL day, not UTC
@@ -2904,6 +2925,24 @@
       // Record a pair result from a matching exercise for spaced repetition
       recordPairResult(exercise, pairIndex, isCorrect) {
         const pair = exercise.pairs[pairIndex];
+        // A generated matching question files each word under the question
+        // that already holds its history (see pairTrackId).
+        if (pair.trackId) {
+          const m = pair.trackId.match(/^(.+)::pair::(\d+)$/);
+          if (m) {
+            const parent = ExerciseIndex.resolve(m[1]);
+            const original = (parent && parent.pairs && parent.pairs[+m[2]]) || pair;
+            if (isCorrect) DataManager.recordPairCorrect(m[1], +m[2], original);
+            else DataManager.recordPairWrong(m[1], +m[2], original);
+            return;
+          }
+          const tracked = ExerciseIndex.resolve(pair.trackId);
+          if (tracked) {
+            if (isCorrect) DataManager.recordCorrectAnswer(tracked);
+            else DataManager.recordWrongAnswer(tracked);
+          }
+          return;
+        }
         if (isCorrect) {
           DataManager.recordPairCorrect(exercise.id, pairIndex, pair);
         } else {
@@ -3309,7 +3348,8 @@
       // keeps the slot's format but picks a word from the whole unit's
       // vocabulary, favouring words not asked about in recent attempts, so
       // replaying a lesson doesn't repeat the same question. Matching,
-      // sentence building, cloze and grammar questions stay as written.
+      // sentence building and fill-in slots vary too (see below); grammar
+      // multiple-choice questions stay as written.
       VOCAB_RECENT_KEY: 'taukei_recent_vocab',
 
       // Identify the vocab format of an authored exercise, or null.
@@ -3527,6 +3567,271 @@
         this.saveRecentVocab(allRecent);
         return result;
       },
+      // ---- Matching, sentence building and fill-in variation ---------------
+      // Like vocab slots above, a single (not multi-part) matching, sentence
+      // building or fill-in-the-blank question is a slot that each attempt
+      // can fill with different content from the same unit:
+      //   matching   a fresh set of word pairs from the unit's vocabulary
+      //   sentence   another unit sentence to build, or another authored one
+      //   fill-in    another unit sentence with one unit word blanked out
+      // Unit sentences come from the unit's own questions (multi-word answers
+      // of vocab questions, fill-in sentences and sentence-building answers),
+      // so every generated question carries the sources of the question its
+      // sentence came from. Recently used content is picked last.
+
+      // Is this a phrase or sentence we can build or blank? No "...", no
+      // alternatives ("a / b"), 2 to 8 words.
+      sentenceUsable(fijian, english) {
+        if (!fijian || !english) return false;
+        if (/\.\.\.|…|\//.test(fijian) || /\.\.\.|…|___/.test(english)) return false;
+        const n = this.sentenceTokens(fijian).length;
+        if (n < 2 || n > 8) return false;
+        // Two Fijian words for one English word ('i sele' = 'knife') is a
+        // single word, not a sentence to build.
+        // Nor is a gloss listing alternatives ('book, letter', 'when / what time').
+        if (n === 2 && (String(english).trim().split(/\s+/).length < 2 || /,/.test(english))) return false;
+        if (/\//.test(english)) return false;
+        // Don't build a sentence whose English gloss already shows the Fijian.
+        return !this.vocabKey(english).includes(this.vocabKey(fijian));
+      },
+
+      sentenceTokens(fijian) {
+        return String(fijian).trim().split(/\s+/)
+          .map(w => w.replace(/^[^\p{L}\p{N}'’-]+|[^\p{L}\p{N}'’-]+$/gu, ''))
+          .filter(Boolean);
+      },
+
+      // Every usable sentence in a unit: { key, fijian, english, sources, explanation }.
+      buildSentencePool(exercises) {
+        const byKey = new Map();
+        const add = (fijian, english, ex) => {
+          if (!this.sentenceUsable(fijian, english)) return;
+          const key = this.vocabKey(fijian);
+          if (!key || byKey.has(key) || !(ex.sources || []).length) return;
+          const explanation = ex.explanation && !/unit\d+-[\w-]*'s/.test(ex.explanation) ? ex.explanation : null;
+          byKey.set(key, { key, fijian: fijian.trim(), english: english.trim(), sources: ex.sources, explanation });
+        };
+        (exercises || []).forEach(ex => {
+          if (ex.type === 'cloze' && typeof ex.prompt === 'string' && ex.prompt.split('___').length === 2) {
+            add(ex.prompt.replace('___', ex.answer), ex.translation, ex);
+            return;
+          }
+          if (ex.type === 'sentence_builder') {
+            const m = String(ex.prompt).match(/^Build(?: the (?:sentence|phrase|question))?(?: for)?: '([^']+)'$/);
+            if (m) add(ex.answer, m[1], ex);
+            return;
+          }
+          const slot = this.vocabSlotOf(ex);
+          if (slot) add(slot.fijian, slot.english, ex);
+        });
+        return [...byKey.values()];
+      },
+
+      // Single words of the unit's vocabulary, by key (for distractor tiles
+      // and for choosing which word of a sentence to blank out).
+      singleWords(vocabPool) {
+        const m = new Map();
+        vocabPool.entries.forEach(e => {
+          if (this.sentenceTokens(e.fijian).length === 1 && !/[\/?.…]/.test(e.fijian)) m.set(e.key, e);
+        });
+        return m;
+      },
+
+      makeSentenceBuilder(lessonId, entry, vocabPool) {
+        const tokens = this.sentenceTokens(entry.fijian).map(w => w.toLowerCase());
+        const inSentence = new Set(tokens.map(t => this.vocabKey(t)));
+        const extras = this.shuffleArray([...this.singleWords(vocabPool).values()]
+          .filter(e => !inSentence.has(e.key)))
+          .slice(0, tokens.length <= 3 ? 3 : 2)
+          .map(e => e.fijian.toLowerCase());
+        return {
+          id: `${lessonId}-sb-${entry.key.replace(/\s+/g, '_')}`,
+          type: 'sentence_builder',
+          prompt: `Build: '${entry.english}'`,
+          words: [...tokens, ...extras],
+          answer: entry.fijian,
+          explanation: entry.explanation || `${entry.fijian} = '${entry.english}'.`,
+          sources: entry.sources,
+          generated: true
+        };
+      },
+
+      // Indexes of the words in a sentence that can be blanked: unit words
+      // that appear only once in it.
+      clozeBlanks(entry, vocabPool) {
+        const words = this.singleWords(vocabPool);
+        const keys = this.sentenceTokens(entry.fijian).map(t => this.vocabKey(t));
+        return keys.map((k, i) => (words.has(k) && keys.indexOf(k) === keys.lastIndexOf(k) ? i : -1))
+          .filter(i => i !== -1);
+      },
+
+      makeCloze(lessonId, entry, blankIndex) {
+        const raw = entry.fijian.split(/\s+/);
+        const tokens = this.sentenceTokens(entry.fijian);
+        // raw and tokens line up unless a raw word was punctuation only.
+        if (raw.length !== tokens.length || !tokens[blankIndex]) return null;
+        const answer = tokens[blankIndex];
+        const prompt = raw.map((w, i) => (i === blankIndex ? w.replace(answer, '___') : w)).join(' ');
+        return {
+          id: `${lessonId}-cloze-${entry.key.replace(/\s+/g, '_')}-${blankIndex}`,
+          type: 'cloze',
+          prompt,
+          translation: entry.english,
+          answer,
+          explanation: entry.explanation || `${entry.fijian} = '${entry.english}'.`,
+          sources: entry.sources,
+          generated: true
+        };
+      },
+
+      // Where a word's review history lives: its pair in an authored matching
+      // question, else an authored vocab question about it, else a generated
+      // vocab question id (which ExerciseIndex can rebuild).
+      pairTrackId(lessonId, exercises, vocabPool, key) {
+        for (const ex of exercises) {
+          if (ex.type !== 'matching' || !ex.id) continue;
+          const i = (ex.pairs || []).findIndex(p => this.vocabKey(p.fijian) === key);
+          if (i !== -1) return `${ex.id}::pair::${i}`;
+        }
+        for (const f of ['mc-f2e', 'mc-e2f', 'typing']) {
+          const ex = vocabPool.authored.get(f + '|' + key);
+          if (ex && ex.id) return ex.id;
+        }
+        return `${lessonId}-vocab-mc-f2e-${key.replace(/\s+/g, '_')}`;
+      },
+
+      makeMatching(lessonId, exercises, vocabPool, entries) {
+        const sources = [...new Set(entries.flatMap(e => e.sources || []))];
+        return {
+          id: `${lessonId}-match-${entries.map(e => e.key.replace(/\s+/g, '_')).join('.')}`,
+          type: 'matching',
+          prompt: 'Match each Fijian word to its English meaning',
+          pairs: entries.map(e => ({
+            fijian: e.fijian, english: e.english,
+            trackId: this.pairTrackId(lessonId, exercises, vocabPool, e.key)
+          })),
+          explanation: entries.map(e => `${e.fijian} = ${e.english}`).join('; ') + '.',
+          sources,
+          generated: true
+        };
+      },
+
+      // Fill single matching slots in `selected` with fresh word pairs.
+      varyLessonMatching(lessonId, allExercises, selected) {
+        const pool = this.buildVocabPool(allExercises);
+        const groupSize = this.groupSizes(selected);
+        const allRecent = this.loadRecentVocab();
+        const recentKey = lessonId + ':match';
+        const recent = allRecent[recentKey] || [];
+        const rank = (key) => recent.indexOf(key);
+        const usable = pool.entries.filter(e =>
+          this.sentenceTokens(e.fijian).length <= 3 && !/\.\.\.|…/.test(e.fijian) &&
+          this.vocabKey(e.english) !== e.key);
+        const used = new Set();
+        const picked = [];
+        const result = selected.map(ex => {
+          if (ex.type !== 'matching' || groupSize[this.baseId(ex.id)] !== 1) return ex;
+          const n = (ex.pairs || []).length;
+          const candidates = this.shuffleArray(usable.filter(e => !used.has(e.key)));
+          candidates.sort((a, b) => rank(a.key) - rank(b.key));
+          const chosen = [];
+          for (const e of candidates) {
+            if (chosen.some(c => this.glossesOverlap(c.english, e.english) ||
+              this.vocabKey(c.english) === e.key || this.vocabKey(e.english) === c.key)) continue;
+            chosen.push(e);
+            if (chosen.length === n) break;
+          }
+          if (n < 3 || chosen.length < n) return ex;
+          chosen.forEach(e => { used.add(e.key); picked.push(e.key); });
+          return this.makeMatching(lessonId, allExercises, pool, chosen);
+        });
+        if (picked.length) {
+          const keep = Math.max(1, Math.floor(usable.length * 2 / 3));
+          allRecent[recentKey] = recent.filter(k => !picked.includes(k)).concat(picked).slice(-keep);
+          this.saveRecentVocab(allRecent);
+        }
+        return result;
+      },
+
+      // Fill single sentence-building and fill-in slots with another of the
+      // unit's sentences. Sentences already on screen in this attempt (in a
+      // vocab question, a multi-part set or another slot) are not reused.
+      varyLessonSentences(lessonId, allExercises, selected) {
+        const vocabPool = this.buildVocabPool(allExercises);
+        const sentences = this.buildSentencePool(allExercises);
+        const groupSize = this.groupSizes(selected);
+        const isSlot = (ex) => (ex.type === 'sentence_builder' || ex.type === 'cloze') &&
+          groupSize[this.baseId(ex.id)] === 1;
+        const sentenceKeyOf = (ex) => {
+          if (ex.type === 'sentence_builder') return this.vocabKey(ex.answer);
+          if (ex.type === 'cloze' && typeof ex.prompt === 'string') return this.vocabKey(ex.prompt.replace('___', ex.answer));
+          const slot = this.vocabSlotOf(ex);
+          return slot ? this.vocabKey(slot.fijian) : null;
+        };
+        const used = new Set();
+        selected.forEach(ex => {
+          if (ex.type === 'matching') (ex.pairs || []).forEach(p => used.add(this.vocabKey(p.fijian)));
+          else if (!isSlot(ex)) { const k = sentenceKeyOf(ex); if (k) used.add(k); }
+        });
+
+        const allRecent = this.loadRecentVocab();
+        const recentKey = lessonId + ':sentence';
+        const recent = allRecent[recentKey] || [];
+        const rank = (key) => recent.indexOf(key);
+        const authoredBuilders = allExercises.filter(ex => ex.type === 'sentence_builder' &&
+          this.groupSizes(allExercises)[this.baseId(ex.id)] === 1);
+
+        const picked = [];
+        const result = selected.map(ex => {
+          if (!isSlot(ex)) return ex;
+          let options;
+          if (ex.type === 'sentence_builder') {
+            // Authored builders (they teach specific grammar) and generated ones.
+            const authoredKeys = new Set(authoredBuilders.map(b => this.vocabKey(b.answer)));
+            options = [
+              ...authoredBuilders.map(b => ({ key: this.vocabKey(b.answer), make: () => b })),
+              ...sentences.filter(s => !authoredKeys.has(s.key))
+                .map(s => ({ key: s.key, make: () => this.makeSentenceBuilder(lessonId, s, vocabPool) }))
+            ];
+          } else {
+            options = [{ key: sentenceKeyOf(ex), make: () => ex }];
+            sentences.forEach(s => {
+              if (s.key === options[0].key) return;
+              const blanks = this.clozeBlanks(s, vocabPool);
+              if (blanks.length) {
+                options.push({ key: s.key, make: () => this.makeCloze(lessonId, s, blanks[Math.floor(Math.random() * blanks.length)]) });
+              }
+            });
+          }
+          const candidates = this.shuffleArray(options.filter(o => !used.has(o.key)));
+          candidates.sort((a, b) => rank(a.key) - rank(b.key));
+          for (const o of candidates) {
+            const made = o.make();
+            if (!made) continue;
+            used.add(o.key);
+            picked.push(o.key);
+            return made;
+          }
+          return ex;
+        });
+        if (picked.length) {
+          const keep = Math.max(1, Math.floor(sentences.length * 2 / 3));
+          allRecent[recentKey] = recent.filter(k => !picked.includes(k)).concat(picked).slice(-keep);
+          this.saveRecentVocab(allRecent);
+        }
+        return result;
+      },
+
+      baseId(id) {
+        const m = String(id).match(/^(.+?)-[a-z]$/);
+        return m ? m[1] : id;
+      },
+
+      groupSizes(list) {
+        const sizes = {};
+        list.forEach(ex => { const b = this.baseId(ex.id); sizes[b] = (sizes[b] || 0) + 1; });
+        return sizes;
+      },
 
       startLesson(lessonId) {
         // Select and shuffle exercises once per lesson start (not on render).
@@ -3622,7 +3927,9 @@
           this.currentLesson = {
             ...rawLesson,
             id: lessonId,
-            exercises: this.varyLessonVocab(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k]))
+            exercises: this.varyLessonSentences(lessonId, rawLesson.exercises,
+              this.varyLessonVocab(lessonId, rawLesson.exercises,
+                this.varyLessonMatching(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k]))))
           };
         } else {
           this.currentLesson = rawLesson;
