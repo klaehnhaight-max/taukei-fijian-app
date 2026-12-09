@@ -1464,6 +1464,47 @@
             win.App.currentScreen = 'home';
             win.App.render();
           }
+        },
+        {
+          name: 'typing accepts a unit word with exactly the same meaning (kawai / uvi = yam)',
+          fn: () => {
+            const pool = win.App.buildVocabPool(win.LESSONS.unit7.exercises);
+            const kawai = pool.entries.find(e => e.key === 'kawai');
+            const uvi = pool.entries.find(e => e.key === 'uvi');
+            assert(kawai && uvi, 'unit7 should teach kawai and uvi');
+            const ex = win.App.makeVocabExercise('unit7', { format: 'typing' }, kawai, pool);
+            assert(win.App.checkTextAnswer(ex, 'kawai'), 'the answer itself is accepted');
+            assert(win.App.checkTextAnswer(ex, 'uvi'), 'the synonym uvi is accepted');
+            const back = win.ExerciseIndex.resolve(ex.id);
+            assert(win.App.checkTextAnswer(back, 'uvi'), 'synonym also accepted in review');
+            assert(!win.App.sameMeaning('Again, please', 'Please'), '"Again, please" is not a synonym of "Please"');
+            assert(win.App.sameMeaning('what time / when', 'when'), 'slash alternatives count');
+          }
+        },
+        {
+          name: 'review XP is 10 per question, at most 50',
+          fn: () => {
+            const ids = win.LESSONS.unit13.exercises.filter(e => e.type === 'multiple_choice').map(e => e.id);
+            const due = (n) => ids.slice(0, n).map(id => ({ exerciseId: id, type: 'multiple_choice', nextReviewAt: 1 }));
+            win.App.startReviewWith(due(2));
+            assert(win.App.currentLesson.xp === 20, `2 questions should give 20 XP, got ${win.App.currentLesson.xp}`);
+            win.App.startReviewWith(due(12));
+            assert(win.App.currentLesson.xp === 50, `12 questions should cap at 50 XP, got ${win.App.currentLesson.xp}`);
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'sign-in errors are in plain language, and Forgot password is offered',
+          fn: () => {
+            assert(win.friendlyAuthError({ code: 'auth/invalid-credential' }) === 'Wrong email or password.', 'known code');
+            assert(!/Firebase|auth\//.test(win.friendlyAuthError({ code: 'auth/something-new', message: 'Firebase: Error (auth/something-new).' })), 'unknown codes stay plain');
+            win.App.currentScreen = 'auth';
+            win.App.render();
+            const forgot = Array.from(win.document.querySelectorAll('button')).find(b => b.textContent === 'Forgot password?');
+            assert(forgot, 'Forgot password button should exist');
+            win.App.currentScreen = 'home';
+            win.App.render();
+          }
         }
       ];
 

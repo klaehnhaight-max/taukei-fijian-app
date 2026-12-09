@@ -902,6 +902,9 @@
     const REVIEW_INTERVALS_DAYS = [1, 3, 7, 14, 30, 90];
     // Most questions in one review session; the rest wait for the next one.
     const REVIEW_SESSION_MAX = 20;
+    // XP for finishing a review: per question, up to a cap per session.
+    const REVIEW_XP_PER_QUESTION = 10;
+    const REVIEW_XP_MAX = 50;
     // Most streak freezes a learner can hold at once.
     const MAX_STREAK_FREEZES = 2;
     // Highest daily XP goal the Settings buttons allow.
@@ -921,13 +924,15 @@
     // Returns null when data.js no longer has the question.
     const ExerciseIndex = {
       _byId: null,
+      _lessonOf: new Map(),
       _generated: new Map(), // generated questions, cached so choices stay put for the session
 
       _map() {
         if (!this._byId) {
           this._byId = new Map();
-          Object.values(LESSONS).forEach(l => (l.exercises || []).forEach(ex => {
+          Object.entries(LESSONS).forEach(([lessonId, l]) => (l.exercises || []).forEach(ex => {
             if (ex.id) this._byId.set(ex.id, ex);
+            if (ex.id) this._lessonOf.set(ex.id, lessonId);
           }));
         }
         return this._byId;
@@ -936,7 +941,11 @@
       resolve(id) {
         if (!id || typeof id !== 'string') return null;
         const direct = this._map().get(id);
-        if (direct) return direct;
+        if (direct) {
+          return direct.type === 'typing' && typeof App !== 'undefined'
+            ? App.withSynonyms(direct, this._lessonOf.get(id))
+            : direct;
+        }
 
         let m = id.match(/^(.+)::pair::(\d+)$/);
         if (m) {
@@ -1615,6 +1624,10 @@
       signInWithGoogle() {
         const provider = new firebase.auth.GoogleAuthProvider();
         return this.auth.signInWithPopup(provider);
+      },
+
+      sendPasswordReset(email) {
+        return this.auth.sendPasswordResetEmail(email);
       },
 
       signOut() {
@@ -2336,6 +2349,31 @@
         return out.length === count ? out : null;
       },
 
+      // Same meaning, strictly: identical glosses, or the target's whole
+      // gloss is one of the other's alternatives split by "/" or ";"
+      // ("wide" vs "wide / broad"). Commas are not split, since "Again,
+      // please" is a phrase, not a synonym of "please".
+      sameMeaning(other, target) {
+        const t = this.vocabKey(target);
+        if (!t) return false;
+        return this.vocabKey(other) === t ||
+          String(other).split(/[\/;]/).some(x => this.vocabKey(x) === t);
+      },
+
+      // Typing questions accept every other word in the unit that means
+      // exactly the same thing (e.g. both kawai and uvi for 'yam').
+      withSynonyms(exercise, lessonId) {
+        const slot = exercise && exercise.type === 'typing' ? this.vocabSlotOf(exercise) : null;
+        const lesson = slot && LESSONS[lessonId];
+        if (!lesson) return exercise;
+        const answerKey = this.vocabKey(exercise.answer);
+        const known = new Set([answerKey, ...(exercise.altAnswers || []).map(a => this.vocabKey(a))]);
+        const extra = this.buildVocabPool(lesson.exercises).entries
+          .filter(e => !known.has(e.key) && this.sameMeaning(e.english, slot.english) && this.vocabFitsSlot(e, slot))
+          .map(e => e.fijian);
+        return extra.length ? { ...exercise, altAnswers: [...(exercise.altAnswers || []), ...extra] } : exercise;
+      },
+
       // Can this entry fill a slot of this format?
       vocabFitsSlot(entry, slot) {
         if (slot.format === 'typing') {
@@ -2352,12 +2390,12 @@
       // the pool is too small to make good distractors.
       makeVocabExercise(lessonId, slot, entry, pool) {
         const existing = pool.authored.get(slot.format + '|' + entry.key);
-        if (existing) return existing;
+        if (existing) return slot.format === 'typing' ? this.withSynonyms(existing, lessonId) : existing;
         const id = `${lessonId}-vocab-${slot.format}-${entry.key.replace(/\s+/g, '_')}`;
         const explanation = entry.explanation || `'${entry.fijian}' means '${entry.english}'.`;
         const base = { id, explanation, sources: entry.sources, generated: true };
         if (slot.format === 'typing') {
-          return { ...base, type: 'typing', prompt: `Type the Fijian word for '${entry.english}'`, answer: entry.fijian };
+          return this.withSynonyms({ ...base, type: 'typing', prompt: `Type the Fijian word for '${entry.english}'`, answer: entry.fijian }, lessonId);
         }
         const f2e = slot.format === 'mc-f2e';
         const field = f2e ? 'english' : 'fijian';
@@ -2585,11 +2623,13 @@
           .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
           .slice(0, REVIEW_SESSION_MAX);
         const shuffledWrongAnswers = this.shuffleArray(batch);
+        const exercises = this.buildReviewExercises(shuffledWrongAnswers);
         this.currentLesson = {
           title: 'Review',
           description: 'Practice answers you got wrong',
-          xp: 50,
-          exercises: this.buildReviewExercises(shuffledWrongAnswers),
+          // 10 XP per review question, at most 50 per session.
+          xp: Math.min(REVIEW_XP_MAX, REVIEW_XP_PER_QUESTION * exercises.length),
+          exercises,
           isReview: true,
           id: 'review'
         };
@@ -3486,6 +3526,27 @@
       App.render();
     });
 
+    // Plain-language text for the Firebase Auth errors a learner can hit.
+    function friendlyAuthError(e) {
+      const messages = {
+        'auth/invalid-email': 'That email address doesn\u2019t look right.',
+        'auth/missing-email': 'Enter your email address first.',
+        'auth/invalid-credential': 'Wrong email or password.',
+        'auth/wrong-password': 'Wrong email or password.',
+        'auth/user-not-found': 'No account uses that email. Tap Sign Up to make one.',
+        'auth/email-already-in-use': 'An account already uses that email. Tap Sign In instead.',
+        'auth/weak-password': 'Password must be at least 6 characters.',
+        'auth/missing-password': 'Enter your password.',
+        'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
+        'auth/network-request-failed': 'No connection. Check your internet and try again.',
+        'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
+        'auth/cancelled-popup-request': 'Google sign-in was closed before it finished.',
+        'auth/popup-blocked': 'Your browser blocked the Google sign-in window. Allow pop-ups and try again.'
+      };
+      return (e && messages[e.code]) || 'Sign-in didn\u2019t work. Please try again.';
+    }
+    window.friendlyAuthError = friendlyAuthError;
+
   // ─── Auth Screen Renderer ───────────────────────────────────
   const AuthScreen = {
       render: () => {
@@ -3538,7 +3599,7 @@
           try {
             await FirebaseSync.signInWithEmail(email, password);
           } catch(e) {
-            errorEl.textContent = e.message;
+            errorEl.textContent = friendlyAuthError(e);
             errorEl.style.display = 'block';
           }
         };
@@ -3558,8 +3619,28 @@
           try {
             await FirebaseSync.signUpWithEmail(email, password);
           } catch(e) {
-            errorEl.textContent = e.message;
+            errorEl.textContent = friendlyAuthError(e);
             errorEl.style.display = 'block';
+          }
+        };
+
+        const forgotBtn = document.createElement('button');
+        forgotBtn.className = 'auth-btn skip-btn';
+        forgotBtn.style.marginTop = '0';
+        forgotBtn.textContent = 'Forgot password?';
+        forgotBtn.onclick = async () => {
+          const errorEl = document.getElementById('auth-error');
+          errorEl.style.display = 'block';
+          const email = emailInput.value.trim();
+          if (!email) {
+            errorEl.textContent = 'Enter your email address above, then tap Forgot password again.';
+            return;
+          }
+          try {
+            await FirebaseSync.sendPasswordReset(email);
+            errorEl.textContent = 'If an account uses ' + email + ', a reset link is on its way. Check your inbox.';
+          } catch (e) {
+            errorEl.textContent = friendlyAuthError(e);
           }
         };
 
@@ -3577,7 +3658,7 @@
           try {
             await FirebaseSync.signInWithGoogle();
           } catch(e) {
-            errorEl.textContent = e.message;
+            errorEl.textContent = friendlyAuthError(e);
             errorEl.style.display = 'block';
           }
         };
@@ -3595,6 +3676,7 @@
         form.appendChild(passwordInput);
         form.appendChild(signInBtn);
         form.appendChild(signUpBtn);
+        form.appendChild(forgotBtn);
         form.appendChild(divider);
         form.appendChild(googleBtn);
         form.appendChild(errorEl);
