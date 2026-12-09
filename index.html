@@ -370,7 +370,6 @@
     }
 
     .group + .group, .group + .group-footer + .group { margin-top: 26px; }
-    .placement-group + .skill-tree { margin-top: 12px; }
 
     /* Switch: the thumb slides on a CSS transition, so a second tap
        mid-slide reverses it at once. */
@@ -596,18 +595,60 @@
     .path-cue svg { width: 20px; height: 20px; animation: cueBob 1.8s ease-in-out infinite; }
     .path-cue:active { opacity: 0.5; }
     @keyframes cueBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-    .home-path .section-title { margin-top: 20px; }
-    .skill-tree { position: relative; display: flex; flex-direction: column; gap: 10px; }
-    .skill-tree .skill-node {
-      background: var(--surface);
-      border-radius: var(--radius-m);
-      box-shadow: var(--shadow-1);
-      padding: 12px 16px;
-      transform-origin: 50% 100%;
-      transition: box-shadow 0.25s ease;
+    /* Learning path: a deck of unit cards. The front card sits in the
+       middle, earlier units fan out above it and later ones below, and
+       scrolling moves through the deck one unit at a time. */
+    .home-path { position: relative; margin-top: calc(-48px - var(--safe-top)); }
+    .deck-stage {
+      position: sticky; top: 0;
+      display: flex; flex-direction: column;
+      min-height: 420px;
+      padding: calc(48px + var(--safe-top)) 0 calc(var(--tabbar-h) + var(--safe-bottom) + 8px);
+      pointer-events: none;
     }
-    .skill-tree .skill-node.is-front { box-shadow: var(--shadow-2); }
-    .skill-tree .skill-node:active { background: var(--surface-alt); }
+    .deck-stage > * { pointer-events: auto; }
+    .deck-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 4px 0; }
+    .deck-head .section-title { margin: 0; }
+    .deck-count { color: var(--text-secondary); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .deck-place { align-self: flex-start; margin: 2px 4px 0; padding: 4px 0; min-height: 32px; font-size: 15px; }
+    .skill-tree { position: relative; flex: 1; min-height: 300px; }
+    .skill-tree .skill-node {
+      position: absolute; left: 50%; top: 50%;
+      width: var(--deck-w, 300px); height: var(--deck-h, 190px);
+      margin: calc(var(--deck-h, 190px) / -2) 0 0 calc(var(--deck-w, 300px) / -2);
+      display: flex; flex-direction: column; align-items: stretch; gap: 0;
+      padding: 9px 14px 10px;
+      border-radius: 18px;
+      color: #0B2239;
+      background: #7FD6D3;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 6px 16px rgba(0,0,0,0.12);
+      will-change: transform;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .skill-tree .skill-node:nth-child(6n+2) { background: #FFD27A; }
+    .skill-tree .skill-node:nth-child(6n+3) { background: #F7A3C0; }
+    .skill-tree .skill-node:nth-child(6n+4) { background: #B9B6F5; }
+    .skill-tree .skill-node:nth-child(6n+5) { background: #A8E0A0; }
+    .skill-tree .skill-node:nth-child(6n+6) { background: #9CCBF7; }
+    .skill-tree .skill-node.locked { background: #D9DEE3; color: #46535F; }
+    .skill-tree .skill-node.is-front { box-shadow: 0 2px 6px rgba(0,0,0,0.14), 0 18px 40px rgba(0,0,0,0.28); }
+    .deck-top, .deck-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 24px; }
+    .skill-tree .skill-node .skill-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .skill-tree .skill-node .skill-desc { font-size: 14px; color: inherit; opacity: 0.8; }
+    .skill-tree .skill-node .skill-status { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .skill-tree .skill-node .skill-icon {
+      flex: 1; width: auto; height: auto;
+      display: grid; place-items: center;
+      background: none !important; border-radius: 0;
+      font-size: calc(var(--deck-h, 190px) * 0.36); line-height: 1;
+      filter: none; opacity: 1;
+    }
+    .skill-tree .skill-node.locked .skill-icon { filter: grayscale(1); opacity: 0.45; }
+    .skill-tree .skill-node .lock-glyph { width: 16px; height: 16px; flex: none; }
+    .skill-tree .skill-node .mini-ring { width: 22px; height: 22px; }
+    .skill-tree .skill-node .mini-ring .ring-track { stroke: rgba(11,34,57,0.18); }
+    .skill-tree .skill-node .mini-ring .ring-fill { stroke: #0B2239; }
     .mini-ring { width: 26px; height: 26px; flex: none; transform: rotate(-90deg); }
     .mini-ring .ring-track { stroke: var(--fill-strong); }
     .mini-ring .ring-fill { stroke: var(--accent); }
@@ -3039,43 +3080,100 @@
         this.updateHomeScroll();
       },
 
-      // Learn screen: tied directly to the scroll position, so it follows
-      // the finger, keeps its momentum and reverses the moment the
-      // scroll does. The opening screen eases back as the path rises
-      // over it, and each unit card tips forward into place.
-      updateHomeScroll() {
-        if (this.currentScreen !== 'home') return;
+      // Learn screen: everything here is tied directly to the scroll
+      // position, so it follows the finger, keeps scroll momentum and
+      // reverses the moment the scroll does.
+      DECK_STEP: 120, // px of scroll per unit card
+
+      deckParts() {
         const scroller = document.getElementById('scroller');
         const container = document.getElementById('app-container');
-        const hero = container && container.querySelector('.home-hero');
-        const tree = container && container.querySelector('.skill-tree');
-        if (!scroller || !hero || !tree) return;
-        const still = Motion.reduced;
-        const view = scroller.getBoundingClientRect();
-        const heroH = hero.offsetHeight || 1;
-        const p = still ? 0 : Math.max(0, Math.min(1, scroller.scrollTop / heroH));
-        if (hero._p !== p) {
-          hero._p = p;
-          hero.style.opacity = p ? String(1 - 0.65 * p) : '';
-          hero.style.transform = p ? `scale(${1 - 0.06 * p})` : '';
-        }
-        // Cards arrive across the last 170px above the tab bar.
-        const line = view.bottom - 56;
-        const treeTop = tree.getBoundingClientRect().top;
-        for (const node of tree.children) {
-          let t = still ? 1 : (line - (treeTop + node.offsetTop)) / 170;
-          t = Math.max(0, Math.min(1, t));
-          if (node._t === t) continue;
-          node._t = t;
-          const e = 1 - Math.pow(1 - t, 3);
-          if (t >= 1) {
-            node.style.transform = '';
-            node.style.opacity = '';
-          } else {
-            node.style.transform = `perspective(900px) translateY(${(1 - e) * 26}px) rotateX(${(1 - e) * 42}deg) scale(${0.9 + 0.1 * e})`;
-            node.style.opacity = String(0.15 + 0.85 * e);
+        const path = container && container.querySelector('.home-path');
+        const tree = path && path.querySelector('.skill-tree');
+        if (!scroller || !tree) return null;
+        const start = path.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+        return { scroller, path, tree, start, n: tree.children.length };
+      },
+
+      // Which card is in front, as a fraction (2.5 = halfway from 3rd to 4th).
+      deckFocus() {
+        const d = this.deckParts();
+        if (!d) return 0;
+        return Math.max(0, Math.min(d.n - 1, (d.scroller.scrollTop - d.start) / this.DECK_STEP));
+      },
+
+      deckScrollTo(i) {
+        const d = this.deckParts();
+        if (!d) return;
+        d.scroller.scrollTo({ top: d.start + i * this.DECK_STEP, behavior: Motion.reduced ? 'auto' : 'smooth' });
+      },
+
+      // When a scroll comes to rest between two cards, settle on the nearer one.
+      deckSettle() {
+        if (this.currentScreen !== 'home' || this._deckTouching) return;
+        const d = this.deckParts();
+        if (!d) return;
+        const raw = (d.scroller.scrollTop - d.start) / this.DECK_STEP;
+        if (raw <= -0.5 || raw >= d.n - 1) return; // still on the opening screen, or past the deck
+        const target = Math.max(0, Math.round(raw));
+        if (Math.abs(raw - target) > 0.02) this.deckScrollTo(target);
+      },
+
+      updateHomeScroll() {
+        if (this.currentScreen !== 'home') return;
+        const d = this.deckParts();
+        if (!d) return;
+        const { scroller, path, tree, n } = d;
+        const hero = document.querySelector('#app-container .home-hero');
+        if (hero) {
+          const heroH = hero.offsetHeight || 1;
+          const p = Motion.reduced ? 0 : Math.max(0, Math.min(1, scroller.scrollTop / heroH));
+          if (hero._p !== p) {
+            hero._p = p;
+            hero.style.opacity = p ? String(1 - 0.65 * p) : '';
+            hero.style.transform = p ? `scale(${1 - 0.06 * p})` : '';
           }
-          node.classList.toggle('is-front', t >= 1);
+        }
+
+        // Size the stage to the screen and give the path one step of
+        // scroll per card.
+        const stage = tree.parentElement;
+        const viewH = scroller.clientHeight || 600;
+        if (stage._h !== viewH) {
+          stage._h = viewH;
+          stage.style.height = viewH + 'px';
+          path.style.height = (viewH + (n - 1) * this.DECK_STEP) + 'px';
+        }
+        const availH = tree.clientHeight || 360;
+        const availW = tree.clientWidth || 320;
+        const H = Math.round(Math.max(130, Math.min(240, availH * 0.46)));
+        const W = Math.round(Math.min(availW - 28, H * 1.7, 420));
+        if (tree._H !== H || tree._W !== W) {
+          tree._H = H; tree._W = W;
+          tree.style.setProperty('--deck-h', H + 'px');
+          tree.style.setProperty('--deck-w', W + 'px');
+        }
+        const reach = Math.max(40, (availH - H) / 2 - 6); // how far the fan spreads
+
+        const f = this.deckFocus();
+        const front = Math.round(f);
+        const count = stage.querySelector('.deck-count');
+        if (count && count._i !== front) { count._i = front; count.textContent = `${front + 1} of ${n}`; }
+        for (let i = 0; i < n; i++) {
+          const node = tree.children[i];
+          const dist = i - f;
+          const a = Math.abs(dist);
+          const key = Math.round(dist * 500) + ':' + H + ':' + reach;
+          if (node._k === key) continue;
+          node._k = key;
+          if (a > 5.5) { node.style.visibility = 'hidden'; continue; }
+          const y = Math.sign(dist) * reach * (1 - Math.pow(0.66, a));
+          const scale = 1 - 0.05 * a;
+          node.style.visibility = '';
+          node.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+          node.style.opacity = a > 4.5 ? String(Math.max(0, 5.5 - a).toFixed(3)) : '';
+          node.style.zIndex = String(100 - Math.round(a * 10));
+          node.classList.toggle('is-front', i === front);
         }
       },
 
@@ -3502,56 +3600,71 @@
         cue.innerHTML = '<span>Learning path</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
         cue.setAttribute('aria-label', 'Scroll to the learning path');
         cue.addEventListener('click', () => {
-          const scroller = document.getElementById('scroller');
-          const top = path.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 56;
-          scroller.scrollTo({ top, behavior: Motion.reduced ? 'auto' : 'smooth' });
+          this.deckScrollTo(0);
         });
         hero.appendChild(cue);
 
+        const stage = document.createElement('div');
+        stage.className = 'deck-stage';
+        const head = document.createElement('div');
+        head.className = 'deck-head';
         const pathTitle = document.createElement('h2');
         pathTitle.className = 'section-title';
         pathTitle.textContent = 'Learning Path';
-        path.appendChild(pathTitle);
+        head.appendChild(pathTitle);
+        const count = document.createElement('span');
+        count.className = 'deck-count';
+        count.setAttribute('aria-hidden', 'true');
+        head.appendChild(count);
+        stage.appendChild(head);
 
         // Placement test, while there are units left that it could skip.
         const startAt = this.placementStartIndex();
         if (startAt !== -1 && startAt < SKILL_TREE.length - 1) {
-          const place = document.createElement('div');
-          place.className = 'group placement-group';
-          place.appendChild(this.makeRow({
-            icon: '🎯', title: 'Know some Fijian already?', sub: 'Take the placement test',
-            tint: true, chevron: true, onClick: () => this.startPlacement()
-          }));
-          path.appendChild(place);
+          const place = document.createElement('button');
+          place.type = 'button';
+          place.className = 'link-btn deck-place';
+          place.textContent = 'Know some Fijian already?';
+          place.setAttribute('aria-label', 'Know some Fijian already? Take the placement test');
+          place.addEventListener('click', () => this.startPlacement());
+          stage.appendChild(place);
         }
 
         const tree = document.createElement('div');
         tree.className = 'skill-tree';
-        SKILL_TREE.forEach(skill => {
+        SKILL_TREE.forEach((skill, i) => {
           const node = document.createElement('div');
-          node.className = `row skill-node${skill.completed ? ' completed' : ''}${!skill.unlocked ? ' locked' : ''}`;
+          node.className = `skill-node${skill.completed ? ' completed' : ''}${!skill.unlocked ? ' locked' : ''}`;
           const mastery = p.lessonMastery[skill.id];
           const status = !skill.unlocked ? 'Locked' : mastery != null ? `Best: ${mastery}%` : `${skill.xp} XP`;
-          // One quiet mark per row: a lock, a best-score ring, or nothing.
+          // One quiet mark per card: a lock, a best-score ring, or nothing.
           const trailing = !skill.unlocked ? ICONS.lock
             : mastery != null ? ICONS.ring(mastery) : '';
           node.innerHTML = `
+            <div class="deck-top"><div class="skill-title">${skill.title}</div>${trailing}</div>
             <div class="skill-icon" aria-hidden="true">${skill.icon}</div>
-            <div class="row-main"><div class="skill-title">${skill.title}</div><div class="skill-desc">${skill.description}</div></div>
-            ${trailing}`;
+            <div class="deck-bottom"><div class="skill-desc">${skill.description}</div><div class="skill-status">${status}</div></div>`;
           node.setAttribute('role', 'button');
           node.setAttribute('tabindex', '0');
           node.setAttribute('aria-label', `${skill.title}. ${status}`);
-          node.addEventListener('click', () => this.showLessonSheet(skill));
+          // The front card opens its unit; any other card comes to the front.
+          node.addEventListener('click', (e) => {
+            if (e.isTrusted && Math.abs(i - this.deckFocus()) > 0.5) this.deckScrollTo(i);
+            else this.showLessonSheet(skill);
+          });
           node.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               this.showLessonSheet(skill);
             }
           });
+          node.addEventListener('focus', () => {
+            if (node.matches(':focus-visible') && Math.abs(i - this.deckFocus()) > 0.5) this.deckScrollTo(i);
+          });
           tree.appendChild(node);
         });
-        path.appendChild(tree);
+        stage.appendChild(tree);
+        path.appendChild(stage);
         div.appendChild(path);
 
         const foot = document.createElement('p');
@@ -5789,7 +5902,15 @@
     });
     document.getElementById('nav-back').addEventListener('click', () => App.back());
     document.getElementById('stats-btn').addEventListener('click', () => App.showStatsMenu());
-    document.getElementById('scroller').addEventListener('scroll', () => App.updateNavbarScroll(), { passive: true });
+    (() => {
+      const scroller = document.getElementById('scroller');
+      let settleTimer = 0;
+      const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(() => App.deckSettle(), 140); };
+      scroller.addEventListener('scroll', () => { App.updateNavbarScroll(); settleSoon(); }, { passive: true });
+      scroller.addEventListener('touchstart', () => { App._deckTouching = true; clearTimeout(settleTimer); }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(ev => scroller.addEventListener(ev, () => { App._deckTouching = false; settleSoon(); }, { passive: true }));
+      window.addEventListener('resize', () => App.updateHomeScroll());
+    })();
     Nav.enableEdgeSwipe();
     // Escape leaves a lesson (asking first) or a drill-down page. Open
     // sheets, menus and alerts handle Escape themselves.
