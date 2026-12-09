@@ -158,6 +158,14 @@ limits.
 
 ## Source Verification
 
+### Grammar source
+Every grammar and pronunciation rule in the app — lesson notes, explanations,
+the Pronunciation Guide and the grammar units (16–21) — comes from a single
+source: Schütz, Albert J. & Komaitai, Ratu Rusiate T., *Lessons in Fijian*
+(Peace Corps, Honolulu, May 1968; ERIC ED131693), cited as [1]. Vocabulary from
+that course that has no matching unit yet is kept in
+`references/lessons-in-fijian-vocab-reserve.md`.
+
 All vocabulary is verified from multiple independent sources. See `data.js` for
 the full source list and `index.html` → Sources screen for attribution.
 
@@ -207,12 +215,17 @@ against Glosbe [10]. Specific checks:
 
 ## Pronunciation Notes
 
-- Vowels: a (ah), e (eh), i (ee), o (oh), u (oo)
-- C = th (as in "thin"), NOT "see"
-- Q = ng (as in "sing")
-- D = nd (soft before consonants)
-- G = ng (as in "finger")
-- Stress typically on the penultimate syllable
+From *Lessons in Fijian* (Peace Corps, 1968), "Spelling and Pronunciation":
+
+- Vowels: a (ah), e (eh), i (ee), o (oh), u (oo) — pure vowels with no English glide
+- Long vowels are marked with a macron (ā ē ī ō ū) and can change meaning: kila 'wild' / kilā 'know'
+- C = th as in "then" (voiced), NOT "see"
+- G = ng as in "sing" (also at the start of a word: gone, gunu)
+- Q = ng as in "finger" (ngg)
+- B = mb as in "member"; D = nd as in "candy"; DR = n + trilled r
+- R is trilled or tapped; V is made with both lips
+- Stress falls on a long vowel, otherwise on the second-to-last vowel;
+  four-syllable words are also stressed on the first syllable
 
 ## Files
 
