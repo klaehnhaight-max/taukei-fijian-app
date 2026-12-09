@@ -5,11 +5,15 @@ index.html + data.js: NETWORK-FIRST, falling back to cache.
 Users always get the newest content when online, and the app still
 works offline because both files are ALSO pre-cached at install.
 everything else (icons, manifest): cache-first.
+On a slow connection the network gets NETWORK_TIMEOUT_MS; after that the
+cached copy is served (if there is one) and the network response, when it
+arrives, still refreshes the cache for next time.
 Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v4';
+const APP_VERSION = 'v5';
+const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
 // Resolve against the SW's own scope so this works at "/" and at
@@ -33,7 +37,7 @@ const DYNAMIC_PATHS = ['index.html', 'data.js']
 self.addEventListener('install', event => {
 event.waitUntil(
 caches.open(CACHE_NAME)
-.then(cache => cache.addAll(CORE_ASSETS))
+.then(cache => cache.addAll(CORE_ASSETS.map(u => new Request(u, { cache: 'reload' }))))
 .then(() => self.skipWaiting())
 );
 });
@@ -56,26 +60,30 @@ const isNavigation = event.request.mode === 'navigate';
 const isDynamic = isNavigation || DYNAMIC_PATHS.includes(url.pathname);
 
 if (isDynamic) {
-event.respondWith(
-fetch(event.request)
-.then(response => {
+// A navigation to "/" is stored under the index.html key so the offline
+// shell lookup below can always find it.
+const key = isNavigation ? OFFLINE_URL : event.request;
+const network = fetch(event.request).then(response => {
 if (response && response.status === 200 && response.type === 'basic') {
 const clone = response.clone();
-// A navigation to "/" is stored under the index.html key so the
-// offline shell lookup below can always find it.
-const key = isNavigation ? OFFLINE_URL : event.request;
-caches.open(CACHE_NAME).then(cache => cache.put(key, clone));
+event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(key, clone)));
 }
 return response;
-})
+});
+// data.js must never fall back to the HTML shell.
+const cachedCopy = () => caches.match(key);
+event.respondWith(new Promise(resolve => {
+let settled = false;
+const finish = r => { if (!settled && r) { settled = true; resolve(r); } };
+// Slow network: serve the cached copy if there is one, otherwise keep waiting.
+const timer = setTimeout(() => cachedCopy().then(finish), NETWORK_TIMEOUT_MS);
+network
+.then(r => { clearTimeout(timer); finish(r); })
 .catch(async () => {
-const cached = await caches.match(event.request);
-if (cached) return cached;
-const shell = await caches.match(OFFLINE_URL);
-if (shell) return shell;
-return Response.error();
-})
-);
+clearTimeout(timer);
+finish((await cachedCopy()) || Response.error());
+});
+}));
 return;
 }
 

@@ -18,8 +18,10 @@
 
     :root {
       --primary: #1976D2;      /* Light mode: 4.60:1 on white */
-      --primary-on-dark: #005BBB;  /* Dark mode: 4.52:1 on #25262A */
-      /* header h1 color uses --primary in light, needs adjustment for dark */
+      /* Text versions of the brand colours: the same in light mode,
+         lighter in dark mode so text stays readable (4.5:1 or better). */
+      --primary-text: var(--primary);
+      --secondary-text: var(--secondary);
       --primary-dark: #1565C0;
       --secondary: #A85400;    /* Dark orange: 5.34:1 on white, 4.76:1 on --bg */
       --accent: #2EE59D;
@@ -60,13 +62,7 @@
 
     header h1 {
       font-size: 1.6rem;
-      color: var(--primary);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      header h1 {
-        color: var(--primary-on-dark);
-      }
+      color: var(--primary-text);
     }
 
     header h1#home-logo {
@@ -79,12 +75,6 @@
       /* Removed outline: none to allow visible focus ring */
     }
 
-    header h1#home-logo {
-      cursor: pointer;
-      user-select: none;
-    }
-
-    header h1#home-logo:hover,
     header h1#home-logo button.home-btn {
       all: unset;
       font-size: inherit;
@@ -214,7 +204,7 @@
 
     .skill-node .skill-xp {
       font-size: 0.8rem;
-      color: var(--primary);
+      color: var(--primary-text);
       font-weight: 600;
     }
 
@@ -240,7 +230,7 @@
     .lesson-title {
       font-size: 1.5rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     .lesson-progress-bar {
@@ -297,6 +287,10 @@
       transition: all 0.2s ease;
       text-align: center;
       font-weight: 500;
+    }
+
+    .sentence-word {
+      cursor: pointer;
     }
 
     .match-item:hover {
@@ -506,7 +500,7 @@
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--primary);
+      color: var(--primary-text);
       border: 2px solid var(--primary);
     }
 
@@ -544,7 +538,7 @@
     .completion-title {
       font-size: 1.8rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-text);
       margin-bottom: 12px;
     }
 
@@ -557,7 +551,7 @@
     .xp-gain {
       font-size: 1.8rem;
       font-weight: 800;
-      color: var(--secondary);
+      color: var(--secondary-text);
       margin-bottom: 24px;
     }
 
@@ -583,7 +577,7 @@
 
     /* Streak flame */
     .streak-active {
-      color: var(--secondary);
+      color: var(--secondary-text);
       animation: flameFlicker 2s infinite;
     }
 
@@ -632,6 +626,10 @@
         --border: #33353A;
         --shadow: 0 2px 8px rgba(0,0,0,0.2);
         --shadow-lg: 0 4px 20px rgba(0,0,0,0.3);
+        --primary-text: #6AB0F3;   /* 7.5:1 on --surface */
+        --secondary-text: #FFAA5C; /* 9.2:1 on --surface */
+        --correct: #4ADE80;        /* 9.9:1 on --surface */
+        --incorrect: #F87171;      /* 6.2:1 on --surface */
       }
     }
 
@@ -653,7 +651,7 @@
       align-items: center;
       gap: 4px;
       font-size: 0.8rem;
-      color: var(--secondary);
+      color: var(--secondary-text);
       font-weight: 600;
     }
 
@@ -681,9 +679,6 @@
       border-radius: 5px;
       transition: width 0.3s ease;
     }
-
-    /* Modal */
-    /* Modal styles have been removed - app uses confirm()/alert() instead */
 
     /* Responsive */
     @media (max-width: 480px) {
@@ -713,13 +708,13 @@
     .pronounce-table th {
       background: var(--surface-alt);
       font-weight: 600;
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     .pronounce-table .sound-cell {
       font-family: monospace;
       font-weight: 700;
-      color: var(--secondary);
+      color: var(--secondary-text);
     }
 
     .pronounce-tips {
@@ -834,7 +829,7 @@
     .skip-btn:hover { color: var(--text); }
 
     .auth-error {
-      color: var(--error, #ff4444);
+      color: var(--incorrect);
       font-size: 0.85rem;
       margin-top: 8px;
     }
@@ -905,12 +900,80 @@
     const DAY_MS = 24 * 60 * 60 * 1000;
     // Spaced repetition intervals in days (Leitner-inspired)
     const REVIEW_INTERVALS_DAYS = [1, 3, 7, 14, 30, 90];
+    // Most questions in one review session; the rest wait for the next one.
+    const REVIEW_SESSION_MAX = 20;
+    // Most streak freezes a learner can hold at once.
+    const MAX_STREAK_FREEZES = 2;
+    // Highest daily XP goal the Settings buttons allow.
+    const MAX_DAILY_GOAL = 500;
+    // Lesson length: at most this many questions per attempt (or the
+    // lesson's sessionSize, if larger), and multi-part sets longer than
+    // MAX_GROUP_PARTS are drawn two parts at a time.
+    const MAX_LESSON_QUESTIONS = 10;
+    const MAX_GROUP_PARTS = 3;
+
+    // ─── Exercise Index ────────────────────────────────────────
+    // Looks up the CURRENT version of a question from data.js by the id
+    // stored in progress. Handles three kinds of id:
+    //   unit1-2                    an authored question
+    //   unit1-1::pair::3           one word pair of a matching question
+    //   unit1-vocab-typing-moce    a vocab question generated from the unit
+    // Returns null when data.js no longer has the question.
+    const ExerciseIndex = {
+      _byId: null,
+      _generated: new Map(), // generated questions, cached so choices stay put for the session
+
+      _map() {
+        if (!this._byId) {
+          this._byId = new Map();
+          Object.values(LESSONS).forEach(l => (l.exercises || []).forEach(ex => {
+            if (ex.id) this._byId.set(ex.id, ex);
+          }));
+        }
+        return this._byId;
+      },
+
+      resolve(id) {
+        if (!id || typeof id !== 'string') return null;
+        const direct = this._map().get(id);
+        if (direct) return direct;
+
+        let m = id.match(/^(.+)::pair::(\d+)$/);
+        if (m) {
+          const parent = this._map().get(m[1]);
+          const pair = parent && parent.pairs && parent.pairs[+m[2]];
+          return pair ? DataManager._pairExercise(m[1], +m[2], pair) : null;
+        }
+
+        m = id.match(/^(.+?)-vocab-(mc-f2e|mc-e2f|typing)-(.+)$/);
+        if (m && LESSONS[m[1]] && typeof App !== 'undefined') {
+          if (this._generated.has(id)) return this._generated.get(id);
+          const pool = App.buildVocabPool(LESSONS[m[1]].exercises);
+          const entry = pool.entries.find(e => e.key.replace(/\s+/g, '_') === m[3]);
+          const made = entry
+            ? App.makeVocabExercise(m[1], { format: m[2], lead: 'Which word means' }, entry, pool)
+            : null;
+          this._generated.set(id, made);
+          return made;
+        }
+        return null;
+      },
+
+      // True for an id that belongs to a lesson in data.js but no longer
+      // resolves: the question was removed or renamed, so review skips it
+      // rather than show wording that has since been corrected.
+      isRetired(id) {
+        if (this.resolve(id)) return false;
+        const lessonId = String(id).split(/-|::/)[0];
+        return !!LESSONS[lessonId];
+      }
+    };
+    window.ExerciseIndex = ExerciseIndex;
 
     // ─── Data Manager ──────────────────────────────────────────
     const DataManager = {
       // Progress is stored in localStorage under key 'taukei_progress'
       _progressCache: null,
-      _progressVersion: 1,
 
       get progress() {
         if (this._progressCache) {
@@ -921,7 +984,11 @@
           try {
             const parsed = JSON.parse(raw);
             // Merge parsed progress over defaults to ensure all fields exist
-            return this._progressCache = { ...this._defaultProgress(), ...parsed };
+            this._progressCache = { ...this._defaultProgress(), ...parsed };
+            if (this._slimTrackedEntries(this._progressCache)) {
+              try { localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache)); } catch (e) { /* keep in memory */ }
+            }
+            return this._progressCache;
           } catch(e) {
             console.warn('Corrupted progress data in localStorage, resetting to defaults', e);
             localStorage.removeItem('taukei_progress');
@@ -937,7 +1004,7 @@
         return {
           xp: 0,
           streak: 0,
-          streakFreezes: 3,
+          streakFreezes: MAX_STREAK_FREEZES,
           dailyGoal: 50,
           todayXP: 0,
           lastXPDay: null,
@@ -965,9 +1032,9 @@
           }
         }
 
-        // Sync to Firestore if user is signed in
-        if (window.FirebaseSync && window.FirebaseSync.isSignedIn() && !window.FirebaseSync.syncInProgress) {
-          window.FirebaseSync.syncProgress(p);
+        // Sync to Firestore if user is signed in (debounced)
+        if (window.FirebaseSync && window.FirebaseSync.isSignedIn()) {
+          window.FirebaseSync.syncProgress();
         }
       },
 
@@ -979,73 +1046,57 @@
         App.updateHeader();
       },
 
-      completeLesson(lessonId, masteryPercent) {
+      // Marks a lesson complete and keeps the learner's BEST score for it,
+      // so a weaker replay never lowers what the skill tree shows.
+      completeLesson(lessonId, scorePercent) {
         const p = this.progress;
         if (!p.completedLessons.includes(lessonId)) {
           p.completedLessons.push(lessonId);
         }
-        
-        // If masteryPercent not provided, compute from correctReps
-        let finalMastery = masteryPercent;
-        if (finalMastery == null) {
-          const lessons = LESSONS[lessonId];
-          if (lessons && lessons.exercises) {
-            // Count total items in lesson (pairs = 1 each, other types = 1 each)
-            const itemIds = [];
-            // Count exercises (not pairs) for mastery
-            let totalEx = 0;
-            let masteredEx = 0;
-            
-            lessons.exercises.forEach(ex => {
-              totalEx++;
-              if (ex.type === 'matching') {
-                // Matching: 5 clean completions needed
-                const em = p.exerciseMastery && p.exerciseMastery[ex.id];
-                if ((em && em.reps || 0) >= 5) {
-                  masteredEx++;
-                }
-              } else {
-                // Other: 3 correct reps needed
-                const wa = p.wrongAnswers && p.wrongAnswers.find(w => w.exerciseId === ex.id);
-                if (wa && (wa.correctReps || 0) >= 3) {
-                  masteredEx++;
-                }
-              }
-            });
-            
-            finalMastery = totalEx > 0
-              ? Math.round((masteredEx / totalEx) * 100)
-              : 0;
-          }
-        }
-        
-        p.lessonMastery[lessonId] = finalMastery != null ? finalMastery : 100;
+        const score = scorePercent != null ? scorePercent : 100;
+        const previous = p.lessonMastery[lessonId];
+        p.lessonMastery[lessonId] = previous != null ? Math.max(previous, score) : score;
         this.saveProgress();
         App.checkUnlocks();
       },
 
-      // Shared by recordWrongAnswer() and recordCorrectAnswer() to build
-      // the "first encounter" tracked-entry object. All fields that are
-      // identical across both branches live here in one place; callers pass
-      // only the fields that differ via extraFields.
+      // Content fields of a question. Progress stores these ONLY for a
+      // question that can't be looked up from data.js by its id (e.g. test
+      // fixtures). Real questions are stored as id + schedule, and review
+      // rebuilds them from the current data.js, so a correction to a word
+      // reaches review right away and saved progress stays small.
+      CONTENT_FIELDS: ['prompt', 'answer', 'choices', 'pairs', 'words', 'translation',
+        'altAnswers', 'explanation', 'note', 'sources'],
+
+      // Shared by the record* functions to build a new tracked entry.
       _buildTrackedEntry(exercise, extraFields) {
+        const id = exercise.id || JSON.stringify(exercise);
+        const entry = { exerciseId: id, type: exercise.type };
+        if (!ExerciseIndex.resolve(id)) {
+          this.CONTENT_FIELDS.forEach(f => {
+            entry[f] = exercise[f] != null ? exercise[f] : null;
+          });
+        }
         return {
-          exerciseId: exercise.id || JSON.stringify(exercise),
-          prompt: exercise.prompt,
-          answer: exercise.answer,
-          type: exercise.type,
-          choices: exercise.choices || null,
-          pairs: exercise.pairs || null,
-          words: exercise.words || null,
-          translation: exercise.translation || null,
-          altAnswers: exercise.altAnswers || null,
-          explanation: exercise.explanation || null,
-          note: exercise.note || null,
-          sources: exercise.sources || null,
+          ...entry,
           correctReps: 0,
           lastRepDay: null,
+          updatedAt: Date.now(),
           ...extraFields
         };
+      },
+
+      // Older versions saved a full copy of every question. Drop the copy
+      // wherever data.js still has the question, so review shows the
+      // current wording. Returns true if anything changed.
+      _slimTrackedEntries(p) {
+        let changed = false;
+        (p.wrongAnswers || []).forEach(wa => {
+          if (wa.prompt === undefined || !ExerciseIndex.resolve(wa.exerciseId)) return;
+          this.CONTENT_FIELDS.forEach(f => { delete wa[f]; });
+          changed = true;
+        });
+        return changed;
       },
 
       recordWrongAnswer(exercise) {
@@ -1056,6 +1107,7 @@
         const now = Date.now();
 
         if (existing) {
+          existing.updatedAt = Date.now();
           // Wrong answer on an already-tracked item: reset to shortest interval
           existing.timestamp = now;
           existing.reviewCount = 0;
@@ -1085,6 +1137,7 @@
         const now = Date.now();
 
         if (existing) {
+          existing.updatedAt = Date.now();
           // Already in pool — correct answer means advance the interval
           // BUT only if the item was actually due (or never had a lastCorrect)
           const nowTime = Date.now();
@@ -1149,6 +1202,7 @@
         const nowTime = Date.now();
 
         if (existing) {
+          existing.updatedAt = Date.now();
           // Already in pool — correct answer means advance the interval
           // BUT only if the item was actually due (or never had a lastCorrect)
           const wasDue = !existing.lastCorrect || existing.nextReviewAt <= nowTime;
@@ -1195,6 +1249,7 @@
         const now = Date.now();
 
         if (existing) {
+          existing.updatedAt = Date.now();
           // Wrong answer on already-tracked item: reset to shortest interval
           existing.timestamp = now;
           existing.reviewCount = 0;
@@ -1263,7 +1318,8 @@
       getWrongAnswersForReview() {
         const now = Date.now();
         return this.progress.wrongAnswers.filter(wa =>
-          !wa.mastered && wa.nextReviewAt && wa.nextReviewAt <= now
+          !wa.mastered && wa.nextReviewAt && wa.nextReviewAt <= now &&
+          (ExerciseIndex.resolve(wa.exerciseId) || (wa.prompt != null && !ExerciseIndex.isRetired(wa.exerciseId)))
         );
       },
 
@@ -1274,7 +1330,9 @@
       addStreakFreeze(count = 1) {
         // Can be called as a reward for completing lessons
         const p = this.progress;
-        p.streakFreezes = (p.streakFreezes || 0) + count;
+        // Never above the cap, but don't take away freezes earned before it.
+        const current = p.streakFreezes || 0;
+        p.streakFreezes = Math.max(current, Math.min(MAX_STREAK_FREEZES, current + count));
         this.saveProgress();
       },
 
@@ -1308,18 +1366,93 @@
         this.saveProgress();
       },
 
+      // Combine two copies of progress (this device and the cloud) without
+      // losing work from either: lessons, scores and review history from
+      // both are kept, taking the newer record where they overlap.
+      mergeProgress(a, b) {
+        if (!a) return b;
+        if (!b) return a;
+        const newer = (a.lastModified || 0) >= (b.lastModified || 0) ? a : b;
+        const day = (s) => (s ? new Date(s).getTime() || 0 : 0);
+        const merged = { ...this._defaultProgress(), ...newer };
+
+        merged.xp = Math.max(a.xp || 0, b.xp || 0);
+        merged.completedLessons = [...new Set([...(a.completedLessons || []), ...(b.completedLessons || [])])];
+
+        merged.lessonMastery = { ...(a.lessonMastery || {}) };
+        Object.entries(b.lessonMastery || {}).forEach(([k, v]) => {
+          merged.lessonMastery[k] = merged.lessonMastery[k] != null ? Math.max(merged.lessonMastery[k], v) : v;
+        });
+
+        merged.exerciseMastery = { ...(a.exerciseMastery || {}) };
+        Object.entries(b.exerciseMastery || {}).forEach(([k, v]) => {
+          const cur = merged.exerciseMastery[k];
+          if (!cur || (v.reps || 0) > (cur.reps || 0)) merged.exerciseMastery[k] = v;
+        });
+
+        // Streak: the copy that was active most recently knows the streak.
+        const streakSrc = day(a.lastActive) === day(b.lastActive)
+          ? ((a.streak || 0) >= (b.streak || 0) ? a : b)
+          : (day(a.lastActive) > day(b.lastActive) ? a : b);
+        merged.streak = streakSrc.streak || 0;
+        merged.lastActive = streakSrc.lastActive || null;
+        merged.streakFreezes = streakSrc.streakFreezes != null ? streakSrc.streakFreezes : merged.streakFreezes;
+
+        if (day(a.lastXPDay) === day(b.lastXPDay)) {
+          merged.lastXPDay = a.lastXPDay || b.lastXPDay || null;
+          merged.todayXP = Math.max(a.todayXP || 0, b.todayXP || 0);
+        } else {
+          const xpSrc = day(a.lastXPDay) > day(b.lastXPDay) ? a : b;
+          merged.lastXPDay = xpSrc.lastXPDay;
+          merged.todayXP = xpSrc.todayXP || 0;
+        }
+
+        // Review history: per question, keep the most recently updated record.
+        const stamp = (wa) => wa.updatedAt || Math.max(wa.timestamp || 0, wa.lastCorrect || 0);
+        const byId = new Map();
+        [...(a.wrongAnswers || []), ...(b.wrongAnswers || [])].forEach(wa => {
+          const cur = byId.get(wa.exerciseId);
+          if (!cur || stamp(wa) > stamp(cur)) byId.set(wa.exerciseId, wa);
+        });
+        merged.wrongAnswers = [...byId.values()];
+
+        merged.lastModified = Math.max(a.lastModified || 0, b.lastModified || 0);
+        // Firestore rejects undefined values; a JSON round trip drops them.
+        return JSON.parse(JSON.stringify(merged));
+      },
+
+      // Replace this device's progress (used after a cloud merge).
+      replaceProgress(newProgress) {
+        this._progressCache = { ...this._defaultProgress(), ...newProgress };
+        this._slimTrackedEntries(this._progressCache);
+        try {
+          localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache));
+        } catch (e) { /* storage full: keep in memory */ }
+      },
+
       // Overwrite all progress with an imported object (see Export/Import
       // Progress in the home screen). Caller is responsible for confirming
       // with the user first, since this clobbers whatever's here now.
       // Merges over defaults to ensure all required fields exist.
       importProgress(newProgress) {
-        this._progressCache = { ...this._defaultProgress(), ...newProgress };
-        localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache));
+        this.replaceProgress(newProgress);
+        // Save as new, and when signed in replace the cloud copy too, so
+        // the import isn't undone by the cloud on the next launch.
+        this._progressCache.lastModified = Date.now();
+        try { localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache)); } catch (e) { /* ignore */ }
+        if (window.FirebaseSync && FirebaseSync.isSignedIn()) {
+          FirebaseSync.saveToFirestore({ replace: true });
+        }
       },
 
+      // Mastered entries, with prompt/answer filled in from the current
+      // data.js for display.
       getMasteredWords() {
         const p = this.progress;
-        return (p.wrongAnswers || []).filter(wa => wa.mastered);
+        return (p.wrongAnswers || []).filter(wa => wa.mastered).map(wa => {
+          const current = ExerciseIndex.resolve(wa.exerciseId);
+          return current ? { ...wa, prompt: current.prompt, answer: current.answer } : wa;
+        }).filter(wa => wa.prompt != null);
       }
     };
 
@@ -1356,6 +1489,7 @@
       syncInProgress: false,
 
       init() {
+        if (this.auth) return; // already set up
         if (typeof firebase === 'undefined') {
           console.log('Firebase SDK not loaded — running in offline-only mode');
           return;
@@ -1383,86 +1517,91 @@
       },
 
       async onSignIn(user) {
-        const localProgress = DataManager.progress;
-        try {
-          const doc = await this.db.collection('users').doc(user.uid).get();
-          if (doc.exists) {
-            const cloudProgress = doc.data().progress;
-            const cloudTime = cloudProgress.lastModified || 0;
-            const localTime = localProgress.lastModified || 0;
-            // Most-recent-modified wins
-            if (cloudTime > localTime) {
-              // Cloud is newer — use it (merge over defaults to ensure all fields exist)
-              DataManager._progressCache = { ...DataManager._defaultProgress(), ...cloudProgress };
-              // Re-save to localStorage to keep them in sync
-              localStorage.setItem('taukei_progress', JSON.stringify(DataManager.progress));
-              // Update streak check with new data
-              DataManager.updateStreak();
-            } else {
-              // Local is newer or same — push to cloud
-              await this.saveToFirestore(localProgress);
-            }
-          } else {
-            // New user — create their document
-            await this.saveToFirestore(localProgress);
-          }
-          App.checkUnlocks();
-          App.updateHeader(); // Refresh header with sync status
-          // Navigate back to home if currently on auth screen
-          if (App.currentScreen === 'auth') {
-            App.currentScreen = 'home';
-            App.render();
-          }
-        } catch(e) {
-          console.error('Sign-in sync failed:', e);
-          // Fall back to local-only mode
-          App.checkUnlocks();
-          App.updateHeader();
-          if (App.currentScreen === 'auth') {
-            App.currentScreen = 'home';
-            App.render();
-          }
-        }
-      },
-
-      onSignOut() {
-        // Nothing to do — local data stays in localStorage
+        // Merge this device's progress with the cloud copy rather than
+        // letting one replace the other, then save the result to both.
+        await this.saveToFirestore();
+        App.checkUnlocks();
         App.updateHeader();
-        // If currently on auth screen, redirect to home
         if (App.currentScreen === 'auth') {
           App.currentScreen = 'home';
+          App.render();
+        } else if (App.currentScreen === 'home' || App.currentScreen === 'settings') {
           App.render();
         }
       },
 
-      async saveToFirestore(progress) {
-        if (!this.currentUser || this.syncInProgress) return;
-        this.syncInProgress = true;
-        try {
-          await this.db.collection('users').doc(this.currentUser.uid).set({
-            progress: progress,
-            lastModified: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true });
-        } catch(e) {
-          console.error('Firestore write failed:', e);
-          // Data stays in localStorage — retry on next save
-        } finally {
-          this.syncInProgress = false;
+      onSignOut() {
+        // Local data stays in localStorage
+        App.updateHeader();
+        if (App.currentScreen === 'auth') {
+          App.currentScreen = 'home';
+          App.render();
+        } else if (App.currentScreen === 'settings') {
+          App.render(); // show "Not signed in"
         }
       },
 
-      // Trailing debounce sync — writes only the final state within the throttle window
-      syncProgress(progress) {
-        const now = Date.now();
+      // Writes progress to the cloud inside a transaction: read the cloud
+      // copy, merge it with this device's, write the result. Another
+      // device's progress saved in the meantime is therefore kept. With
+      // { replace: true } (an import) the cloud copy is overwritten instead.
+      // A call made while a write is running is queued, never dropped.
+      async saveToFirestore(options = {}) {
+        if (!this.currentUser || !this.db) return;
+        if (this.syncInProgress) {
+          this._resyncNeeded = true;
+          this._resyncReplace = this._resyncReplace || !!options.replace;
+          return;
+        }
+        this.syncInProgress = true;
         clearTimeout(this._syncDebounceTimer);
-        this._pendingProgress = progress;
-        this._pendingSyncTime = now;
-        
-        this._syncDebounceTimer = setTimeout(() => {
-          if (this._pendingProgress && this._pendingSyncTime === now) {
-            this.saveToFirestore(this._pendingProgress);
+        this._syncDebounceTimer = null;
+        try {
+          const ref = this.db.collection('users').doc(this.currentUser.uid);
+          let result = null;
+          await this.db.runTransaction(async tx => {
+            const snap = await tx.get(ref);
+            const local = DataManager.progress;
+            const cloud = snap.exists ? (snap.data() || {}).progress : null;
+            result = options.replace || !cloud
+              ? JSON.parse(JSON.stringify(local))
+              : DataManager.mergeProgress(local, cloud);
+            tx.set(ref, {
+              progress: result,
+              lastModified: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+          });
+          if (result && JSON.stringify(result) !== JSON.stringify(DataManager.progress)) {
+            DataManager.replaceProgress(result);
+            App.checkUnlocks();
+            App.updateHeader();
+            if (App.currentScreen === 'home') App.render();
           }
-        }, 2000);
+        } catch (e) {
+          console.error('Firestore write failed:', e);
+          // Data stays in localStorage; retried on the next save or when
+          // the connection comes back.
+          this._retryOnline = true;
+        } finally {
+          this.syncInProgress = false;
+        }
+        if (this._resyncNeeded) {
+          const replace = this._resyncReplace;
+          this._resyncNeeded = false;
+          this._resyncReplace = false;
+          await this.saveToFirestore({ replace });
+        }
+      },
+
+      // Trailing debounce: one cloud write per burst of saves.
+      syncProgress() {
+        clearTimeout(this._syncDebounceTimer);
+        this._syncDebounceTimer = setTimeout(() => this.saveToFirestore(), 2000);
+      },
+
+      // Send a waiting write now (the app is being closed or hidden).
+      flush() {
+        if (this._syncDebounceTimer) this.saveToFirestore();
       },
 
       signUpWithEmail(email, password) {
@@ -1484,6 +1623,19 @@
     };
 
     window.FirebaseSync = FirebaseSync;
+
+    // Don't lose a write that is still waiting when the app is closed or
+    // put in the background, and retry after a failed write once back online.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') FirebaseSync.flush();
+    });
+    window.addEventListener('pagehide', () => FirebaseSync.flush());
+    window.addEventListener('online', () => {
+      if (FirebaseSync._retryOnline) {
+        FirebaseSync._retryOnline = false;
+        FirebaseSync.saveToFirestore();
+      }
+    });
 
     // ─── Phonetic Helper ──────────────────────────────────────
     // Convert Fijian words to English-approximate respelling.
@@ -1680,7 +1832,7 @@
 
       increaseDailyGoal() {
         const current = DataManager.getDailyGoal();
-        DataManager.setDailyGoal(current + 10);
+        DataManager.setDailyGoal(Math.min(MAX_DAILY_GOAL, current + 10));
       },
 
       render() {
@@ -1800,7 +1952,7 @@
           const node = document.createElement('div');
           node.className = `skill-node ${skill.completed ? 'completed' : ''} ${!skill.unlocked ? 'locked' : ''}`;
           const mastery = DataManager.progress.lessonMastery[skill.id];
-          const masteryText = mastery != null ? `${mastery}% mastered` : `${skill.xp} XP`;
+          const masteryText = mastery != null ? `Best: ${mastery}%` : `${skill.xp} XP`;
           node.innerHTML = `
             <div class="skill-icon">${skill.icon}</div>
             <div class="skill-title">${skill.title}</div>
@@ -1813,10 +1965,7 @@
             node.setAttribute('role', 'button');
             node.setAttribute('tabindex', '0');
             node.setAttribute('aria-label', `Start lesson: ${skill.title}`);
-            const startNode = () => {
-              App.startLesson(skill.id);
-              App.render();
-            };
+            const startNode = () => App.startLesson(skill.id); // startLesson renders
             node.addEventListener('click', startNode);
             node.addEventListener('keydown', (e) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -1954,8 +2103,8 @@
           accountBtn.textContent = '🔓 Sign Out';
           accountBtn.onclick = () => {
             if (confirm('Sign out? You will stop syncing to the cloud.')) {
+              // onSignOut re-renders Settings once sign-out has finished.
               FirebaseSync.signOut();
-              this.render();
             }
           };
         } else {
@@ -2013,10 +2162,15 @@
           mastered.forEach(wa => {
             const item = document.createElement('div');
             item.style.padding = '6px 0';
-            item.style.borderBottom = '1px solid #e0e0e0';
-            item.innerHTML = '<strong>' + wa.prompt + '</strong>' +
-              (wa.answer ? ' \u2192 ' + wa.answer : '') +
-              (wa.type ? ' <small>(' + wa.type + ')</small>' : '');
+            item.style.borderBottom = '1px solid var(--border)';
+            // Multiple-choice answers are stored as an index into choices.
+            const current = ExerciseIndex.resolve(wa.exerciseId);
+            const choices = (current && current.choices) || wa.choices;
+            const answer = typeof wa.answer === 'number' && choices ? choices[wa.answer] : wa.answer;
+            const strong = document.createElement('strong');
+            strong.textContent = wa.prompt;
+            item.appendChild(strong);
+            if (answer != null && answer !== '') item.appendChild(document.createTextNode(' \u2192 ' + answer));
             list.appendChild(item);
           });
           div.appendChild(list);
@@ -2302,16 +2456,25 @@
             const m = id.match(/^(.+?)-[a-z]$/);
             return m ? m[1] : id;
           };
-          const groups = {};
+          const byBase = {};
           rawLesson.exercises.forEach(ex => {
             const baseId = getBaseId(ex.id);
-            (groups[baseId] = groups[baseId] || []).push(ex);
+            (byBase[baseId] = byBase[baseId] || []).push(ex);
+          });
+          // A long multi-part set (e.g. "Part 1 of 10") is split into
+          // consecutive chunks of 2, so one draw can't fill a whole lesson.
+          const groups = {};
+          Object.entries(byBase).forEach(([baseId, list]) => {
+            if (list.length <= MAX_GROUP_PARTS) { groups[baseId] = list; return; }
+            for (let i = 0; i < list.length; i += 2) groups[`${baseId}#${i / 2}`] = list.slice(i, i + 2);
           });
           const allGroupKeys = Object.keys(groups);
           const sessionSize = Math.min(
             rawLesson.sessionSize || allGroupKeys.length,
             allGroupKeys.length
           );
+          // Keep every attempt to a similar length.
+          const maxQuestions = Math.max(MAX_LESSON_QUESTIONS, sessionSize);
 
           const shuffleKeys = (arr) => {
             const keys = [...arr];
@@ -2323,8 +2486,19 @@
             return keys;
           };
 
-          // Draw a random subset of sessionSize groups, then shuffle their order.
-          const drawSelection = () => shuffleKeys(allGroupKeys).slice(0, sessionSize);
+          // Draw up to sessionSize random groups without going over
+          // maxQuestions questions in total; the draw order is the play order.
+          const drawSelection = () => {
+            const picked = [];
+            let count = 0;
+            for (const k of shuffleKeys(allGroupKeys)) {
+              if (picked.length >= sessionSize) break;
+              if (count + groups[k].length > maxQuestions) continue;
+              picked.push(k);
+              count += groups[k].length;
+            }
+            return picked;
+          };
 
           // Re-roll if the new selection (as a set, order-independent) exactly
           // matches the immediately previous attempt's selection for this
@@ -2379,22 +2553,17 @@
       // from a wrongAnswers record.
       buildReviewExercises(wrongAnswers) {
         return wrongAnswers.map(wa => {
-          const exercise = {
-            type: wa.type,
-            prompt: wa.prompt,
-            answer: wa.answer,
-            id: wa.exerciseId
-          };
-          if (wa.choices) exercise.choices = wa.choices;
-          if (wa.pairs) exercise.pairs = wa.pairs;
-          if (wa.words) exercise.words = wa.words;
-          if (wa.translation) exercise.translation = wa.translation;
-          if (wa.altAnswers) exercise.altAnswers = wa.altAnswers;
-          if (wa.explanation) exercise.explanation = wa.explanation;
-          if (wa.note) exercise.note = wa.note;
-          if (wa.sources) exercise.sources = wa.sources;
+          // Prefer the current question from data.js; fall back to a stored
+          // copy only for questions data.js never had (e.g. test fixtures).
+          const current = ExerciseIndex.resolve(wa.exerciseId);
+          if (current) return { ...current, id: wa.exerciseId };
+          if (wa.prompt == null) return null;
+          const exercise = { type: wa.type, prompt: wa.prompt, answer: wa.answer, id: wa.exerciseId };
+          DataManager.CONTENT_FIELDS.forEach(f => {
+            if (f !== 'prompt' && f !== 'answer' && wa[f] != null) exercise[f] = wa[f];
+          });
           return exercise;
-        });
+        }).filter(Boolean);
       },
 
       // Set up App state for a review session from a list of due
@@ -2410,7 +2579,12 @@
         // same stored/insertion order. Mirrors the shuffle startLesson()
         // does for regular lessons — this was the one shared entry point
         // into review mode that never randomized its exercise order.
-        const shuffledWrongAnswers = this.shuffleArray([...wrongAnswers]);
+        // Cap one session at REVIEW_SESSION_MAX items, most overdue first;
+        // the rest stay due for the next session.
+        const batch = [...wrongAnswers]
+          .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
+          .slice(0, REVIEW_SESSION_MAX);
+        const shuffledWrongAnswers = this.shuffleArray(batch);
         this.currentLesson = {
           title: 'Review',
           description: 'Practice answers you got wrong',
@@ -2589,7 +2763,7 @@
             
             const card = document.getElementById(`exercise-${this.currentExerciseIndex}`);
             let message = isCorrect ? '✓ Correct!' : `✗ Incorrect. ${exercise.explanation || ''}`;
-            if (!isCorrect && exercise.explanation) {
+            if (!isCorrect) {
               message += ` <br><strong>Correct answer:</strong> ${exercise.choices[exercise.answer]}`;
             }
             const feedback = this.showFeedback(card, isCorrect ? 'correct' : 'incorrect', message);
@@ -2761,158 +2935,112 @@
         const target = document.createElement('div');
         target.className = 'sentence-target';
         target.dataset.answer = normalizeSentence(exercise.answer);
+        target.setAttribute('aria-label', 'Your sentence. Tap a placed word to take it back.');
         div.appendChild(target);
 
-        // Drag words
         const dragContainer = document.createElement('div');
         dragContainer.className = 'drag-words';
 
+        const answerKey = normalizeSentence(exercise.answer);
+        const answerWordCount = exercise.answer.split(/\s+/).filter(w => w).length;
         let completed = false;
-        let resultPushed = false;
         let wrongAttempts = 0;
+        // Each tile is tracked by its own element, not by its text, so a
+        // sentence that uses the same word twice ("e ... e") has two
+        // independent tiles that can both be placed.
+        const placed = []; // [{ tile, span }]
 
-        // Shuffle words
-        const shuffledWords = this.shuffleArray([...exercise.words]);
+        const placedText = () => placed.map(p => p.tile.textContent).join('');
 
-        shuffledWords.forEach((word, i) => {
-          const wordEl = document.createElement('div');
-          wordEl.className = 'drag-word';
-          wordEl.draggable = true;
-          wordEl.dataset.index = i;
-          wordEl.textContent = word;
-          wordEl.setAttribute('role', 'button');
-          wordEl.setAttribute('tabindex', '0');
-          wordEl.setAttribute('aria-label', `Word: ${word}. Drag or press Enter to place.`);
+        const unplace = (entry) => {
+          if (completed) return;
+          const i = placed.indexOf(entry);
+          if (i === -1) return;
+          placed.splice(i, 1);
+          entry.span.remove();
+          entry.tile.style.visibility = 'visible';
+          target.classList.remove('incorrect');
+          entry.tile.focus();
+        };
 
-          // Click-to-place as keyboard alternative to drag-and-drop
-          wordEl.addEventListener('click', () => {
-            if (completed) return;
-            if (wordEl.style.visibility === 'hidden') return;
-            // Simulate drag-and-drop by dispatching a drop event
-            const dropEvent = new DragEvent('drop', {
-              dataTransfer: new DataTransfer(),
-              bubbles: true
-            });
-            dropEvent.dataTransfer.setData('text/plain', word);
-            target.dispatchEvent(dropEvent);
+        const resetAll = () => {
+          if (completed) return;
+          placed.splice(0).forEach(p => { p.span.remove(); p.tile.style.visibility = 'visible'; });
+          target.classList.remove('incorrect');
+          const first = dragContainer.querySelector('.drag-word');
+          if (first) first.focus();
+        };
+
+        const place = (tile) => {
+          if (completed || tile.style.visibility === 'hidden') return;
+          const span = document.createElement('span');
+          span.textContent = tile.textContent;
+          span.className = 'sentence-word';
+          span.setAttribute('role', 'button');
+          span.setAttribute('tabindex', '0');
+          span.setAttribute('aria-label', `Placed word: ${tile.textContent}. Press Enter to take it back.`);
+          const entry = { tile, span };
+          span.addEventListener('click', () => unplace(entry));
+          span.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unplace(entry); }
           });
+          placed.push(entry);
+          target.appendChild(span);
+          tile.style.visibility = 'hidden';
 
-          wordEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              wordEl.click();
-            }
-          });
-          wordEl.addEventListener('dragstart', (e) => {
-            wordEl.classList.add('dragging');
-            e.dataTransfer.setData('text/plain', word);
-          });
+          if (normalizeSentence(placedText()) === answerKey) {
+            completed = true;
+            target.classList.add('correct');
+            target.classList.remove('incorrect');
+            this.recordResult(exercise, wrongAttempts === 0);
+            const card = target.closest('.exercise-card');
+            const hint = `<span class="pronunciation-hint">Answer pronunciation: ${fijianToPhonetic(exercise.answer)}</span>`;
+            const message = wrongAttempts > 0
+              ? `✓ Correct! (${wrongAttempts} wrong attempt${wrongAttempts > 1 ? 's' : ''} — review recommended) ${hint}${exercise.explanation ? ' ' + exercise.explanation : ''}`
+              : `✓ Correct! ${hint}`;
+            this.showFeedback(card, 'correct', message).focus();
+          } else if (placed.length >= answerWordCount) {
+            // A full-length arrangement that is wrong: count it once, then
+            // clear the line so the learner can try again.
+            wrongAttempts++;
+            target.classList.add('incorrect');
+            setTimeout(resetAll, 700);
+          }
+        };
 
-          wordEl.addEventListener('dragend', () => {
-            wordEl.classList.remove('dragging');
+        this.shuffleArray([...exercise.words]).forEach((word, i) => {
+          const tile = document.createElement('div');
+          tile.className = 'drag-word';
+          tile.draggable = true;
+          tile.dataset.index = i;
+          tile.textContent = word;
+          tile.setAttribute('role', 'button');
+          tile.setAttribute('tabindex', '0');
+          tile.setAttribute('aria-label', `Word: ${word}. Drag or press Enter to place.`);
+          tile.addEventListener('click', () => place(tile));
+          tile.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); place(tile); }
           });
-
-          dragContainer.appendChild(wordEl);
+          tile.addEventListener('dragstart', (e) => {
+            tile.classList.add('dragging');
+            e.dataTransfer.setData('text/plain', String(i));
+          });
+          tile.addEventListener('dragend', () => tile.classList.remove('dragging'));
+          dragContainer.appendChild(tile);
         });
 
         div.appendChild(dragContainer);
 
-        // Target drop handler
         target.addEventListener('dragover', (e) => {
           e.preventDefault();
-          if (!completed) {
-            target.classList.add('drag-over');
-          }
+          if (!completed) target.classList.add('drag-over');
         });
-
-        target.addEventListener('dragleave', () => {
-          target.classList.remove('drag-over');
-        });
-
+        target.addEventListener('dragleave', () => target.classList.remove('drag-over'));
         target.addEventListener('drop', (e) => {
-          if (completed) return;
           e.preventDefault();
           target.classList.remove('drag-over');
-          const word = e.dataTransfer.getData('text/plain');
-
-          // Check if word is already used (token-based comparison to avoid substring false positives)
-          // e.g., words ["o","cei","ko","iko"] - .includes("o") would match "iko" and "ko" as substrings
-          if (target.dataset.used) {
-            const usedWords = target.dataset.used.split(',').filter(w => w);
-            if (usedWords.includes(word)) {
-              return;
-            }
-          }
-
-          // Track attempts
-          const placedWords = target.querySelectorAll('.sentence-word');
-          const current = Array.from(placedWords).map(w => w.textContent).join('');
-          const answer = normalizeSentence(exercise.answer);
-
-          // If we have more words than the answer, it's a wrong attempt
-          const normalizedTyped = normalizeSentence(current + ' ' + word);
-          if (normalizedTyped !== answer && normalizedTyped.length > answer.length) {
-            wrongAttempts++;
-          }
-
-          const span = document.createElement('span');
-          span.textContent = word;
-          span.className = 'sentence-word';
-          target.appendChild(span);
-
-          if (!target.dataset.used) target.dataset.used = '';
-          target.dataset.used += word + ',';
-
-          // Hide the original drag word
-          const dragWords = dragContainer.querySelectorAll('.drag-word');
-          dragWords.forEach(w => {
-            if (w.textContent === word && !w.closest('.sentence-target')) {
-              w.style.visibility = 'hidden';
-            }
-          });
-
-          // Check if correct — recheck with all placed words
-          const words = target.querySelectorAll('.sentence-word');
-          const current2 = Array.from(words).map(w => w.textContent).join('');
-          const answer2 = normalizeSentence(exercise.answer);
-
-          if (normalizeSentence(current2) === answer2 && current2.length > 0) {
-            completed = true;
-            target.classList.add('correct');
-            target.classList.remove('incorrect');
-
-            if (!resultPushed) {
-              resultPushed = true;
-              // Record wrong attempts for review, or correct first-try for spaced rep
-              this.recordResult(exercise, wrongAttempts === 0);
-            }
-
-            // Show feedback
-            const card = target.closest('.exercise-card');
-            const message = wrongAttempts > 0
-              ? `✓ Correct! (${wrongAttempts} wrong attempt${wrongAttempts > 1 ? 's' : ''} — review recommended) <span class="pronunciation-hint">Answer pronunciation: ${fijianToPhonetic(exercise.answer)}</span>${exercise.explanation ? ' ' + exercise.explanation : ''}`
-              : `✓ Correct! <span class="pronunciation-hint">Answer pronunciation: ${fijianToPhonetic(exercise.answer)}</span>`;
-            const feedback = this.showFeedback(card, 'correct', message);
-            feedback.focus();
-          } else if (words.length === exercise.answer.split(/\s+/).filter(w => w).length) {
-            // All answer tiles placed but arrangement is wrong — soft-lock recovery
-            wrongAttempts++;
-            target.classList.add('incorrect');
-            target.classList.remove('correct');
-            const runReset = () => {
-              if (completed) return; // Don't reset if exercise was completed
-              target.classList.remove('incorrect');
-              target.dataset.used = '';
-              target.innerHTML = '';
-              dragContainer.querySelectorAll('.drag-word').forEach(w => {
-                w.style.visibility = 'visible';
-              });
-              // Restore focus to first draggable word after reset
-              const firstDraggable = dragContainer.querySelector('.drag-word');
-              if (firstDraggable) firstDraggable.focus();
-            };
-            setTimeout(runReset, 700);
-          }
+          const tile = dragContainer.querySelector(`.drag-word[data-index="${e.dataTransfer.getData('text/plain')}"]`);
+          if (tile) place(tile);
         });
 
         return div;
@@ -2989,7 +3117,22 @@
         return div;
       },
 
+      // A question left unanswered (Next pressed straight away) counts as
+      // wrong and goes into review, like any other miss.
+      recordSkipIfUnanswered() {
+        const lesson = this.currentLesson;
+        const exercise = lesson && lesson.exercises[this.currentExerciseIndex];
+        if (!exercise || !exercise.id) return;
+        if (this.exerciseResults.some(r => r.exercise === exercise)) return;
+        if (exercise.type === 'matching') {
+          this.recordExerciseResultOnly(exercise, false);
+        } else {
+          this.recordResult(exercise, false);
+        }
+      },
+
       nextExercise() {
+        this.recordSkipIfUnanswered();
         // Update streak when user progresses to next exercise (real practice)
         DataManager.updateStreak();
         this.currentExerciseIndex++;
@@ -2997,6 +3140,7 @@
       },
 
       finishLesson() {
+        this.recordSkipIfUnanswered();
         const lesson = this.currentLesson;
         let totalXP = 0;
 
@@ -3022,12 +3166,6 @@
           if (accuracy >= 0.8) {
             DataManager.addStreakFreeze(1);
           }
-        }
-
-        if (this.reviewMode) {
-          // Spaced repetition intervals are updated during exercise rendering
-          // (via recordCorrectAnswer/recordWrongAnswer), so no double-processing here.
-          // Just mark review complete.
         }
 
         // Update streak
@@ -3151,8 +3289,7 @@
           practiceBtn.style.marginTop = '12px';
           practiceBtn.style.marginLeft = '12px';
           practiceBtn.addEventListener('click', () => {
-            this.startLesson(this.completionData.lessonId);
-            this.render();
+            this.startLesson(this.completionData.lessonId); // startLesson renders
           });
           div.appendChild(practiceBtn);
         }
@@ -3203,7 +3340,7 @@
         const vowelTitle = document.createElement('h3');
         vowelTitle.textContent = 'Vowels';
         vowelTitle.style.marginBottom = '8px';
-        vowelTitle.style.color = 'var(--primary)';
+        vowelTitle.style.color = 'var(--primary-text)';
         div.appendChild(vowelTitle);
 
         const vowelTable = document.createElement('table');
@@ -3221,7 +3358,7 @@
         consonantTitle.textContent = 'Consonants';
         consonantTitle.style.marginTop = '24px';
         consonantTitle.style.marginBottom = '8px';
-        consonantTitle.style.color = 'var(--primary)';
+        consonantTitle.style.color = 'var(--primary-text)';
         div.appendChild(consonantTitle);
 
         const consonantTable = document.createElement('table');
@@ -3239,7 +3376,7 @@
         tipsTitle.textContent = 'Pronunciation Tips';
         tipsTitle.style.marginTop = '24px';
         tipsTitle.style.marginBottom = '8px';
-        tipsTitle.style.color = 'var(--primary)';
+        tipsTitle.style.color = 'var(--primary-text)';
         div.appendChild(tipsTitle);
 
         const tipsList = document.createElement('ul');
@@ -3379,8 +3516,7 @@
         emailInput.type = 'email';
         emailInput.placeholder = 'you@example.com';
         emailInput.id = 'auth-email';
-        emailInput.setAttribute('aria-labelledby', 'auth-email-label');
-        emailLabel.id = 'auth-email-label';
+        emailInput.autocomplete = 'email';
 
         const passwordLabel = document.createElement('label');
         passwordLabel.textContent = 'Password';
@@ -3390,8 +3526,7 @@
         passwordInput.type = 'password';
         passwordInput.placeholder = 'Password';
         passwordInput.id = 'auth-password';
-        passwordInput.setAttribute('aria-labelledby', 'auth-password-label');
-        passwordLabel.id = 'auth-password-label';
+        passwordInput.autocomplete = 'current-password';
 
         const signInBtn = document.createElement('button');
         signInBtn.className = 'auth-btn email-btn';
@@ -3454,6 +3589,7 @@
         errorEl.setAttribute('aria-live', 'polite');
         errorEl.style.display = 'none';
 
+        form.appendChild(emailLabel);
         form.appendChild(emailInput);
         form.appendChild(passwordLabel);
         form.appendChild(passwordInput);
@@ -3482,44 +3618,38 @@
     window.AuthScreen = AuthScreen;
 
     // ─── Initialize ─────────────────────────────────────────────
+    // Loads the Firebase SDK in the background; the app itself never waits
+    // for it. When offline at launch, it loads once the connection returns.
+    // However long the scripts take, sync is set up when they arrive.
     function loadFirebaseSDK(callback) {
-      // Offline short-circuit: skip Firebase loading if offline
       if (!navigator.onLine) {
         callback();
+        window.addEventListener('online', () => loadFirebaseSDK(callback), { once: true });
         return;
       }
+      if (loadFirebaseSDK._started) return;
+      loadFirebaseSDK._started = true;
 
-      let failed = false;
-      
-      // Timeout fallback: if Firebase hasn't loaded in 8s, proceed anyway
-      const timeout = setTimeout(() => {
-        console.log('Firebase SDK timeout - proceeding without cloud sync');
-        failed = true;
-        callback();
-      }, 8000);
-      
       const urls = [
         'https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js',
         'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js',
         'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js'
       ];
       let loaded = 0;
+      let failed = false;
       urls.forEach(src => {
         const s = document.createElement('script');
         s.src = src;
-        s.async = false; // Ensure scripts execute in order (auth-compat depends on app-compat)
+        s.async = false; // Execute in order (auth-compat depends on app-compat)
         s.onload = () => {
-          if (++loaded === urls.length && !failed) {
-            clearTimeout(timeout);
-            callback();
-          }
+          if (++loaded === urls.length && !failed) callback();
         };
         s.onerror = () => {
-          if (!failed) {
-            failed = true;
-            clearTimeout(timeout);
-            if (loaded < urls.length) callback();
-          }
+          if (failed) return;
+          failed = true;
+          console.log('Firebase SDK failed to load - running without cloud sync');
+          loadFirebaseSDK._started = false; // allow a retry later
+          callback();
         };
         document.head.appendChild(s);
       });
