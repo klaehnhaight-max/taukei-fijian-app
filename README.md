@@ -161,6 +161,12 @@ limits.
   larger pool
 - **5 exercise types**: Multiple Choice, Matching, Sentence Builder (tap or drag;
   tap a placed word to take it back), Typing (translation input), Cloze
+- **Unit notes**: the first time you open a unit, a short page shows its grammar
+  note (from Lessons in Fijian [1]) and, where a cited source supports one,
+  culture notes. Every note shows its numbered source. The unit's sheet on the
+  Learn tab reopens them any time (Grammar & Culture Notes). Culture notes live
+  in `data.js` as `culture: [{ text, sources, ref }]`, and `validate-data.js`
+  checks every one cites a known source
 - **Immediate feedback**: Right/wrong per question with correct answer shown on miss
 - **Progress tracking**: XP, daily streak (with streak freeze forgiveness), best
   score per lesson (all in localStorage)

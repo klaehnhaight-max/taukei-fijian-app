@@ -1765,6 +1765,45 @@
             assert(/1 word on your schedule/.test(text), 'word count shown: ' + text.slice(0, 300));
             win.App.go('home');
           }
+        },
+        {
+          name: 'a new unit opens with its grammar and culture notes, each with its source',
+          fn: () => {
+            const App = win.App, doc = win.document;
+            App.startLesson('unit1');
+            let text = doc.getElementById('app-container').textContent;
+            assert(/Before you start/.test(text) && /Grammar/.test(text) && /Culture/.test(text), 'intro page shows both sections');
+            assert(text.includes('[9] Fiji Guide') && text.includes('[1] Schütz & Komaitai'), 'notes name their numbered sources');
+            assert(text.includes('tulou'), 'culture note from Lessons in Fijian Ch. 1 is shown');
+            const start = Array.from(doc.querySelectorAll('button')).find(b => b.textContent === 'Start');
+            start.click();
+            text = doc.getElementById('app-container').textContent;
+            assert(doc.querySelector('.exercise-card'), 'Start goes to the first question');
+            assert(!doc.querySelector('.lesson-screen > .sources-note'), 'the grammar note is not repeated on question 1');
+            // A finished unit goes straight to the questions, with the note as a reminder.
+            win.DataManager.completeLesson('unit1', 90);
+            App.startLesson('unit1');
+            assert(doc.querySelector('.exercise-card') && doc.querySelector('.lesson-screen > .sources-note'), 'practice skips the intro');
+            App.currentScreen = 'home';
+            App.render();
+          }
+        },
+        {
+          name: 'every unit has notes, and the unit sheet opens them',
+          fn: () => {
+            const App = win.App;
+            Object.keys(win.LESSONS).forEach(id => {
+              assert(App.hasUnitNotes(id), `${id} has notes`);
+              const el = App.renderUnitNotes(id);
+              assert(el.querySelectorAll('.cite').length >= 1, `${id} notes cite a source`);
+              (win.LESSONS[id].culture || []).forEach(c => c.sources.forEach(k => assert(win.SOURCES[k], `${id}: unknown source ${k}`)));
+            });
+            App.checkUnlocks();
+            App.showLessonSheet(win.SKILL_TREE[0]);
+            const btn = Array.from(win.document.querySelectorAll('#overlay-root button')).find(b => /Grammar & Culture Notes/.test(b.textContent));
+            assert(btn, 'unit sheet offers the notes');
+            win.Overlay.stack.slice().forEach(l => l.close && l.close());
+          }
         }
       ];
 

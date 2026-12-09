@@ -960,6 +960,27 @@
     .lesson-meta span { font-size: 12px; color: var(--text-secondary); }
     .locked-note { margin-top: 16px; color: var(--text-secondary); font-size: 15px; text-align: center; }
 
+    /* Unit notes: grammar and culture, each with its numbered source */
+    .unit-notes { display: grid; gap: 12px; }
+    .unit-notes section {
+      background: var(--surface);
+      border-radius: var(--radius-m);
+      box-shadow: var(--shadow-1);
+      padding: 16px 16px 14px;
+    }
+    .sheet .unit-notes section { background: var(--surface-alt); box-shadow: none; }
+    .unit-notes h3 {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+      text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px;
+    }
+    .unit-notes p, .unit-notes li { font-size: 16px; line-height: 1.45; color: var(--text); }
+    .unit-notes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .unit-notes .cite { display: block; margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+    .unit-intro .intro-head { padding: 22px 4px 16px; }
+    .unit-intro .intro-head h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .unit-intro .intro-head p { color: var(--text-secondary); font-size: 15px; margin-top: 4px; }
+    .sheet-notes-btn { margin-top: 10px; }
+
     /* Popover menu */
     .menu {
       position: absolute;
@@ -2955,6 +2976,16 @@
             this.openLesson(skill.id);
           });
           body.appendChild(start);
+          if (this.hasUnitNotes(skill.id)) {
+            const notes = document.createElement('button');
+            notes.type = 'button';
+            notes.className = 'btn btn-secondary btn-block sheet-notes-btn';
+            notes.textContent = 'Grammar & Culture Notes';
+            notes.addEventListener('click', () => {
+              Sheet.open({ title: skill.title, body: this.renderUnitNotes(skill.id) });
+            });
+            body.appendChild(notes);
+          }
         } else {
           const needs = skill.prerequisites
             .filter(id => !p.completedLessons.includes(id))
@@ -4076,8 +4107,102 @@
         this.currentExerciseIndex = 0;
         this.exerciseResults = [];
         this.reviewMode = false;
+        // A unit's notes come first until the unit has been finished once.
+        // introFor names the lesson whose notes are still to be shown.
+        this.introFor = rawLesson && !DataManager.progress.completedLessons.includes(lessonId) &&
+          this.hasUnitNotes(lessonId) ? lessonId : null;
+        this.introShown = !!this.introFor;
         this.currentScreen = 'lesson';
         this.render();
+      },
+
+      // ---- Unit notes ------------------------------------------------------
+      // Grammar (the unit's note, from Lessons in Fijian) and culture notes,
+      // each shown with the numbered source it comes from.
+      hasUnitNotes(lessonId) {
+        const l = LESSONS[lessonId];
+        return !!(l && (l.note || (l.culture || []).length));
+      },
+
+      shortSource(key) {
+        const full = SOURCES[key] || '';
+        return full.split(' (')[0].split(' — ')[0].split(' - ')[0].split(':')[0];
+      },
+
+      citeLine(sources, ref) {
+        const names = (sources || []).map(k => `${k} ${this.shortSource(k)}`).join('; ');
+        return names + (ref ? `, ${ref}` : '');
+      },
+
+      renderUnitNotes(lessonId) {
+        const l = LESSONS[lessonId];
+        const wrap = document.createElement('div');
+        wrap.className = 'unit-notes';
+        if (l.note) {
+          const g = document.createElement('section');
+          g.innerHTML = '<h3>Grammar</h3>';
+          const p = document.createElement('p');
+          p.textContent = l.note;
+          const cite = document.createElement('span');
+          cite.className = 'cite';
+          cite.textContent = this.citeLine(['[1]']);
+          g.append(p, cite);
+          wrap.appendChild(g);
+        }
+        if ((l.culture || []).length) {
+          const c = document.createElement('section');
+          c.innerHTML = '<h3>Culture</h3>';
+          const ul = document.createElement('ul');
+          l.culture.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item.text;
+            const cite = document.createElement('span');
+            cite.className = 'cite';
+            cite.textContent = this.citeLine(item.sources, item.ref);
+            li.appendChild(cite);
+            ul.appendChild(li);
+          });
+          c.appendChild(ul);
+          wrap.appendChild(c);
+        }
+        return wrap;
+      },
+
+      renderUnitIntro() {
+        const lesson = this.currentLesson;
+        const div = document.createElement('div');
+        div.className = 'lesson-screen unit-intro';
+        const bar = document.createElement('div');
+        bar.className = 'lesson-bar';
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'icon-btn';
+        closeBtn.setAttribute('aria-label', 'Close lesson');
+        closeBtn.innerHTML = ICONS.close;
+        closeBtn.addEventListener('click', () => this.confirmExitLesson());
+        bar.appendChild(closeBtn);
+        bar.insertAdjacentHTML('beforeend', '<div class="lesson-progress-bar" aria-hidden="true"><div class="lesson-progress-fill" style="width:0%"></div></div><div class="lesson-count" aria-hidden="true"></div>');
+        div.appendChild(bar);
+        const head = document.createElement('div');
+        head.className = 'intro-head';
+        head.innerHTML = `<div class="lesson-title">Before you start</div><h1></h1><p>A few things to know for this unit.</p>`;
+        head.querySelector('h1').textContent = lesson.title;
+        div.appendChild(head);
+        div.appendChild(this.renderUnitNotes(lesson.id));
+        const nav = document.createElement('div');
+        nav.className = 'nav-buttons';
+        const start = document.createElement('button');
+        start.type = 'button';
+        start.className = 'btn btn-primary btn-block';
+        start.textContent = 'Start';
+        start.addEventListener('click', () => {
+          this.introFor = null;
+          this._transition = 'push';
+          this.render();
+        });
+        nav.appendChild(start);
+        div.appendChild(nav);
+        return div;
       },
 
       // Reconstruct exercise objects from stored wrongAnswers entries, so a
@@ -4133,6 +4258,8 @@
         };
         this.currentExerciseIndex = 0;
         this.exerciseResults = [];
+        this.introFor = null;
+        this.introShown = false;
         this.reviewMode = true;
         this.currentScreen = 'lesson';
       },
@@ -4146,6 +4273,7 @@
 
       renderLesson() {
         const lesson = this.currentLesson;
+        if (this.introFor && !this.reviewMode && lesson && lesson.id === this.introFor) return this.renderUnitIntro();
         const exercise = lesson.exercises[this.currentExerciseIndex];
         const total = lesson.exercises.length;
         const isLast = this.currentExerciseIndex === total - 1;
@@ -4177,7 +4305,7 @@
         div.appendChild(header);
 
         // Lesson-level intro note (grammar-heavy units only, first exercise)
-        if (lesson.note && this.currentExerciseIndex === 0) {
+        if (lesson.note && this.currentExerciseIndex === 0 && !(this.introShown && LESSONS[lesson.id])) {
           const note = document.createElement('div');
           note.className = 'sources-note';
           note.innerHTML = `<strong>Note:</strong> ${lesson.note}`;
