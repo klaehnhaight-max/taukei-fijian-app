@@ -1862,6 +1862,66 @@
             App.go('settings'); App.go('home');
             assert(!/Know some Fijian already\?/.test(win.document.getElementById('app-container').textContent), 'not offered with one unit left');
           }
+        },
+        {
+          name: 'progress page: words learned, units done and XP for each of the last 7 days',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            DM.addDailyXP(30);
+            DM.addDailyXP(20);
+            const y = new Date(); y.setDate(y.getDate() - 1);
+            DM.progress.xpByDay[DM.dayKey(y)] = 80;
+            const old = new Date(); old.setDate(old.getDate() - 9);
+            DM.progress.xpByDay[DM.dayKey(old)] = 999;
+            DM.recordWord('unit1|bula', true);
+            DM.recordWord('unit1|io', true);
+            DM.progress.words['unit1|io'].mastered = true;
+            DM.completeLesson('unit1', 90);
+            const st = App.progressStats();
+            assert(st.days.length === 7 && st.days[6].xp === 50 && st.days[5].xp === 80, JSON.stringify(st.days.map(d => d.xp)));
+            assert(st.weekXP === 130, 'only the last 7 days count');
+            assert(st.learned === 2 && st.mastered === 1 && st.newThisWeek === 2 && st.units === 1, JSON.stringify(st));
+            App.go('progress', 'push');
+            const c = win.document.getElementById('app-container');
+            assert(/Words learned/.test(c.textContent) && /130 XP this week/.test(c.textContent), 'summary shown');
+            assert(c.querySelectorAll('.week-chart .bar').length === 2, 'a bar for each day with XP');
+            assert(c.querySelectorAll('.week-chart .axis').length === 7 && /Today/.test(c.querySelector('.week-chart').textContent), 'seven day labels');
+            assert(c.querySelectorAll('.week-chart table tr').length === 8, 'table view of the same numbers');
+            App.back();
+            App.go('home');
+          }
+        },
+        {
+          name: 'XP history merges per day across devices',
+          fn: () => {
+            const m = win.DataManager.mergeProgress({ lastModified: 2, xpByDay: { '2026-12-01': 40, '2026-12-02': 10 } },
+              { lastModified: 1, xpByDay: { '2026-12-02': 30, '2026-12-03': 5 } });
+            assert(m.xpByDay['2026-12-01'] === 40 && m.xpByDay['2026-12-02'] === 30 && m.xpByDay['2026-12-03'] === 5, JSON.stringify(m.xpByDay));
+          }
+        },
+        {
+          name: 'daily reminder: time setting, next firing time and calendar file',
+          fn: () => {
+            const R = win.Reminders, DM = win.DataManager;
+            assert(!R.settings().on && R.settings().time === '19:00', 'off by default, 7 PM');
+            R.setTime('07:30');
+            assert(DM.progress.reminder.time === '07:30', 'time saved in progress (so it syncs)');
+            const at = new Date(2026, 11, 10, 6, 0);
+            const next = R.nextFire(at);
+            assert(next.getDate() === 10 && next.getHours() === 7 && next.getMinutes() === 30, 'later today');
+            const after = R.nextFire(new Date(2026, 11, 10, 8, 0));
+            assert(after.getDate() === 11, 'tomorrow once today’s time has passed');
+            const ics = R.calendarText(at);
+            assert(/RRULE:FREQ=DAILY/.test(ics) && /DTSTART:20261210T073000/.test(ics) && /BEGIN:VALARM/.test(ics), ics);
+            assert(ics.includes('\r\n'), 'calendar lines end in CRLF');
+            DM.progress.reminder = { on: true, time: '07:30' };
+            win.App.go('settings');
+            const c = win.document.getElementById('app-container');
+            const sw = c.querySelector('[role="switch"]');
+            assert(sw && sw.getAttribute('aria-checked') === 'true', 'switch shows on');
+            assert(/Add to Calendar/.test(c.textContent) && c.querySelector('input[type="time"]').value === '07:30', 'time and calendar rows shown');
+            win.App.go('home');
+          }
         }
       ];
 

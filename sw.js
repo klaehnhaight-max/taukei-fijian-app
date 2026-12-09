@@ -12,7 +12,7 @@ Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v6';
+const APP_VERSION = 'v7';
 const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
@@ -45,7 +45,7 @@ caches.open(CACHE_NAME)
 self.addEventListener('activate', event => {
 event.waitUntil(
 caches.keys()
-.then(names => Promise.all(names.map(n => n !== CACHE_NAME ? caches.delete(n) : null)))
+.then(names => Promise.all(names.map(n => n !== CACHE_NAME && n !== REMINDER_CACHE ? caches.delete(n) : null)))
 .then(() => self.clients.claim())
 );
 });
@@ -103,4 +103,50 @@ return response;
 .catch(() => Response.error());
 })
 );
+});
+
+// ─── Daily reminder ──────────────────────────────────────────
+// Installed Chrome / Edge apps get a periodic background check. The page
+// keeps the reminder setting and whether you practised today in a small
+// cache entry (a service worker can't read localStorage). If the reminder
+// time has passed today, you haven't practised and nothing was shown yet
+// today, a notification is shown.
+const REMINDER_CACHE = 'taukei-reminder';
+const REMINDER_URL = new URL('reminder-state', self.location).href;
+
+function localDayKey(d) {
+const pad = n => String(n).padStart(2, '0');
+return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+async function maybeRemind() {
+const cache = await caches.open(REMINDER_CACHE);
+const res = await cache.match(REMINDER_URL);
+if (!res) return;
+const state = await res.json();
+if (!state.on || !state.time) return;
+const now = new Date();
+const today = localDayKey(now);
+const [h, m] = state.time.split(':').map(Number);
+const due = new Date(now); due.setHours(h, m, 0, 0);
+if (now < due || state.practisedDay === today || state.notifiedDay === today) return;
+await self.registration.showNotification('Time for Fijian', {
+body: 'A few minutes of Fijian keeps your streak going. Bula!',
+icon: 'icons/icon-192.png',
+tag: 'daily-reminder'
+});
+await cache.put(REMINDER_URL, new Response(JSON.stringify({ ...state, notifiedDay: today }),
+{ headers: { 'Content-Type': 'application/json' } }));
+}
+
+self.addEventListener('periodicsync', event => {
+if (event.tag === 'daily-reminder') event.waitUntil(maybeRemind().catch(() => {}));
+});
+
+self.addEventListener('notificationclick', event => {
+event.notification.close();
+event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+const open = list.find(c => 'focus' in c);
+return open ? open.focus() : self.clients.openWindow(new URL('./', self.location).href);
+}));
 });
