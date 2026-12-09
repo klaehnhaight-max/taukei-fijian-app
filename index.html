@@ -311,6 +311,7 @@
     }
 
     .group + .group, .group + .group-footer + .group { margin-top: 26px; }
+    .placement-group + .skill-tree { margin-top: 12px; }
     .completion-screen .sources-note { background: var(--surface); box-shadow: var(--shadow-1); }
     .exercise-card { display: flex; flex-direction: column; }
     .exercise-card > .sources-note {
@@ -1138,6 +1139,10 @@
     // MAX_GROUP_PARTS are drawn two parts at a time.
     const MAX_LESSON_QUESTIONS = 10;
     const MAX_GROUP_PARTS = 3;
+    // Placement test: questions asked per unit, and how many must be right
+    // to pass the unit and move on to the next one.
+    const PLACEMENT_PER_UNIT = 4;
+    const PLACEMENT_PASS = 3;
 
     // ─── Exercise Index ────────────────────────────────────────
     // Looks up the CURRENT version of a question from data.js by the id
@@ -2789,14 +2794,18 @@
       },
 
       exitLesson() {
+        this.placement = null;
         this.go(this.reviewMode ? 'review' : 'home', 'uncover');
       },
 
       async confirmExitLesson() {
         if (this.exerciseResults.length > 0) {
+          const placing = this.currentLesson && this.currentLesson.isPlacement;
           const ok = await Dialog.confirm({
-            title: this.reviewMode ? 'End this review?' : 'End this lesson?',
-            message: 'Answers so far still count toward review, but the lesson won’t be marked complete.',
+            title: this.reviewMode ? 'End this review?' : placing ? 'End the placement test?' : 'End this lesson?',
+            message: placing
+              ? 'Units you have already passed stay done and open.'
+              : 'Answers so far still count toward review, but the lesson won’t be marked complete.',
             confirmLabel: 'End',
             cancelLabel: 'Keep Going',
             destructive: true
@@ -2994,6 +3003,12 @@
           note.className = 'locked-note';
           note.textContent = `Finish ${needs.join(' and ')} to unlock this unit.`;
           body.appendChild(note);
+          const place = document.createElement('button');
+          place.type = 'button';
+          place.className = 'btn btn-secondary btn-block sheet-notes-btn';
+          place.textContent = 'Skip Ahead with the Placement Test';
+          place.addEventListener('click', () => { layer.close(); this.startPlacement(); });
+          body.appendChild(place);
         }
         layer = Sheet.open({ title: skill.title, body });
       },
@@ -3244,6 +3259,18 @@
         pathTitle.className = 'section-title';
         pathTitle.textContent = 'Learning Path';
         div.appendChild(pathTitle);
+
+        // Placement test, while there are units left that it could skip.
+        const startAt = this.placementStartIndex();
+        if (startAt !== -1 && startAt < SKILL_TREE.length - 1) {
+          const place = document.createElement('div');
+          place.className = 'group placement-group';
+          place.appendChild(this.makeRow({
+            icon: '🎯', title: 'Know some Fijian already?', sub: 'Take the placement test to skip ahead',
+            tint: true, chevron: true, onClick: () => this.startPlacement()
+          }));
+          div.appendChild(place);
+        }
 
         const tree = document.createElement('div');
         tree.className = 'skill-tree group';
@@ -4116,6 +4143,129 @@
         this.render();
       },
 
+      // ---- Placement test --------------------------------------------------
+      // For learners who already know some Fijian. Starting at the first
+      // unit not yet done, it asks PLACEMENT_PER_UNIT questions from that
+      // unit (multiple choice, typing, fill-in). PLACEMENT_PASS right marks
+      // the unit done (best score = the test score) and moves to the next;
+      // the first unit not passed is where the learner starts. No XP is
+      // given; answers feed review like any other answers.
+      placement: null,
+
+      placementStartIndex() {
+        return SKILL_TREE.findIndex(s => !DataManager.progress.completedLessons.includes(s.id));
+      },
+
+      placementQuestions(unitId) {
+        const all = LESSONS[unitId].exercises;
+        const sizes = this.groupSizes(all);
+        const usable = this.shuffleArray(all.filter(ex => sizes[this.baseId(ex.id)] === 1 &&
+          ['multiple_choice', 'typing', 'cloze'].includes(ex.type)));
+        // Mix the kinds: one typed answer, one grammar question, then vocab.
+        const picked = [];
+        const take = (test) => { const ex = usable.find(e => !picked.includes(e) && test(e)); if (ex) picked.push(ex); };
+        take(ex => ex.type === 'typing' || ex.type === 'cloze');
+        take(ex => ex.type === 'multiple_choice' && !this.vocabSlotOf(ex));
+        usable.forEach(ex => { if (picked.length < PLACEMENT_PER_UNIT && !picked.includes(ex)) picked.push(ex); });
+        return this.shuffleArray(this.varyLessonVocab(unitId, all, picked));
+      },
+
+      startPlacement() {
+        const start = this.placementStartIndex();
+        if (start === -1) return;
+        this.placement = { startIndex: start, unitIndex: start, blockStart: 0, passed: [] };
+        this.currentLesson = {
+          id: 'placement', title: 'Placement Test', isPlacement: true, xp: 0,
+          exercises: this.placementQuestions(SKILL_TREE[start].id)
+        };
+        this.currentExerciseIndex = 0;
+        this.exerciseResults = [];
+        this.reviewMode = false;
+        this.introFor = null;
+        this.introShown = false;
+        this._transition = 'cover';
+        this.currentScreen = 'lesson';
+        this.render();
+      },
+
+      placementProgress() {
+        const pl = this.placement;
+        const units = SKILL_TREE.length - pl.startIndex;
+        const blockLen = Math.max(1, this.currentLesson.exercises.length - pl.blockStart);
+        const inBlock = (this.currentExerciseIndex - pl.blockStart + 1) / blockLen;
+        return Math.min(1, (pl.unitIndex - pl.startIndex + inBlock) / units);
+      },
+
+      // After the last question of a unit's block: pass it and go on, or stop.
+      placementBlockDone() {
+        this.recordSkipIfUnanswered();
+        DataManager.updateStreak();
+        const pl = this.placement;
+        const lesson = this.currentLesson;
+        const block = lesson.exercises.slice(pl.blockStart);
+        const correct = this.exerciseResults.filter(r => block.includes(r.exercise) && r.correct).length;
+        const needed = Math.min(PLACEMENT_PASS, block.length);
+        if (block.length && correct >= needed) {
+          const unit = SKILL_TREE[pl.unitIndex];
+          DataManager.completeLesson(unit.id, Math.round(correct / block.length * 100));
+          pl.passed.push(unit.id);
+          pl.unitIndex++;
+          if (pl.unitIndex < SKILL_TREE.length) {
+            pl.blockStart = lesson.exercises.length;
+            lesson.exercises.push(...this.placementQuestions(SKILL_TREE[pl.unitIndex].id));
+            this.currentExerciseIndex++;
+            this.render();
+            return;
+          }
+        }
+        this.completionData = {
+          placement: true,
+          passed: pl.passed.slice(),
+          nextUnit: SKILL_TREE[pl.unitIndex] ? SKILL_TREE[pl.unitIndex].id : null
+        };
+        this.currentScreen = 'completion';
+        this.render();
+      },
+
+      renderPlacementResult() {
+        const data = this.completionData;
+        const next = data.nextUnit && SKILL_TREE.find(s => s.id === data.nextUnit);
+        const div = document.createElement('div');
+        div.className = 'completion-screen';
+        const n = data.passed.length;
+        div.innerHTML = `
+          <div class="completion-icon" aria-hidden="true">${n ? '🎯' : '🌱'}</div>
+          <h1 class="completion-title"></h1>
+          <div class="completion-subtitle"></div>
+          <div class="stat-tiles" style="grid-template-columns: minmax(0, 160px); justify-content: center">
+            <div class="stat-tile"><div class="num">${n}</div><div class="lbl">Unit${n === 1 ? '' : 's'} passed</div></div>
+          </div>
+          <div class="sources-note"></div>`;
+        div.querySelector('.completion-title').textContent = next ? `Start at ${next.title}` : 'You passed every unit';
+        div.querySelector('.completion-subtitle').textContent = next
+          ? `Unit ${SKILL_TREE.indexOf(next) + 1} of ${SKILL_TREE.length}`
+          : 'Practise any unit, and keep up with review.';
+        div.querySelector('.sources-note').textContent = n
+          ? 'Units you passed are marked done, so the next one is open. You can still practise them any time.'
+          : 'This unit is the best place to start. You can take the test again whenever you like.';
+        const actions = document.createElement('div');
+        actions.className = 'completion-actions';
+        if (next) {
+          const go = document.createElement('button');
+          go.className = 'btn btn-primary';
+          go.textContent = `Start ${next.title}`;
+          go.addEventListener('click', () => { this.placement = null; this._transition = 'cover'; this.startLesson(next.id); });
+          actions.appendChild(go);
+        }
+        const done = document.createElement('button');
+        done.className = next ? 'btn btn-secondary' : 'btn btn-primary';
+        done.textContent = 'Done';
+        done.addEventListener('click', () => this.exitLesson());
+        actions.appendChild(done);
+        div.appendChild(actions);
+        return div;
+      },
+
       // ---- Unit notes ------------------------------------------------------
       // Grammar (the unit's note, from Lessons in Fijian) and culture notes,
       // each shown with the numbered source it comes from.
@@ -4291,17 +4441,19 @@
         closeBtn.innerHTML = ICONS.close;
         closeBtn.addEventListener('click', () => this.confirmExitLesson());
         bar.appendChild(closeBtn);
-        const progressPercent = ((this.currentExerciseIndex + 1) / total) * 100;
+        const placing = lesson.isPlacement && this.placement;
+        const progressPercent = placing ? this.placementProgress() * 100 : ((this.currentExerciseIndex + 1) / total) * 100;
+        const countLabel = placing ? `Unit ${this.placement.unitIndex + 1}` : `${this.currentExerciseIndex + 1}/${total}`;
         bar.insertAdjacentHTML('beforeend', `
-          <div class="lesson-progress-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${this.currentExerciseIndex + 1}">
+          <div class="lesson-progress-bar" role="progressbar" aria-label="${placing ? 'Placement test progress' : 'Lesson progress'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progressPercent)}">
             <div class="lesson-progress-fill" style="width: ${progressPercent}%"></div>
           </div>
-          <div class="lesson-count" aria-hidden="true">${this.currentExerciseIndex + 1}/${total}</div>`);
+          <div class="lesson-count" aria-hidden="true">${countLabel}</div>`);
         div.appendChild(bar);
 
         const header = document.createElement('div');
         header.className = 'lesson-header';
-        header.innerHTML = `<div class="lesson-title">${lesson.title}</div>`;
+        header.innerHTML = `<div class="lesson-title">${placing ? `Placement Test · ${SKILL_TREE[this.placement.unitIndex].title}` : lesson.title}</div>`;
         div.appendChild(header);
 
         // Lesson-level intro note (grammar-heavy units only, first exercise)
@@ -4319,9 +4471,10 @@
         nav.className = 'nav-buttons';
         const nextBtn = document.createElement('button');
         nextBtn.className = 'btn btn-primary btn-block';
-        nextBtn.textContent = isLast ? 'Finish Lesson' : 'Next';
+        nextBtn.textContent = placing ? 'Next' : isLast ? 'Finish Lesson' : 'Next';
         nextBtn.addEventListener('click', () => {
-          if (isLast) this.finishLesson();
+          if (placing && isLast) this.placementBlockDone();
+          else if (isLast) this.finishLesson();
           else this.nextExercise();
         });
         nav.appendChild(nextBtn);
@@ -4877,6 +5030,7 @@
       },
 
       renderCompletion() {
+        if (this.completionData && this.completionData.placement) return this.renderPlacementResult();
         const data = this.completionData;
         const div = document.createElement('div');
         div.className = 'completion-screen';

@@ -1804,6 +1804,64 @@
             assert(btn, 'unit sheet offers the notes');
             win.Overlay.stack.slice().forEach(l => l.close && l.close());
           }
+        },
+        {
+          name: 'placement questions: four per unit, answerable kinds only, for every unit',
+          fn: () => {
+            const App = win.App;
+            win.SKILL_TREE.forEach(s => {
+              const qs = App.placementQuestions(s.id);
+              assert(qs.length <= 4 && qs.length >= 3, `${s.id}: got ${qs.length} questions`);
+              qs.forEach(q => assert(['multiple_choice', 'typing', 'cloze'].includes(q.type), `${s.id}: ${q.type} not expected`));
+              assert(new Set(qs.map(q => q.id)).size === qs.length, `${s.id}: a question repeats`);
+            });
+          }
+        },
+        {
+          name: 'placement test passes units in order and stops at the first one not passed',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            App.checkUnlocks();
+            App.startPlacement();
+            const answerBlock = (rightCount) => {
+              const lesson = App.currentLesson;
+              const block = lesson.exercises.slice(App.placement.blockStart);
+              block.forEach((ex, i) => App.exerciseResults.push({ exercise: ex, correct: i < rightCount }));
+              App.currentExerciseIndex = lesson.exercises.length - 1;
+              App.placementBlockDone();
+            };
+            answerBlock(4);
+            assert(DM.progress.completedLessons.includes('unit1'), 'unit1 passed');
+            assert(App.currentScreen === 'lesson' && App.placement.unitIndex === 1, 'goes on to unit 2');
+            answerBlock(3);
+            assert(DM.progress.completedLessons.includes('unit2'), 'three of four passes');
+            answerBlock(2);
+            assert(!DM.progress.completedLessons.includes('unit3'), 'two of four does not pass');
+            assert(App.currentScreen === 'completion' && App.completionData.nextUnit === 'unit3', 'starts at unit 3');
+            App.checkUnlocks();
+            assert(win.SKILL_TREE[2].unlocked && !win.SKILL_TREE[3].unlocked, 'unit 3 is open, unit 4 is not');
+            assert(DM.progress.xp === 0, 'the test gives no XP');
+            const text = win.document.getElementById('app-container').textContent;
+            assert(/Start at /.test(text) && /2\s*Units passed/.test(text), 'result screen says where to start: ' + text.slice(0, 200));
+            App.exitLesson();
+            assert(App.placement === null && App.currentScreen === 'home', 'Done goes home');
+            // A second test starts where the learner is now.
+            App.startPlacement();
+            assert(App.placement.startIndex === 2, 'retake starts at the first unit not done');
+            App.exitLesson();
+          }
+        },
+        {
+          name: 'Learn tab offers the placement test until there is nothing to skip',
+          fn: () => {
+            const App = win.App;
+            App.checkUnlocks();
+            App.go('home');
+            assert(/Know some Fijian already\?/.test(win.document.getElementById('app-container').textContent), 'offered at the start');
+            win.SKILL_TREE.slice(0, -1).forEach(s => win.DataManager.completeLesson(s.id, 100));
+            App.go('settings'); App.go('home');
+            assert(!/Know some Fijian already\?/.test(win.document.getElementById('app-container').textContent), 'not offered with one unit left');
+          }
         }
       ];
 
