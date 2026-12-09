@@ -2084,6 +2084,206 @@
         reader.readAsText(file);
       },
 
+      // ---- Vocabulary variation ------------------------------------------
+      // A lesson's vocabulary-style exercises ("What does 'X' mean?",
+      // "Which word means 'Y'?", "Type the Fijian word for 'Y'") are treated
+      // as FORMAT SLOTS rather than fixed questions. Each practice attempt
+      // keeps the slot's format but picks a word from the whole unit's
+      // vocabulary, favouring words not asked about in recent attempts, so
+      // replaying a lesson doesn't repeat the same question. Matching,
+      // sentence building, cloze and grammar questions stay as written.
+      VOCAB_RECENT_KEY: 'taukei_recent_vocab',
+
+      // Identify the vocab format of an authored exercise, or null.
+      vocabSlotOf(ex) {
+        if (!ex || !ex.prompt) return null;
+        let m;
+        if (ex.type === 'multiple_choice' && Array.isArray(ex.choices)) {
+          if ((m = ex.prompt.match(/^What does '(.+)' mean\?$/))) {
+            return { format: 'mc-f2e', fijian: m[1], english: ex.choices[ex.answer] };
+          }
+          if ((m = ex.prompt.match(/^(Which word means|How do you say) '(.+)'\?$/))) {
+            return { format: 'mc-e2f', lead: m[1], fijian: ex.choices[ex.answer], english: m[2] };
+          }
+        }
+        if (ex.type === 'typing' && (m = ex.prompt.match(/^Type the Fijian word for '(.+)'$/))) {
+          return { format: 'typing', fijian: ex.answer, english: m[1] };
+        }
+        return null;
+      },
+
+      vocabKey(s) {
+        return normalizeForCompare(String(s || ''));
+      },
+
+      // Build the unit's vocabulary pool from every exercise in the lesson:
+      // matching pairs plus the word asked about in each vocab-style
+      // exercise. Each entry keeps the sources of the exercise it came from,
+      // and an explanation when an exercise about that word has one.
+      buildVocabPool(exercises) {
+        const byKey = new Map();
+        const authored = new Map(); // `${format}|${key}` -> authored exercise
+        const add = (fijian, english, ex, explanation) => {
+          if (!fijian || !english) return;
+          const key = this.vocabKey(fijian);
+          if (!key) return;
+          let entry = byKey.get(key);
+          if (!entry) {
+            entry = { key, fijian, english, sources: ex.sources || [], explanation: null };
+            byKey.set(key, entry);
+          }
+          // Skip explanations that point at a specific exercise ("taught in
+          // unit7-1-a's matching exercise"): they read oddly in another format.
+          if (!entry.explanation && explanation && !/unit\d+-[\w-]*'s/.test(explanation)) {
+            entry.explanation = explanation;
+          }
+        };
+        (exercises || []).forEach(ex => {
+          if (ex.type === 'matching' && Array.isArray(ex.pairs)) {
+            ex.pairs.forEach(p => add(p.fijian, p.english, ex, null));
+            return;
+          }
+          const slot = this.vocabSlotOf(ex);
+          if (!slot) return;
+          add(slot.fijian, slot.english, ex, ex.explanation);
+          const k = slot.format + '|' + this.vocabKey(slot.fijian);
+          if (!authored.has(k)) authored.set(k, ex);
+        });
+        return { entries: [...byKey.values()], authored };
+      },
+
+      // Glosses like "Hello / Life" and "Hello" overlap; never offer one as a
+      // wrong answer for the other.
+      glossesOverlap(a, b) {
+        const parts = (s) => String(s).split(/[\/;,]/).map(x => this.vocabKey(x)).filter(Boolean);
+        const pa = parts(a);
+        return this.vocabKey(a) === this.vocabKey(b) || parts(b).some(x => pa.includes(x));
+      },
+
+      // Pick `count` distractors from the pool, preferring ones of a similar
+      // length (word for word, phrase for phrase).
+      pickDistractors(entries, target, field, count) {
+        const seen = new Set([this.vocabKey(target[field])]);
+        const wc = (s) => String(s).trim().split(/\s+/).length;
+        const tw = wc(target[field]);
+        const candidates = this.shuffleArray(entries.filter(e =>
+          e.key !== target.key && !this.glossesOverlap(e.english, target.english)
+        ));
+        candidates.sort((a, b) =>
+          Math.min(Math.abs(wc(a[field]) - tw), 2) - Math.min(Math.abs(wc(b[field]) - tw), 2));
+        const out = [];
+        for (const e of candidates) {
+          const k = this.vocabKey(e[field]);
+          if (seen.has(k)) continue;
+          seen.add(k);
+          out.push(e[field]);
+          if (out.length === count) break;
+        }
+        return out.length === count ? out : null;
+      },
+
+      // Can this entry fill a slot of this format?
+      vocabFitsSlot(entry, slot) {
+        if (slot.format === 'typing') {
+          // Keep typing to single words / short phrases without alternatives.
+          return entry.fijian.trim().split(/\s+/).length <= 3 && !/[\/?.…]/.test(entry.fijian);
+        }
+        return true;
+      },
+
+      // Build an exercise of the slot's format about `entry`. Reuses the
+      // authored exercise when one asks exactly that (keeping its id, so
+      // existing mastery and review history carry over); otherwise generates
+      // one with a stable id per lesson, format and word. Returns null when
+      // the pool is too small to make good distractors.
+      makeVocabExercise(lessonId, slot, entry, pool) {
+        const existing = pool.authored.get(slot.format + '|' + entry.key);
+        if (existing) return existing;
+        const id = `${lessonId}-vocab-${slot.format}-${entry.key.replace(/\s+/g, '_')}`;
+        const explanation = entry.explanation || `'${entry.fijian}' means '${entry.english}'.`;
+        const base = { id, explanation, sources: entry.sources, generated: true };
+        if (slot.format === 'typing') {
+          return { ...base, type: 'typing', prompt: `Type the Fijian word for '${entry.english}'`, answer: entry.fijian };
+        }
+        const f2e = slot.format === 'mc-f2e';
+        const field = f2e ? 'english' : 'fijian';
+        const distractors = this.pickDistractors(pool.entries, entry, field, 3);
+        if (!distractors) return null;
+        const choices = this.shuffleArray([entry[field], ...distractors]);
+        let prompt;
+        if (f2e) {
+          prompt = `What does '${entry.fijian}' mean?`;
+        } else {
+          const multiWord = entry.fijian.trim().split(/\s+/).length > 1;
+          const lead = slot.lead === 'Which word means' && multiWord ? 'How do you say' : slot.lead;
+          prompt = `${lead} '${entry.english}'?`;
+        }
+        return { ...base, type: 'multiple_choice', prompt, choices, answer: choices.indexOf(entry[field]) };
+      },
+
+      loadRecentVocab() {
+        try { return JSON.parse(localStorage.getItem(this.VOCAB_RECENT_KEY)) || {}; }
+        catch (e) { return {}; }
+      },
+
+      saveRecentVocab(all) {
+        try { localStorage.setItem(this.VOCAB_RECENT_KEY, JSON.stringify(all)); }
+        catch (e) { /* storage unavailable: variation still works within the session */ }
+      },
+
+      // Replace the word in each vocab slot of `selected` with a fresh word
+      // from the lesson's full exercise list. Words asked about recently
+      // (persisted per lesson across reloads) are used last; no word is the
+      // target of two slots in one attempt.
+      varyLessonVocab(lessonId, allExercises, selected) {
+        const pool = this.buildVocabPool(allExercises);
+        if (pool.entries.length < 4) return selected;
+
+        const groupSize = {};
+        const baseOf = (id) => { const m = String(id).match(/^(.+?)-[a-z]$/); return m ? m[1] : id; };
+        selected.forEach(ex => { const b = baseOf(ex.id); groupSize[b] = (groupSize[b] || 0) + 1; });
+        const isSlot = (ex) => groupSize[baseOf(ex.id)] === 1 && this.vocabSlotOf(ex);
+
+        // Words already shown in this attempt's matching exercises are used
+        // only when the unit has no other word left.
+        const inMatching = new Set();
+        selected.forEach(ex => {
+          if (ex.type === 'matching') (ex.pairs || []).forEach(p => inMatching.add(this.vocabKey(p.fijian)));
+        });
+        const used = new Set();
+
+        const allRecent = this.loadRecentVocab();
+        const recent = allRecent[lessonId] || [];
+        // Lower rank = asked longer ago (or never). Recent list is oldest first.
+        const rank = (key) => { const i = recent.indexOf(key); return i === -1 ? -1 : i; };
+
+        const targets = [];
+        const result = selected.map(ex => {
+          const slot = isSlot(ex);
+          if (!slot) return ex;
+          const candidates = this.shuffleArray(pool.entries.filter(e =>
+            !used.has(e.key) && this.vocabFitsSlot(e, slot)));
+          candidates.sort((a, b) =>
+            (inMatching.has(a.key) - inMatching.has(b.key)) || (rank(a.key) - rank(b.key)));
+          for (const entry of candidates) {
+            const made = this.makeVocabExercise(lessonId, slot, entry, pool);
+            if (!made) continue;
+            used.add(entry.key);
+            targets.push(entry.key);
+            return made;
+          }
+          return ex; // nothing suitable: keep the authored question
+        });
+
+        // Remember this attempt's words; keep at most ~2/3 of the pool so
+        // there are always unrecent words to choose from.
+        const keep = Math.max(1, Math.floor(pool.entries.length * 2 / 3));
+        const updated = recent.filter(k => !targets.includes(k)).concat(targets).slice(-keep);
+        allRecent[lessonId] = updated;
+        this.saveRecentVocab(allRecent);
+        return result;
+      },
+
       startLesson(lessonId) {
         // Select and shuffle exercises once per lesson start (not on render).
         // Keep Part 1/2/3 groups together: same base ID (before -a/-b/-c) stays ordered.
@@ -2094,7 +2294,8 @@
         // (falling back to the full pool if sessionSize is absent or the pool
         // is smaller), then shuffles the chosen groups' order. This is what
         // makes "Practice Again" present genuinely different questions, not
-        // just the same full set reordered.
+        // just the same full set reordered. varyLessonVocab() then swaps the
+        // word in each vocab-style question for a fresh word from the unit.
         const rawLesson = LESSONS[lessonId];
         if (rawLesson && rawLesson.exercises && rawLesson.exercises.length > 1) {
           const getBaseId = (id) => {
@@ -2157,7 +2358,7 @@
           this.currentLesson = {
             ...rawLesson,
             id: lessonId,
-            exercises: keys.flatMap(k => groups[k])
+            exercises: this.varyLessonVocab(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k]))
           };
         } else {
           this.currentLesson = rawLesson;
