@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#06121C" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,30 +23,41 @@
     :root {
       color-scheme: light dark;
 
-      /* Brand: ocean blue + hibiscus */
-      --primary: #0066CC;          /* tint for text/icons: 5.6:1 on white */
-      --primary-fill: #0071E3;     /* filled buttons: white text 4.6:1 */
-      --primary-dark: #0058B0;
-      --primary-soft: rgba(0, 113, 227, 0.10);
-      --secondary: #A85400;        /* streak orange as text: 5.3:1 on white */
-      --hibiscus: #E0336B;
-      --accent: #34C759;           /* non-text fills (goal ring, bars) */
+      /* Palette "Lagoon & Hibiscus". Rules, from colour research:
+         - Backgrounds stay neutral (warm sand / deep ocean). Coloured
+           backgrounds don't help learning; colour on what matters does.
+         - Hibiscus pink is reserved for the ONE main action on a screen,
+           so it always contrasts with its surroundings.
+         - Lagoon teal marks everything else you can tap, and progress.
+         - Sun gold is for rewards only: streak, XP, the daily goal ring.
+         All text pairs meet WCAG AA (4.5:1). */
+      --action: #D81B60;           /* hibiscus; white text 4.95:1 */
+      --action-dark: #BC1453;
+      --action-soft: rgba(216, 27, 96, 0.10);
+      --primary: #00777D;          /* lagoon teal for text/icons: 5.3:1 on white, 4.9:1 on --bg */
+      --primary-fill: #00838A;     /* teal fills: white text 4.6:1 */
+      --primary-dark: #006A70;
+      --primary-soft: rgba(0, 131, 138, 0.11);
+      --secondary: #8A5A00;        /* gold as text: 5.9:1 on white */
+      --gold: #F5A623;             /* gold fills (rings, bars) */
+      --hibiscus: #D81B60;
+      --accent: #10A5A0;           /* non-text fills (unit rings, switches) */
 
-      /* Surfaces (grouped style) */
-      --bg: #F2F2F7;
+      /* Surfaces */
+      --bg: #F7F4EE;               /* warm sand */
       --surface: #FFFFFF;
-      --surface-alt: #F2F2F7;      /* fills inside cards */
+      --surface-alt: #F4F0E9;      /* fills inside cards */
       --surface-raised: #FFFFFF;   /* floating panels */
-      --fill: rgba(118, 118, 128, 0.12);
-      --fill-strong: rgba(118, 118, 128, 0.20);
-      --material: rgba(249, 249, 251, 0.78);  /* translucent bars */
+      --fill: rgba(11, 34, 57, 0.07);
+      --fill-strong: rgba(11, 34, 57, 0.14);
+      --material: rgba(250, 248, 243, 0.96);  /* bars */
 
       /* Text */
-      --text: #111114;
-      --text-secondary: #5C5C63;   /* 6.3:1 on white, 5.6:1 on --bg */
-      --text-tertiary: #8A8A90;    /* decorative only */
-      --border: rgba(60, 60, 67, 0.16);
-      --separator: rgba(60, 60, 67, 0.18);
+      --text: #0B2239;             /* deep ocean ink: 14.7:1 on --bg */
+      --text-secondary: #51606F;   /* 6.5:1 on white, 5.9:1 on --bg */
+      --text-tertiary: #8C96A0;    /* decorative only */
+      --border: rgba(11, 34, 57, 0.12);
+      --separator: rgba(11, 34, 57, 0.12);
 
       /* Feedback */
       --correct: #1E7B34;          /* 5.3:1 on white */
@@ -78,31 +89,35 @@
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --primary: #4DA3FF;        /* 6.6:1 on #1C1C1E */
-        --primary-fill: #0A6FDB;   /* white text 5.0:1 */
-        --primary-dark: #2E8BF0;
-        --primary-soft: rgba(77, 163, 255, 0.16);
-        --secondary: #FF9F0A;
-        --hibiscus: #FF5C8A;
-        --accent: #30D158;
+        --action: #D6246B;         /* white text 4.9:1 */
+        --action-dark: #C01A5C;
+        --action-soft: rgba(255, 92, 138, 0.16);
+        --primary: #45D0D6;        /* 9.0:1 on --surface */
+        --primary-fill: #00838A;
+        --primary-dark: #2FB9C0;
+        --primary-soft: rgba(69, 208, 214, 0.14);
+        --secondary: #FFC24D;      /* 10.4:1 on --surface */
+        --gold: #FFC24D;
+        --hibiscus: #FF6B9A;
+        --accent: #2CC7C0;
 
-        --bg: #000000;
-        --surface: #1C1C1E;
-        --surface-alt: #2C2C2E;
-        --surface-raised: #2C2C2E;
-        --fill: rgba(118, 118, 128, 0.24);
-        --fill-strong: rgba(118, 118, 128, 0.36);
-        --material: rgba(28, 28, 30, 0.74);
+        --bg: #06121C;             /* deep ocean */
+        --surface: #0E1F2D;
+        --surface-alt: #172B3B;
+        --surface-raised: #172B3B;
+        --fill: rgba(157, 176, 191, 0.14);
+        --fill-strong: rgba(157, 176, 191, 0.26);
+        --material: rgba(8, 20, 31, 0.96);
 
-        --text: #F5F5F7;
-        --text-secondary: #A1A1A8;  /* 7.0:1 on #1C1C1E */
-        --text-tertiary: #6E6E75;
-        --border: rgba(84, 84, 88, 0.55);
-        --separator: rgba(84, 84, 88, 0.55);
+        --text: #F1F5F8;
+        --text-secondary: #9DB0BF;  /* 7.5:1 on --surface */
+        --text-tertiary: #617585;
+        --border: rgba(157, 176, 191, 0.22);
+        --separator: rgba(157, 176, 191, 0.20);
 
         --correct: #4CD964;
         --correct-soft: rgba(48, 209, 88, 0.18);
-        --incorrect: #FF6961;
+        --incorrect: #FF7A72;
         --incorrect-soft: rgba(255, 69, 58, 0.18);
 
         --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
@@ -116,14 +131,18 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     html, body { height: 100%; }
+    html { background: var(--bg); }
+    html.pushed-back, html.pushed-back body { background: #000; }
 
     body {
       font-family: var(--font);
       font-size: 17px;
       line-height: 1.35;
       letter-spacing: -0.01em;
-      /* What shows behind the app when it is pushed back by a sheet */
-      background: #000;
+      /* Same colour as the app, so nothing dark shows around it behind a
+         phone browser's bars. It turns black only while a sheet pushes
+         the app back (html.pushed-back, set by Overlay). */
+      background: var(--bg);
       color: var(--text);
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
@@ -265,6 +284,37 @@
     @keyframes screenFade { from { opacity: 0; } to { opacity: 1; } }
 
     .page-head { padding: 4px 4px 18px; }
+    /* Tab pages: the title shares the top row with the streak/XP pill,
+       so a phone screen starts with content, not headings. */
+    #scroller:not(.is-pushed) .page-head {
+      margin-top: -46px;
+      min-height: 46px;
+      padding: 0 130px 14px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #scroller:not(.is-pushed) .page-head .large-title { font-size: 30px; line-height: 46px; }
+    #scroller:not(.is-pushed) .page-head .page-subtitle { margin: 2px -126px 0 0; }
+
+    /* Unit tiles rotate through six soft hues so the path reads as
+       colourful content on a quiet background. */
+    .skill-node:nth-child(6n+1) .skill-icon { background: rgba(0, 131, 138, 0.14); }
+    .skill-node:nth-child(6n+2) .skill-icon { background: rgba(245, 166, 35, 0.20); }
+    .skill-node:nth-child(6n+3) .skill-icon { background: rgba(216, 27, 96, 0.12); }
+    .skill-node:nth-child(6n+4) .skill-icon { background: rgba(88, 86, 214, 0.14); }
+    .skill-node:nth-child(6n+5) .skill-icon { background: rgba(52, 168, 83, 0.16); }
+    .skill-node:nth-child(6n+6) .skill-icon { background: rgba(50, 140, 230, 0.15); }
+    .skill-node.completed .skill-icon { filter: none; }
+    .skill-node.locked .skill-icon { background: var(--fill); }
+    .skill-check { width: 22px; height: 22px; flex: none; color: var(--accent); }
+
+    details.sources-note summary { cursor: pointer; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 4px; }
+    details.sources-note summary::-webkit-details-marker { display: none; }
+    details.sources-note summary::after { content: "›"; transition: transform 0.2s; }
+    details.sources-note[open] summary::after { transform: rotate(90deg); }
+    details.sources-note[open] summary { margin-bottom: 4px; }
+    .intro-card .btn { display: flex; }
     .eyebrow {
       font-size: 13px;
       font-weight: 600;
@@ -434,10 +484,10 @@
 
     .today-card { display: flex; flex-direction: column; gap: 18px; }
     .today-top { display: flex; align-items: center; gap: 18px; }
-    .ring { position: relative; width: 76px; height: 76px; flex: none; }
+    .ring { position: relative; width: 64px; height: 64px; flex: none; }
     .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .ring .ring-track { stroke: var(--fill); }
-    .ring .ring-fill { stroke: var(--accent); transition: stroke-dashoffset 0.8s var(--ease-out); }
+    .ring .ring-fill { stroke: var(--gold); transition: stroke-dashoffset 0.8s var(--ease-out); }
     .ring-label {
       position: absolute; inset: 0;
       display: grid; place-items: center;
@@ -478,7 +528,6 @@
       border-radius: 12px;
       background: var(--primary-soft);
     }
-    .skill-node.completed .skill-icon { background: var(--correct-soft); }
     .skill-node.locked .skill-icon { background: var(--fill); filter: grayscale(1); opacity: 0.6; }
     .skill-node .skill-title { font-size: 17px; font-weight: 600; }
     .skill-node .skill-desc {
@@ -544,9 +593,8 @@
     .btn:active { transform: scale(0.97); transition-duration: 0.08s; }
     .btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
-    .btn-primary { background: var(--primary-fill); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    @media (prefers-color-scheme: dark) { .btn-primary:hover { background: #0A64C6; } }
+    .btn-primary { background: var(--action); color: #fff; box-shadow: 0 6px 16px rgba(216, 27, 96, 0.26); }
+    .btn-primary:hover { background: var(--action-dark); }
 
     .btn-secondary { background: var(--primary-soft); color: var(--primary); }
     .btn-secondary:hover { background: color-mix(in srgb, var(--primary-soft) 100%, var(--primary) 6%); }
@@ -932,7 +980,7 @@
     }
     .auth-btn:active { transform: scale(0.97); transition-duration: 0.08s; }
     .auth-btn:disabled { opacity: 0.4; cursor: default; }
-    .email-btn { background: var(--primary-fill); color: #fff; }
+    .email-btn { background: var(--action); color: #fff; }
     .email-btn + .email-btn { background: var(--primary-soft); color: var(--primary); }
     .google-btn { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--border); }
     .skip-btn { width: 100%; background: none; color: var(--primary); margin-top: 14px; }
@@ -2277,6 +2325,7 @@
         if (target === this.stage()) {
           target.style.transform = depth ? `scale(${1 - depth})` : '';
           target.style.borderRadius = depth ? `${Math.min(1, depth * 14) * 14}px` : '';
+          document.documentElement.classList.toggle('pushed-back', depth > 0);
         } else if (target._layer) {
           target._layer.pushed = depth;
           target._layer.paint();
@@ -2888,6 +2937,7 @@
         const immersive = !!meta.immersive;
         stage.classList.toggle('immersive', immersive);
         scroller.classList.toggle('immersive', immersive);
+        scroller.classList.toggle('is-pushed', !!meta.pushed);
         document.getElementById('navbar-title').textContent = meta.title || '';
         const backBtn = document.getElementById('nav-back');
         backBtn.hidden = !meta.pushed;
@@ -3252,9 +3302,8 @@
       renderIntroCard() {
         const card = this.renderNoteCard(
           '<strong>Welcome to iTaukei!</strong><br>' +
-          'Tap a unit to start. Words you learn come back for review at growing intervals. ' +
-          'Progress saves automatically on this device. Signing in is ' +
-          'optional and only needed for sync across devices.'
+          'Tap a unit to start. Words you learn come back for review. ' +
+          'Progress saves on this device; signing in is optional.'
         );
         card.classList.add('intro-card');
         const dismissBtn = document.createElement('button');
@@ -3273,7 +3322,7 @@
         div.className = 'home-screen';
         const p = DataManager.progress;
 
-        div.appendChild(this.pageHead('Learn', 'Na Vosa Vaka-Viti, the language of Fiji', 'Bula! 🌺'));
+        div.appendChild(this.pageHead('Learn'));
 
         // First-run intro card: shown only when there's no saved progress
         // (checked via localStorage directly to avoid lazily creating
@@ -3293,11 +3342,10 @@
         today.setAttribute('aria-label', 'Today');
         today.innerHTML = `
           <div class="today-top">
-            <div class="ring" role="img" aria-label="Daily goal: ${dailyXP} of ${dailyGoal} XP">${ICONS.ring(pct, 76, 8, 'goal-ring')}<div class="ring-label" aria-hidden="true">${pct}%</div></div>
+            <div class="ring" role="img" aria-label="Daily goal: ${dailyXP} of ${dailyGoal} XP">${ICONS.ring(pct, 64, 7, 'goal-ring')}<div class="ring-label" aria-hidden="true">${pct}%</div></div>
             <div class="today-text">
-              <h2>${dailyXP >= dailyGoal ? 'Goal reached' : 'Today'}</h2>
-              <p>${dailyXP} / ${dailyGoal} XP · ${p.streak} day streak</p>
-              ${p.streakFreezes > 0 ? `<span class="streak-freeze-indicator">❄️ ${p.streakFreezes} streak freeze${p.streakFreezes > 1 ? 's' : ''}</span>` : ''}
+              <h2>${dailyXP >= dailyGoal ? 'Vinaka! Goal reached' : 'Bula! 🌺'}</h2>
+              <p>${dailyXP} / ${dailyGoal} XP today</p>
             </div>
           </div>`;
         const next = this.nextSkill();
@@ -3336,7 +3384,7 @@
           const place = document.createElement('div');
           place.className = 'group placement-group';
           place.appendChild(this.makeRow({
-            icon: '🎯', title: 'Know some Fijian already?', sub: 'Take the placement test to skip ahead',
+            icon: '🎯', title: 'Know some Fijian already?', sub: 'Take the placement test',
             tint: true, chevron: true, onClick: () => this.startPlacement()
           }));
           div.appendChild(place);
@@ -3349,13 +3397,13 @@
           node.className = `row skill-node${skill.completed ? ' completed' : ''}${!skill.unlocked ? ' locked' : ''}`;
           const mastery = p.lessonMastery[skill.id];
           const status = !skill.unlocked ? 'Locked' : mastery != null ? `Best: ${mastery}%` : `${skill.xp} XP`;
+          // One quiet mark per row: a lock, a best-score ring, or nothing.
           const trailing = !skill.unlocked ? ICONS.lock
-            : mastery != null ? `<span class="skill-xp">${mastery}%</span>${ICONS.ring(mastery)}`
-            : `<span class="skill-xp">${skill.xp} XP</span>`;
+            : mastery != null ? ICONS.ring(mastery) : '';
           node.innerHTML = `
             <div class="skill-icon" aria-hidden="true">${skill.icon}</div>
             <div class="row-main"><div class="skill-title">${skill.title}</div><div class="skill-desc">${skill.description}</div></div>
-            ${trailing}${ICONS.chevron}`;
+            ${trailing}`;
           node.setAttribute('role', 'button');
           node.setAttribute('tabindex', '0');
           node.setAttribute('aria-label', `${skill.title}. ${status}`);
@@ -4618,9 +4666,10 @@
 
         // Sources
         if (exercise.sources) {
-          const src = document.createElement('div');
+          // Collapsed by default so the question stays uncluttered.
+          const src = document.createElement('details');
           src.className = 'sources-note';
-          src.innerHTML = `<strong>Sources:</strong> ${exercise.sources.map(s => SOURCES[s] || s).join(', ')}`;
+          src.innerHTML = `<summary>Sources</summary>${exercise.sources.map(s => SOURCES[s] || s).join(', ')}`;
           card.appendChild(src);
         }
 
@@ -5213,7 +5262,7 @@
       renderReview() {
         const div = document.createElement('div');
         div.className = 'home-screen review-screen';
-        div.appendChild(this.pageHead('Review', 'Every word you learn comes back after 1 day, then 3, 7, 14, 30 and 90 days. Miss it and it starts again.'));
+        div.appendChild(this.pageHead('Review', 'Words return after 1, 3, 7, 14, 30 and 90 days.'));
 
         const due = DataManager.getWrongAnswersForReview();
         const later = this.upcomingReviews().total;
@@ -5298,7 +5347,7 @@
       renderPronunciation() {
         const div = document.createElement('div');
         div.className = 'home-screen';
-        div.appendChild(this.pageHead('Sounds', 'How to say Fijian letters, from Lessons in Fijian (Peace Corps, 1968).'));
+        div.appendChild(this.pageHead('Sounds'));
 
         const table = (items) => {
           const t = document.createElement('table');
