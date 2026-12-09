@@ -1095,7 +1095,7 @@
           }
         },
         {
-          name: 'three matching exerciseResultOnly calls with a wrong result in between still increments reps on correct',
+          name: 'a wrong matching result between correct ones neither resets reps nor lifts the once-per-day cap',
           fn: () => {
             resetProgress();
             const matchingEx = {
@@ -1109,9 +1109,18 @@
             win.App.recordExerciseResultOnly(matchingEx, true);
             win.App.recordExerciseResultOnly(matchingEx, false);
             win.App.recordExerciseResultOnly(matchingEx, true);
-            
+
+            // Same day: the wrong run in between must not open a second rep,
+            // or a learner could reach 5 reps in one sitting by failing on purpose.
             const em = win.DataManager.progress.exerciseMastery[matchingEx.id];
-            assert(em.reps === 2, `expected 2 reps, got ${em.reps}`);
+            assert(em.reps === 1, `expected 1 rep on the same day, got ${em.reps}`);
+
+            // Next day: a clean run counts again, on top of the earlier rep.
+            em.lastRepDay = new Date(Date.now() - 86400000).toDateString();
+            win.App.recordExerciseResultOnly(matchingEx, false);
+            win.App.recordExerciseResultOnly(matchingEx, true);
+            assert(em.reps === 2, `expected 2 reps after a clean run the next day, got ${em.reps}`);
+            assert(win.App.exerciseResults.length === 5, `expected 5 results, got ${win.App.exerciseResults.length}`);
           }
         },
         {
@@ -1152,6 +1161,74 @@
             // Verify localStorage was updated
             const stored = JSON.parse(localStorage.getItem('taukei_progress'));
             assert(stored && stored.exerciseMastery && stored.exerciseMastery[matchingEx.id], 'exerciseMastery should be persisted');
+          }
+        },
+        {
+          name: 'vocab slots keep their format but draw fresh words from the unit',
+          fn: () => {
+            localStorage.removeItem('taukei_recent_vocab');
+            const lessonIds = Object.keys(win.LESSONS || {}).length ? Object.keys(win.LESSONS) : ['unit1', 'unit7', 'unit13'];
+            for (const lessonId of lessonIds) {
+              for (let run = 0; run < 15; run++) {
+                win.App.startLesson(lessonId);
+                const targets = [];
+                win.App.currentLesson.exercises.forEach(ex => {
+                  const slot = win.App.vocabSlotOf(ex);
+                  if (!slot) return;
+                  const key = win.App.vocabKey(slot.fijian);
+                  assert(!targets.includes(key), `${lessonId}: word '${slot.fijian}' asked twice in one attempt`);
+                  targets.push(key);
+                  assert(Array.isArray(ex.sources) && ex.sources.length > 0, `${ex.id} has no sources`);
+                  if (ex.type === 'multiple_choice') {
+                    assert(ex.choices.length === 4, `${ex.id} should have 4 choices`);
+                    assert(new Set(ex.choices.map(c => win.App.vocabKey(c))).size === 4, `${ex.id} has duplicate choices: ${ex.choices}`);
+                    assert(ex.answer >= 0 && ex.answer < ex.choices.length, `${ex.id} answer index out of range`);
+                  }
+                });
+              }
+            }
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'replaying a lesson asks about different words than the last attempt',
+          fn: () => {
+            localStorage.removeItem('taukei_recent_vocab');
+            const wordsOf = () => win.App.currentLesson.exercises
+              .map(ex => win.App.vocabSlotOf(ex)).filter(Boolean).map(s => win.App.vocabKey(s.fijian));
+            for (const lessonId of ['unit7', 'unit13', 'unit14']) {
+              win.App.startLesson(lessonId);
+              const first = wordsOf();
+              win.App.startLesson(lessonId);
+              const second = wordsOf();
+              const overlap = second.filter(w => first.includes(w));
+              assert(first.length > 0, `${lessonId} should have vocab questions`);
+              assert(overlap.length === 0, `${lessonId}: repeated words ${overlap.join(', ')}`);
+            }
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'generated vocab questions are consistent with the unit vocabulary',
+          fn: () => {
+            const pool = win.App.buildVocabPool(win.LESSONS.unit7.exercises);
+            const entry = pool.entries.find(e => !pool.authored.has('typing|' + e.key) && !pool.authored.has('mc-e2f|' + e.key));
+            assert(entry, 'need a word without authored typing/e2f questions');
+            const typing = win.App.makeVocabExercise('unit7', { format: 'typing' }, entry, pool);
+            assert(typing.type === 'typing' && typing.answer === entry.fijian, 'typing answer should be the Fijian word');
+            assert(win.App.checkTextAnswer(typing, entry.fijian), 'typing should accept the Fijian word');
+            assert(typing.id === win.App.makeVocabExercise('unit7', { format: 'typing' }, entry, pool).id, 'generated id should be stable');
+            const mc = win.App.makeVocabExercise('unit7', { format: 'mc-e2f', lead: 'Which word means' }, entry, pool);
+            assert(mc.choices[mc.answer] === entry.fijian, 'e2f answer should be the Fijian word');
+            mc.choices.forEach((c, i) => {
+              if (i === mc.answer) return;
+              const other = pool.entries.find(e => e.fijian === c);
+              assert(!win.App.glossesOverlap(other.english, entry.english), `distractor ${c} also means ${entry.english}`);
+            });
+            // Authored questions are reused as-is so mastery history carries over.
+            const authoredKey = [...pool.authored.keys()].find(k => k.startsWith('mc-f2e|'));
+            const authoredEntry = pool.entries.find(e => 'mc-f2e|' + e.key === authoredKey);
+            assert(win.App.makeVocabExercise('unit7', { format: 'mc-f2e' }, authoredEntry, pool) === pool.authored.get(authoredKey), 'should reuse the authored exercise');
           }
         }
       ];
