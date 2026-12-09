@@ -1486,23 +1486,27 @@
     window.FirebaseSync = FirebaseSync;
 
     // ─── Phonetic Helper ──────────────────────────────────────
-    // Convert Fijian words to English-approximate respelling
+    // Convert Fijian words to English-approximate respelling.
+    // Rules from Lessons in Fijian (Peace Corps, 1968), "Spelling and
+    // Pronunciation": c = th as in "then", g = ng as in "sing",
+    // q = ng as in "finger" (ngg), b = mb, d = nd, dr = n + trilled r.
+    // Placeholders stop one rule's output being rewritten by another
+    // (e.g. the g in q's "ngg" must not become "ng" again).
     function fijianToPhonetic(text) {
       if (!text) return text;
-      let result = text.toLowerCase();
-      // Fijian consonant pronunciations: c=th, q=ng, d=nd, g=ng, b=mb
-      // Note: these replacements are context-sensitive in real Fijian,
-      // but this gives a reasonable approximation for learning purposes
-      result = result.replace(/c/g, 'th');   // c -> th (as in "thin")
-      result = result.replace(/q/g, 'ng');   // q -> ng (as in "sing")
-      result = result.replace(/d/g, 'nd');   // d -> nd (as in "candy")
-      result = result.replace(/g/g, 'ng');   // g -> ng (as in "finger")
-      result = result.replace(/b/g, 'mb');   // b -> mb (prenasalized)
-      // Vowels are straightforward
-      // au -> ow (as in "how")
-      result = result.replace(/au/g, 'ow');
-      return result;
+      return text.toLowerCase()
+        .replace(/dr/g, '\u0001')   // dr -> n + trilled r
+        .replace(/q/g, '\u0002')    // q  -> ngg (as in "finger")
+        .replace(/g/g, 'ng')        // g  -> ng  (as in "sing")
+        .replace(/c/g, 'th')        // c  -> th  (as in "then")
+        .replace(/b/g, 'mb')        // b  -> mb  (as in "member")
+        .replace(/d/g, 'nd')        // d  -> nd  (as in "candy")
+        .replace(/\u0001/g, 'ndr')
+        .replace(/\u0002/g, 'ngg');
+      // Vowels are left as written: Fijian vowel pairs such as "au" keep
+      // two peaks and are not English glides like "ow".
     }
+    window.fijianToPhonetic = fijianToPhonetic;
 
     // Normalize text for answer-comparison: lowercase, collapse whitespace,
     // strip diacritics (e.g. macrons like "ū") and punctuation via Unicode NFD
@@ -1831,7 +1835,7 @@
         // Sources note + Quick links
         const note = document.createElement('div');
         note.className = 'sources-note';
-        note.innerHTML = '<strong>Note:</strong> All vocabulary verified from Peace Corps Fijian, Schütz Reference Grammar, Vosavakaviti dictionary, and Pacific Learners sources. Click any lesson to review source attributions.';
+        note.innerHTML = '<strong>Note:</strong> All grammar and pronunciation rules come from one source: Schütz &amp; Komaitai, <em>Lessons in Fijian</em> (Peace Corps, 1968). Vocabulary is drawn from that course and the other sources listed under Sources. Click any lesson to review source attributions.';
 
         div.appendChild(note);
 
@@ -2989,7 +2993,7 @@
         div.appendChild(title);
 
         const subtitle = document.createElement('p');
-        subtitle.textContent = 'How to speak Fijian sounds';
+        subtitle.textContent = 'How to speak Fijian sounds — from Lessons in Fijian (Peace Corps, 1968)';
         subtitle.style.color = 'var(--text-secondary)';
         subtitle.style.marginBottom = '20px';
         div.appendChild(subtitle);
@@ -3013,7 +3017,7 @@
 
         // Consonants table
         const consonantTitle = document.createElement('h3');
-        consonantTitle.textContent = 'Tricky Consonants';
+        consonantTitle.textContent = 'Consonants';
         consonantTitle.style.marginTop = '24px';
         consonantTitle.style.marginBottom = '8px';
         consonantTitle.style.color = 'var(--primary)';

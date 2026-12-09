@@ -821,7 +821,7 @@
             win.App.render();
 
             let note = win.document.querySelector('.sources-note');
-            assert(note && note.textContent.includes('Note:') && note.textContent.includes('inclusivity'),
+            assert(note && note.textContent.includes('Note:') && note.textContent.includes('inclusive forms'),
               'unit3 lesson note should be present at exercise index 0');
 
             // Advance to exercise index 1
@@ -829,7 +829,7 @@
             win.App.render();
 
             note = win.document.querySelector('.sources-note');
-            assert(!note || !note.textContent.includes('inclusivity'),
+            assert(!note || !note.textContent.includes('inclusive forms'),
               'unit3 lesson note should be absent at exercise index 1');
           }
         },
