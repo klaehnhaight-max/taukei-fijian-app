@@ -3,8 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#06121C" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="theme-color" content="#F7F4EE">
+  <script>
+    // Light or dark: the choice saved from Settings, else the device's setting.
+    // Runs before the first paint so the page never flashes the wrong theme.
+    (function () {
+      var pref = null;
+      try { pref = localStorage.getItem('taukei_theme'); } catch (e) { /* private mode */ }
+      var dark = pref ? pref === 'dark'
+        : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      var meta = document.getElementById('theme-color');
+      if (meta) meta.setAttribute('content', dark ? '#06121C' : '#F7F4EE');
+    })();
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -83,49 +95,48 @@
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --tabbar-h: 56px;
+      --tabbar-h: 76px;  /* room kept clear for the floating tab bar */
       --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --action: #D6246B;         /* white text 4.9:1 */
-        --action-dark: #C01A5C;
-        --action-soft: rgba(255, 92, 138, 0.16);
-        --primary: #45D0D6;        /* 9.0:1 on --surface */
-        --primary-fill: #00838A;
-        --primary-dark: #2FB9C0;
-        --primary-soft: rgba(69, 208, 214, 0.14);
-        --secondary: #FFC24D;      /* 10.4:1 on --surface */
-        --gold: #FFC24D;
-        --hibiscus: #FF6B9A;
-        --accent: #2CC7C0;
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --action: #D6246B;         /* white text 4.9:1 */
+      --action-dark: #C01A5C;
+      --action-soft: rgba(255, 92, 138, 0.16);
+      --primary: #45D0D6;        /* 9.0:1 on --surface */
+      --primary-fill: #00838A;
+      --primary-dark: #2FB9C0;
+      --primary-soft: rgba(69, 208, 214, 0.14);
+      --secondary: #FFC24D;      /* 10.4:1 on --surface */
+      --gold: #FFC24D;
+      --hibiscus: #FF6B9A;
+      --accent: #2CC7C0;
 
-        --bg: #06121C;             /* deep ocean */
-        --surface: #0E1F2D;
-        --surface-alt: #172B3B;
-        --surface-raised: #172B3B;
-        --fill: rgba(157, 176, 191, 0.14);
-        --fill-strong: rgba(157, 176, 191, 0.26);
-        --material: rgba(8, 20, 31, 0.96);
+      --bg: #06121C;             /* deep ocean */
+      --surface: #0E1F2D;
+      --surface-alt: #172B3B;
+      --surface-raised: #172B3B;
+      --fill: rgba(157, 176, 191, 0.14);
+      --fill-strong: rgba(157, 176, 191, 0.26);
+      --material: rgba(8, 20, 31, 0.96);
 
-        --text: #F1F5F8;
-        --text-secondary: #9DB0BF;  /* 7.5:1 on --surface */
-        --text-tertiary: #617585;
-        --border: rgba(157, 176, 191, 0.22);
-        --separator: rgba(157, 176, 191, 0.20);
+      --text: #F1F5F8;
+      --text-secondary: #9DB0BF;  /* 7.5:1 on --surface */
+      --text-tertiary: #617585;
+      --border: rgba(157, 176, 191, 0.22);
+      --separator: rgba(157, 176, 191, 0.20);
 
-        --correct: #4CD964;
-        --correct-soft: rgba(48, 209, 88, 0.18);
-        --incorrect: #FF7A72;
-        --incorrect-soft: rgba(255, 69, 58, 0.18);
+      --correct: #4CD964;
+      --correct-soft: rgba(48, 209, 88, 0.18);
+      --incorrect: #FF7A72;
+      --incorrect-soft: rgba(255, 69, 58, 0.18);
 
-        --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
-        --shadow-2: 0 2px 10px rgba(0,0,0,0.35);
-        --shadow-3: 0 14px 36px rgba(0,0,0,0.55), 0 0 0 0.5px rgba(255,255,255,0.08);
-        --shadow-4: 0 26px 64px rgba(0,0,0,0.65), 0 0 0 0.5px rgba(255,255,255,0.08);
-        --shadow-5: 0 -14px 64px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(255,255,255,0.08);
-      }
+      --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
+      --shadow-2: 0 2px 10px rgba(0,0,0,0.35);
+      --shadow-3: 0 14px 36px rgba(0,0,0,0.55), 0 0 0 0.5px rgba(255,255,255,0.08);
+      --shadow-4: 0 26px 64px rgba(0,0,0,0.65), 0 0 0 0.5px rgba(255,255,255,0.08);
+      --shadow-5: 0 -14px 64px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(255,255,255,0.08);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -298,13 +309,13 @@
     #scroller:not(.is-pushed) .page-head {
       margin-top: -46px;
       min-height: 46px;
-      padding: 0 130px 14px 4px;
+      padding: 0 130px 14px 46px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
     #scroller:not(.is-pushed) .page-head .large-title { font-size: 30px; line-height: 46px; }
-    #scroller:not(.is-pushed) .page-head .page-subtitle { margin: 2px -126px 0 0; }
+    #scroller:not(.is-pushed) .page-head .page-subtitle { margin: 2px -126px 0 -42px; }
 
     /* Unit tiles rotate through six soft hues so the path reads as
        colourful content on a quiet background. */
@@ -551,12 +562,13 @@
     .home-hero {
       display: flex;
       flex-direction: column;
-      min-height: calc(var(--app-height, 100vh) - var(--safe-top) - var(--safe-bottom) - var(--tabbar-h) - 62px);
+      min-height: calc(var(--app-height, 100vh) - var(--safe-top) - 62px);
+      padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom));
       transform-origin: 50% 0;
       will-change: transform, opacity;
     }
     @supports (height: 100dvh) {
-      .home-hero { min-height: calc(var(--app-height, 100dvh) - var(--safe-top) - var(--safe-bottom) - var(--tabbar-h) - 62px); }
+      .home-hero { min-height: calc(var(--app-height, 100dvh) - var(--safe-top) - 62px); }
     }
     .hero-center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8px 0; }
     .home-hero .today-card { align-items: stretch; gap: 22px; padding: 28px 20px 20px; }
@@ -728,31 +740,49 @@
     .icon-btn svg { width: 14px; height: 14px; }
 
     /* ---------- Tab bar ---------- */
+    /* A floating pill. It shrinks to icons while the page scrolls down,
+       and grows into a shortcuts menu when a tab is pressed and held. */
     .tabbar {
+      --tab-w: min(76px, calc((100vw - 34px) / 4));
       position: absolute;
-      left: 0; right: 0; bottom: 0;
+      left: 50%; bottom: calc(var(--safe-bottom) + 10px);
       z-index: 20;
-      display: flex;
-      justify-content: center;
-      padding: 0 8px var(--safe-bottom);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 5px;
+      border-radius: 32px;
       background: var(--material);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       backdrop-filter: saturate(180%) blur(20px);
-      box-shadow: 0 -0.5px 0 var(--separator);
-      transition: transform 0.35s var(--ease-out), opacity 0.2s;
+      box-shadow: var(--shadow-3), 0 0 0 0.5px var(--separator);
+      overflow: hidden;
+      transform: translateX(-50%);
+      transition: transform 0.4s var(--ease-out), opacity 0.2s;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
     }
-    .tabbar-inner { display: flex; width: 100%; max-width: 520px; }
-    #stage.immersive .tabbar { transform: translateY(110%); opacity: 0; pointer-events: none; }
+    .tabbar.compact { --tab-w: 54px; }
+    .tabbar-inner { position: relative; display: flex; }
+    #stage.immersive .tabbar { transform: translate(-50%, 180%); opacity: 0; pointer-events: none; }
+    .tab-indicator {
+      position: absolute; top: 0; left: 0; bottom: 0;
+      width: var(--tab-w);
+      border-radius: 27px;
+      background: var(--primary-soft);
+      transform: translateX(calc(var(--i, 0) * var(--tab-w)));
+      transition: transform 0.42s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.3s var(--ease-out), opacity 0.2s;
+      pointer-events: none;
+    }
+    .tabbar-inner:not([data-active]) .tab-indicator { opacity: 0; }
 
     .tab {
       position: relative;
-      flex: 1;
-      height: var(--tabbar-h);
+      flex: none;
+      width: var(--tab-w);
+      height: 54px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
       border: 0;
       background: none;
       color: var(--text-secondary);
@@ -760,11 +790,77 @@
       font-weight: 600;
       letter-spacing: 0.01em;
       cursor: pointer;
-      transition: color 0.2s;
+      border-radius: 27px;
+      transition: color 0.2s, width 0.3s var(--ease-out), height 0.3s var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
-    .tab svg { width: 26px; height: 26px; transition: transform 0.3s var(--ease-out); }
+    .tab > span:not(.tab-badge) {
+      display: block; overflow: hidden;
+      max-height: 14px; margin-top: 3px; line-height: 14px;
+      transition: max-height 0.3s var(--ease-out), margin 0.3s var(--ease-out), opacity 0.2s;
+    }
+    .tabbar.compact .tab { height: 42px; }
+    .tabbar.compact .tab > span:not(.tab-badge) { max-height: 0; margin-top: 0; opacity: 0; }
+    .tab svg { width: 26px; height: 26px; flex: none; transition: transform 0.3s var(--ease-out); }
     .tab:active svg { transform: scale(0.86); transition-duration: 0.08s; }
     .tab[aria-current="page"] { color: var(--primary); }
+    /* Each icon has its own small move when its tab is tapped. */
+    #tab-home.tapped svg { animation: tabBook 0.55s var(--ease-out); }
+    #review-btn.tapped svg { animation: tabSpin 0.6s var(--ease-out); }
+    #tab-sounds.tapped svg { animation: tabPulse 0.6s ease-in-out; }
+    #settings-btn.tapped svg { animation: tabGear 0.6s var(--ease-out); }
+    @keyframes tabBook { 0% { transform: scale(0.8, 0.9); } 45% { transform: scale(1.18, 1.06) translateY(-2px); } 100% { transform: none; } }
+    @keyframes tabSpin { 0% { transform: rotate(0) scale(0.9); } 100% { transform: rotate(360deg) scale(1); } }
+    @keyframes tabPulse { 0% { transform: scale(0.85); } 30% { transform: scale(1.2) rotate(-8deg); } 60% { transform: scale(0.96) rotate(5deg); } 100% { transform: none; } }
+    @keyframes tabGear { 0% { transform: rotate(0); } 100% { transform: rotate(120deg); } }
+
+    /* Shortcuts: the bar itself grows upward into the menu. */
+    .tabbar-menu { width: 100%; height: 0; overflow: hidden; }
+    .tabbar-menu-inner { padding: 6px 4px 8px; display: flex; flex-direction: column; gap: 2px; }
+    .tabmenu-title { padding: 6px 12px 4px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .tabmenu-item {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; min-height: 46px; padding: 8px 12px;
+      border: 0; border-radius: 16px; background: none;
+      color: var(--text); font-size: 16px; text-align: left; cursor: pointer;
+      white-space: nowrap;
+    }
+    .tabmenu-item > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+    .tabmenu-item:active, .tabmenu-item:focus-visible { background: var(--fill); }
+    .tabmenu-item .emoji { width: 24px; text-align: center; font-size: 18px; flex: none; }
+    #tabbar-scrim, #drawer-scrim {
+      position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none;
+    }
+    #tabbar-scrim { z-index: 19; }
+    #drawer-scrim { z-index: 60; touch-action: none; }
+    #tabbar-scrim.on, #drawer-scrim.on { pointer-events: auto; }
+
+    /* Side drawer: sits beside the app; opening it pushes the whole
+       screen over to the right. */
+    #drawer {
+      position: fixed; top: 0; left: 0;
+      width: min(300px, 82vw);
+      height: var(--app-height, 100%);
+      padding: calc(var(--safe-top) + 22px) 14px calc(var(--safe-bottom) + 20px);
+      background: var(--surface-alt);
+      overflow-y: auto;
+      visibility: hidden;
+    }
+    #drawer.on { visibility: visible; }
+    #drawer h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; padding: 0 6px; }
+    #drawer .drawer-sub { color: var(--text-secondary); font-size: 15px; padding: 2px 6px 18px; }
+    #drawer .group + .group { margin-top: 16px; }
+    .nav-menu {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border: 0; border-radius: 50%; background: none;
+      color: var(--text); cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s;
+    }
+    .nav-menu:active { transform: scale(0.9); background: var(--fill); }
+    .nav-menu svg { width: 22px; height: 22px; }
+    .nav-menu[hidden] { display: none; }
     .tab-badge {
       position: absolute;
       top: 5px;
@@ -1267,11 +1363,15 @@
 <body>
   <!-- Permanent aria-live region for screen reader announcements -->
   <div id="live-region" aria-live="polite" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;"></div>
+  <aside id="drawer" aria-label="Menu"></aside>
   <div id="stage">
     <div id="transition-host" aria-hidden="true"></div>
     <div id="scroller">
       <header class="navbar" id="navbar">
         <div class="navbar-leading">
+          <button id="nav-menu" class="nav-menu" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h10"/></svg>
+          </button>
           <button id="nav-back" class="nav-back" type="button" hidden>
             <svg viewBox="0 0 13 21" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="nav-back-label">Back</span>
           </button>
@@ -1288,8 +1388,11 @@
         <!-- Content rendered by App.render() -->
       </main>
     </div>
+    <div id="tabbar-scrim"></div>
     <nav class="tabbar" id="tabbar" aria-label="Main">
+      <div class="tabbar-menu" id="tabbar-menu"></div>
       <div class="tabbar-inner">
+        <span class="tab-indicator" aria-hidden="true"></span>
         <button class="tab" type="button" data-tab="home" id="tab-home">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5c0-.8-.7-1.5-1.5-1.5H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>
           <span>Learn</span>
@@ -1308,6 +1411,7 @@
         </button>
       </div>
     </nav>
+    <div id="drawer-scrim"></div>
   </div>
   <div id="overlay-root"></div>
 
@@ -2772,7 +2876,7 @@
         return { wrap, clone, scrollTop: scroller.scrollTop };
       },
 
-      reverseOf: { push: 'pop', pop: 'push', cover: 'uncover', uncover: 'cover' },
+      reverseOf: { push: 'pop', pop: 'push', cover: 'uncover', uncover: 'cover', next: 'prev', prev: 'next' },
 
       // Called by App.render() with the snapshot of the old page.
       start(kind, snap, { interactive = false } = {}) {
@@ -2814,6 +2918,11 @@
             snap.wrap.style.transform = `translate3d(${(x * W).toFixed(1)}px,0,0)`;
             scroller.style.transform = `translate3d(${(-0.3 * W * (1 - x)).toFixed(1)}px,0,0)`;
             scrim.style.opacity = String(0.1 * (1 - x));
+          } else if (kind === 'next' || kind === 'prev') {
+            // Tabs sit side by side: the two pages slide together.
+            const dir = kind === 'next' ? 1 : -1;
+            scroller.style.transform = `translate3d(${(dir * (1 - x) * W).toFixed(1)}px,0,0)`;
+            snap.wrap.style.transform = `translate3d(${(-dir * x * W).toFixed(1)}px,0,0)`;
           } else if (kind === 'cover') {
             scroller.style.transform = `translate3d(0,${((1 - x) * H).toFixed(1)}px,0)`;
             snap.wrap.style.transform = `scale(${(1 - 0.06 * x).toFixed(4)})`;
@@ -2856,48 +2965,73 @@
         if (host) host.classList.remove('above');
       },
 
-      // Interactive "swipe from the left edge to go back" on drill-down pages.
-      enableEdgeSwipe() {
+      // Sideways swipes anywhere on the page:
+      //  - on a drill-down page, swipe right to go back;
+      //  - on a tab, swipe left or right for the neighbouring tab;
+      //  - on the first tab, swipe right to pull the side drawer open.
+      // All of them follow the finger and finish (or spring back) using the
+      // speed of the release, so a quick flick is enough.
+      enableSwipes() {
         const scroller = document.getElementById('scroller');
         const stage = document.getElementById('stage');
         let g = null;
         scroller.addEventListener('pointerdown', (e) => {
-          if (e.button > 0 || !App.isPushedScreen() || !Nav.canAnimate()) return;
-          const left = stage.getBoundingClientRect().left;
-          if (e.clientX - left > 24) return;
-          g = { x: e.clientX, y: e.clientY, id: e.pointerId, samples: [{ t: e.timeStamp, x: e.clientX }], t: null, from: App.currentScreen };
+          g = null;
+          if (e.button > 0 || !Nav.canAnimate()) return;
+          const meta = App.SCREENS[App.currentScreen] || {};
+          if (meta.immersive || Overlay.stack.length || TabBar.menuOpen || Drawer.isOpen()) return;
+          if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable], .no-swipe')) return;
+          g = { x: e.clientX, y: e.clientY, id: e.pointerId, samples: [{ t: e.timeStamp, x: e.clientX }],
+                mode: null, t: null, from: App.currentScreen, top: scroller.scrollTop };
         });
         scroller.addEventListener('pointermove', (e) => {
           if (!g || e.pointerId !== g.id) return;
           const dx = e.clientX - g.x, dy = e.clientY - g.y;
-          if (!g.t) {
-            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-            if (Math.abs(dy) > Math.abs(dx) || dx < 0) { g = null; return; }
-            try { scroller.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-            g.t = App.back({ interactive: true });
-            if (!g.t) { g = null; return; }
-          }
           const W = stage.clientWidth;
-          g.t.spring.set(Math.max(0, dx) / W);
+          if (!g.mode) {
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+            if (Math.abs(dy) * 1.2 > Math.abs(dx)) { g = null; return; }
+            const tabs = App.TAB_ORDER, i = tabs.indexOf(App.currentScreen);
+            let mode = null;
+            if (App.isPushedScreen()) mode = dx > 0 ? 'back' : null;
+            else if (i !== -1) mode = dx < 0 ? (i < tabs.length - 1 ? 'next' : null) : (i > 0 ? 'prev' : 'drawer');
+            if (!mode) { g = null; return; }
+            try { scroller.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+            if (mode === 'drawer') Drawer.beginDrag();
+            else {
+              g.t = mode === 'back' ? App.back({ interactive: true })
+                : App.swipeTab(tabs[i + (mode === 'next' ? 1 : -1)], mode);
+              if (!g.t) { g = null; return; }
+            }
+            g.mode = mode;
+          }
+          const sign = g.mode === 'next' ? -1 : 1;
+          if (g.mode === 'drawer') Drawer.dragTo(dx / Drawer.width());
+          else g.t.spring.set(Math.max(0, sign * dx) / W);
           g.samples.push({ t: e.timeStamp, x: e.clientX });
           if (g.samples.length > 12) g.samples.shift();
         });
         const end = (e) => {
           if (!g || e.pointerId !== g.id) return;
           const cur = g; g = null;
-          if (!cur.t) return;
-          const W = stage.clientWidth;
+          if (!cur.mode) return;
           const vx = Motion.velocity(cur.samples, 'x');
+          if (cur.mode === 'drawer') { Drawer.endDrag(vx, e.type === 'pointercancel'); return; }
+          const W = stage.clientWidth;
+          const sign = cur.mode === 'next' ? -1 : 1;
           const q = cur.t.spring.value;
-          const projected = q + Motion.project(vx) / W;
+          const projected = q + sign * Motion.project(vx) / W;
           const commit = e.type !== 'pointercancel' && projected > 0.5;
           cur.t.spring.to(commit ? 1 : 0, {
-            velocity: vx / W,
+            velocity: sign * vx / W,
             response: 0.4,
             damping: 1,
             onRest: () => {
               if (Nav.active !== cur.t) return;
-              if (!commit) App.restoreScreen(cur.from); // page swiped back into place
+              if (!commit) { // page swiped back into place, where it was
+                App.restoreScreen(cur.from);
+                scroller.scrollTop = cur.top;
+              }
               Nav.finish();
             }
           });
@@ -2906,6 +3040,358 @@
         scroller.addEventListener('pointercancel', end);
       }
     };
+
+    // ─── Light / dark ──────────────────────────────────────────
+    const Theme = {
+      KEY: 'taukei_theme',
+      pref() { try { return localStorage.getItem(this.KEY); } catch (e) { return null; } },
+      isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; },
+      apply() {
+        const pref = this.pref();
+        const dark = pref ? pref === 'dark'
+          : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        const meta = document.getElementById('theme-color');
+        if (meta) meta.setAttribute('content', dark ? '#06121C' : '#F7F4EE');
+      },
+      set(dark) {
+        try { localStorage.setItem(this.KEY, dark ? 'dark' : 'light'); } catch (e) { /* ignore */ }
+        this.apply();
+      },
+      // A ready-made switch for Settings, the drawer, anywhere.
+      makeSwitch() {
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.className = 'switch theme-switch';
+        sw.setAttribute('role', 'switch');
+        sw.setAttribute('aria-checked', String(this.isDark()));
+        sw.setAttribute('aria-label', 'Dark mode');
+        sw.addEventListener('click', () => {
+          this.set(!this.isDark());
+          document.querySelectorAll('.theme-switch').forEach(el => el.setAttribute('aria-checked', String(this.isDark())));
+        });
+        return sw;
+      }
+    };
+    window.Theme = Theme;
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (!Theme.pref()) Theme.apply(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+
+    // ─── Floating tab bar ──────────────────────────────────────
+    const TabBar = {
+      menuOpen: false,
+      _spring: null,
+      _lastTop: 0,
+      _hold: 0,
+      _skipClick: false,
+      el() { return document.getElementById('tabbar'); },
+
+      init() {
+        const bar = this.el();
+        bar.querySelectorAll('.tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            if (this._skipClick) { this._skipClick = false; return; }
+            if (this.menuOpen) this.closeMenu();
+            tab.classList.remove('tapped');
+            void tab.offsetWidth; // restart the icon's animation
+            tab.classList.add('tapped');
+            App.switchTab(tab.dataset.tab);
+          });
+          tab.addEventListener('animationend', () => tab.classList.remove('tapped'));
+          // Press and hold (or right-click / the menu key) for shortcuts.
+          tab.addEventListener('pointerdown', (e) => {
+            if (e.button > 0) return;
+            this._skipClick = false;
+            clearTimeout(this._hold);
+            const x = e.clientX, y = e.clientY;
+            const cancel = (ev) => {
+              if (ev.type === 'pointermove' && Math.hypot(ev.clientX - x, ev.clientY - y) < 10) return;
+              clearTimeout(this._hold);
+              ['pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach(n => tab.removeEventListener(n, cancel));
+            };
+            ['pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach(n => tab.addEventListener(n, cancel));
+            this._hold = setTimeout(() => { this._skipClick = true; this.openMenu(tab.dataset.tab); }, 420);
+          });
+          tab.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            clearTimeout(this._hold);
+            if (!this.menuOpen) this.openMenu(tab.dataset.tab);
+          });
+        });
+        document.getElementById('tabbar-scrim').addEventListener('click', () => this.closeMenu());
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && this.menuOpen) { e.stopPropagation(); this.closeMenu(); }
+        }, true);
+      },
+
+      // Which tab is lit, and where the sliding highlight sits.
+      sync(tab) {
+        const inner = this.el().querySelector('.tabbar-inner');
+        const i = App.TAB_ORDER.indexOf(tab);
+        if (i === -1) inner.removeAttribute('data-active');
+        else { inner.setAttribute('data-active', tab); inner.style.setProperty('--i', String(i)); }
+      },
+
+      // Shrink to icons while the page scrolls down; grow back on the way up.
+      onScroll(top) {
+        const d = top - this._lastTop;
+        if (Math.abs(d) < 6 && top > 24) return;
+        this._lastTop = top;
+        if (this.menuOpen) return;
+        this.el().classList.toggle('compact', top > 24 && d > 0);
+      },
+      expand() { this._lastTop = 0; this.el().classList.remove('compact'); },
+
+      shortcuts(tab) {
+        const items = [];
+        const add = (emoji, label, run) => items.push({ emoji, label, run });
+        const from = (t) => { if (App.currentScreen !== t) App.go(t); };
+        const progress = (t) => add('📈', 'Progress', () => { from(t); App.go('progress', 'push'); });
+        if (tab === 'home') {
+          const next = App.nextSkill();
+          if (next) add('▶️', `${next.completed ? 'Practice' : 'Continue'}: ${next.title}`, () => { from('home'); App.openLesson(next.id); });
+          const startAt = App.placementStartIndex();
+          if (startAt !== -1 && startAt < SKILL_TREE.length - 1) add('🎯', 'Placement test', () => { from('home'); App.startPlacement(); });
+          progress('home');
+        } else if (tab === 'review') {
+          const due = DataManager.getReviewCount();
+          if (due > 0) add('🔄', `Review ${due} word${due === 1 ? '' : 's'} now`, () => { from('review'); App._transition = 'cover'; App.startReview(); });
+          else add('🔄', 'Open Review', () => from('review'));
+          progress('review');
+        } else if (tab === 'pronunciation') {
+          add('🔤', 'Open Sounds', () => from('pronunciation'));
+          add('📚', 'Sources', () => { from('pronunciation'); App.go('sources', 'push'); });
+        } else {
+          add(Theme.isDark() ? '☀️' : '🌙', Theme.isDark() ? 'Light mode' : 'Dark mode', () => {
+            Theme.set(!Theme.isDark());
+            if (App.currentScreen === 'settings') App.render();
+          });
+          add('☁️', 'Account & Sync', () => { from('settings'); App.go('auth', 'push'); });
+          add('📚', 'Sources', () => { from('settings'); App.go('sources', 'push'); });
+        }
+        return items;
+      },
+
+      openMenu(tab) {
+        if (Overlay.stack.length || Drawer.isOpen()) return;
+        const bar = this.el();
+        const menu = document.getElementById('tabbar-menu');
+        const meta = App.SCREENS[tab] || {};
+        menu.innerHTML = '';
+        const inner = document.createElement('div');
+        inner.className = 'tabbar-menu-inner';
+        inner.setAttribute('role', 'menu');
+        inner.setAttribute('aria-label', `${meta.title || ''} shortcuts`);
+        const title = document.createElement('div');
+        title.className = 'tabmenu-title';
+        title.textContent = meta.title || '';
+        inner.appendChild(title);
+        this.shortcuts(tab).forEach(item => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tabmenu-item';
+          b.setAttribute('role', 'menuitem');
+          b.innerHTML = '<span class="emoji" aria-hidden="true"></span><span></span>';
+          b.firstChild.textContent = item.emoji;
+          b.lastChild.textContent = item.label;
+          b.addEventListener('click', () => { this.closeMenu(); item.run(); });
+          inner.appendChild(b);
+        });
+        menu.appendChild(inner);
+        this.expand();
+        this.menuOpen = true;
+        this._from = bar.querySelector(`.tab[data-tab="${tab}"]`);
+        document.getElementById('tabbar-scrim').classList.add('on');
+        this._animate(1);
+        const first = inner.querySelector('.tabmenu-item');
+        if (first) first.focus({ preventScroll: true });
+      },
+
+      closeMenu() {
+        if (!this.menuOpen) return;
+        this.menuOpen = false;
+        document.getElementById('tabbar-scrim').classList.remove('on');
+        if (this._from && document.activeElement && this.el().contains(document.activeElement)) this._from.focus({ preventScroll: true });
+        this._animate(0);
+      },
+
+      // One spring drives the whole thing, so closing while it is still
+      // opening turns it round from wherever it is.
+      _animate(target) {
+        const bar = this.el();
+        const menu = document.getElementById('tabbar-menu');
+        const scrim = document.getElementById('tabbar-scrim');
+        const scroller = document.getElementById('scroller');
+        const baseW = bar.querySelector('.tabbar-inner').offsetWidth;
+        const fullW = Math.max(baseW, Math.min(300, (document.getElementById('stage').clientWidth || 320) - 32));
+        const paint = (q) => {
+          const x = Math.max(0, q);
+          const inner = menu.firstElementChild;
+          const h = inner ? inner.offsetHeight : 0;
+          menu.style.height = (h * x).toFixed(1) + 'px';
+          menu.style.opacity = String(Math.min(1, x * 1.6));
+          bar.style.minWidth = x > 0.001 ? (baseW + 10 + (fullW - baseW) * Math.min(1, x)).toFixed(1) + 'px' : '';
+          scrim.style.opacity = String(0.38 * Math.min(1, x));
+          if (!Nav.active) {
+            scroller.style.transform = x > 0.001 ? `scale(${(1 - 0.04 * Math.min(1, x)).toFixed(4)})` : '';
+            scroller.style.borderRadius = x > 0.001 ? `${(18 * Math.min(1, x)).toFixed(1)}px` : '';
+          }
+        };
+        if (Motion.reduced || !bar.offsetWidth) {
+          if (this._spring) this._spring.stop();
+          this._spring = null;
+          paint(target);
+          if (!target) menu.innerHTML = '';
+          return;
+        }
+        if (!this._spring) this._spring = new Spring(0, paint);
+        const sp = this._spring;
+        sp.to(target, {
+          response: target ? 0.36 : 0.3,
+          damping: target ? 0.8 : 1,
+          velocity: target ? sp.velocity : Math.min(0, sp.velocity),
+          onRest: () => { if (!this.menuOpen) { paint(0); menu.innerHTML = ''; } }
+        });
+      }
+    };
+    window.TabBar = TabBar;
+
+    // ─── Side drawer ───────────────────────────────────────────
+    const Drawer = {
+      _spring: null,
+      _open: false,
+      _drag: null,
+      el() { return document.getElementById('drawer'); },
+      width() { return this.el().offsetWidth || 280; },
+      isOpen() { return this._open || !!(this._spring && this._spring.value > 0.01); },
+
+      init() {
+        document.getElementById('nav-menu').addEventListener('click', () => this.toggle());
+        const scrim = document.getElementById('drawer-scrim');
+        // Tap the screen to close it, or drag it back.
+        scrim.addEventListener('pointerdown', (e) => {
+          this._drag = { x: e.clientX, id: e.pointerId, moved: false, samples: [{ t: e.timeStamp, x: e.clientX }] };
+          try { scrim.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        });
+        scrim.addEventListener('pointermove', (e) => {
+          const d = this._drag;
+          if (!d || e.pointerId !== d.id) return;
+          const dx = e.clientX - d.x;
+          if (!d.moved && Math.abs(dx) < 8) return;
+          if (!d.moved) { d.moved = true; this.beginDrag(); }
+          this.dragTo(1 + dx / this.width());
+          d.samples.push({ t: e.timeStamp, x: e.clientX });
+          if (d.samples.length > 12) d.samples.shift();
+        });
+        const end = (e) => {
+          const d = this._drag;
+          if (!d || e.pointerId !== d.id) return;
+          this._drag = null;
+          if (!d.moved) { if (e.type === 'pointerup') this.close(); return; }
+          this.endDrag(Motion.velocity(d.samples, 'x'), e.type === 'pointercancel');
+        };
+        scrim.addEventListener('pointerup', end);
+        scrim.addEventListener('pointercancel', end);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && this._open) { e.stopPropagation(); this.close(); }
+        }, true);
+      },
+
+      build() {
+        const el = this.el();
+        const p = DataManager.progress;
+        el.innerHTML = '';
+        const h = document.createElement('h2');
+        h.textContent = 'iTaukei';
+        el.appendChild(h);
+        const sub = document.createElement('p');
+        sub.className = 'drawer-sub';
+        sub.textContent = `🔥 ${p.streak} day streak · ⭐ ${p.xp} XP`;
+        el.appendChild(sub);
+        const goTo = (screen) => () => {
+          if (App.isPushedScreen() || (App.SCREENS[App.currentScreen] || {}).immersive) App.go('home');
+          this.close();
+          App.go(screen, 'push');
+        };
+        App.makeGroup(el, null, [
+          App.makeRow({ icon: '📈', title: 'Progress', chevron: true, onClick: goTo('progress') }),
+          App.makeRow({ icon: '☁️', title: 'Account & Sync', chevron: true, onClick: goTo('auth') }),
+          App.makeRow({ icon: '📚', title: 'Sources', chevron: true, onClick: goTo('sources') })
+        ]);
+        App.makeGroup(el, null, [
+          App.makeRow({ icon: '🌙', title: 'Dark Mode', trailing: Theme.makeSwitch() })
+        ]);
+      },
+
+      paint(q) {
+        const stage = document.getElementById('stage');
+        const scrim = document.getElementById('drawer-scrim');
+        const x = Math.max(0, q);
+        const on = x > 0.001;
+        this.el().classList.toggle('on', on);
+        // Past fully open the screen resists, like a rubber band.
+        const over = x > 1 ? 1 + (1 - 1 / (1 + (x - 1) * 2)) * 0.12 : x;
+        stage.style.transform = on ? `translate3d(${(over * this.width()).toFixed(1)}px,0,0)` : '';
+        stage.style.boxShadow = on ? '-12px 0 40px rgba(0,0,0,0.28)' : '';
+        scrim.style.opacity = String(0.32 * Math.min(1, x));
+      },
+
+      spring() {
+        if (!this._spring) this._spring = new Spring(0, (q) => this.paint(q));
+        return this._spring;
+      },
+
+      _settle(open, velocity) {
+        this._open = open;
+        const scroller = document.getElementById('scroller');
+        const tabbar = document.getElementById('tabbar');
+        document.getElementById('drawer-scrim').classList.toggle('on', open);
+        document.getElementById('nav-menu').setAttribute('aria-expanded', String(open));
+        scroller.inert = open; tabbar.inert = open;
+        if (Motion.reduced || !document.getElementById('stage').offsetWidth) {
+          this.spring().stop(); this.spring().set(open ? 1 : 0);
+          return;
+        }
+        this.spring().to(open ? 1 : 0, {
+          response: 0.4, damping: open ? 0.86 : 1,
+          velocity: velocity != null ? velocity : (open ? this.spring().velocity : Math.min(0, this.spring().velocity))
+        });
+      },
+
+      open() {
+        if (Overlay.stack.length) return;
+        if (TabBar.menuOpen) TabBar.closeMenu();
+        if (!this._open) this.build();
+        this._settle(true);
+        const first = this.el().querySelector('button');
+        if (first) first.focus({ preventScroll: true });
+      },
+      close() {
+        if (!this.isOpen()) return;
+        const had = this.el().contains(document.activeElement);
+        this._settle(false);
+        if (had) document.getElementById('nav-menu').focus({ preventScroll: true });
+      },
+      toggle() { if (this._open) this.close(); else this.open(); },
+
+      // Finger-driven: used by the page swipe (to open) and the scrim drag (to close).
+      beginDrag() {
+        if (!this.isOpen()) this.build();
+        this.spring().stop();
+      },
+      dragTo(q) { this.spring().set(Math.max(0, q)); },
+      endDrag(vx, cancelled) {
+        const w = this.width();
+        const q = this.spring().value;
+        const open = !cancelled && q + Motion.project(vx) / w > 0.5;
+        this._settle(open, vx / w);
+      }
+    };
+    window.Drawer = Drawer;
 
     window.Motion = Motion;
     window.Overlay = Overlay;
@@ -2969,6 +3455,7 @@
         lesson: { immersive: true },
         completion: { immersive: true }
       },
+      TAB_ORDER: ['home', 'review', 'pronunciation', 'settings'],
       parentScreen: 'settings',
       _transition: null,
       _renderedKey: null,
@@ -2994,6 +3481,14 @@
         this.currentScreen = parent;
         this.render();
         return interactive ? Nav.active : null;
+      },
+
+      // Finger-driven slide to the neighbouring tab ('next' or 'prev').
+      swipeTab(tab, kind) {
+        this._transition = kind + '-interactive';
+        this.currentScreen = tab;
+        this.render();
+        return Nav.active;
       },
 
       // Used when a swipe-back is abandoned: put the page back as it was.
@@ -3053,6 +3548,7 @@
         document.getElementById('navbar-title').textContent = meta.title || '';
         const backBtn = document.getElementById('nav-back');
         backBtn.hidden = !meta.pushed;
+        document.getElementById('nav-menu').hidden = !!meta.pushed;
         if (meta.pushed) {
           const parent = this.SCREENS[this.parentScreen] && this.SCREENS[this.parentScreen].tab
             ? this.SCREENS[this.parentScreen] : this.SCREENS.home;
@@ -3063,9 +3559,11 @@
           if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page');
           else t.removeAttribute('aria-current');
         });
+        TabBar.sync(tab);
         const key = this.currentScreen + ':' + (immersive ? this.currentExerciseIndex : '');
         if (key !== this._renderedKey) {
           scroller.scrollTop = 0;
+          TabBar.expand();
           const page = document.getElementById('app-container').firstElementChild;
           if (fadeIn && this._renderedKey && !immersive && page) page.classList.add('screen-enter');
           this._renderedKey = key;
@@ -3504,8 +4002,8 @@
 
         this.applyChrome(!transition);
         if (snap) {
-          const interactive = transition === 'pop-interactive';
-          Nav.start(interactive ? 'pop' : transition, snap, { interactive });
+          const interactive = transition.endsWith('-interactive');
+          Nav.start(transition.replace('-interactive', ''), snap, { interactive });
         }
       },
 
@@ -3754,6 +4252,11 @@
         }
         this.makeGroup(div, 'Daily Reminder', remRows, rem.on ? Reminders.statusText() :
           'Get a nudge at the same time each day if you haven’t practised yet.');
+
+        // Appearance
+        this.makeGroup(div, 'Appearance', [
+          this.makeRow({ icon: '🌙', title: 'Dark Mode', trailing: Theme.makeSwitch() })
+        ], Theme.pref() ? null : 'Follows your device until you change it here.');
 
         // Streak Freezes
         this.makeGroup(div, null, [
@@ -5897,25 +6400,24 @@
     window.Reminders = Reminders;
 
     // ─── Event Listeners ─────────────────────────────────────────
-    document.querySelectorAll('#tabbar .tab').forEach(tab => {
-      tab.addEventListener('click', () => App.switchTab(tab.dataset.tab));
-    });
+    TabBar.init();
+    Drawer.init();
     document.getElementById('nav-back').addEventListener('click', () => App.back());
     document.getElementById('stats-btn').addEventListener('click', () => App.showStatsMenu());
     (() => {
       const scroller = document.getElementById('scroller');
       let settleTimer = 0;
       const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(() => App.deckSettle(), 140); };
-      scroller.addEventListener('scroll', () => { App.updateNavbarScroll(); settleSoon(); }, { passive: true });
+      scroller.addEventListener('scroll', () => { App.updateNavbarScroll(); TabBar.onScroll(scroller.scrollTop); settleSoon(); }, { passive: true });
       scroller.addEventListener('touchstart', () => { App._deckTouching = true; clearTimeout(settleTimer); }, { passive: true });
       ['touchend', 'touchcancel'].forEach(ev => scroller.addEventListener(ev, () => { App._deckTouching = false; settleSoon(); }, { passive: true }));
       window.addEventListener('resize', () => App.updateHomeScroll());
     })();
-    Nav.enableEdgeSwipe();
+    Nav.enableSwipes();
     // Escape leaves a lesson (asking first) or a drill-down page. Open
     // sheets, menus and alerts handle Escape themselves.
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || Overlay.stack.some(l => !l.closing)) return;
+      if (e.key !== 'Escape' || Overlay.stack.some(l => !l.closing) || TabBar.menuOpen || Drawer.isOpen()) return;
       if (App.currentScreen === 'lesson') App.confirmExitLesson();
       else if (App.isPushedScreen()) App.back();
     });
@@ -5938,6 +6440,8 @@
       handle() {
         const top = Overlay.stack.filter(l => !l.closing).pop();
         if (top) { top.close(); return true; }
+        if (TabBar.menuOpen) { TabBar.closeMenu(); return true; }
+        if (Drawer.isOpen()) { Drawer.close(); return true; }
         if (App.currentScreen === 'lesson') { App.confirmExitLesson(); return true; }
         if (App.currentScreen === 'completion') { App.exitLesson(); return true; }
         if (App.isPushedScreen()) { App.back(); return true; }
