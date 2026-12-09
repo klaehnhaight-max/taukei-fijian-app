@@ -161,6 +161,12 @@ limits.
   larger pool
 - **5 exercise types**: Multiple Choice, Matching, Sentence Builder (tap or drag;
   tap a placed word to take it back), Typing (translation input), Cloze
+- **Placement test**: on the Learn tab (and on a locked unit's sheet), learners
+  who know some Fijian can skip ahead. Starting at the first unit not done, it asks
+  4 questions per unit (multiple choice, typing, fill-in); 3 right marks the unit
+  done and moves on, and the first unit not passed is where to start. No XP; the
+  answers feed review like any others. It can be ended any time, keeping the
+  units passed so far
 - **Unit notes**: the first time you open a unit, a short page shows its grammar
   note (from Lessons in Fijian [1]) and, where a cited source supports one,
   culture notes. Every note shows its numbered source. The unit's sheet on the
