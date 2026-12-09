@@ -207,7 +207,7 @@ limits.
 - **Pronunciation guide**: Inline phonetic respelling on typing and sentence-builder
   exercises (e.g., "moce" → "mo-they"), plus a dedicated Pronunciation Guide screen
 - **Source attributions**: Every vocabulary exercise lists its source(s)
-- **Dark mode**: Automatic via `prefers-color-scheme`, with manual CSS variables
+- **Dark mode**: Follows the device until you flip the Dark Mode switch in Settings (or the side drawer); the choice is saved on the device
 - **Mobile-responsive**: Works on phones and tablets, with accessible touch targets
 - **Native-feeling interface**: Four tabs (Learn, Review, Sounds, Settings);
   units open in a bottom sheet; lessons cover the full screen. Sheets, menus,
@@ -215,7 +215,9 @@ limits.
   (closing something that is still opening reverses it at once), drags carry
   their momentum (a fast flick dismisses faster than a slow pull), and anything
   that floats dims and pushes back what is behind it. Swipe down to dismiss a
-  sheet; swipe from the left edge to go back. The phone's Back button steps back inside the
+  sheet; swipe right anywhere to go back; swipe sideways between tabs. The floating tab bar
+  shrinks while you scroll, and pressing and holding a tab grows it into a shortcuts menu. The menu
+  button (or a right swipe on Learn) opens a side drawer that pushes the screen over. The phone's Back button steps back inside the
   app (closes a sheet, asks before leaving a lesson) instead of closing it. Honours reduced-motion settings.
 - **Check Answer button**: Typing exercises have both Enter-to-submit and a
   visible Check button for touch devices
