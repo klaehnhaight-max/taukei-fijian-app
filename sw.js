@@ -12,7 +12,7 @@ Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v5';
+const APP_VERSION = 'v6';
 const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
@@ -63,13 +63,15 @@ if (isDynamic) {
 // A navigation to "/" is stored under the index.html key so the offline
 // shell lookup below can always find it.
 const key = isNavigation ? OFFLINE_URL : event.request;
-const network = fetch(event.request).then(response => {
+const network = fetch(event.request);
+// Registered now, while the event is still being handled: a response that
+// arrives after the timeout below still refreshes the cache for next time.
+event.waitUntil(network.then(response => {
 if (response && response.status === 200 && response.type === 'basic') {
-const clone = response.clone();
-event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(key, clone)));
+const copy = response.clone(); // clone before the page reads the body
+return caches.open(CACHE_NAME).then(cache => cache.put(key, copy));
 }
-return response;
-});
+}).catch(() => {}));
 // data.js must never fall back to the HTML shell.
 const cachedCopy = () => caches.match(key);
 event.respondWith(new Promise(resolve => {
