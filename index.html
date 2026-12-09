@@ -133,6 +133,7 @@
     html, body { height: 100%; }
     html { background: var(--bg); }
     html.pushed-back, html.pushed-back body { background: #000; }
+    @media (display-mode: standalone) { :root { --app-height: 100vh; } }
 
     body {
       font-family: var(--font);
@@ -166,9 +167,17 @@
     /* ---------- App frame ---------- */
     /* #stage is the whole app. Overlays scale it back and round its
        corners; #scroller is the page that scrolls. */
+    /* Height comes from --app-height. In a browser that is the visible
+       area (100%). Installed to an iPhone home screen, iOS reports a
+       "100%" that stops short of the bottom of the screen, so there the
+       full-screen height is used instead (100vh, and fitAppHeight() in
+       the JS as a backstop). */
     #stage {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-height, 100%);
       background: var(--bg);
       overflow: hidden;
       transform-origin: 50% 50%;
@@ -987,7 +996,7 @@
     .auth-error { color: var(--incorrect); font-size: 14px; margin: 4px 4px 0; }
 
     /* ---------- Overlays: sheets, menus, alerts ---------- */
-    #overlay-root { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+    #overlay-root { position: fixed; top: 0; left: 0; right: 0; height: var(--app-height, 100%); pointer-events: none; z-index: 100; }
     .overlay { position: absolute; inset: 0; pointer-events: auto; }
     .overlay.closing { pointer-events: none; }
     .scrim { position: absolute; inset: 0; background: #000; opacity: 0; }
@@ -5899,6 +5908,27 @@
       });
     }
     window.loadFirebaseSDK = loadFirebaseSDK;
+
+    // Installed on an iPhone home screen, the layout can stop short of the
+    // bottom of the screen (the tab bar floats above an empty strip). If
+    // the app is shorter than the screen there, size it to the screen.
+    function fitAppHeight() {
+      const root = document.documentElement;
+      if (navigator.standalone !== true) return; // iOS home-screen app only
+      root.style.removeProperty('--app-height');
+      const stage = document.getElementById('stage');
+      const portrait = window.innerHeight >= window.innerWidth;
+      const full = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
+      if (stage && full - stage.getBoundingClientRect().height > 2) {
+        root.style.setProperty('--app-height', full + 'px');
+      }
+    }
+    window.fitAppHeight = fitAppHeight;
+    fitAppHeight();
+    ['resize', 'orientationchange', 'pageshow'].forEach(ev => window.addEventListener(ev, () => {
+      fitAppHeight();
+      setTimeout(fitAppHeight, 300); // iOS settles its viewport late
+    }));
 
     App.init();
     Reminders.writeState();
