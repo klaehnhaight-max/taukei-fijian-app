@@ -33,6 +33,16 @@ Then open `http://localhost:PORT` in your browser.
 > **Note:** Firebase cloud sync is optional. The app works fully offline with just
 > localStorage. Sign-in is only needed if you want to sync progress across devices.
 
+## Checks
+
+Every pull request and push to `main` runs two checks on GitHub Actions
+(`.github/workflows/checks.yml`):
+
+- `node validate-data.js`: checks every exercise in `data.js`.
+- `node scripts/run-browser-tests.js`: opens `test.html` in headless Chromium and
+  fails if any test fails. To run it locally, install Playwright first
+  (`npm install --no-save playwright && npx playwright install chromium`).
+
 ## Structure
 
 - `index.html` — Single self-contained HTML app (all HTML, CSS, JS in one file)
