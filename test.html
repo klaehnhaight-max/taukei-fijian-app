@@ -1361,7 +1361,8 @@
             const p = win.DataManager.progress;
             assert(p.wrongAnswers[0].prompt === undefined, 'copy of a current question should be dropped');
             const due = win.DataManager.getWrongAnswersForReview().map(w => w.exerciseId);
-            assert(due.includes(ex.id), 'current question should be due');
+            const dueWords = win.DataManager.getWrongAnswersForReview().map(w => w.wordId);
+            assert(due.includes(ex.id) || dueWords.includes(win.App.wordIdOf(ex)), 'current question (or its word) should be due');
             assert(!due.includes('unit1-removed-question'), 'a question no longer in data.js should not be reviewed');
             assert(JSON.parse(localStorage.getItem('taukei_progress')).wrongAnswers[0].prompt === undefined, 'slimmed copy should be saved');
           }
@@ -1631,7 +1632,7 @@
           }
         },
         {
-          name: 'generated matching keeps each word\'s review history where it already was',
+          name: 'generated matching puts each word on its word schedule',
           fn: () => {
             const App = win.App;
             const exercises = win.LESSONS.unit1.exercises;
@@ -1640,14 +1641,13 @@
             const others = pool.entries.filter(e => !App.glossesOverlap(e.english, bula.english) && e.key !== 'bula').slice(0, 3);
             const ex = App.makeMatching('unit1', exercises, pool, [bula, ...others]);
             assert(new Set(ex.pairs.map(p => p.fijian)).size === ex.pairs.length, 'pairs are distinct');
-            assert(ex.pairs[0].trackId === 'unit1-1::pair::0', `Bula should track under unit1-1::pair::0, got ${ex.pairs[0].trackId}`);
             App.exerciseResults = [];
             App.recordPairResult(ex, 0, false);
-            const wa = win.DataManager.progress.wrongAnswers;
-            assert(wa.some(w => w.exerciseId === 'unit1-1::pair::0'), 'the miss is filed under the authored pair');
-            assert(!wa.some(w => w.exerciseId.startsWith(ex.id)), 'nothing is filed under the generated id');
+            const p = win.DataManager.progress;
+            assert(p.words['unit1|bula'] && p.words['unit1|bula'].lapses === 1, 'the miss is on the word schedule');
+            assert(!p.wrongAnswers.some(w => w.exerciseId.startsWith(ex.id)), 'nothing is filed under the generated id');
             App.recordExerciseResultOnly(ex, true);
-            assert(!(win.DataManager.progress.exerciseMastery || {})[ex.id], 'generated matching does not add mastery records');
+            assert(!(p.exerciseMastery || {})[ex.id], 'generated matching does not add mastery records');
           }
         },
         {
@@ -1667,6 +1667,103 @@
               });
             });
             assert(checked > 0, 'found multi-part sets to check');
+          }
+        },
+        {
+          name: 'word schedule: 1 day, then growing intervals; a miss starts again; 90 days masters',
+          fn: () => {
+            const DM = win.DataManager, DAY = 86400000;
+            const id = 'unit1|bula';
+            DM.recordWord(id, true);
+            let c = DM.progress.words[id];
+            assert(c.stage === 0 && Math.abs(c.due - Date.now() - DAY) < 5000, 'first sighting comes back in 1 day');
+            DM.recordWord(id, true);
+            assert(c.stage === 0, 'a right answer before it is due does not move the schedule');
+            const expect = [3, 7, 14, 30, 90];
+            expect.forEach((days, i) => {
+              c.due = Date.now() - 1;
+              DM.recordWord(id, true);
+              const gap = (c.due - Date.now()) / DAY;
+              assert(c.stage === i + 1 && gap > days * 0.89 && gap < days * 1.11, `step ${i + 1} should be ~${days} days, got ${gap.toFixed(2)}`);
+            });
+            c.due = Date.now() - 1;
+            DM.recordWord(id, true);
+            assert(c.mastered, 'right at the 90-day step masters the word');
+            DM.recordWord(id, false);
+            assert(!c.mastered && c.stage === 0 && c.lapses === 1, 'a miss un-masters and starts again');
+          }
+        },
+        {
+          name: 'every question about a word shares one schedule, and review asks harder as it settles',
+          fn: () => {
+            const App = win.App;
+            const pool = App.buildVocabPool(win.LESSONS.unit7.exercises);
+            const entry = pool.entries.find(e => App.vocabFitsSlot(e, { format: 'typing' }) && App.sentenceTokens(e.fijian).length === 1);
+            const f2e = App.makeVocabExercise('unit7', { format: 'mc-f2e' }, entry, pool);
+            const typing = App.makeVocabExercise('unit7', { format: 'typing' }, entry, pool);
+            const wordId = 'unit7|' + entry.key;
+            assert(App.wordIdOf(f2e) === wordId && App.wordIdOf(typing) === wordId, 'both formats map to one word');
+            App.exerciseResults = [];
+            App.recordResult(f2e, true);
+            App.recordResult(typing, false);
+            const p = win.DataManager.progress;
+            assert(Object.keys(p.words).length === 1 && p.words[wordId].lapses === 1, 'one schedule for the word');
+            assert(!p.wrongAnswers.length, 'vocab questions are not scheduled one by one');
+            p.words[wordId].due = Date.now() - 1;
+            const due = win.DataManager.getWrongAnswersForReview();
+            assert(due.length === 1 && due[0].wordId === wordId, 'the word is due');
+            assert(App.wordReviewExercise(wordId).prompt.startsWith('What does'), 'new words: recognise the Fijian');
+            p.words[wordId].stage = 2;
+            assert(App.vocabSlotOf(App.wordReviewExercise(wordId)).format === 'mc-e2f', 'then recall it');
+            p.words[wordId].stage = 4;
+            assert(App.wordReviewExercise(wordId).type === 'typing', 'then type it');
+            App.startReviewWith(due);
+            assert(App.currentLesson.exercises.length === 1 && App.wordIdOf(App.currentLesson.exercises[0]) === wordId, 'review session asks about the word');
+            App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'old per-question records become word schedules without doubling review',
+          fn: () => {
+            const ex = win.LESSONS.unit1.exercises.find(e => e.type === 'multiple_choice' && win.App.wordIdOf(e));
+            const m = win.LESSONS.unit1.exercises.find(e => e.type === 'matching');
+            const wordId = win.App.wordIdOf(ex);
+            const old = { xp: 0, completedLessons: [], wrongAnswers: [
+              { exerciseId: ex.id, type: ex.type, nextReviewAt: Date.now() - 10, intervalIndex: 3, updatedAt: 5 },
+              { exerciseId: m.id + '::pair::0', type: 'typing', nextReviewAt: Date.now() + 9e9, intervalIndex: 5, mastered: true, updatedAt: 5 }
+            ] };
+            localStorage.setItem('taukei_progress', JSON.stringify(old));
+            win.DataManager._progressCache = null;
+            const p = win.DataManager.progress;
+            assert(p.words[wordId] && p.words[wordId].stage === 3, 'stage carried over');
+            const pairWord = win.App.wordIdOfPair(m, m.pairs[0]);
+            assert(p.words[pairWord] && p.words[pairWord].mastered, 'mastered pair stays mastered');
+            const due = win.DataManager.getWrongAnswersForReview();
+            assert(due.length === 1 && due[0].wordId === wordId, 'the word is due once, not also as its old question');
+            assert(win.DataManager.getMasteredWords().some(w => w.wordId === pairWord), 'mastered words list shows it');
+            win.DataManager.recordWord(wordId, true);
+            win.DataManager._foldWordEntries(p);
+            assert(p.words[wordId].stage === 4, 'folding again never overwrites newer progress');
+          }
+        },
+        {
+          name: 'mergeProgress keeps the newer schedule for each word',
+          fn: () => {
+            const a = { lastModified: 2, words: { 'unit1|bula': { stage: 3, updatedAt: 50 }, 'unit1|io': { stage: 1, updatedAt: 10 } } };
+            const b = { lastModified: 1, words: { 'unit1|io': { stage: 4, updatedAt: 20 }, 'unit2|rua': { stage: 0, updatedAt: 5 } } };
+            const m = win.DataManager.mergeProgress(a, b);
+            assert(m.words['unit1|bula'].stage === 3 && m.words['unit2|rua'] && m.words['unit1|io'].stage === 4, JSON.stringify(m.words));
+          }
+        },
+        {
+          name: 'Review tab shows what is coming up',
+          fn: () => {
+            win.DataManager.recordWord('unit1|bula', true);
+            win.App.go('review');
+            const text = win.document.getElementById('app-container').textContent;
+            assert(/Coming up/.test(text) && /Today and tomorrow\s*1/.test(text), 'Coming up group shows the word due tomorrow');
+            assert(/1 word on your schedule/.test(text), 'word count shown: ' + text.slice(0, 300));
+            win.App.go('home');
           }
         }
       ];

@@ -96,7 +96,7 @@ words or sentence came from, and multi-part question sets stay as written.
 - XP per lesson, scaled by accuracy (full XP at 100%, 90% of it at 80%+)
 - Daily streak counter
 - Best score per lesson on the skill tree
-- Wrong-answer tracking for review mode
+- Spaced-repetition review of every word learned
 
 All progress is saved in browser localStorage — no accounts or external services
 required. Optionally sign in with a Google or email/password Firebase account for
@@ -113,7 +113,7 @@ This is entirely optional — the app works fully offline without any account.
 - **Merge, not overwrite**: Every cloud write reads the cloud copy and merges it
   with this device's progress in a Firestore transaction: completed lessons from
   both are kept, the best score per lesson wins, XP never goes down, and for each
-  review item the most recently updated record wins. Using two devices doesn't
+  review item and each word's schedule the most recently updated record wins. Using two devices doesn't
   wipe out either one's work. Importing a backup is the exception: it replaces
   the cloud copy.
 - **Always writes to localStorage first**: Even when signed in, your progress
@@ -164,8 +164,13 @@ limits.
 - **Immediate feedback**: Right/wrong per question with correct answer shown on miss
 - **Progress tracking**: XP, daily streak (with streak freeze forgiveness), best
   score per lesson (all in localStorage)
-- **Real spaced repetition**: Leitner-style intervals (1→3→7→14→30→90 days) with
-  timestamp-based scheduling — both wrong and correct answers feed into the system
+- **Real spaced repetition**: every word you meet gets one schedule, whichever
+  question showed it (multiple choice, typing, a matching pair). It comes back
+  after 1 day, then 3, 7, 14, 30 and 90 days (spread by up to 10% so words don't
+  all land on one day); a miss starts it again, and a right answer at the 90-day
+  step masters it. Review asks harder as a word settles: recognise it, then
+  recall it, then type it. Grammar and sentence questions keep a schedule per
+  question on the same intervals. The Review tab shows what is coming up
 - **Review queue**: Items due for review are surfaced based on elapsed time,
   not a fixed replay count. Correctly answered items get longer intervals;
   wrong or skipped answers reset to the shortest interval. One session shows up
