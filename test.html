@@ -2086,6 +2086,82 @@
           }
         },
         {
+          name: 'crash counter: off without a site code, then at most 3 short error events, no progress sent',
+          fn: () => {
+            const T = win.Telemetry;
+            const sent = [];
+            const saved = { code: T.CODE, send: T._send, enabled: T.enabled, errors: T._errors };
+            try {
+              T.CODE = '';
+              assert(T.event('x') === false, 'nothing counted without a code');
+              T.CODE = 'demo';
+              assert(T.enabled() === false, 'always off on localhost');
+              T.enabled = () => true;
+              T._send = url => sent.push(url);
+              T._errors = 0;
+              for (let i = 0; i < 5; i++) T.error('Boom ' + 'x'.repeat(200), 42);
+              assert(sent.length === 3, `expected 3 error events, got ${sent.length}`);
+              const u = new URL(sent[0]);
+              assert(u.hostname === 'demo.goatcounter.com' && u.pathname === '/count', 'GoatCounter endpoint');
+              assert(u.searchParams.get('e') === 'true', 'sent as an event');
+              const path = u.searchParams.get('p');
+              assert(path.startsWith('error:Boom ') && path.endsWith('@42') && path.length <= 'error:'.length + 80 + 3, `short error path, got ${path}`);
+              assert(!u.searchParams.has('r') && !/uid|email|xp/i.test(u.search.replace(/rnd=[^&]*/, '')), 'no referrer or progress');
+            } finally {
+              T.CODE = saved.code; T._send = saved.send; T.enabled = saved.enabled; T._errors = saved.errors;
+            }
+          }
+        },
+        {
+          name: 'export tries the share sheet first, and a closed sheet is not a backup',
+          fn: async () => {
+            const nav = win.navigator;
+            const calls = [];
+            let outcome = 'ok';
+            Object.defineProperty(nav, 'canShare', { value: d => !!(d && d.files && d.files.length), configurable: true });
+            Object.defineProperty(nav, 'share', { value: async d => { calls.push(d); if (outcome === 'abort') { const e = new Error('x'); e.name = 'AbortError'; throw e; } }, configurable: true });
+            try {
+              localStorage.setItem('taukei_lessons_since_backup', '12');
+              outcome = 'abort';
+              assert(await win.App.exportProgress() === 'cancelled', 'closed sheet returns cancelled');
+              assert(win.App.lessonsSinceBackup() === 12, 'closing the sheet keeps the nudge');
+              outcome = 'ok';
+              assert(await win.App.exportProgress() === 'shared', 'shared through the sheet');
+              assert(calls.length === 2 && calls[1].files[0].name.startsWith('taukei-progress-'), 'shared the progress file');
+              assert(win.App.lessonsSinceBackup() === 0, 'sharing counts as a backup');
+            } finally {
+              delete nav.canShare; delete nav.share;
+              localStorage.removeItem('taukei_lessons_since_backup');
+              localStorage.removeItem('taukei_last_backup');
+            }
+          }
+        },
+        {
+          name: 'backup nudge after 10 lessons without an account, once on completion, in Settings until backed up',
+          fn: () => {
+            const App = win.App;
+            ['taukei_lessons_since_backup', 'taukei_backup_nudged', 'taukei_persist_asked'].forEach(k => localStorage.removeItem(k));
+            try {
+              for (let i = 0; i < 9; i++) App.noteLessonFinished();
+              assert(!App.backupDue(), 'not due after 9');
+              assert(localStorage.getItem('taukei_persist_asked'), 'asked the browser to keep storage');
+              assert(App.keepStorage() === false, 'asks only once');
+              App.noteLessonFinished();
+              assert(App.backupDue(), 'due after 10');
+              App.completionData = { lessonId: 'unit1', lessonTitle: 'x', xpEarned: 0, accuracy: 100, correct: 1, total: 1, passed: true };
+              App.reviewMode = false;
+              assert(App.renderCompletion().querySelector('.backup-nudge'), 'completion shows the nudge');
+              assert(!App.renderCompletion().querySelector('.backup-nudge'), 'only once');
+              assert(App.renderSettings().textContent.includes('Back up your progress'), 'Settings row while due');
+              App.markBackedUp();
+              assert(!App.backupDue(), 'cleared by a backup');
+              assert(!App.renderSettings().textContent.includes('Back up your progress'), 'Settings row gone');
+            } finally {
+              ['taukei_lessons_since_backup', 'taukei_backup_nudged', 'taukei_last_backup'].forEach(k => localStorage.removeItem(k));
+            }
+          }
+        },
+        {
           name: 'storage event from another tab refreshes the header and unlocks',
           fn: () => {
             resetProgress();
