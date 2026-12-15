@@ -872,11 +872,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit3-g7",
-        prompt: "'You, Timoci and I will leave' (three people, including you): '___ na biuta e kē.'",
+        prompt: "'You, Timoci and I will leave' (three people, including you): '___ na biuta e ke.'",
         choices: ["datou", "keitou", "daru", "dou"],
         answer: 0,
         explanation: "Datou is 'we few' INCLUDING the listener; keitou is 'we few' WITHOUT the listener; daru is only two people (you and I) (Lessons in Fijian, Ch. 7, 15).",
-        sources: ["[1]"],
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -1456,22 +1456,22 @@ const LESSONS = {
         id: "unit5-pc1-a",
         prompt: "Match the new Fijian body words to their English meaning — from Lessons in Fijian",
         pairs: [
-          { fijian: "drau ni ulu", english: "hair (of the head)" },
+          { fijian: "draunilulu", english: "hair (of the head)" },
           { fijian: "daku", english: "back (of the body)" },
           { fijian: "tolo", english: "waist, trunk" },
           { fijian: "yate", english: "liver" },
         ],
-        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): drau ni ulu (hair (of the head)), daku (back (of the body)), tolo (waist, trunk), yate (liver).",
-        sources: ["[1]"],
+        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): draunilulu (hair (of the head)), daku (back (of the body)), tolo (waist, trunk), yate (liver).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
         id: "unit5-pc1-mc1",
-        prompt: "What does 'drau ni ulu' mean?",
+        prompt: "What does 'draunilulu' mean?",
         choices: ["hair (of the head)", "mouth", "liver", "hand"],
         answer: 0,
-        explanation: "'drau ni ulu' means hair (of the head) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
-        sources: ["[1]"],
+        explanation: "'draunilulu' means hair (of the head) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -2740,8 +2740,8 @@ const LESSONS = {
         prompt: "What does 'E na lako' mean?",
         choices: ["He will go", "He went", "He is going", "He wants to go"],
         answer: 0,
-        explanation: "Na after the subject marker = future tense: E na lako ni mataka 'He'll go tomorrow' (Lessons in Fijian, Ch. 4).",
-        sources: ["[1]"],
+        explanation: "Na after the subject marker = future tense: E na lako nimataka 'He'll go tomorrow' (Lessons in Fijian, Ch. 4).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -3976,12 +3976,12 @@ const LESSONS = {
         pairs: [
           { fijian: "makawa", english: "old (of things)" },
           { fijian: "katakata", english: "hot" },
-          { fijian: "batabatā", english: "cold" },
+          { fijian: "batabata", english: "cold" },
           { fijian: "totolo", english: "fast" },
           { fijian: "berabera", english: "slow" },
         ],
-        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): makawa (old (of things)), katakata (hot), batabatā (cold), totolo (fast), berabera (slow).",
-        sources: ["[1]"],
+        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): makawa (old (of things)), katakata (hot), batabata (cold), totolo (fast), berabera (slow).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "matching",
@@ -4105,11 +4105,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit13-pc1-mc3",
-        prompt: "What does 'batabatā' mean?",
+        prompt: "What does 'batabata' mean?",
         choices: ["cold", "surprised", "quick-tempered", "dry"],
         answer: 0,
-        explanation: "'batabatā' means cold — from the Peace Corps course, Lessons in Fijian (1968), Ch. 2.",
-        sources: ["[1]"],
+        explanation: "'batabata' means cold — from the Peace Corps course, Lessons in Fijian (1968), Ch. 2.",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -5455,7 +5455,7 @@ const LESSONS = {
     xp: 110,
     sessionSize: 6, // number of exercises drawn from the pool per practice attempt
     skills: [15],
-    note: "Several object words are written with i in front (i sele 'knife', ivola 'book'). Ordinary things take no- for 'my': na noqu i sele 'my knife'. Many objects are English borrowings reshaped to Fijian sounds: tēveli 'table', kī 'key', kōvate 'cupboard' (Lessons in Fijian, Ch. 5, 13).",
+    note: "Several object words are written with i in front (i sele 'knife', ivola 'book'). Ordinary things take no- for 'my': na noqu i sele 'my knife'. Many objects are English borrowings reshaped to Fijian sounds: teveli 'table', kī 'key', kōvate 'cupboard' (Lessons in Fijian, Ch. 5, 13).",
     exercises: [
       {
         type: "matching",
@@ -5467,7 +5467,7 @@ const LESSONS = {
           { fijian: "beseni", english: "basin" },
           { fijian: "beteri", english: "battery" },
         ],
-        sources: ["[13]"],
+        sources: ["[14]", "[13]"],
         explanation: "Everyday object vocabulary from Gatty's Fijian-English Dictionary (2009): bausa (purse / wallet), belo (bell), beseni (basin), beteri (battery).",
       },
       {
@@ -5571,10 +5571,10 @@ const LESSONS = {
           { fijian: "i vāvā", english: "shoe" },
           { fijian: "sote", english: "shirt" },
           { fijian: "tarausese", english: "trousers" },
-          { fijian: "vinivō", english: "dress" },
+          { fijian: "vinivo", english: "dress" },
         ],
-        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): i sele (knife), ivola (book, letter), i vāvā (shoe), sote (shirt), tarausese (trousers), vinivō (dress).",
-        sources: ["[1]"],
+        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): i sele (knife), ivola (book, letter), i vāvā (shoe), sote (shirt), tarausese (trousers), vinivo (dress).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "matching",
@@ -5597,14 +5597,14 @@ const LESSONS = {
         prompt: "Match the new Fijian object words to their English meaning (Part 3 of 6) — from Lessons in Fijian",
         pairs: [
           { fijian: "kōvate", english: "cupboard" },
-          { fijian: "tēveli", english: "table" },
+          { fijian: "teveli", english: "table" },
           { fijian: "cina", english: "lamp, torch" },
           { fijian: "iviu", english: "umbrella" },
           { fijian: "māsese", english: "matches" },
           { fijian: "sovu", english: "soap" },
         ],
-        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): kōvate (cupboard), tēveli (table), cina (lamp, torch), iviu (umbrella), māsese (matches), sovu (soap).",
-        sources: ["[1]"],
+        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): kōvate (cupboard), teveli (table), cina (lamp, torch), iviu (umbrella), māsese (matches), sovu (soap).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "matching",
@@ -5698,11 +5698,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit15-pc1-mc6",
-        prompt: "What does 'vinivō' mean?",
+        prompt: "What does 'vinivo' mean?",
         choices: ["dress", "coconut-leaf basket", "spectacles", "boat"],
         answer: 0,
-        explanation: "'vinivō' means dress — from the Peace Corps course, Lessons in Fijian (1968), Ch. 3.",
-        sources: ["[1]"],
+        explanation: "'vinivo' means dress — from the Peace Corps course, Lessons in Fijian (1968), Ch. 3.",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -5770,11 +5770,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit15-pc1-mc14",
-        prompt: "What does 'tēveli' mean?",
+        prompt: "What does 'teveli' mean?",
         choices: ["table", "coconut-leaf basket", "clothes", "pen"],
         answer: 0,
-        explanation: "'tēveli' means table — from the Peace Corps course, Lessons in Fijian (1968), Ch. 13.",
-        sources: ["[1]"],
+        explanation: "'teveli' means table — from the Peace Corps course, Lessons in Fijian (1968), Ch. 13.",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -6106,7 +6106,7 @@ const LESSONS = {
     xp: 140,
     sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
-    note: "Tense markers follow the subject marker: a = past (E a lako e nanoa 'He went yesterday'), na = future (E na lako ni mataka 'He'll go tomorrow'). Sega ni makes a negative: E a sega ni lako. Tiko after a verb = ongoing or habitual action; tū is similar but less definite about place. Sa and e are often interchangeable (Lessons in Fijian, Ch. 3, 4, 15).",
+    note: "Tense markers follow the subject marker: a = past (E a lako e nanoa 'He went yesterday'), na = future (E na lako nimataka 'He'll go tomorrow'). Sega ni makes a negative: E a sega ni lako. Tiko after a verb = ongoing or habitual action; tū is similar but less definite about place. Sa and e are often interchangeable (Lessons in Fijian, Ch. 3, 4, 15).",
     exercises: [
       {
         type: "multiple_choice",
@@ -6115,16 +6115,16 @@ const LESSONS = {
         choices: ["He went yesterday", "He will go tomorrow", "He is going today", "He didn't go yesterday"],
         answer: 0,
         explanation: "A = past; e nanoa = yesterday (Lessons in Fijian, Ch. 4).",
-        sources: ["[1]"],
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
         id: "unit17-2",
-        prompt: "What does 'E na lako ni mataka' mean?",
+        prompt: "What does 'E na lako nimataka' mean?",
         choices: ["He'll go tomorrow", "He went this morning", "He goes every morning", "He won't go tomorrow"],
         answer: 0,
-        explanation: "Na = future; ni mataka = tomorrow (e na mataka = in the morning) (Lessons in Fijian, Ch. 4).",
-        sources: ["[1]"],
+        explanation: "Na = future; nimataka = tomorrow (e na mataka = in the morning) (Lessons in Fijian, Ch. 4).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -6142,13 +6142,13 @@ const LESSONS = {
         pairs: [
           { fijian: "e nanoa", english: "yesterday" },
           { fijian: "nikua", english: "today" },
-          { fijian: "ni mataka", english: "tomorrow" },
+          { fijian: "nimataka", english: "tomorrow" },
           { fijian: "e na mataka", english: "in the morning" },
           { fijian: "e na yakavi", english: "in the evening" },
           { fijian: "e na bogi", english: "at night" },
         ],
         explanation: "Time phrases usually come after the verb phrase: E a lako e nanoa. Daidai also means 'today' (Lessons in Fijian, Ch. 4).",
-        sources: ["[1]"],
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -6208,10 +6208,10 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit17-11",
         prompt: "Which sentence means 'I will not go fishing tomorrow'?",
-        choices: ["Au na sega ni la'ki siwa ni mataka", "Au sega na la'ki siwa ni mataka", "Au na la'ki sega siwa ni mataka", "Sega au na la'ki siwa ni mataka"],
+        choices: ["Au na sega ni la'ki siwa nimataka", "Au sega na la'ki siwa nimataka", "Au na la'ki sega siwa nimataka", "Sega au na la'ki siwa nimataka"],
         answer: 0,
         explanation: "Order: subject marker (au) + tense (na) + sega ni + verb (Lessons in Fijian, Ch. 4).",
-        sources: ["[1]"],
+        sources: ["[14]", "[1]"],
       },
     ],
   },
@@ -6487,7 +6487,7 @@ const LESSONS = {
     xp: 140,
     sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
-    note: "ki = to (ki na mākete, but ki Suva — place names need no na). mai = from / toward the speaker; yani = away from the speaker; tani = away. Use e for where you are (E tiko e Suva) and mai for somewhere else. e kē 'here', e keri 'there (by you)', e keyā 'over there'. oqō 'this (by me)', oqori 'that (by you)', oya 'that (over there)' (Lessons in Fijian, Ch. 3, 13, 15).",
+    note: "ki = to (ki na mākete, but ki Suva — place names need no na). mai = from / toward the speaker; yani = away from the speaker; tani = away. Use e for where you are (E tiko e Suva) and mai for somewhere else. e ke 'here', e keri 'there (by you)', e keyā 'over there'. oqō 'this (by me)', oqori 'that (by you)', oya 'that (over there)' (Lessons in Fijian, Ch. 3, 13, 15).",
     exercises: [
       {
         type: "multiple_choice",
@@ -6496,7 +6496,7 @@ const LESSONS = {
         choices: ["He's going to the market", "He's coming from the market", "He's at the market", "He likes the market"],
         answer: 0,
         explanation: "Ki = to / towards (Lessons in Fijian, Ch. 1, 3).",
-        sources: ["[1]"],
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -6521,7 +6521,7 @@ const LESSONS = {
         id: "unit20-4",
         prompt: "Match the place words",
         pairs: [
-          { fijian: "e kē", english: "here (by me)" },
+          { fijian: "e ke", english: "here (by me)" },
           { fijian: "e keri", english: "there (by you)" },
           { fijian: "e keyā", english: "over there (away from us)" },
           { fijian: "e loma", english: "inside" },
@@ -6529,7 +6529,7 @@ const LESSONS = {
           { fijian: "e cake", english: "up, above" },
         ],
         explanation: "These follow the speaker / listener / elsewhere pattern of oqō, oqori and oya (Lessons in Fijian, Ch. 13).",
-        sources: ["[1]"],
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -6543,11 +6543,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit20-6",
-        prompt: "What does 'e dela ni tēveli' mean?",
+        prompt: "What does 'e dela ni teveli' mean?",
         choices: ["on top of the table", "under the table", "beside the table", "inside the table"],
         answer: 0,
-        explanation: "Dela = top or surface; ruku = the space under: e ruku ni tēveli 'under the table' (Lessons in Fijian, Ch. 13).",
-        sources: ["[1]"],
+        explanation: "Dela = top or surface; ruku = the space under: e ruku ni teveli 'under the table' (Lessons in Fijian, Ch. 13).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -6698,11 +6698,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit21-9",
-        prompt: "How do you emphasise 'tomorrow' in 'E na lako ki Suva o koya ni mataka'?",
-        choices: ["Move it to the front: Ni mataka, e na lako kina ki Suva o koya", "Say ni mataka louder", "Repeat ni mataka twice", "Add rui before ni mataka"],
+        prompt: "How do you emphasise 'tomorrow' in 'E na lako ki Suva o koya nimataka'?",
+        choices: ["Move it to the front: Nimataka, e na lako kina ki Suva o koya", "Say nimataka louder", "Repeat nimataka twice", "Add rui before nimataka"],
         answer: 0,
         explanation: "Fijian emphasises by moving a phrase to the beginning (English uses stress). Kina fills the gap left by the time phrase (Lessons in Fijian, Ch. 11).",
-        sources: ["[1]"],
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
