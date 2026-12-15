@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-75YaQI44N8kW4inIt2jtPp7UFcMb0jMZVYwggrUmQto=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-wXxivRNEH6ujW1rF0PQc/CNdtopcvf2UtJ+l55ZMnpk=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1475,6 +1475,50 @@
     // ═══════════════════════════════════════════════════════════
     // Self-contained, uses localStorage for persistence
     // ============================================================
+
+    // ─── Usage and crash counter (GoatCounter) ─────────────────
+    // Cookie-free counts: page views, finished lessons per unit, and short
+    // error messages so crashes get seen. It never sends progress, email,
+    // account ids or the referrer. Off until CODE is set to the GoatCounter
+    // site code, and always off on localhost (tests) and file://.
+    const Telemetry = {
+      CODE: '',
+      MAX_ERRORS: 3,
+      _errors: 0,
+      enabled() {
+        const h = location.hostname;
+        return !!this.CODE && /^https?:$/.test(location.protocol) &&
+          h !== 'localhost' && h !== '127.0.0.1' && h !== '';
+      },
+      url(path, isEvent) {
+        const q = 'p=' + encodeURIComponent(path) + '&e=' + (isEvent ? 'true' : 'false') +
+          '&s=' + ((window.screen && screen.width) || 0) +
+          '&rnd=' + Math.random().toString(36).slice(2, 7);
+        return 'https://' + this.CODE + '.goatcounter.com/count?' + q;
+      },
+      _send(url) {
+        try { if (navigator.sendBeacon) navigator.sendBeacon(url); } catch (e) { /* never let counting break the app */ }
+      },
+      count(path, isEvent) {
+        if (!this.enabled()) return false;
+        this._send(this.url(String(path).slice(0, 200), isEvent));
+        return true;
+      },
+      event(name) { return this.count(name, true); },
+      // At most MAX_ERRORS per session: "error:<first 80 chars>@<line>".
+      error(message, line) {
+        if (this._errors >= this.MAX_ERRORS) return false;
+        this._errors++;
+        const msg = String(message || 'unknown').replace(/\s+/g, ' ').slice(0, 80);
+        return this.event('error:' + msg + (line ? '@' + line : ''));
+      }
+    };
+    window.Telemetry = Telemetry;
+    window.addEventListener('error', e => Telemetry.error(e.message, e.lineno));
+    window.addEventListener('unhandledrejection', e => {
+      const r = e.reason;
+      Telemetry.error('promise: ' + ((r && r.message) || r));
+    });
 
     // ─── Constants ──────────────────────────────────────────────
     // Time constant for daily intervals (86400000 ms = 24 hours)
@@ -4583,7 +4627,16 @@
           importInput.value = '';
           if (file) App.importProgressFile(file);
         });
+        const backupRows = [];
+        if (this.backupDue()) {
+          backupRows.push(this.makeRow({
+            icon: '💾', title: 'Back up your progress', tint: true,
+            sub: `${this.lessonsSinceBackup()} lessons since your last backup`,
+            onClick: () => App.exportProgress()
+          }));
+        }
         this.makeGroup(div, 'Backup', [
+          ...backupRows,
           this.makeRow({ title: 'Export Progress', tint: true, onClick: () => App.exportProgress() }),
           this.makeRow({ title: 'Import Progress', tint: true, onClick: () => importInput.click() })
         ], 'Save your progress as a file, or load one. Useful for switching devices or keeping a backup.');
@@ -4616,19 +4669,75 @@
         return div;
       },
 
-      // Downloads the current progress object as a timestamped JSON file.
-      exportProgress() {
+      // Saves the current progress object as a timestamped JSON file. Where
+      // the phone can share files (the iPhone share sheet: Save to Files,
+      // WhatsApp, Mail), that comes first; otherwise it downloads.
+      async exportProgress() {
         const data = JSON.stringify(DataManager.progress, null, 2);
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        const name = `taukei-progress-${dateStamp}.json`;
+        let file = null;
+        try { file = new File([data], name, { type: 'application/json' }); } catch (e) { file = null; }
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'iTaukei progress backup' });
+            this.markBackedUp();
+            return 'shared';
+          } catch (err) {
+            // Closing the share sheet isn't a failure and isn't a backup.
+            if (err && err.name === 'AbortError') return 'cancelled';
+          }
+        }
         const blob = new Blob([data], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        const dateStamp = new Date().toISOString().slice(0, 10);
-        a.download = `taukei-progress-${dateStamp}.json`;
+        a.download = name;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        this.markBackedUp();
+        return 'downloaded';
+      },
+
+      // ---- Keeping progress safe -----------------------------------------
+      // Without an account, progress lives only in this browser's storage.
+      // After the first finished lesson, ask the browser once to keep it
+      // (Safari may otherwise clear it after 7 days without a visit). Every
+      // BACKUP_EVERY lessons, learners without an account are nudged to save
+      // a backup: once on the completion screen, and in Settings until done.
+      BACKUP_EVERY: 10,
+      keepStorage() {
+        try {
+          if (localStorage.getItem('taukei_persist_asked')) return false;
+          localStorage.setItem('taukei_persist_asked', new Date().toISOString());
+          if (navigator.storage && navigator.storage.persist) {
+            navigator.storage.persist().catch(() => {});
+            return true;
+          }
+        } catch (e) { /* storage unavailable */ }
+        return false;
+      },
+      lessonsSinceBackup() {
+        return parseInt(localStorage.getItem('taukei_lessons_since_backup') || '0', 10) || 0;
+      },
+      noteLessonFinished() {
+        try {
+          localStorage.setItem('taukei_lessons_since_backup', String(this.lessonsSinceBackup() + 1));
+        } catch (e) { /* storage full */ }
+        this.keepStorage();
+      },
+      backupDue() {
+        if (window.FirebaseSync && FirebaseSync.isSignedIn()) return false;
+        return this.lessonsSinceBackup() >= this.BACKUP_EVERY;
+      },
+      markBackedUp() {
+        try {
+          localStorage.setItem('taukei_last_backup', new Date().toISOString());
+          localStorage.setItem('taukei_lessons_since_backup', '0');
+          localStorage.removeItem('taukei_backup_nudged');
+        } catch (e) { /* storage full */ }
       },
 
       // Reads a user-selected JSON file, does a light sanity check that it
@@ -5396,6 +5505,7 @@
             return;
           }
         }
+        Telemetry.event('placement-done');
         this.completionData = {
           placement: true,
           passed: pl.passed.slice(),
@@ -6201,6 +6311,9 @@
           DataManager.addDailyXP(totalXP);
         }
 
+        if (this.hasAnswered()) this.noteLessonFinished();
+        if (lesson.id && !lesson.isReview) Telemetry.event(`lesson-done/${lesson.id}`);
+
         // Go to completion screen
         this.completionData = {
           lessonId: lesson.id,
@@ -6315,6 +6428,20 @@
             this.render();
           });
           actions.appendChild(reviewBtn);
+        }
+
+        if (this.backupDue() && !localStorage.getItem('taukei_backup_nudged')) {
+          try { localStorage.setItem('taukei_backup_nudged', '1'); } catch (e) { /* storage full */ }
+          const nudge = document.createElement('button');
+          nudge.type = 'button';
+          nudge.className = 'link-btn backup-nudge';
+          nudge.textContent = 'Back up your progress';
+          nudge.setAttribute('aria-label', `Back up your progress: ${this.lessonsSinceBackup()} lessons since your last backup`);
+          nudge.addEventListener('click', () => {
+            if (this._completionTooSoon()) return;
+            this.exportProgress();
+          });
+          actions.appendChild(nudge);
         }
 
         if (!this.reviewMode) {
@@ -6569,6 +6696,10 @@
         disclaimer.className = 'footnote';
         disclaimer.innerHTML = '<strong>Note:</strong> All vocabulary is verified from at least two independent sources where possible. Words that could not be cross-verified are flagged in the sources section.<br><br><strong>Color discrepancy:</strong> PolyglotClub [4] lists different color words that conflict with cross-verified sources [7,12]. We use the cross-verified set (vulavula=white, loaloa=black, etc.) based on Glosbe confirming drau=leaf, not white.';
         div.appendChild(disclaimer);
+        const counting = document.createElement('p');
+        counting.className = 'footnote';
+        counting.textContent = 'Counting: the app counts page views, finished lessons per unit and short error messages with GoatCounter, which uses no cookies. It never sends your progress, email or account.';
+        div.appendChild(counting);
         return div;
       }
     };
@@ -6873,6 +7004,7 @@
     };
     window.BackButton = BackButton;
     BackButton.init();
+    Telemetry.count('/');
 
     // Plain-language text for the Firebase Auth errors a learner can hit.
     function friendlyAuthError(e) {
