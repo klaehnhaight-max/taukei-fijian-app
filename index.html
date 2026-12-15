@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-w+hRJKg0VVgo2XX98GxqIS6T1YwHlqgNixUcNtEvmPM=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-2sdZeRLxBpMFvCI0+x1hzoD0vmQcrO+ONC8KGv+uOLE=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -616,6 +616,14 @@
     .home-hero.has-intro .today-top { gap: 10px; }
     .home-hero.has-intro .today-text h2 { font-size: 22px; }
     .home-hero.has-intro .intro-card { margin-bottom: 0; }
+    /* Welcome back after missed days. The mascot slot stays empty (and
+       hidden) until approved coconut art is dropped in for its mood. */
+    .comeback-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 18px 20px; margin-bottom: 12px; }
+    .comeback-card h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+    .comeback-card p { color: var(--text-secondary); font-size: 15px; }
+    .comeback-card .btn { margin-top: 4px; }
+    .mascot-slot { width: 96px; height: 96px; }
+    .mascot-slot:empty { display: none; }
     @media (max-height: 640px) {
       .home-hero .ring { width: 104px; height: 104px; }
       .home-hero .ring-label { font-size: 22px; }
@@ -2050,6 +2058,27 @@
         return (p.streakFreezes || 0) >= daysSince - 1 ? streak : 0;
       },
 
+      // What happened while the learner was away, before they practise:
+      // null when they were here today or yesterday (or never), else
+      // { type: 'frozen' | 'reset', daysAway, streak, freezesUsed, words }.
+      // Mirrors updateStreak(), which applies it on the first practice.
+      comebackInfo() {
+        const p = this.progress;
+        if (!p.lastActive) return null;
+        const last = new Date(p.lastActive);
+        if (isNaN(last.getTime())) return null;
+        const toUTCDay = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+        const daysAway = Math.round((toUTCDay(new Date()) - toUTCDay(last)) / 86400000);
+        if (daysAway < 2) return null;
+        const streak = p.streak || 0;
+        const missed = daysAway - 1;
+        const words = Object.keys(p.words || {}).length;
+        if (streak > 0 && (p.streakFreezes || 0) >= missed) {
+          return { type: 'frozen', daysAway, streak, freezesUsed: missed, words };
+        }
+        return { type: 'reset', daysAway, streak, freezesUsed: 0, words };
+      },
+
       updateStreak() {
         const p = this.progress;
         const today = new Date().toDateString();
@@ -2073,13 +2102,14 @@
             const freezesNeeded = daysSince - 1;
             if ((p.streakFreezes || 0) >= freezesNeeded) {
               p.streakFreezes -= freezesNeeded;
+              this._streakEvent = { type: 'frozen', previousStreak: p.streak, freezesUsed: freezesNeeded, daysAway: daysSince };
               p.streak += 1; // Streak saved (only counts today as active)
             } else {
               // Insufficient freezes to cover all missed days — streak breaks
               // IMPORTANT: Do NOT consume freezes when coverage is partial.
               // They should remain available for future use.
+              this._streakEvent = { type: 'reset', previousStreak: p.streak, freezesUsed: 0, daysAway: daysSince };
               p.streak = 1;
-              console.log(`Streak broken: need ${freezesNeeded} freezes, have ${(p.streakFreezes || 0)}`);
             }
           }
         } else {
@@ -4411,6 +4441,95 @@
         return card;
       },
 
+      // ---- Welcome back ----------------------------------------------------
+      // After one or more missed days, the Learn screen opens with a short,
+      // kind message (shown once a day, until they practise or dismiss it):
+      // whether a streak freeze kept the streak, or that the words are still
+      // here. After 3+ days away it offers a warm-up of up to 8 due words.
+      COMEBACK_WARMUP: 8,
+      comebackToShow() {
+        const today = new Date().toDateString();
+        const p = DataManager.progress;
+        if (p.lastActive === today) return null;
+        if (this._comeback && this._comeback.day === today) {
+          return this._comeback.dismissed ? null : this._comeback.info;
+        }
+        if (localStorage.getItem('taukei_comeback_seen') === today) return null;
+        const info = DataManager.comebackInfo();
+        if (!info) return null;
+        try { localStorage.setItem('taukei_comeback_seen', today); } catch (e) { /* storage full */ }
+        this._comeback = { day: today, info, dismissed: false };
+        return info;
+      },
+
+      // The mascot's mood for a slot: 'welcome-back' while that message is
+      // showing, otherwise 'idle'. Art for each mood is added later.
+      mascotMood() {
+        const c = this._comeback;
+        const today = new Date().toDateString();
+        if (c && c.day === today && !c.dismissed && DataManager.progress.lastActive !== today) return 'welcome-back';
+        return 'idle';
+      },
+
+      comebackText(info) {
+        const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+        if (info.type === 'frozen') {
+          const used = info.freezesUsed === 1 ? 'Your streak freeze' : `${info.freezesUsed} streak freezes`;
+          return { title: 'Welcome back!', body: `${used} kept your ${info.streak}-day streak safe.` };
+        }
+        if (info.words > 0) {
+          return { title: 'Welcome back!', body: `Your streak starts again today, but your ${plural(info.words, 'word')} are still here.` };
+        }
+        return { title: 'Welcome back!', body: 'Pick up right where you left off.' };
+      },
+
+      renderComeback(info) {
+        const card = document.createElement('section');
+        card.className = 'card comeback-card';
+        card.setAttribute('aria-label', 'Welcome back');
+        const slot = document.createElement('div');
+        slot.className = 'mascot-slot';
+        slot.dataset.mood = 'welcome-back';
+        slot.setAttribute('aria-hidden', 'true');
+        card.appendChild(slot);
+        const text = this.comebackText(info);
+        const h = document.createElement('h2');
+        h.textContent = text.title;
+        const body = document.createElement('p');
+        body.textContent = text.body;
+        card.append(h, body);
+        const dismiss = () => { if (this._comeback) this._comeback.dismissed = true; };
+        const due = info.daysAway >= 3 ? DataManager.getWrongAnswersForReview() : [];
+        if (due.length) {
+          const n = Math.min(this.COMEBACK_WARMUP, due.length);
+          const warm = document.createElement('button');
+          warm.type = 'button';
+          warm.className = 'btn btn-primary btn-block';
+          warm.textContent = `Warm up with ${n} word${n === 1 ? '' : 's'}`;
+          warm.addEventListener('click', () => { dismiss(); this.startWarmup(); });
+          card.appendChild(warm);
+        }
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'link-btn';
+        close.textContent = due.length ? 'Not now' : 'Got it';
+        close.addEventListener('click', () => { dismiss(); card.remove(); });
+        card.appendChild(close);
+        return card;
+      },
+
+      // A short review of the most overdue words, before new material.
+      startWarmup() {
+        const due = DataManager.getWrongAnswersForReview()
+          .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
+          .slice(0, this.COMEBACK_WARMUP);
+        if (!due.length) return;
+        this._transition = 'cover';
+        this.startReviewWith(due);
+        this.currentLesson.title = 'Warm-up';
+        this.render();
+      },
+
       renderHome() {
         const div = document.createElement('div');
         div.className = 'home-screen';
@@ -4435,6 +4554,12 @@
         const center = document.createElement('div');
         center.className = 'hero-center';
         hero.appendChild(center);
+
+        const comeback = this.comebackToShow();
+        if (comeback) {
+          center.appendChild(this.renderComeback(comeback));
+          hero.classList.add('has-intro');
+        }
 
         // Today: daily goal ring, streak, and one button to carry on.
         const dailyXP = DataManager.getDailyXP();
