@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-Gbq1DjM1HMKjaW4uGAud09XvypISHlq+zjG5xsYZ2js=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-rzdqO2+nlSpil0kHCAXa9ndCaLgPkyTuCqqu0o9LtFY=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1563,6 +1563,10 @@
     const PROGRESS_VERSION = 2;
     // Most questions in one review session; the rest wait for the next one.
     const REVIEW_SESSION_MAX = 20;
+    // How many stages a miss sets a word (or question) back.
+    const MISS_STEP_BACK = 2;
+    // A word missed this many times shows under "Tricky words".
+    const TRICKY_LAPSES = 4;
     // XP for finishing a review: per question, up to a cap per session.
     const REVIEW_XP_PER_QUESTION = 10;
     const REVIEW_XP_MAX = 50;
@@ -1901,10 +1905,11 @@
 
         if (existing) {
           existing.updatedAt = Date.now();
-          // Wrong answer on an already-tracked item: reset to shortest interval
+          // Wrong answer on an already-tracked item: step back two intervals
+          // (not all the way to the start) and review again in 1 day.
           existing.timestamp = now;
           existing.reviewCount = 0;
-          existing.intervalIndex = 0; // Must reset intervalIndex!
+          existing.intervalIndex = Math.max(0, (existing.intervalIndex || 0) - MISS_STEP_BACK);
           existing.nextReviewAt = now + 1 * DAY_MS; // review again in 1 day
           existing.correctStreak = 0;
           existing.correctReps = 0; // Reset reps on wrong answer
@@ -2053,10 +2058,10 @@
 
         if (existing) {
           existing.updatedAt = Date.now();
-          // Wrong answer on already-tracked item: reset to shortest interval
+          // Wrong answer on already-tracked item: step back two intervals
           existing.timestamp = now;
           existing.reviewCount = 0;
-          existing.intervalIndex = 0; // MUST reset intervalIndex!
+          existing.intervalIndex = Math.max(0, (existing.intervalIndex || 0) - MISS_STEP_BACK);
           existing.nextReviewAt = now + 1 * DAY_MS;
           existing.correctStreak = 0;
           existing.correctReps = 0;
@@ -2161,8 +2166,9 @@
       // Every word a learner meets, right or wrong, gets one schedule,
       // whichever question showed it (multiple choice either way, typing, a
       // matching pair, a generated question). It comes back after 1 day,
-      // then 3, 7, 14, 30 and 90 days while answered right; a miss sends it
-      // back to the start. A right answer at the 90-day step masters it.
+      // then 3, 7, 14, 30 and 90 days while answered right; a miss steps it
+      // back two stages and brings it back the next day. A right answer at
+      // the 90-day step masters it.
       // Grammar and sentence questions keep their own per-question schedule
       // in wrongAnswers. opts.hold (right, but one letter off): the stage
       // stays put and the word comes back in 1 day.
@@ -2181,7 +2187,7 @@
         } else if (correct && opts.hold) {
           Object.assign(card, { due: now + REVIEW_INTERVALS_DAYS[0] * DAY_MS, mastered: false, updatedAt: now });
         } else if (!correct) {
-          Object.assign(card, { stage: 0, due: now + REVIEW_INTERVALS_DAYS[0] * DAY_MS, lapses: (card.lapses || 0) + 1, mastered: false, updatedAt: now });
+          Object.assign(card, { stage: Math.max(0, (card.stage || 0) - MISS_STEP_BACK), due: now + 1 * DAY_MS, lapses: (card.lapses || 0) + 1, mastered: false, updatedAt: now });
         } else {
           card.reps = (card.reps || 0) + 1;
           card.updatedAt = now;
@@ -2293,6 +2299,51 @@
         return Object.keys(words)
           .filter(id => !words[id].mastered && words[id].due <= now && App.wordEntry(id))
           .map(id => ({ wordId: id, exerciseId: id, nextReviewAt: words[id].due }));
+      },
+
+      isWordDue(wordId, now = Date.now()) {
+        const card = (this.progress.words || {})[wordId];
+        return !!card && !card.mastered && card.due <= now;
+      },
+
+      // Words missed TRICKY_LAPSES times or more, most-missed first.
+      getTrickyWords() {
+        const words = this.progress.words || {};
+        return Object.keys(words)
+          .filter(id => (words[id].lapses || 0) >= TRICKY_LAPSES && App.wordEntry(id))
+          .sort((a, b) => words[b].lapses - words[a].lapses);
+      },
+
+      // Units the learner has finished.
+      finishedUnitIds() {
+        return (this.progress.completedLessons || []).filter(id => LESSONS[id]);
+      },
+
+      // Mixed practice: words from every finished unit, drawn at random
+      // with lower stages more likely (weight = stages left; mastered = 1),
+      // up to REVIEW_SESSION_MAX. Returns review entries.
+      mixedPracticeWeight(card) {
+        if (card.mastered) return 1;
+        return Math.max(1, REVIEW_INTERVALS_DAYS.length - (card.stage || 0));
+      },
+
+      mixedPracticePool() {
+        const words = this.progress.words || {};
+        const units = new Set(this.finishedUnitIds());
+        return Object.keys(words).filter(id => units.has(id.split('|')[0]) && App.wordEntry(id));
+      },
+
+      getMixedPracticeEntries(rand = Math.random) {
+        const words = this.progress.words || {};
+        const pool = this.mixedPracticePool().map(id => ({ id, w: this.mixedPracticeWeight(words[id]) }));
+        const picked = [];
+        while (pool.length && picked.length < REVIEW_SESSION_MAX) {
+          let r = rand() * pool.reduce((a, c) => a + c.w, 0);
+          let i = 0;
+          while (i < pool.length - 1 && (r -= pool[i].w) >= 0) i++;
+          picked.push(pool.splice(i, 1)[0].id);
+        }
+        return picked.map(id => ({ wordId: id, exerciseId: id, nextReviewAt: words[id].due }));
       },
 
       // Everything due: word schedules plus other questions. A question
@@ -4469,11 +4520,18 @@
         }
       },
 
+      // Mixed practice only moves the schedule of words that were due.
+      _schedulable(wordId) {
+        if (!(this.currentLesson && this.currentLesson.isMixedPractice)) return true;
+        return !!wordId && DataManager.isWordDue(wordId);
+      },
+
       // Record a pair result from a matching exercise for spaced repetition
       recordPairResult(exercise, pairIndex, isCorrect) {
         const pair = exercise.pairs[pairIndex];
         // Each pair is one word on the word schedule.
         const wordId = this.wordIdOfPair(exercise, pair);
+        if (!this._schedulable(wordId)) return;
         if (wordId) { DataManager.recordWord(wordId, isCorrect); return; }
         if (isCorrect) {
           DataManager.recordPairCorrect(exercise.id, pairIndex, pair);
@@ -4492,6 +4550,7 @@
         this.exerciseResults.push({ exercise, correct: isCorrect });
         const hold = !!(isCorrect && opts.hold);
         const wordId = this.wordIdOf(exercise);
+        if (!this._schedulable(wordId)) return;
         if (wordId) {
           DataManager.recordWord(wordId, isCorrect, { hold });
           return;
@@ -6143,6 +6202,16 @@
         this.currentScreen = 'lesson';
       },
 
+      // Mixed practice across finished units (see getMixedPracticeEntries).
+      startMixedPractice() {
+        const entries = DataManager.getMixedPracticeEntries();
+        if (!entries.length) return;
+        this.startReviewWith(entries);
+        this.currentLesson.title = 'Mixed practice';
+        this.currentLesson.isMixedPractice = true;
+        this.render();
+      },
+
       startReview() {
         const wrong = DataManager.getWrongAnswersForReview();
         if (wrong.length === 0) return;
@@ -6926,6 +6995,7 @@
           toLessons.addEventListener('click', () => this.switchTab('home'));
           empty.appendChild(toLessons);
           div.appendChild(empty);
+          this.renderPracticeExtras(div);
           this.renderUpcoming(div);
           return div;
         }
@@ -6951,8 +7021,28 @@
         const labels = { matching: 'Matching', multiple_choice: 'Multiple choice', typing: 'Typing', sentence_builder: 'Sentence building', cloze: 'Fill in the blank' };
         this.makeGroup(div, 'Due now', preview.map(ex => this.makeRow({ title: String(ex.prompt), sub: labels[ex.type] || null })),
           due.length > preview.length ? `And ${due.length - preview.length} more.` : null);
+        this.renderPracticeExtras(div);
         this.renderUpcoming(div);
         return div;
+      },
+
+      // Review tab extras: mixed practice (2+ finished units) and tricky words.
+      renderPracticeExtras(div) {
+        if (DataManager.finishedUnitIds().length >= 2 && DataManager.mixedPracticePool().length) {
+          const mixed = document.createElement('button');
+          mixed.type = 'button';
+          mixed.className = 'btn btn-secondary btn-block mixed-practice-btn';
+          mixed.textContent = 'Mixed practice';
+          mixed.addEventListener('click', () => { this._transition = 'cover'; this.startMixedPractice(); });
+          div.appendChild(mixed);
+        }
+        const tricky = DataManager.getTrickyWords();
+        if (!tricky.length) return;
+        const rows = tricky.map(id => {
+          const e = this.wordEntry(id);
+          return this.makeRow({ title: `${e.fijian} — ${e.english}`, sub: e.explanation || null });
+        });
+        this.makeGroup(div, 'Tricky words', rows, 'Words you have missed often.').classList.add('tricky-words');
       },
 
       // Words and questions scheduled after now, bucketed by when they're due.
