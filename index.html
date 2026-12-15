@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-7R2BdRJscDo9m3pQ76x9iceaFtlyFhq/1EHloftmiQc=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-Gbq1DjM1HMKjaW4uGAud09XvypISHlq+zjG5xsYZ2js=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -3598,6 +3598,33 @@
       }
     };
     window.Theme = Theme;
+
+    // ─── Hard mode: type every word answer ────────────────────
+    // A device setting (like Dark Mode). When on, word questions in lessons
+    // and reviews ask for the Fijian to be typed instead of picked.
+    const HardMode = {
+      KEY: 'taukei_hard_mode',
+      isOn() {
+        try { return localStorage.getItem(this.KEY) === 'on'; } catch (e) { return false; }
+      },
+      set(on) {
+        try { if (on) localStorage.setItem(this.KEY, 'on'); else localStorage.removeItem(this.KEY); } catch (e) { /* ignore */ }
+      },
+      makeSwitch() {
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.className = 'switch hard-mode-switch';
+        sw.setAttribute('role', 'switch');
+        sw.setAttribute('aria-checked', String(this.isOn()));
+        sw.setAttribute('aria-label', 'Hard mode');
+        sw.addEventListener('click', () => {
+          this.set(!this.isOn());
+          sw.setAttribute('aria-checked', String(this.isOn()));
+        });
+        return sw;
+      }
+    };
+    window.HardMode = HardMode;
     if (window.matchMedia) {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
       const onChange = () => { if (!Theme.pref()) Theme.apply(); };
@@ -4908,6 +4935,11 @@
           this.makeRow({ icon: '🌙', title: 'Dark Mode', trailing: Theme.makeSwitch() })
         ], Theme.pref() ? null : 'Follows your device until you change it here.');
 
+        // Practice
+        this.makeGroup(div, 'Practice', [
+          this.makeRow({ icon: '⌨️', title: 'Hard Mode', trailing: HardMode.makeSwitch() })
+        ], 'Type every word answer instead of picking from a list.');
+
         // Streak Freezes
         this.makeGroup(div, null, [
           this.makeRow({ icon: '❄️', title: 'Streak Freezes', value: String(p.streakFreezes) })
@@ -5311,10 +5343,18 @@
         // Lower rank = asked longer ago (or never). Recent list is oldest first.
         const rank = (key) => { const i = recent.indexOf(key); return i === -1 ? -1 : i; };
 
+        // Typing sooner: Hard mode turns every word question into typing; on
+        // a replayed unit, every 4th 'Which word means' question becomes typing.
+        const hard = HardMode.isOn();
+        const replay = (DataManager.progress.completedLessons || []).includes(lessonId);
+        let e2fCount = 0;
         const targets = [];
         const result = selected.map(ex => {
-          const slot = isSlot(ex);
+          let slot = isSlot(ex);
           if (!slot) return ex;
+          if (slot.format !== 'typing' && (hard || (replay && slot.format === 'mc-e2f' && e2fCount++ % 4 === 0))) {
+            slot = { ...slot, format: 'typing' };
+          }
           const candidates = this.shuffleArray(pool.entries.filter(e =>
             !used.has(e.key) && this.vocabFitsSlot(e, slot)));
           candidates.sort((a, b) =>
@@ -5693,8 +5733,10 @@
         if (!entry) return null;
         const pool = this.vocabPoolOf(lessonId);
         const card = (DataManager.progress.words || {})[wordId] || { stage: 0 };
-        const formats = card.stage >= 4 ? ['typing', 'mc-e2f', 'mc-f2e']
-          : card.stage >= 2 ? ['mc-e2f', 'mc-f2e'] : ['mc-f2e', 'mc-e2f'];
+        // Recall beats recognition: from the word's second review on, ask
+        // for the Fijian to be typed (multiple choice only as a fallback).
+        const formats = (card.stage >= 1 || HardMode.isOn()) ? ['typing', 'mc-e2f', 'mc-f2e']
+          : ['mc-f2e', 'mc-e2f'];
         for (const format of formats) {
           const slot = { format, lead: 'Which word means' };
           if (!this.vocabFitsSlot(entry, slot)) continue;
