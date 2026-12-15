@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Inline scripts are allowed only by hash: after editing one, run
+       node scripts/update-csp.js (CI checks this). Inline style attributes
+       are still used, hence style-src 'unsafe-inline'. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-cL1vUJrqO4eXlGCAnqeEZrDn7L7jX2jHK4o8D8N55gA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1579,7 +1583,7 @@
           try {
             const parsed = JSON.parse(raw);
             // Merge parsed progress over defaults to ensure all fields exist
-            this._progressCache = { ...this._defaultProgress(), ...parsed };
+            this._progressCache = this._sanitizeProgress({ ...this._defaultProgress(), ...parsed });
             if (this._slimTrackedEntries(this._progressCache) | this._foldWordEntries(this._progressCache)) {
               try { localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache)); } catch (e) { /* keep in memory */ }
             }
@@ -1618,6 +1622,60 @@
           totalXP: {},
           version: 1
         };
+      },
+
+      // Progress can come from outside the app (an imported backup file, or
+      // the cloud copy, which an imported file may have written), and parts
+      // of it are shown with innerHTML. Coerce every field to the type the
+      // app writes, so a crafted file can't inject markup or script.
+      _sanitizeProgress(p) {
+        const d = this._defaultProgress();
+        const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+        const num = (v, dflt) => (typeof v === 'number' && Number.isFinite(v) ? v : dflt);
+        const str = (v) => (typeof v === 'string' ? v : null);
+        // Plain text only: no tag can survive without < or >.
+        const text = (v) => {
+          if (typeof v === 'string') return v.replace(/[<>]/g, '');
+          if (typeof v === 'number' || typeof v === 'boolean' || v === null) return v;
+          if (Array.isArray(v)) return v.map(text);
+          if (isObj(v)) { const o = {}; Object.keys(v).forEach(k => { if (k !== '__proto__') o[k] = text(v[k]); }); return o; }
+          return null;
+        };
+        const numMap = (m) => {
+          const o = {};
+          if (isObj(m)) Object.keys(m).forEach(k => { if (k !== '__proto__' && typeof m[k] === 'number' && Number.isFinite(m[k])) o[k] = m[k]; });
+          return o;
+        };
+        const objMap = (m, fix) => {
+          const o = {};
+          if (isObj(m)) Object.keys(m).forEach(k => { if (k !== '__proto__' && isObj(m[k])) o[k] = fix(m[k]); });
+          return o;
+        };
+        ['xp', 'streak', 'streakFreezes', 'dailyGoal', 'todayXP', 'version'].forEach(k => { p[k] = num(p[k], d[k]); });
+        if (p.lastModified !== undefined) p.lastModified = num(p.lastModified, 0);
+        p.lastXPDay = str(p.lastXPDay);
+        p.lastActive = str(p.lastActive);
+        p.completedLessons = Array.isArray(p.completedLessons) ? p.completedLessons.filter(x => typeof x === 'string') : [];
+        p.lessonMastery = numMap(p.lessonMastery);
+        p.xpByDay = numMap(p.xpByDay);
+        p.exerciseMastery = objMap(p.exerciseMastery, v => text(v));
+        p.words = objMap(p.words, v => {
+          const w = text(v);
+          ['stage', 'due', 'reps', 'lapses', 'seen', 'updatedAt'].forEach(k => { if (k in w) w[k] = num(w[k], 0); });
+          if ('mastered' in w) w.mastered = !!w.mastered;
+          return w;
+        });
+        p.wrongAnswers = Array.isArray(p.wrongAnswers)
+          ? p.wrongAnswers.filter(wa => isObj(wa) && typeof wa.exerciseId === 'string').map(wa => {
+            const w = text(wa);
+            if (w.type != null && !/^[a-z_]{1,40}$/.test(String(w.type))) delete w.type;
+            return w;
+          })
+          : [];
+        const r = isObj(p.reminder) ? p.reminder : {};
+        p.reminder = { on: r.on === true, time: typeof r.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.time) ? r.time : '19:00' };
+        p.totalXP = isObj(p.totalXP) ? numMap(p.totalXP) : {};
+        return p;
       },
 
       saveProgress() {
@@ -2144,7 +2202,7 @@
 
       // Replace this device's progress (used after a cloud merge).
       replaceProgress(newProgress) {
-        this._progressCache = { ...this._defaultProgress(), ...newProgress };
+        this._progressCache = this._sanitizeProgress({ ...this._defaultProgress(), ...newProgress });
         this._slimTrackedEntries(this._progressCache);
         this._foldWordEntries(this._progressCache);
         try {
@@ -2196,7 +2254,7 @@
       if (e.key === 'taukei_progress' && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
-          DataManager._progressCache = { ...DataManager._defaultProgress(), ...parsed };
+          DataManager._progressCache = DataManager._sanitizeProgress({ ...DataManager._defaultProgress(), ...parsed });
           // Re-render if needed (e.g., stats changed)
           if (App.currentScreen === 'home') {
             App.render();
@@ -2245,6 +2303,13 @@
       },
 
       async onSignIn(user) {
+        // On a shared device the progress here may belong to the account
+        // that signed in last. Never merge one learner's progress into
+        // another's account: start from this account's cloud copy instead.
+        const OWNER_KEY = 'taukei_progress_owner';
+        const owner = localStorage.getItem(OWNER_KEY);
+        if (owner && owner !== user.uid) DataManager.replaceProgress({});
+        try { localStorage.setItem(OWNER_KEY, user.uid); } catch (e) { /* storage restricted */ }
         // Merge this device's progress with the cloud copy rather than
         // letting one replace the other, then save the result to both.
         await this.saveToFirestore();
@@ -2348,7 +2413,10 @@
         return this.auth.sendPasswordResetEmail(email);
       },
 
-      signOut() {
+      async signOut() {
+        // Send a write still waiting in the debounce first, so the last few
+        // answers reach the cloud before this device stops syncing.
+        if (this._syncDebounceTimer) await this.saveToFirestore();
         return this.auth.signOut();
       }
     };
@@ -4320,7 +4388,7 @@
               onClick: async () => {
                 const ok = await Dialog.confirm({
                   title: 'Sign out?',
-                  message: 'You will stop syncing to the cloud. Your progress stays on this device.',
+                  message: 'You will stop syncing to the cloud. Your progress stays on this device until someone signs in here with a different account.',
                   confirmLabel: 'Sign Out',
                   destructive: true
                 });
@@ -4408,6 +4476,12 @@
       // looks like a progress export, confirms with the user (this
       // overwrites current progress), then hands it to DataManager.
       importProgressFile(file) {
+        // Real exports are well under 1 MB; anything far bigger can't be
+        // saved to the cloud (1 MiB per document) and may not fit in storage.
+        if (file.size > 4 * 1024 * 1024) {
+          Dialog.alert('Import cancelled', 'That file is too big to be an iTaukei progress export.');
+          return;
+        }
         const reader = new FileReader();
         reader.onload = async (evt) => {
           let parsed;
@@ -6585,7 +6659,7 @@
         'auth/missing-email': 'Enter your email address first.',
         'auth/invalid-credential': 'Wrong email or password.',
         'auth/wrong-password': 'Wrong email or password.',
-        'auth/user-not-found': 'No account uses that email. Tap Sign Up to make one.',
+        'auth/user-not-found': 'Wrong email or password.',
         'auth/email-already-in-use': 'An account already uses that email. Tap Sign In instead.',
         'auth/weak-password': 'Password must be at least 6 characters.',
         'auth/missing-password': 'Enter your password.',

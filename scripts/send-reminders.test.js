@@ -1,7 +1,7 @@
 // Checks when send-reminders.js decides a reminder is due. Run: node scripts/send-reminders.test.js
 'use strict';
 const assert = require('assert');
-const { localNow, isDue, fromFields } = require('./send-reminders');
+const { localNow, isDue, fromFields, pushServiceAllowed } = require('./send-reminders');
 
 const at = (iso) => new Date(iso);
 // Fiji is UTC+12 in December.
@@ -22,5 +22,15 @@ assert.strictEqual(isDue({ ...fiji, tz: 'America/Los_Angeles' }, at('2026-12-16T
 
 assert.deepStrictEqual(fromFields({ on: { booleanValue: true }, keys: { mapValue: { fields: { auth: { stringValue: 'a' } } } } }),
   { on: true, keys: { auth: 'a' } });
+
+assert.strictEqual(pushServiceAllowed('https://fcm.googleapis.com/fcm/send/abc:APA91b'), true, 'Chrome / Android');
+assert.strictEqual(pushServiceAllowed('https://updates.push.services.mozilla.com/wpush/v2/gAAAA'), true, 'Firefox');
+assert.strictEqual(pushServiceAllowed('https://web.push.apple.com/QGabc'), true, 'Safari');
+assert.strictEqual(pushServiceAllowed('https://wns2-par02p.notify.windows.com/w/?token=abc'), true, 'Windows');
+assert.strictEqual(pushServiceAllowed('https://attacker.example/x'), false, 'unknown host');
+assert.strictEqual(pushServiceAllowed('https://fcm.googleapis.com.evil.com/x'), false, 'look-alike host');
+assert.strictEqual(pushServiceAllowed('https://fcm.googleapis.com:8443/x'), false, 'other port');
+assert.strictEqual(pushServiceAllowed('http://fcm.googleapis.com/x'), false, 'not https');
+assert.strictEqual(pushServiceAllowed('not a url'), false, 'not a URL');
 
 console.log('send-reminders: all checks passed');

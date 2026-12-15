@@ -36,6 +36,10 @@ const CORE_ASSETS = [
 const DYNAMIC_PATHS = ['index.html', 'data.js']
 .map(p => new URL(p, self.location).pathname);
 
+// Only these navigations may replace the cached app shell. Other pages in
+// scope (test.html, LICENSE, README.md...) must not become the offline app.
+const SHELL_PATHS = ['./', 'index.html'].map(p => new URL(p, self.location).pathname);
+
 self.addEventListener('install', event => {
 event.waitUntil(
 caches.open(CACHE_NAME)
@@ -47,7 +51,7 @@ caches.open(CACHE_NAME)
 self.addEventListener('activate', event => {
 event.waitUntil(
 caches.keys()
-.then(names => Promise.all(names.map(n => n !== CACHE_NAME && n !== REMINDER_CACHE ? caches.delete(n) : null)))
+.then(names => Promise.all(names.map(n => n.startsWith('taukei-fijian-app-') && n !== CACHE_NAME ? caches.delete(n) : null)))
 .then(() => self.clients.claim())
 );
 });
@@ -69,7 +73,8 @@ const network = fetch(event.request);
 // Registered now, while the event is still being handled: a response that
 // arrives after the timeout below still refreshes the cache for next time.
 event.waitUntil(network.then(response => {
-if (response && response.status === 200 && response.type === 'basic') {
+if (response && response.status === 200 && response.type === 'basic' &&
+(!isNavigation || SHELL_PATHS.includes(url.pathname))) {
 const copy = response.clone(); // clone before the page reads the body
 return caches.open(CACHE_NAME).then(cache => cache.put(key, copy));
 }
