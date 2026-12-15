@@ -2038,7 +2038,7 @@
           name: 'mixed practice: shown with 2+ finished units, favours lower stages, capped, crosses units',
           fn: () => {
             const App = win.App, DM = win.DataManager;
-            const ids = (unit) => App.vocabPoolOf(unit).entries.map(e => `${unit}|${e.key}`);
+            const ids = (unit) => App.vocabPoolOf(unit).entries.map(e => App.wordIdForKey(unit, e.key));
             const u1 = ids('unit1'), u2 = ids('unit2');
             [...u1, ...u2].forEach(id => DM.recordWord(id, true));
             DM.recordWord(ids('unit3')[0], true);
@@ -2063,7 +2063,7 @@
           name: 'mixed practice moves only words that were due',
           fn: () => {
             const App = win.App, DM = win.DataManager;
-            const ids = (unit) => App.vocabPoolOf(unit).entries.map(e => `${unit}|${e.key}`);
+            const ids = (unit) => App.vocabPoolOf(unit).entries.map(e => App.wordIdForKey(unit, e.key));
             const a = ids('unit1')[0], b = ids('unit2')[0];
             DM.recordWord(a, true); DM.recordWord(b, true);
             DM.completeLesson('unit1', 100); DM.completeLesson('unit2', 100);
