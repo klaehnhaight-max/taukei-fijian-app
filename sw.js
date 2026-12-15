@@ -12,7 +12,7 @@ Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v7';
+const APP_VERSION = 'v8';
 const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
@@ -148,5 +148,16 @@ event.notification.close();
 event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
 const open = list.find(c => 'focus' in c);
 return open ? open.focus() : self.clients.openWindow(new URL('./', self.location).href);
+}));
+});
+
+// Reminders sent by the GitHub Actions job (scripts/send-reminders.js).
+self.addEventListener('push', event => {
+let data = {};
+try { data = event.data ? event.data.json() : {}; } catch (e) { data = {}; }
+event.waitUntil(self.registration.showNotification(data.title || 'Time for Fijian', {
+body: data.body || 'A few minutes of Fijian keeps your streak going. Bula!',
+icon: 'icons/icon-192.png',
+tag: 'daily-reminder'
 }));
 });

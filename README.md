@@ -178,9 +178,17 @@ limits.
   repeating event with an alert, which works everywhere. Where the browser allows
   notifications, the app also notifies at that time while it is open, and
   installed Chrome/Edge apps check in the background (Periodic Background Sync).
-  No notification is shown if you have already practised that day. A web app
-  can't schedule notifications on iPhone without a push server, which this app
-  doesn't have, so the calendar is the reliable route there
+  No notification is shown if you have already practised that day.
+  **Push reminders** arrive even when the app is closed (iPhone: add the app to
+  the Home Screen first, iOS 16.4+). Turning the reminder on saves the device's
+  push subscription, time and time zone to Firestore `pushSubscriptions/`. A
+  GitHub Actions job (`.github/workflows/reminders.yml`) runs every 15 minutes,
+  and `scripts/send-reminders.js` sends the push to anyone whose time has come
+  and who hasn't practised today. It needs no paid Firebase plan. One-time
+  setup: publish `push/firestore.rules` (with the reminder bot's uid) in the
+  Firebase console, and add the repo secret `PUSH_SECRET` as JSON
+  `{"email","password","vapidPrivateKey"}`. Until the secret exists the job
+  does nothing. GitHub may run scheduled jobs a few minutes late
 - **Unit notes**: the first time you open a unit, a short page shows its grammar
   note (from Lessons in Fijian [1]) and, where a cited source supports one,
   culture notes. Every note shows its numbered source. The unit's sheet on the
