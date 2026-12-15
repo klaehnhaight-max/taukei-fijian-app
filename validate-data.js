@@ -288,8 +288,8 @@ for (const unitId of Object.keys(LESSONS)) {
 for (const unitId of Object.keys(LESSONS)) {
   const unit = LESSONS[unitId];
   checked++;
-  if (!unit.note || !/Lessons in Fijian, Ch\. \d/.test(unit.note)) {
-    failures.push(`${unitId}: grammar note must cite a chapter of Lessons in Fijian`);
+  if (!unit.note || !/(Lessons in Fijian, Ch\. \d|iTaukei Language Training Manual, (Lesson \d+|p\. [\d-]+|Appendix \d))/.test(unit.note)) {
+    failures.push(`${unitId}: grammar note must cite a chapter of Lessons in Fijian or a lesson of the iTaukei Language Training Manual`);
   }
   (unit.culture || []).forEach((c, i) => {
     checked++;

@@ -17,6 +17,10 @@
 //  [10] Glosbe — Fijian-English dictionary
 //  [11] Wiktionary
 //  [12] Twinkl Fijian Colour Display Posters
+//  [13] Gatty, Fijian-English Dictionary (2009)
+//  [14] U.S. Peace Corps / Fiji, iTaukei Language Training Manual, Group 101
+//       (revised March 2026) — the #1 source. Where it differs from any other
+//       source, the manual wins. Units 22 onward are built from it.
 
 // ============================================================
 // COLOR DISCREPANCY NOTE
@@ -39,7 +43,7 @@ const LESSONS = {
     culture: [
       { text: "Bula literally means 'health' or 'life'.", sources: ["[9]"] },
       { text: "Ni sa bula is respectful: ni speaks to several people, or politely to one. Sa bula is for close friends, much like tu and du in French and German.", sources: ["[9]"] },
-      { text: "Fijian has no everyday 'How are you?'. Friends who meet on the street ask O sā lako i vei? 'Where are you going?', as much a greeting as a question. No rudeness is meant, though it can sound abrupt in English.", sources: ["[9]"] },
+      { text: "Fijian does have everyday ways to ask 'How are you?': formally O'ni bulabula vinaka tiko? ('Are you well?'), informally Vakacava tiko? (2026 Peace Corps manual, p. 12-13). Friends who meet on the street also ask O sā lako i vei? 'Where are you going?', as much a greeting as a question. No rudeness is meant, though it can sound abrupt in English.", sources: ["[14]", "[9]"] },
       { text: "Say tulou (or tilou) whenever you pass something, stand, or reach over another person's head.", sources: ["[1]"], ref: "Ch. 1" }
     ],
     exercises: [
@@ -225,10 +229,10 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit1-g6",
         prompt: "You're invited: 'Ni mai kana mada' (Come and eat). Which reply usually means 'Yes, thanks'?",
-        choices: ["Sa vinaka", "Sa vinaka vaka-levu", "Ni sa moce", "Tulou"],
+        choices: ["Io, kerekere", "Sa vinaka", "Ni sa moce", "Tulou"],
         answer: 0,
-        explanation: "The book gives Sa vinaka for 'yes' and Sa vinaka vaka-levu for a polite 'no' — but warns that intonation, not just the words, often decides which is meant (Lessons in Fijian, Ch. 1).",
-        sources: ["[1]"],
+        explanation: "A bare 'vinaka' in answer to an offer of food or drink is usually taken to mean 'No, thanks'. To accept, say 'Io' followed by 'kerekere' (2026 Peace Corps manual, p. 26).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "matching",
@@ -984,12 +988,12 @@ const LESSONS = {
         prompt: "Match the Fijian family word to its English meaning (Part 2 of 2)",
         pairs: [
           { fijian: "tubuqu", english: "my grandmother" },
-          { fijian: "ganequ", english: "my brother" },
-          { fijian: "taciqu", english: "my sister" },
+          { fijian: "ganequ", english: "my brother or sister (opposite sex)" },
+          { fijian: "taciqu", english: "my younger brother or sister (same sex)" },
           { fijian: "makubuqu", english: "my grandchild" },
         ],
-        explanation: "Each of these ends in -qu 'my'. Kin terms are never used with noqu: say taciqu, not noqu taci (Lessons in Fijian, Ch. 6).",
-        sources: ["[6]", "[1]"],
+        explanation: "Each of these ends in -qu 'my'. Kin terms are never used with noqu: say taciqu, not noqu taci (Lessons in Fijian, Ch. 6). Per the 2026 Peace Corps manual (p. 33-34), taciqu is a younger sibling of the same sex and ganequ a sibling of the opposite sex: a man's taciqu is his brother and his ganequ his sister; for a woman it is the other way round.",
+        sources: ["[14]", "[6]", "[1]"],
       },
             {
         type: "multiple_choice",
@@ -1013,10 +1017,10 @@ const LESSONS = {
       {
         type: "typing",
         id: "unit4-4",
-        prompt: "Type the Fijian word for 'my brother'",
+        prompt: "Type the Fijian word for 'my brother or sister of the opposite sex'",
         answer: "ganequ",
-        explanation: "Ganequ = gane + -qu 'my'. Like all kin terms, it takes the possessive as an ending (Lessons in Fijian, Ch. 6).",
-        sources: ["[6]", "[1]"],
+        explanation: "Ganequ = gane + -qu 'my'. Like all kin terms, it takes the possessive as an ending (Lessons in Fijian, Ch. 6). Per the 2026 Peace Corps manual (p. 33), gane- is a sibling of the opposite sex: a man's ganequ is his sister, a woman's ganequ is her brother.",
+        sources: ["[14]", "[6]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -1086,10 +1090,10 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit4-pool7",
         prompt: "What does 'taciqu' mean?",
-        choices: ["my sister", "family", "my father", "my grandfather"],
+        choices: ["my younger brother or sister (same sex)", "family", "my father", "my grandfather"],
         answer: 0,
-        explanation: "'taciqu' is taught here as 'my sister' [6]. The Peace Corps course glosses taci more exactly as 'younger brother or sister' (Lessons in Fijian, Ch. 6).",
-        sources: ["[6]", "[1]"],
+        explanation: "'taciqu' means my younger brother or sister of the same sex (2026 Peace Corps manual, p. 33-34; Lessons in Fijian, Ch. 6): a man's taciqu is his younger brother, a woman's her younger sister.",
+        sources: ["[14]", "[6]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -1706,10 +1710,10 @@ const LESSONS = {
         pairs: [
           { english: "coconut", fijian: "niu" },
           { english: "water", fijian: "wai" },
-          { english: "rice", fijian: "rais" },
+          { english: "rice", fijian: "raisi" },
           { english: "bread", fijian: "madrai" }
         ],
-        sources: ["[1]", "[6]", "[7]", "[8]"],
+        sources: ["[14]", "[1]", "[6]", "[7]", "[8]"],
         explanation: 'Derived foods: niu (coconut), wai (water), rais (rice), madrai (bread) — rais and madrai are English loanwords.',
       },
       {
@@ -1827,11 +1831,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit7-pool6",
-        prompt: "What does 'rais' mean?",
+        prompt: "What does 'raisi' mean?",
         choices: ["meat", "rice", "beer", "taro"],
         answer: 1,
-        explanation: "'rais' means rice — from the vocabulary taught in unit7-1-b's matching exercise.",
-        sources: ["[1]", "[6]", "[7]", "[8]"],
+        explanation: "'raisi' means rice — from the vocabulary taught in unit7-1-b's matching exercise.",
+        sources: ["[14]", "[1]", "[6]", "[7]", "[8]"],
       },
       {
         type: "multiple_choice",
@@ -2598,11 +2602,11 @@ const LESSONS = {
           { fijian: "kila", english: "know" },
           { fijian: "nanuma", english: "think/remember" },
           { fijian: "cakacaka", english: "work/do" },
-          { fijian: "vosa", english: "say/tell" },
-          { fijian: "tau", english: "give" },
+          { fijian: "vosa", english: "speak" },
+          { fijian: "tau", english: "fall (of rain)" },
         ],
-        explanation: "More verbs. With an object, many verbs add an ending: kila → kilā 'know it', caka → cakava 'do it' (Lessons in Fijian, Ch. 6).",
-        sources: ["[1]", "[5]", "[7]", "[9]"],
+        explanation: "More verbs. With an object, many verbs add an ending: kila → kilā 'know it', caka → cakava 'do it' (Lessons in Fijian, Ch. 6). Per the 2026 Peace Corps manual, vosa is 'speak' (p. 21) and tau is 'fall' (E tau na uca 'The rain falls', p. 53).",
+        sources: ["[14]", "[1]", "[5]", "[7]", "[9]"],
       },
             {
         type: "multiple_choice",
@@ -2707,19 +2711,19 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit9-pool7",
         prompt: "What does 'vosa' mean?",
-        choices: ["say/tell", "hear", "give", "drink"],
+        choices: ["speak", "hear", "give", "drink"],
         answer: 0,
-        explanation: "'vosa' means say/tell — from the vocabulary taught in unit9-1-b's matching exercise.",
-        sources: ["[1]", "[5]", "[7]", "[9]"],
+        explanation: "'vosa' means speak — from the vocabulary taught in unit9-1-b's matching exercise.",
+        sources: ["[14]", "[1]", "[5]", "[7]", "[9]"],
       },
       {
         type: "multiple_choice",
         id: "unit9-pool8",
         prompt: "What does 'tau' mean?",
-        choices: ["go", "know", "give", "see"],
+        choices: ["go", "know", "fall (of rain)", "see"],
         answer: 2,
-        explanation: "'tau' means give — from the vocabulary taught in unit9-1-b's matching exercise.",
-        sources: ["[1]", "[5]", "[7]", "[9]"],
+        explanation: "'tau' means fall (of rain: E tau na uca) — from the vocabulary taught in unit9-1-b's matching exercise.",
+        sources: ["[14]", "[1]", "[5]", "[7]", "[9]"],
       },
       {
         type: "multiple_choice",
@@ -4074,11 +4078,11 @@ const LESSONS = {
           { fijian: "yāvala", english: "active, hard-working" },
           { fijian: "mamau", english: "full (after eating)" },
           { fijian: "mavoa", english: "injured" },
-          { fijian: "tauvi mate", english: "ill, sick" },
+          { fijian: "tauvimate", english: "ill, sick" },
           { fijian: "kidacala", english: "surprised" },
         ],
-        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): yāvala (active, hard-working), mamau (full (after eating)), mavoa (injured), tauvi mate (ill, sick), kidacala (surprised).",
-        sources: ["[1]"],
+        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): yāvala (active, hard-working), mamau (full (after eating)), mavoa (injured), tauvimate (ill, sick), kidacala (surprised).",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -4452,11 +4456,11 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit13-pc1-mc42",
-        prompt: "What does 'tauvi mate' mean?",
+        prompt: "What does 'tauvimate' mean?",
         choices: ["dirty", "dizzy", "late", "ill, sick"],
         answer: 3,
-        explanation: "'tauvi mate' means ill, sick — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
-        sources: ["[1]"],
+        explanation: "'tauvimate' means ill, sick — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
+        sources: ["[14]", "[1]"],
       },
       {
         type: "multiple_choice",
@@ -6729,6 +6733,22451 @@ const LESSONS = {
       },
     ],
   },
+
+  // ── Units from the 2026 Peace Corps iTaukei Language Training Manual [14] ──
+  "unit22": {
+    "title": "Grammar Review",
+    "description": "Parts of speech, tense markers, prepositions, conjunctions and demonstratives",
+    "xp": 150,
+    "note": "In Fijian the adjective always follows the noun, nouns have no separate plural form (dalo can mean one or several), and pronouns are not gender-specific. Verb tense is shown by markers such as a (past), na (future), sa (new development) and se (still). The prepositions are i, mai, vei and kei, and the demonstratives distinguish near the speaker, near the hearer and distant. (iTaukei Language Training Manual, p. 4-10)",
+    "culture": [
+      {
+        "text": "Listen to how iTaukei is spoken and do not immediately try to translate; if you do not understand, guess from context and the words you do know.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 6"
+      },
+      {
+        "text": "Seek help from Fijian friends and talk with children; cross-check word usage with several sources, and read Fijian books and listen to the radio.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 6"
+      },
+      {
+        "text": "If people laugh at your mistakes, do not get angry; keep smiling and laugh with them. Fijian people love to laugh at a person's discomfort, and they are laughing with you, not at you.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 6"
+      },
+      {
+        "text": "Do not worry about mistakes: they are a natural part of learning and show exactly what you still need to work on. Do not let guilt or competition with others divert you from learning Fijian.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 6"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit22-m-1",
+        "prompt": "Match the tense marker to its meaning.",
+        "pairs": [
+          {
+            "fijian": "a",
+            "english": "past tense"
+          },
+          {
+            "fijian": "na",
+            "english": "future tense"
+          },
+          {
+            "fijian": "sa",
+            "english": "event is a new development"
+          },
+          {
+            "fijian": "se",
+            "english": "event is continuing or 'still'"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The manual lists a as past, na as future, sa as a new development and se as continuing."
+      },
+      {
+        "type": "matching",
+        "id": "unit22-m-2",
+        "prompt": "Match the tense words to their meanings.",
+        "pairs": [
+          {
+            "fijian": "qai",
+            "english": "'then, next'"
+          },
+          {
+            "fijian": "sa...qai",
+            "english": "'at least, finally'"
+          },
+          {
+            "fijian": "se...qai",
+            "english": "'just now, recently, just previously'"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "These are the combined tense markers listed in the Grammar Review."
+      },
+      {
+        "type": "matching",
+        "id": "unit22-m-3",
+        "prompt": "Match the preposition to its use.",
+        "pairs": [
+          {
+            "fijian": "i",
+            "english": "used with things and places"
+          },
+          {
+            "fijian": "mai",
+            "english": "used with distant things and places"
+          },
+          {
+            "fijian": "vei",
+            "english": "used with people (including pronouns)"
+          },
+          {
+            "fijian": "kei",
+            "english": "'together with'"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The four Fijian prepositions are i, mai, vei and kei."
+      },
+      {
+        "type": "matching",
+        "id": "unit22-m-4",
+        "prompt": "Match the conjunction to its meaning.",
+        "pairs": [
+          {
+            "fijian": "ni",
+            "english": "that, when, because"
+          },
+          {
+            "fijian": "me",
+            "english": "so that"
+          },
+          {
+            "fijian": "mo",
+            "english": "so that you"
+          },
+          {
+            "fijian": "se",
+            "english": "or, whether"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Conjunctions join shorter sentences into longer ones."
+      },
+      {
+        "type": "matching",
+        "id": "unit22-m-5",
+        "prompt": "Match the conjunction to its meaning.",
+        "pairs": [
+          {
+            "fijian": "ke (vaka)",
+            "english": "if"
+          },
+          {
+            "fijian": "de",
+            "english": "in case, might, or else"
+          },
+          {
+            "fijian": "ka",
+            "english": "and (for verbs)"
+          },
+          {
+            "fijian": "kei",
+            "english": "and (for nouns)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "ka joins verbs, while kei joins nouns."
+      },
+      {
+        "type": "matching",
+        "id": "unit22-m-6",
+        "prompt": "Match the demonstrative to its meaning.",
+        "pairs": [
+          {
+            "fijian": "(o)qo",
+            "english": "this"
+          },
+          {
+            "fijian": "(o)qori",
+            "english": "that (close to the speaker)"
+          },
+          {
+            "fijian": "(o)ya",
+            "english": "that (distant)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Demonstratives depend on where the object is."
+      },
+      {
+        "type": "matching",
+        "id": "unit22-m-7",
+        "prompt": "Match the place word to its meaning.",
+        "pairs": [
+          {
+            "fijian": "(e)ke",
+            "english": "here"
+          },
+          {
+            "fijian": "(e)keri",
+            "english": "there (close to the speaker)"
+          },
+          {
+            "fijian": "(e)kea",
+            "english": "there (distant)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "These are the place demonstratives."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-8",
+        "prompt": "Which tense marker shows the future?",
+        "choices": [
+          "a",
+          "na",
+          "se",
+          "sa"
+        ],
+        "answer": 1,
+        "explanation": "na is the future tense marker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-9",
+        "prompt": "Which tense marker shows the past?",
+        "choices": [
+          "a",
+          "na",
+          "se",
+          "qai"
+        ],
+        "answer": 0,
+        "explanation": "a is the past tense marker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-10",
+        "prompt": "Which marker means the event is a new development?",
+        "choices": [
+          "se",
+          "na",
+          "a",
+          "sa"
+        ],
+        "answer": 3,
+        "explanation": "sa marks a new development.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-11",
+        "prompt": "Which marker means the event is continuing or 'still'?",
+        "choices": [
+          "sa",
+          "na",
+          "se",
+          "qai"
+        ],
+        "answer": 2,
+        "explanation": "se means continuing or 'still'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-12",
+        "prompt": "What does 'qai' mean?",
+        "choices": [
+          "past tense",
+          "then, next",
+          "if",
+          "together with"
+        ],
+        "answer": 1,
+        "explanation": "qai means 'then, next'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-13",
+        "prompt": "What does 'sa...qai' mean?",
+        "choices": [
+          "at least, finally",
+          "just now, recently",
+          "so that you",
+          "in case"
+        ],
+        "answer": 0,
+        "explanation": "sa...qai means 'at least, finally'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-14",
+        "prompt": "What does 'se...qai' mean?",
+        "choices": [
+          "at least, finally",
+          "or, whether",
+          "distant",
+          "just now, recently, just previously"
+        ],
+        "answer": 3,
+        "explanation": "se...qai means 'just now, recently, just previously'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-15",
+        "prompt": "Which preposition is used with people (including pronouns)?",
+        "choices": [
+          "i",
+          "mai",
+          "vei",
+          "kei"
+        ],
+        "answer": 2,
+        "explanation": "vei is used with people.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-16",
+        "prompt": "Which preposition is used with things and places?",
+        "choices": [
+          "vei",
+          "i",
+          "kei",
+          "mai"
+        ],
+        "answer": 1,
+        "explanation": "i is used with things and places.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-17",
+        "prompt": "Which preposition is used with distant things and places?",
+        "choices": [
+          "mai",
+          "i",
+          "vei",
+          "kei"
+        ],
+        "answer": 0,
+        "explanation": "mai is for distant things and places.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-18",
+        "prompt": "Which preposition means 'together with'?",
+        "choices": [
+          "vei",
+          "i",
+          "mai",
+          "kei"
+        ],
+        "answer": 3,
+        "explanation": "kei means 'together with'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-19",
+        "prompt": "Which conjunction means 'if'?",
+        "choices": [
+          "ni",
+          "me",
+          "ke (vaka)",
+          "de"
+        ],
+        "answer": 2,
+        "explanation": "ke (vaka) means 'if'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-20",
+        "prompt": "Which conjunction means 'and' when joining verbs?",
+        "choices": [
+          "kei",
+          "ka",
+          "se",
+          "mo"
+        ],
+        "answer": 1,
+        "explanation": "ka is 'and (for verbs)'; kei is 'and (for nouns)'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-21",
+        "prompt": "Which conjunction means 'and' when joining nouns?",
+        "choices": [
+          "kei",
+          "ka",
+          "me",
+          "ni"
+        ],
+        "answer": 0,
+        "explanation": "kei is 'and (for nouns)'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-22",
+        "prompt": "Which conjunction means 'so that you'?",
+        "choices": [
+          "me",
+          "ni",
+          "de",
+          "mo"
+        ],
+        "answer": 3,
+        "explanation": "mo means 'so that you', while me means 'so that'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-23",
+        "prompt": "What does the conjunction 'ni' mean?",
+        "choices": [
+          "or, whether",
+          "if",
+          "that, when, because",
+          "and (for verbs)"
+        ],
+        "answer": 2,
+        "explanation": "ni means 'that, when, because'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-24",
+        "prompt": "What does the conjunction 'se' mean?",
+        "choices": [
+          "so that",
+          "or, whether",
+          "in case",
+          "and (for nouns)"
+        ],
+        "answer": 1,
+        "explanation": "se as a conjunction means 'or, whether'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-25",
+        "prompt": "Which demonstrative means 'that (distant)'?",
+        "choices": [
+          "(o)ya",
+          "(o)qo",
+          "(o)qori",
+          "(e)ke"
+        ],
+        "answer": 0,
+        "explanation": "(o)ya is 'that (distant)'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-26",
+        "prompt": "Which word means 'here'?",
+        "choices": [
+          "(e)keri",
+          "(e)kea",
+          "(o)qo",
+          "(e)ke"
+        ],
+        "answer": 3,
+        "explanation": "(e)ke means 'here'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-27",
+        "prompt": "Which word means 'there (distant)'?",
+        "choices": [
+          "(e)ke",
+          "(e)keri",
+          "(e)kea",
+          "(o)ya"
+        ],
+        "answer": 2,
+        "explanation": "(e)kea means 'there (distant)'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-28",
+        "prompt": "Where does the adjective go in a Fijian phrase?",
+        "choices": [
+          "Before the noun",
+          "After the noun",
+          "At the end of the sentence",
+          "Before the verb"
+        ],
+        "answer": 1,
+        "explanation": "In Fijian the adjective always follows the noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-29",
+        "prompt": "What does 'dalo' mean, since Fijian has no separate plural forms of nouns?",
+        "choices": [
+          "One dalo or several dalo",
+          "Only one dalo",
+          "Only many dalo",
+          "Two dalo"
+        ],
+        "answer": 0,
+        "explanation": "There are no separate plural forms, so dalo can mean one or several.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-30",
+        "prompt": "Are Fijian pronouns gender-specific?",
+        "choices": [
+          "Yes, always",
+          "Only in the plural",
+          "Only for the third person",
+          "No, they are not gender-specific"
+        ],
+        "answer": 3,
+        "explanation": "Fijian differs from English in that pronouns are not gender-specific.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-31",
+        "prompt": "Which verb type is never used with a direct object?",
+        "choices": [
+          "Active transitive verbs",
+          "Passive transitive verbs",
+          "Simple (intransitive) verbs",
+          "Stative verbs"
+        ],
+        "answer": 2,
+        "explanation": "Simple (intransitive) verbs never take a direct object and do not change form.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-32",
+        "prompt": "Which verbs describe the object in some way, its 'state' of being?",
+        "choices": [
+          "Simple verbs",
+          "Stative verbs",
+          "Active transitive verbs",
+          "Passive transitive verbs"
+        ],
+        "answer": 1,
+        "explanation": "Stative verbs would often be considered adjectives in English.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-33",
+        "prompt": "What is added to an active transitive verb when it has a direct object?",
+        "choices": [
+          "A suffix",
+          "A prefix",
+          "Nothing",
+          "The article na"
+        ],
+        "answer": 0,
+        "explanation": "Active transitive verbs add a suffix when there is a direct object.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit22-m-34",
+        "prompt": "What does 'inclusive' mean for a Fijian pronoun?",
+        "choices": [
+          "The listener is not included",
+          "It refers to one person",
+          "It refers to a place",
+          "The listener is included"
+        ],
+        "answer": 3,
+        "explanation": "Fijian pronouns depend on whether or not the listener is included (inclusive or exclusive).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit22-m-35",
+        "prompt": "Type the Fijian marker for the future tense.",
+        "answer": "na",
+        "explanation": "na is the future tense marker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit22-m-36",
+        "prompt": "Type the Fijian marker for the past tense.",
+        "answer": "a",
+        "explanation": "a is the past tense marker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit22-m-37",
+        "prompt": "Type the Fijian preposition 'together with'.",
+        "answer": "kei",
+        "explanation": "kei means 'together with'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit22-m-38",
+        "prompt": "Type the Fijian preposition used with people.",
+        "answer": "vei",
+        "explanation": "vei is used with people (including pronouns).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit22-m-39",
+        "prompt": "Type the Fijian conjunction 'and (for verbs)'.",
+        "answer": "ka",
+        "explanation": "ka joins verbs.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit22-m-40",
+        "prompt": "Keitou na lako i ___.",
+        "translation": "We (group) will go home.",
+        "answer": "vale",
+        "explanation": "vale means house/home; i is used with things and places.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit22-m-41",
+        "prompt": "Keirau ___ lako i vale. (future tense)",
+        "translation": "We (two) will go home.",
+        "answer": "na",
+        "explanation": "na is the future tense marker.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      22
+    ],
+    "manualPages": "4-6"
+  },
+  "unit23": {
+    "title": "Tricky Pronouns and Possession",
+    "description": "Short pronouns, long pronouns and possessive forms",
+    "xp": 150,
+    "note": "Fijian pronouns distinguish singular, dual (two), paucal (a small number) and plural (many), and the first person has an inclusive form that includes the listener. Short pronouns are subjects of verbs (au kila, 'I know'); long pronouns are used on their own after o or as objects, when the verb's final vowel changes from a to i (raica becomes raici). Possession has at least four types: suffixed (tama-, ulu-), general (noqu, nomu), eaten things (ke-) and drunk things (me-), and with names the words i, nei, kei and mei are used. (iTaukei Language Training Manual, p. 4-10)",
+    "culture": [
+      {
+        "text": "The manual says pronouns are unavoidable: you cannot really say a sentence in Fijian without a pronoun, other than the one-word expressions and exclamations.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 7"
+      },
+      {
+        "text": "Even the strongest motivation will wane at times. Acknowledge it, change something in your routine, and remember you already learned one language and know much more Fijian than a short while ago.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 7"
+      },
+      {
+        "text": "Picture yourself giving speeches, teaching, shopping and mingling around a grog session while speaking the language; talking at ease with your counterpart and community is a step toward making it real.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 7"
+      },
+      {
+        "text": "The hyphens in possessive examples only show where the noun ends and the suffix begins; normally the hyphen is not written.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "p. 10"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit23-m-1",
+        "prompt": "Match the short pronoun (1st person).",
+        "pairs": [
+          {
+            "fijian": "au, u",
+            "english": "I"
+          },
+          {
+            "fijian": "keirau",
+            "english": "we (two)"
+          },
+          {
+            "fijian": "keitou",
+            "english": "we (group)"
+          },
+          {
+            "fijian": "keimami",
+            "english": "we (many)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The 1st person short pronouns by number."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-2",
+        "prompt": "Match the short pronoun (1st inclusive).",
+        "pairs": [
+          {
+            "fijian": "daru, edaru",
+            "english": "you and I (two)"
+          },
+          {
+            "fijian": "tou, (e)datou",
+            "english": "you, I and another or some others"
+          },
+          {
+            "fijian": "da, eda",
+            "english": "you, I and many others"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Inclusive forms include the listener."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-3",
+        "prompt": "Match the short pronoun (2nd person).",
+        "pairs": [
+          {
+            "fijian": "o",
+            "english": "you (one person)"
+          },
+          {
+            "fijian": "drau, odrau",
+            "english": "you (two)"
+          },
+          {
+            "fijian": "dou, odou",
+            "english": "you (group)"
+          },
+          {
+            "fijian": "ni, oni",
+            "english": "you (many, or respectful to one)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The 2nd person short pronouns."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-4",
+        "prompt": "Match the short pronoun (3rd person).",
+        "pairs": [
+          {
+            "fijian": "e",
+            "english": "he, she, it"
+          },
+          {
+            "fijian": "rau, erau",
+            "english": "they (two)"
+          },
+          {
+            "fijian": "ratou, eratou",
+            "english": "they (group)"
+          },
+          {
+            "fijian": "ra, era",
+            "english": "they (many)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Pronouns are not gender-specific, so e covers he, she and it."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-5",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "au kila",
+            "english": "I know"
+          },
+          {
+            "fijian": "o kila?",
+            "english": "do you know?"
+          },
+          {
+            "fijian": "e kila",
+            "english": "he/she knows"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Short pronouns are the subjects of verbs."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-6",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "keirau na lako i vale",
+            "english": "we (two) will go home"
+          },
+          {
+            "fijian": "keitou na lako i vale",
+            "english": "we (group) will go home"
+          },
+          {
+            "fijian": "keimami na lako i vale",
+            "english": "we (many) will go home"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The three first-person forms differ by number."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-7",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "daru lako",
+            "english": "let's go (you & I)"
+          },
+          {
+            "fijian": "tou lako",
+            "english": "let's go (you & I & another or some others)"
+          },
+          {
+            "fijian": "da lako",
+            "english": "let's go (you & I & many others)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Inclusive pronouns include the person spoken to."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-8",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "drau mai kana!",
+            "english": "come and eat (you two)"
+          },
+          {
+            "fijian": "dou mai kana!",
+            "english": "come and eat (you group)"
+          },
+          {
+            "fijian": "ni mai kana!",
+            "english": "come and eat (you many or respectful to one)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The pronoun changes with the number of people addressed."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-9",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "rau lako ivei?",
+            "english": "where are they (two) going?"
+          },
+          {
+            "fijian": "ratou lako ivei?",
+            "english": "where are they (group) going?"
+          },
+          {
+            "fijian": "era lako ivei?",
+            "english": "where are they (many) going?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The 3rd person pronouns by number."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-10",
+        "prompt": "Match the long pronoun.",
+        "pairs": [
+          {
+            "fijian": "yau",
+            "english": "I (1st singular)"
+          },
+          {
+            "fijian": "iko",
+            "english": "you (2nd singular)"
+          },
+          {
+            "fijian": "koya",
+            "english": "he, she (3rd singular)"
+          },
+          {
+            "fijian": "ira",
+            "english": "they (3rd plural)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Long pronouns are used after o or as objects of verbs."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-11",
+        "prompt": "Match the long pronoun (inclusive).",
+        "pairs": [
+          {
+            "fijian": "kedaru",
+            "english": "you and I (two)"
+          },
+          {
+            "fijian": "kedatou",
+            "english": "you, I and another or some others"
+          },
+          {
+            "fijian": "keda",
+            "english": "you, I and many others"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Long inclusive pronouns."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-12",
+        "prompt": "Match the long pronoun (2nd person).",
+        "pairs": [
+          {
+            "fijian": "kemudrau",
+            "english": "you (two)"
+          },
+          {
+            "fijian": "kemudou",
+            "english": "you (group)"
+          },
+          {
+            "fijian": "kemuni",
+            "english": "you (many)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Long 2nd person pronouns dual, paucal and plural."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-13",
+        "prompt": "Match the suffixed possessive pronoun.",
+        "pairs": [
+          {
+            "fijian": "qu",
+            "english": "my (1st singular)"
+          },
+          {
+            "fijian": "mu",
+            "english": "your (2nd singular)"
+          },
+          {
+            "fijian": "na",
+            "english": "his/her/its (3rd singular)"
+          },
+          {
+            "fijian": "dra",
+            "english": "their (3rd plural)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Suffixed possessives attach to the noun."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-14",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "na luve-qu",
+            "english": "my child (son or daughter)"
+          },
+          {
+            "fijian": "na ulu-mu",
+            "english": "your head"
+          },
+          {
+            "fijian": "na drau-na",
+            "english": "its leaf/leaves"
+          },
+          {
+            "fijian": "na liga-dra",
+            "english": "their hands"
+          },
+          {
+            "fijian": "taura na liga-qu",
+            "english": "take my hand, hold my hand"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Suffix possession is used with relationships, body parts and parts of things."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-15",
+        "prompt": "Match the general possessive pronoun.",
+        "pairs": [
+          {
+            "fijian": "noqu",
+            "english": "my"
+          },
+          {
+            "fijian": "nomu",
+            "english": "your (singular)"
+          },
+          {
+            "fijian": "nona",
+            "english": "his/her"
+          },
+          {
+            "fijian": "neitou",
+            "english": "our (group, not you)"
+          },
+          {
+            "fijian": "nodra",
+            "english": "their (many)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "General possession is used when you simply own or use something."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-16",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "(na) noqu motoka",
+            "english": "my car"
+          },
+          {
+            "fijian": "(na) nomu lori",
+            "english": "your (singular) lorry/truck"
+          },
+          {
+            "fijian": "(na) neitou vale",
+            "english": "our house (group, family)"
+          },
+          {
+            "fijian": "(na) nodratou rarawa",
+            "english": "their (group) sadness"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "General possessives come before the noun."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-17",
+        "prompt": "Match the possessive for food.",
+        "pairs": [
+          {
+            "fijian": "(na) kequ tavioka",
+            "english": "my cassava"
+          },
+          {
+            "fijian": "(na) keda kakana",
+            "english": "our (many, including you) food"
+          },
+          {
+            "fijian": "(na) kedratou ika",
+            "english": "their (group) fish"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "For something eaten, no changes to ke-."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-18",
+        "prompt": "Match the possessive for drinks.",
+        "pairs": [
+          {
+            "fijian": "(na) mequ wai",
+            "english": "my water (which I drink)"
+          },
+          {
+            "fijian": "(na) meirau yaqona",
+            "english": "our (two, not you) kava"
+          },
+          {
+            "fijian": "(na) memuni ti",
+            "english": "your (polite, or many) tea"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "For something drunk, no changes to me-."
+      },
+      {
+        "type": "matching",
+        "id": "unit23-m-19",
+        "prompt": "Match the possessor with a name.",
+        "pairs": [
+          {
+            "fijian": "na mata i Jo",
+            "english": "Jo's eye"
+          },
+          {
+            "fijian": "na vinivo nei Mere",
+            "english": "Mary's dress/frock"
+          },
+          {
+            "fijian": "na keke kei Samu",
+            "english": "Samu's cake (which he eats)"
+          },
+          {
+            "fijian": "na bia mei Isoa",
+            "english": "Isoa's beer (which he drinks)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "With names the words i, nei, kei and mei are used."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-20",
+        "prompt": "Which pronoun means 'we (two)' (not including you)?",
+        "choices": [
+          "keitou",
+          "keirau",
+          "daru",
+          "drau"
+        ],
+        "answer": 1,
+        "explanation": "keirau is 1st person dual.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-21",
+        "prompt": "Which pronoun means 'we (many)' (not including you)?",
+        "choices": [
+          "keimami",
+          "keirau",
+          "da",
+          "ra"
+        ],
+        "answer": 0,
+        "explanation": "keimami is 1st person plural.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-22",
+        "prompt": "Which short pronoun means 'you and I' (two)?",
+        "choices": [
+          "keirau",
+          "drau",
+          "rau",
+          "daru"
+        ],
+        "answer": 3,
+        "explanation": "daru is 1st inclusive dual.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-23",
+        "prompt": "Which pronoun is used for 'he/she knows' in 'e kila'?",
+        "choices": [
+          "o",
+          "au",
+          "e",
+          "ra"
+        ],
+        "answer": 2,
+        "explanation": "e is the 3rd person singular and is not gender-specific.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-24",
+        "prompt": "What does 'o kila?' mean?",
+        "choices": [
+          "I know",
+          "do you know?",
+          "he/she knows",
+          "let's go"
+        ],
+        "answer": 1,
+        "explanation": "o is the 2nd person singular short pronoun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-25",
+        "prompt": "What does 'au kila' mean?",
+        "choices": [
+          "I know",
+          "do you know?",
+          "he/she knows",
+          "they know"
+        ],
+        "answer": 0,
+        "explanation": "au is the 1st person singular.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-26",
+        "prompt": "What does 'daru lako' mean?",
+        "choices": [
+          "we (two) will go home",
+          "come and eat (you two)",
+          "where are they (two) going?",
+          "let's go (you & I)"
+        ],
+        "answer": 3,
+        "explanation": "daru is the inclusive dual pronoun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-27",
+        "prompt": "What does 'da lako' mean?",
+        "choices": [
+          "let's go (you & I)",
+          "we (many) will go home",
+          "let's go (you & I & many others)",
+          "they (many) go"
+        ],
+        "answer": 2,
+        "explanation": "da is the inclusive plural.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-28",
+        "prompt": "What does 'dou mai kana!' mean?",
+        "choices": [
+          "come and eat (you two)",
+          "come and eat (you group)",
+          "come and eat (you many or respectful to one)",
+          "let's go (you & I)"
+        ],
+        "answer": 1,
+        "explanation": "dou is the 2nd person paucal.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-29",
+        "prompt": "Which pronoun is 'respectful to one' as well as 'you many'?",
+        "choices": [
+          "ni",
+          "dou",
+          "drau",
+          "o"
+        ],
+        "answer": 0,
+        "explanation": "ni mai kana! means 'come and eat (you many or respectful to one)'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-30",
+        "prompt": "What does 'era lako ivei?' mean?",
+        "choices": [
+          "where are they (two) going?",
+          "where are they (group) going?",
+          "where are you going?",
+          "where are they (many) going?"
+        ],
+        "answer": 3,
+        "explanation": "era is the 3rd person plural.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-31",
+        "prompt": "What does 'rau lako ivei?' mean?",
+        "choices": [
+          "where are they (many) going?",
+          "where are they (group) going?",
+          "where are they (two) going?",
+          "we (two) will go home"
+        ],
+        "answer": 2,
+        "explanation": "rau is the 3rd person dual.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-32",
+        "prompt": "When is the final vowel of a verb changed from a to i?",
+        "choices": [
+          "When it is in the past tense",
+          "When it is followed by a pronoun object",
+          "When it is negative",
+          "When it follows na"
+        ],
+        "answer": 1,
+        "explanation": "raica ('see') changes to raici because it is followed by a pronoun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-33",
+        "prompt": "What does 'au raici iko' mean?",
+        "choices": [
+          "I see you / I saw you",
+          "do you see us?",
+          "I heard them",
+          "he sees me"
+        ],
+        "answer": 0,
+        "explanation": "raici is raica 'see' followed by the pronoun iko.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-34",
+        "prompt": "What does 'o iko' mean?",
+        "choices": [
+          "I",
+          "they",
+          "we two",
+          "you (one person)"
+        ],
+        "answer": 3,
+        "explanation": "o iko is the long pronoun for one person 'you'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-35",
+        "prompt": "Answer 'O cei e lako?' (Who's going?) with 'We (two) are.'",
+        "choices": [
+          "O yau.",
+          "O iko.",
+          "O keirau.",
+          "O koya."
+        ],
+        "answer": 2,
+        "explanation": "The long pronoun is used on its own after o.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-36",
+        "prompt": "What does 'O yau' mean in answer to 'O cei e lako?'",
+        "choices": [
+          "We (two) are",
+          "I am",
+          "You are",
+          "He is"
+        ],
+        "answer": 1,
+        "explanation": "O yau means 'I am'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-37",
+        "prompt": "What does 'Kemudrau kei cei?' mean?",
+        "choices": [
+          "You and who else? (literally, you two with who?)",
+          "Who's going?",
+          "What's your name?",
+          "Do you see us?"
+        ],
+        "answer": 0,
+        "explanation": "kemudrau is the long dual 'you two'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-38",
+        "prompt": "What does 'O raici keitou?' mean?",
+        "choices": [
+          "I heard them (many)",
+          "He's telling lies to you and me",
+          "Who's going?",
+          "Do you see us (group)?"
+        ],
+        "answer": 3,
+        "explanation": "keitou is used here as the object of the verb.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-39",
+        "prompt": "What does 'Au rogoci ira.' mean?",
+        "choices": [
+          "Do you see us (group)?",
+          "I see you",
+          "I heard them (many)",
+          "He's telling lies to you and me"
+        ],
+        "answer": 2,
+        "explanation": "ira is the long pronoun 'they (many)' used as object.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-40",
+        "prompt": "What does 'E lasutaki kedaru.' mean?",
+        "choices": [
+          "I heard them (many).",
+          "He's telling lies to you and me.",
+          "Do you see us (group)?",
+          "We (two) are."
+        ],
+        "answer": 1,
+        "explanation": "kedaru is the long inclusive dual.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-41",
+        "prompt": "How many main types of possession does the manual say Fijian has?",
+        "choices": [
+          "At least four",
+          "Only one",
+          "Two",
+          "Exactly ten"
+        ],
+        "answer": 0,
+        "explanation": "In English there is really only one type, but in Fijian there are at least four.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-42",
+        "prompt": "Suffixed possession is used only with which kinds of nouns?",
+        "choices": [
+          "Foods and drinks",
+          "Names of places",
+          "Vehicles",
+          "Relationships, body parts and parts of things"
+        ],
+        "answer": 3,
+        "explanation": "Examples are tama- 'father', ulu- 'head' and drau- 'leaf'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-43",
+        "prompt": "What does 'tama-' mean?",
+        "choices": [
+          "head",
+          "leaf",
+          "father",
+          "child"
+        ],
+        "answer": 2,
+        "explanation": "tama- is a suffix-possessed noun meaning father.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-44",
+        "prompt": "What does 'ulu-' mean?",
+        "choices": [
+          "father",
+          "head",
+          "leaf",
+          "hand"
+        ],
+        "answer": 1,
+        "explanation": "ulu- means head.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-45",
+        "prompt": "What does 'drau-' mean?",
+        "choices": [
+          "leaf",
+          "head",
+          "father",
+          "eye"
+        ],
+        "answer": 0,
+        "explanation": "drau- means leaf.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-46",
+        "prompt": "What does 'na luve-qu' mean?",
+        "choices": [
+          "your head",
+          "its leaf/leaves",
+          "their hands",
+          "my child (son or daughter)"
+        ],
+        "answer": 3,
+        "explanation": "qu is the 1st person singular suffix.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-47",
+        "prompt": "What does 'na ulu-mu' mean?",
+        "choices": [
+          "my child",
+          "its leaf",
+          "your head",
+          "their hands"
+        ],
+        "answer": 2,
+        "explanation": "mu is the 2nd person singular suffix.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-48",
+        "prompt": "What does 'na drau-na' mean?",
+        "choices": [
+          "your head",
+          "its leaf/leaves",
+          "their hands",
+          "my child"
+        ],
+        "answer": 1,
+        "explanation": "na is the 3rd person singular suffix.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-49",
+        "prompt": "What does 'na liga-dra' mean?",
+        "choices": [
+          "their hands",
+          "its leaf",
+          "your head",
+          "my hand"
+        ],
+        "answer": 0,
+        "explanation": "dra is the 3rd person plural suffix.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-50",
+        "prompt": "What does 'taura na liga-qu' mean?",
+        "choices": [
+          "their hands",
+          "your head",
+          "my child",
+          "take my hand, hold my hand"
+        ],
+        "answer": 3,
+        "explanation": "liga-qu means 'my hand'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-51",
+        "prompt": "Which general possessive means 'my'?",
+        "choices": [
+          "nomu",
+          "nona",
+          "noqu",
+          "kequ"
+        ],
+        "answer": 2,
+        "explanation": "noqu is the general possessive 1st singular.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-52",
+        "prompt": "Which general possessive means 'your' (singular)?",
+        "choices": [
+          "noqu",
+          "nomu",
+          "nona",
+          "mequ"
+        ],
+        "answer": 1,
+        "explanation": "nomu is the 2nd singular.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-53",
+        "prompt": "What does 'neitou vale' mean?",
+        "choices": [
+          "our house (group, family)",
+          "my car",
+          "your lorry",
+          "their sadness"
+        ],
+        "answer": 0,
+        "explanation": "neitou is the general possessive 1st paucal.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-54",
+        "prompt": "What does 'nodratou rarawa' mean?",
+        "choices": [
+          "our house",
+          "my car",
+          "your lorry",
+          "their (group) sadness"
+        ],
+        "answer": 3,
+        "explanation": "nodratou is 3rd paucal.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-55",
+        "prompt": "What does 'noqu motoka' mean?",
+        "choices": [
+          "your lorry/truck",
+          "our house",
+          "my car",
+          "their sadness"
+        ],
+        "answer": 2,
+        "explanation": "noqu means my.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-56",
+        "prompt": "What does 'nomu lori' mean?",
+        "choices": [
+          "my car",
+          "your (singular) lorry/truck",
+          "our house",
+          "their sadness"
+        ],
+        "answer": 1,
+        "explanation": "nomu means your (singular).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-57",
+        "prompt": "If the person eats the noun, no changes to what?",
+        "choices": [
+          "ke-",
+          "me-",
+          "mu-",
+          "qu"
+        ],
+        "answer": 0,
+        "explanation": "For something eaten, no becomes ke-.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-58",
+        "prompt": "If the person drinks the noun, no changes to what?",
+        "choices": [
+          "ke-",
+          "mu-",
+          "nei",
+          "me-"
+        ],
+        "answer": 3,
+        "explanation": "For something drunk, no becomes me-.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-59",
+        "prompt": "What does 'kequ tavioka' mean?",
+        "choices": [
+          "my water",
+          "my car",
+          "my cassava",
+          "their fish"
+        ],
+        "answer": 2,
+        "explanation": "kequ uses the eating possessive.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-60",
+        "prompt": "What does 'keda kakana' mean?",
+        "choices": [
+          "our (two, not you) kava",
+          "our (many, including you) food",
+          "their fish",
+          "my cassava"
+        ],
+        "answer": 1,
+        "explanation": "keda is ke- plus the inclusive plural.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-61",
+        "prompt": "What does 'kedratou ika' mean?",
+        "choices": [
+          "their (group) fish",
+          "our food",
+          "my cassava",
+          "your tea"
+        ],
+        "answer": 0,
+        "explanation": "kedratou is ke- plus the 3rd paucal.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-62",
+        "prompt": "What does 'mequ wai' mean?",
+        "choices": [
+          "my cassava",
+          "our kava",
+          "your tea",
+          "my water (which I drink)"
+        ],
+        "answer": 3,
+        "explanation": "mequ uses the drinking possessive.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-63",
+        "prompt": "What does 'meirau yaqona' mean?",
+        "choices": [
+          "my water",
+          "your tea",
+          "our (two, not you) kava",
+          "their fish"
+        ],
+        "answer": 2,
+        "explanation": "meirau is me- plus the 1st dual.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-64",
+        "prompt": "What does 'memuni ti' mean?",
+        "choices": [
+          "our kava",
+          "your (polite, or many) tea",
+          "my water",
+          "their fish"
+        ],
+        "answer": 1,
+        "explanation": "memuni is me- plus the 2nd plural.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-65",
+        "prompt": "Which words are used when the possessor is a person's name?",
+        "choices": [
+          "i, nei, kei, mei",
+          "qu, mu, na",
+          "ke, me, no",
+          "au, o, e"
+        ],
+        "answer": 0,
+        "explanation": "The words are i, nei, kei and mei.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-66",
+        "prompt": "What does 'na mata i Jo' mean?",
+        "choices": [
+          "Mary's dress",
+          "Samu's cake",
+          "Isoa's beer",
+          "Jo's eye"
+        ],
+        "answer": 3,
+        "explanation": "i is used with mata 'eye'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-67",
+        "prompt": "What does 'na vinivo nei Mere' mean?",
+        "choices": [
+          "Jo's eye",
+          "Samu's cake",
+          "Mary's dress/frock",
+          "Isoa's beer"
+        ],
+        "answer": 2,
+        "explanation": "nei is used with vinivo.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-68",
+        "prompt": "What does 'na keke kei Samu' mean?",
+        "choices": [
+          "Isoa's beer",
+          "Samu's cake (which he eats)",
+          "Mary's dress",
+          "Jo's eye"
+        ],
+        "answer": 1,
+        "explanation": "kei is used for something eaten.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit23-m-69",
+        "prompt": "What does 'na bia mei Isoa' mean?",
+        "choices": [
+          "Isoa's beer (which he drinks)",
+          "Samu's cake",
+          "Mary's dress",
+          "Jo's eye"
+        ],
+        "answer": 0,
+        "explanation": "mei is used for something drunk.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit23-m-70",
+        "prompt": "Type the Fijian for 'I know'.",
+        "answer": "au kila",
+        "explanation": "au is the short pronoun 'I'; kila is 'know'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit23-m-71",
+        "prompt": "Type the Fijian for 'my cassava'.",
+        "answer": "kequ tavioka",
+        "explanation": "kequ is the eating possessive.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit23-m-72",
+        "prompt": "Type the Fijian for 'my car'.",
+        "answer": "noqu motoka",
+        "explanation": "noqu means my.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit23-m-73",
+        "prompt": "Type the Fijian for 'your head'.",
+        "answer": "ulumu",
+        "explanation": "The manual writes ulu-mu; the hyphen is normally not written.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit23-m-74",
+        "prompt": "Type the Fijian for 'Who's going?'",
+        "answer": "O cei e lako?",
+        "explanation": "o cei? means 'who?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit23-m-75",
+        "prompt": "Build: 'We (two) will go home.'",
+        "words": [
+          "vale",
+          "au",
+          "keitou",
+          "keirau",
+          "na",
+          "lako",
+          "i"
+        ],
+        "answer": "keirau na lako i vale",
+        "explanation": "keirau is 1st person dual.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit23-m-76",
+        "prompt": "Build: 'Where are they (many) going?'",
+        "words": [
+          "rau",
+          "ra",
+          "ivei",
+          "era",
+          "lako"
+        ],
+        "answer": "era lako ivei",
+        "explanation": "era is the 3rd person plural.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit23-m-77",
+        "prompt": "Build: 'Come and eat (you group)!'",
+        "words": [
+          "ni",
+          "drau",
+          "kana",
+          "dou",
+          "mai"
+        ],
+        "answer": "dou mai kana",
+        "explanation": "dou is the 2nd paucal.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit23-m-78",
+        "prompt": "Build: 'I heard them (many).'",
+        "words": [
+          "yau",
+          "iko",
+          "ira",
+          "au",
+          "rogoci"
+        ],
+        "answer": "au rogoci ira",
+        "explanation": "ira is the long pronoun for they (many).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit23-m-80",
+        "prompt": "Au ___ iko. (I see you)",
+        "translation": "I see you.",
+        "answer": "raici",
+        "explanation": "raici is raica with the final vowel changed to i before a pronoun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit23-m-81",
+        "prompt": "Na ___ i Jo",
+        "translation": "Jo's eye",
+        "answer": "mata",
+        "explanation": "mata 'eye' with i for possession by a name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit23-m-82",
+        "prompt": "Na bia ___ Isoa",
+        "translation": "Isoa's beer (which he drinks)",
+        "answer": "mei",
+        "explanation": "mei is used for a drunk item possessed by a name.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      23
+    ],
+    "manualPages": "7-10"
+  },
+  "unit24": {
+    "title": "Greetings and Saying Goodbye",
+    "description": "Formal and informal greetings, replies and common exclamations",
+    "xp": 150,
+    "note": "Formal greetings (Ni bula, O'ni bulabula vinaka tiko?) are used with people you meet for the first time or who are respected by the community; informal greetings (Bula!, Vacava tiko?) are for relatives and friends. The grammar focus is personal pronouns and the verb 'to be', as in O yau talega ('me too'). The word tiko marks a present situation (bulabula vinaka tiko, 'healthy now'). (iTaukei Language Training Manual, Lesson 1)",
+    "culture": [
+      {
+        "text": "Formal greetings are for people you are meeting for the first time or people respected by the community; informal greetings are for relatives and friends.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      },
+      {
+        "text": "In a social setting (village, market, town, playground, bus, taxi) you can greet first or be greeted. In a formal setting such as church, a village meeting or a local workshop, wait for the person to greet you; you may not be given an opportunity to respond.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      },
+      {
+        "text": "Greetings show how much you respect and welcome people. Going straight into business without greeting is seen as disrespectful, and you capture the hearts of people when you greet them.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      },
+      {
+        "text": "Saying goodbye shows how much you value the person you are talking to. Introduce yourself immediately after greetings, because knowing people's names shows you care.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit24-m-1",
+        "prompt": "Match the formal Dialogue 1 lines.",
+        "pairs": [
+          {
+            "fijian": "Ni bula",
+            "english": "Greetings, hello"
+          },
+          {
+            "fijian": "O'ni bulabula vinaka tiko?",
+            "english": "How are you?"
+          },
+          {
+            "fijian": "Io, au bula vinaka tiko.",
+            "english": "Yes, I'm fine."
+          },
+          {
+            "fijian": "Io, o yau talega.",
+            "english": "Yes, me too."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 1 is the formal greeting."
+      },
+      {
+        "type": "matching",
+        "id": "unit24-m-2",
+        "prompt": "Match the formal Dialogue 1 lines.",
+        "pairs": [
+          {
+            "fijian": "Oni la'i vei?",
+            "english": "Where are you going?"
+          },
+          {
+            "fijian": "Au la'i taoni.",
+            "english": "I'm going to town."
+          },
+          {
+            "fijian": "Au la'i cakacaka.",
+            "english": "I'm going to work."
+          },
+          {
+            "fijian": "Ni moce",
+            "english": "Bye."
+          },
+          {
+            "fijian": "Io, moce mada",
+            "english": "Ok! Bye for now."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 1 ends with goodbyes."
+      },
+      {
+        "type": "matching",
+        "id": "unit24-m-3",
+        "prompt": "Match the informal Dialogue 2 lines.",
+        "pairs": [
+          {
+            "fijian": "Bula!",
+            "english": "Hello"
+          },
+          {
+            "fijian": "Vacava tiko?",
+            "english": "How are you?"
+          },
+          {
+            "fijian": "Io, set tiko. O iko?",
+            "english": "Great! And you?"
+          },
+          {
+            "fijian": "Sega. Wavoki tu ga!",
+            "english": "Nothing! Just roaming around!"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 2 is the informal greeting."
+      },
+      {
+        "type": "matching",
+        "id": "unit24-m-4",
+        "prompt": "Match the replies to 'Vakacava tiko?'",
+        "pairs": [
+          {
+            "fijian": "Wananavu",
+            "english": "excellent"
+          },
+          {
+            "fijian": "Totoka tu",
+            "english": "fine"
+          },
+          {
+            "fijian": "Toso vakamalua",
+            "english": "not so bad (literally: moving slowly)"
+          },
+          {
+            "fijian": "Set tiko",
+            "english": "great"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "These are replies to 'How are things?'."
+      },
+      {
+        "type": "matching",
+        "id": "unit24-m-5",
+        "prompt": "Match the exclamation.",
+        "pairs": [
+          {
+            "fijian": "De'dua!",
+            "english": "maybe"
+          },
+          {
+            "fijian": "dou!",
+            "english": "good heavens, wow!"
+          },
+          {
+            "fijian": "io",
+            "english": "yes"
+          },
+          {
+            "fijian": "isa!",
+            "english": "how charming, how sad, what a pity"
+          },
+          {
+            "fijian": "Ne'u",
+            "english": "how disgusting"
+          },
+          {
+            "fijian": "oi",
+            "english": "I see"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "These are common one-word expressions."
+      },
+      {
+        "type": "matching",
+        "id": "unit24-m-6",
+        "prompt": "Match the exclamation.",
+        "pairs": [
+          {
+            "fijian": "o",
+            "english": "yes (when your name is called)"
+          },
+          {
+            "fijian": "sa",
+            "english": "you're joking"
+          },
+          {
+            "fijian": "sa dina",
+            "english": "really"
+          },
+          {
+            "fijian": "sega",
+            "english": "no"
+          },
+          {
+            "fijian": "se bera",
+            "english": "not yet"
+          },
+          {
+            "fijian": "iee!",
+            "english": "good heavens, wow!"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "More one-word expressions."
+      },
+      {
+        "type": "matching",
+        "id": "unit24-m-7",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "Ni sa bula",
+            "english": "greeting, hello"
+          },
+          {
+            "fijian": "Oni",
+            "english": "you (plural/formal)"
+          },
+          {
+            "fijian": "vinaka",
+            "english": "good, thank you"
+          },
+          {
+            "fijian": "moce",
+            "english": "goodbye, sleep"
+          },
+          {
+            "fijian": "mada",
+            "english": "polite word used to soften commands"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 1 vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit24-m-8",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "la'i",
+            "english": "go (to)"
+          },
+          {
+            "fijian": "vei",
+            "english": "where (to)?"
+          },
+          {
+            "fijian": "la'i taoni",
+            "english": "going to town"
+          },
+          {
+            "fijian": "la'i cakacaka",
+            "english": "going to work"
+          },
+          {
+            "fijian": "tale ga",
+            "english": "also"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 1 vocabulary."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-9",
+        "prompt": "What does 'Ni bula' mean?",
+        "choices": [
+          "Bye",
+          "Greetings, hello",
+          "Where are you going?",
+          "Thank you"
+        ],
+        "answer": 1,
+        "explanation": "Ni bula literally means 'life'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-10",
+        "prompt": "What is the literal meaning of 'bula'?",
+        "choices": [
+          "life",
+          "sleep",
+          "wake up",
+          "food"
+        ],
+        "answer": 0,
+        "explanation": "The manual notes 'Ni Bula' is literally 'life'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-11",
+        "prompt": "How do you say 'How are you?' formally?",
+        "choices": [
+          "Vacava tiko?",
+          "Oni la'i vei?",
+          "Ni moce",
+          "O'ni bulabula vinaka tiko?"
+        ],
+        "answer": 3,
+        "explanation": "Literally 'Are you well?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-12",
+        "prompt": "What does 'Io, au bula vinaka tiko. O kemuni?' mean?",
+        "choices": [
+          "Yes, me too.",
+          "I'm going to town.",
+          "Yes, I'm fine. What about you?",
+          "Where are you going?"
+        ],
+        "answer": 2,
+        "explanation": "O kemuni? asks 'what about you?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-13",
+        "prompt": "What does 'Io, o yau talega.' mean?",
+        "choices": [
+          "Yes, I'm fine.",
+          "Yes, me too.",
+          "Where are you going?",
+          "Bye for now."
+        ],
+        "answer": 1,
+        "explanation": "talega means also/too.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-14",
+        "prompt": "What does 'Oni la'i vei?' mean?",
+        "choices": [
+          "Where are you going?",
+          "How are you?",
+          "I'm going to work.",
+          "Say it again."
+        ],
+        "answer": 0,
+        "explanation": "vei means where (to)?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-15",
+        "prompt": "What does 'Au la'i taoni.' mean?",
+        "choices": [
+          "I'm going to work.",
+          "I'm fine.",
+          "Hello",
+          "I'm going to town."
+        ],
+        "answer": 3,
+        "explanation": "taoni is town.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-16",
+        "prompt": "What does 'Au la'i cakacaka.' mean?",
+        "choices": [
+          "I'm going to town.",
+          "Where are you going?",
+          "I'm going to work.",
+          "Bye."
+        ],
+        "answer": 2,
+        "explanation": "cakacaka is work.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-17",
+        "prompt": "What does 'Ni moce' mean?",
+        "choices": [
+          "Hello",
+          "Bye.",
+          "Thank you",
+          "Yes"
+        ],
+        "answer": 1,
+        "explanation": "moce means goodbye or sleep.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-18",
+        "prompt": "What does 'Io, moce mada' mean?",
+        "choices": [
+          "Ok! Bye for now.",
+          "Hello",
+          "Yes, me too.",
+          "How are you?"
+        ],
+        "answer": 0,
+        "explanation": "mada softens the command.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-19",
+        "prompt": "What does 'Bula!' mean in Dialogue 2?",
+        "choices": [
+          "Goodbye",
+          "Thank you",
+          "Great",
+          "Hello"
+        ],
+        "answer": 3,
+        "explanation": "Informal hello.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-20",
+        "prompt": "What does 'Vacava tiko?' mean?",
+        "choices": [
+          "Where are you going?",
+          "Hello",
+          "How are you?",
+          "Nothing!"
+        ],
+        "answer": 2,
+        "explanation": "Informal greeting.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-21",
+        "prompt": "What does 'Io, set tiko. O iko?' mean?",
+        "choices": [
+          "Yes, me too.",
+          "Great! And you?",
+          "Nothing!",
+          "How are you?"
+        ],
+        "answer": 1,
+        "explanation": "set tiko means great.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-22",
+        "prompt": "What does 'Yeah! Me too.' translate to (Dialogue 2)?",
+        "choices": [
+          "Io, o yau talega.",
+          "Au la'i taoni.",
+          "Sega.",
+          "Bula!"
+        ],
+        "answer": 0,
+        "explanation": "The same phrase as in Dialogue 1.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-23",
+        "prompt": "What does 'O la'i vei?' mean?",
+        "choices": [
+          "And you?",
+          "How are you?",
+          "Hello",
+          "Where are you going?"
+        ],
+        "answer": 3,
+        "explanation": "Informal 'where are you going?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-24",
+        "prompt": "What does 'Au la'i taoni. O iko?' mean?",
+        "choices": [
+          "Nothing!",
+          "I'm going to work.",
+          "I'm going to town. And you?",
+          "Where are you going?"
+        ],
+        "answer": 2,
+        "explanation": "O iko? is informal 'and you?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-25",
+        "prompt": "What does 'Sega. Wavoki tu ga!' mean?",
+        "choices": [
+          "No, thank you!",
+          "Nothing! Just roaming around!",
+          "I'm going to town.",
+          "Great!"
+        ],
+        "answer": 1,
+        "explanation": "Informal reply to 'where are you going?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-26",
+        "prompt": "Which reply to 'Vakacava tiko?' means 'excellent'?",
+        "choices": [
+          "Wananavu",
+          "Totoka tu",
+          "Set tiko",
+          "Toso vakamalua"
+        ],
+        "answer": 0,
+        "explanation": "Wananavu means excellent.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-27",
+        "prompt": "What does 'Totoka tu' mean?",
+        "choices": [
+          "excellent",
+          "great",
+          "maybe",
+          "fine"
+        ],
+        "answer": 3,
+        "explanation": "A reply to 'How are things?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-28",
+        "prompt": "What does 'Toso vakamalua' mean?",
+        "choices": [
+          "great",
+          "fine",
+          "not so bad (literally: moving slowly)",
+          "excellent"
+        ],
+        "answer": 2,
+        "explanation": "Literally moving slowly.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-29",
+        "prompt": "What does 'Set tiko' mean?",
+        "choices": [
+          "fine",
+          "great",
+          "excellent",
+          "not so bad"
+        ],
+        "answer": 1,
+        "explanation": "A reply to 'How are things?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-30",
+        "prompt": "What does 'Vakacava tiko?' (the other common greeting) mean?",
+        "choices": [
+          "How are things?",
+          "Where are you going?",
+          "Thank you",
+          "Maybe"
+        ],
+        "answer": 0,
+        "explanation": "Usually to someone you know.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-31",
+        "prompt": "Which exclamation means 'maybe'?",
+        "choices": [
+          "Sega",
+          "Io",
+          "Isa!",
+          "De'dua!"
+        ],
+        "answer": 3,
+        "explanation": "De'dua means maybe.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-32",
+        "prompt": "Which exclamation means 'yes'?",
+        "choices": [
+          "sega",
+          "oi",
+          "io",
+          "sa"
+        ],
+        "answer": 2,
+        "explanation": "io means yes.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-33",
+        "prompt": "Which exclamation means 'no'?",
+        "choices": [
+          "io",
+          "sega",
+          "oi",
+          "se bera"
+        ],
+        "answer": 1,
+        "explanation": "sega means no.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-34",
+        "prompt": "Which means 'not yet'?",
+        "choices": [
+          "se bera",
+          "sega",
+          "sa dina",
+          "oi"
+        ],
+        "answer": 0,
+        "explanation": "se bera is not yet.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-35",
+        "prompt": "Which means 'really'?",
+        "choices": [
+          "sa",
+          "oi",
+          "sega",
+          "sa dina"
+        ],
+        "answer": 3,
+        "explanation": "sa dina means really.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-36",
+        "prompt": "Which means 'you're joking'?",
+        "choices": [
+          "sa dina",
+          "oi",
+          "sa",
+          "isa!"
+        ],
+        "answer": 2,
+        "explanation": "sa as an exclamation means you're joking.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-37",
+        "prompt": "Which means 'I see'?",
+        "choices": [
+          "o",
+          "oi",
+          "io",
+          "sa"
+        ],
+        "answer": 1,
+        "explanation": "oi means I see.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-38",
+        "prompt": "Which means 'yes' when your name is called?",
+        "choices": [
+          "o",
+          "io",
+          "oi",
+          "sega"
+        ],
+        "answer": 0,
+        "explanation": "o is used when your name is called.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-39",
+        "prompt": "Which means 'how disgusting'?",
+        "choices": [
+          "Isa!",
+          "Dou!",
+          "Oi",
+          "Ne'u"
+        ],
+        "answer": 3,
+        "explanation": "Ne'u means how disgusting.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-40",
+        "prompt": "Which means 'how charming, how sad, what a pity'?",
+        "choices": [
+          "iee!",
+          "Ne'u",
+          "isa!",
+          "sa"
+        ],
+        "answer": 2,
+        "explanation": "isa! is an expression of sympathy or charm.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-41",
+        "prompt": "Which means 'good heavens, wow!'?",
+        "choices": [
+          "isa!",
+          "dou!",
+          "oi",
+          "Ne'u"
+        ],
+        "answer": 1,
+        "explanation": "dou! and iee! both mean good heavens, wow!",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-42",
+        "prompt": "What does 'Oni' mean in the vocabulary list?",
+        "choices": [
+          "you (plural/formal)",
+          "I, me",
+          "where",
+          "also"
+        ],
+        "answer": 0,
+        "explanation": "Oni is the formal/plural you.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-43",
+        "prompt": "What does 'Au, yau' mean?",
+        "choices": [
+          "you",
+          "he/she",
+          "we",
+          "I, me"
+        ],
+        "answer": 3,
+        "explanation": "Au and yau are I/me.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-44",
+        "prompt": "What does 'vinaka' mean?",
+        "choices": [
+          "goodbye",
+          "where",
+          "good, thank you",
+          "yes"
+        ],
+        "answer": 2,
+        "explanation": "vinaka means good or thank you.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-45",
+        "prompt": "What does 'moce' mean?",
+        "choices": [
+          "hello",
+          "goodbye, sleep",
+          "thank you",
+          "yes"
+        ],
+        "answer": 1,
+        "explanation": "moce means goodbye or sleep.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-46",
+        "prompt": "What does 'mada' do?",
+        "choices": [
+          "It is a polite word used to soften commands",
+          "It means 'where'",
+          "It means 'yes'",
+          "It means 'town'"
+        ],
+        "answer": 0,
+        "explanation": "mada softens commands.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-47",
+        "prompt": "What does 'vei' mean?",
+        "choices": [
+          "who",
+          "also",
+          "yes",
+          "where (to)?"
+        ],
+        "answer": 3,
+        "explanation": "vei is where (to)?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-48",
+        "prompt": "What does 'tale ga' mean?",
+        "choices": [
+          "again",
+          "where",
+          "also",
+          "not yet"
+        ],
+        "answer": 2,
+        "explanation": "O yau tale ga means 'Me too!'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-49",
+        "prompt": "What does 'tiko' indicate?",
+        "choices": [
+          "a past event",
+          "a present situation",
+          "a question",
+          "a place"
+        ],
+        "answer": 1,
+        "explanation": "bulabula vinaka tiko means 'healthy now'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-50",
+        "prompt": "What does 'bulabula vinaka tiko' mean?",
+        "choices": [
+          "healthy now",
+          "going to town",
+          "not yet",
+          "thank you"
+        ],
+        "answer": 0,
+        "explanation": "tiko indicates the present situation.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-51",
+        "prompt": "What does 'La'i' mean?",
+        "choices": [
+          "return",
+          "where",
+          "also",
+          "go (to)"
+        ],
+        "answer": 3,
+        "explanation": "La'i is go (to).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit24-m-52",
+        "prompt": "What does 'sa' mean as a verb marker?",
+        "choices": [
+          "a question word",
+          "the word for 'no'",
+          "an emphatic indicator that emphasizes the action done",
+          "the word for 'town'"
+        ],
+        "answer": 2,
+        "explanation": "The manual lists sa as a verb marker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit24-m-53",
+        "prompt": "Type the Fijian for 'Hello' (informal).",
+        "answer": "Bula",
+        "explanation": "Bula is the informal hello.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit24-m-54",
+        "prompt": "Type the Fijian for 'yes'.",
+        "answer": "io",
+        "explanation": "io means yes.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit24-m-55",
+        "prompt": "Type the Fijian for 'no'.",
+        "answer": "sega",
+        "explanation": "sega means no.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit24-m-56",
+        "prompt": "Type the Fijian for 'maybe'.",
+        "answer": "De'dua",
+        "explanation": "De'dua means maybe.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit24-m-57",
+        "prompt": "Type the Fijian for 'excellent'.",
+        "answer": "Wananavu",
+        "explanation": "A reply to Vakacava tiko?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit24-m-58",
+        "prompt": "Type the Fijian for 'where (to)?'",
+        "answer": "vei",
+        "explanation": "vei means where (to)?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit24-m-59",
+        "prompt": "Build: 'I'm going to town.'",
+        "words": [
+          "cakacaka",
+          "oni",
+          "taoni",
+          "au",
+          "la'i"
+        ],
+        "answer": "Au la'i taoni",
+        "explanation": "taoni means town.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit24-m-60",
+        "prompt": "Build: 'I'm going to work.'",
+        "words": [
+          "vei",
+          "taoni",
+          "cakacaka",
+          "au",
+          "la'i"
+        ],
+        "answer": "Au la'i cakacaka",
+        "explanation": "cakacaka means work.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit24-m-61",
+        "prompt": "Build: 'Where are you going?' (formal)",
+        "words": [
+          "iko",
+          "au",
+          "vei",
+          "oni",
+          "la'i"
+        ],
+        "answer": "Oni la'i vei",
+        "explanation": "vei means where.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit24-m-62",
+        "prompt": "Build: 'Yes, me too.'",
+        "words": [
+          "iko",
+          "talega",
+          "sega",
+          "io",
+          "o",
+          "yau"
+        ],
+        "answer": "Io o yau talega",
+        "explanation": "talega means also.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit24-m-63",
+        "prompt": "Build: 'Ok! Bye for now.'",
+        "words": [
+          "vinaka",
+          "ni",
+          "mada",
+          "io",
+          "moce"
+        ],
+        "answer": "Io moce mada",
+        "explanation": "mada softens the goodbye.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit24-m-64",
+        "prompt": "Au ___ taoni.",
+        "translation": "I'm going to town.",
+        "answer": "la'i",
+        "explanation": "la'i means go (to).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit24-m-65",
+        "prompt": "Io, o yau ___.",
+        "translation": "Yes, me too.",
+        "answer": "talega",
+        "explanation": "talega means also / too.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit24-m-66",
+        "prompt": "Io, ___ mada",
+        "translation": "Ok! Bye for now.",
+        "answer": "moce",
+        "explanation": "moce means goodbye.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit24-m-67",
+        "prompt": "Oni la'i ___?",
+        "translation": "Where are you going?",
+        "answer": "vei",
+        "explanation": "vei means where (to)?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit24-m-68",
+        "prompt": "Io, set ___. O iko?",
+        "translation": "Great! And you?",
+        "answer": "tiko",
+        "explanation": "tiko marks a present situation.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      24
+    ],
+    "manualPages": "11-14"
+  },
+  "unit25": {
+    "title": "More Greetings and Introductions",
+    "description": "Morning greetings, where you are coming from, and asking names",
+    "xp": 150,
+    "note": "The morning greeting is (Ni) Yadra! ('wake up'), answered (Ni) Yadra vinaka!. The word beka softens a question (O cei beka na yacamu? 'What might your name be?'). Names are introduced with the article o, and the Who question is O cei? answered by O plus the name. Sentence structure: subject pronoun + verb + tiko/mai + preposition + noun (Au lako tiko i Nausori; Au lesu mai na sitoa). (iTaukei Language Training Manual, Lesson 1)",
+    "culture": [
+      {
+        "text": "Greeting someone in the morning uses (Ni) Yadra!, literally 'wake up'. The formal version is used with people you meet for the first time or who are respected.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      },
+      {
+        "text": "Introducing yourself comes immediately after the greetings. In a social setting you can introduce yourself first or wait for the other person; in a formal setting it depends on the person leading the program.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      },
+      {
+        "text": "Knowing people's names shows that you care, and your daily activities will be favored by the people when you call them by their names.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      },
+      {
+        "text": "The reply to thanks is 'Sega na leqa!', literally 'no problem', meaning 'you're welcome'.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 1"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit25-m-1",
+        "prompt": "Match the Dialogue 3 lines (morning greeting).",
+        "pairs": [
+          {
+            "fijian": "(Ni) Yadra!",
+            "english": "Good morning (formal)"
+          },
+          {
+            "fijian": "Vakacava tiko?",
+            "english": "How are you?"
+          },
+          {
+            "fijian": "Io, vakalailai.",
+            "english": "So, so"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 3 starts with a morning greeting."
+      },
+      {
+        "type": "matching",
+        "id": "unit25-m-2",
+        "prompt": "Match the Dialogue 3 lines.",
+        "pairs": [
+          {
+            "fijian": "Daumaka tiko! O kemuni (iko)?",
+            "english": "Good! What about you? (formal)"
+          },
+          {
+            "fijian": "O (ni) lai vei?",
+            "english": "Where are you going?"
+          },
+          {
+            "fijian": "Au lako tiko i Nausori.",
+            "english": "I'm going to Nausori."
+          },
+          {
+            "fijian": "O (ni) lesu mai vei?",
+            "english": "Where are you returning from?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 3 about travel."
+      },
+      {
+        "type": "matching",
+        "id": "unit25-m-3",
+        "prompt": "Match the Dialogue 3 closing lines.",
+        "pairs": [
+          {
+            "fijian": "Au lesu mai na sitoa",
+            "english": "I'm returning from the store"
+          },
+          {
+            "fijian": "Vinaka, au sa lako.",
+            "english": "Thank you, I'm going."
+          },
+          {
+            "fijian": "Io, vinaka.",
+            "english": "Yes, thank you."
+          },
+          {
+            "fijian": "Moce mada",
+            "english": "Bye for now"
+          },
+          {
+            "fijian": "Moce.",
+            "english": "Bye."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The dialogue ends politely."
+      },
+      {
+        "type": "matching",
+        "id": "unit25-m-4",
+        "prompt": "Match the name dialogue lines.",
+        "pairs": [
+          {
+            "fijian": "O cei beka na yacamu (ni)?",
+            "english": "What's your name?"
+          },
+          {
+            "fijian": "Na yacaqu o Meri.",
+            "english": "My name is Mary."
+          },
+          {
+            "fijian": "O yau o Pita.",
+            "english": "I'm Peter."
+          },
+          {
+            "fijian": "O cei beka na yacana?",
+            "english": "What's his/her name?"
+          },
+          {
+            "fijian": "Na yacana o Maikeli.",
+            "english": "His name's Michael."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Asking and giving names."
+      },
+      {
+        "type": "matching",
+        "id": "unit25-m-5",
+        "prompt": "Match the name dialogue lines.",
+        "pairs": [
+          {
+            "fijian": "O cei?",
+            "english": "Who?"
+          },
+          {
+            "fijian": "O Maikeli.",
+            "english": "Michael."
+          },
+          {
+            "fijian": "Tukuna tale mada.",
+            "english": "Say it again please."
+          },
+          {
+            "fijian": "O Maikeli na yacana.",
+            "english": "Michael is his name."
+          },
+          {
+            "fijian": "Oi, vinaka.",
+            "english": "Ok, thank you."
+          },
+          {
+            "fijian": "Sega na leqa!",
+            "english": "No problem!"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Name dialogue, second part."
+      },
+      {
+        "type": "matching",
+        "id": "unit25-m-6",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "(ni) yadra!",
+            "english": "good morning (literally 'wake up')"
+          },
+          {
+            "fijian": "vakacava",
+            "english": "how?"
+          },
+          {
+            "fijian": "vakalailai",
+            "english": "so-so, not too bad"
+          },
+          {
+            "fijian": "vinaka",
+            "english": "thank you"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 1 vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit25-m-7",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "cei?",
+            "english": "who?"
+          },
+          {
+            "fijian": "na yaca",
+            "english": "(the) name"
+          },
+          {
+            "fijian": "yacana",
+            "english": "his/her name"
+          },
+          {
+            "fijian": "yacamu (ni)",
+            "english": "your name (plural/formal)"
+          },
+          {
+            "fijian": "yacaqu",
+            "english": "my name"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Name vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit25-m-8",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "tukuna",
+            "english": "(to) say"
+          },
+          {
+            "fijian": "tale",
+            "english": "again"
+          },
+          {
+            "fijian": "lesu",
+            "english": "return"
+          },
+          {
+            "fijian": "na sitoa",
+            "english": "the shop (store)"
+          },
+          {
+            "fijian": "sega na leqa",
+            "english": "you're welcome (literally 'no problem')"
+          },
+          {
+            "fijian": "beka",
+            "english": "word indicating question (perhaps)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "More vocabulary."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-9",
+        "prompt": "What does '(Ni) Yadra!' mean?",
+        "choices": [
+          "Good night",
+          "Good morning (literally 'wake up')",
+          "Thank you",
+          "Goodbye"
+        ],
+        "answer": 1,
+        "explanation": "Yadra means wake up.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-10",
+        "prompt": "What is the reply to '(Ni) Yadra!'?",
+        "choices": [
+          "(Ni) Yadra vinaka!",
+          "Sega na leqa!",
+          "Moce mada",
+          "Vakalailai"
+        ],
+        "answer": 0,
+        "explanation": "The reply adds vinaka.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-11",
+        "prompt": "What does 'Daumaka tiko!' mean?",
+        "choices": [
+          "So, so",
+          "Bye",
+          "No problem",
+          "Good!"
+        ],
+        "answer": 3,
+        "explanation": "Used as a positive answer to 'How are you?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-12",
+        "prompt": "What does 'Io, vakalailai.' mean?",
+        "choices": [
+          "Great",
+          "Yes, thank you",
+          "So, so",
+          "Excellent"
+        ],
+        "answer": 2,
+        "explanation": "vakalailai means so-so, not too bad.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-13",
+        "prompt": "What does 'vakalailai' mean?",
+        "choices": [
+          "excellent",
+          "so-so, not too bad",
+          "again",
+          "thank you"
+        ],
+        "answer": 1,
+        "explanation": "A middling answer to 'How are you?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-14",
+        "prompt": "What does 'vakacava' mean?",
+        "choices": [
+          "how?",
+          "where?",
+          "who?",
+          "what?"
+        ],
+        "answer": 0,
+        "explanation": "Sa vakacava tiko? means 'How is it?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-15",
+        "prompt": "What does 'O (ni) lesu mai vei?' mean?",
+        "choices": [
+          "Where are you going?",
+          "Who are you?",
+          "What's your name?",
+          "Where are you returning from?"
+        ],
+        "answer": 3,
+        "explanation": "lesu means return.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-16",
+        "prompt": "What does 'Au lako tiko i Nausori.' mean?",
+        "choices": [
+          "I'm returning from the store.",
+          "I'm going to town.",
+          "I'm going to Nausori.",
+          "I'm Peter."
+        ],
+        "answer": 2,
+        "explanation": "i is used with places.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-17",
+        "prompt": "What does 'Au lesu mai na sitoa' mean?",
+        "choices": [
+          "I'm going to Nausori",
+          "I'm returning from the store",
+          "I'm going to work",
+          "Michael is his name"
+        ],
+        "answer": 1,
+        "explanation": "na sitoa is the shop.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-18",
+        "prompt": "What does 'Vinaka, au sa lako.' mean?",
+        "choices": [
+          "Thank you, I'm going.",
+          "Yes, thank you.",
+          "Bye.",
+          "Say it again."
+        ],
+        "answer": 0,
+        "explanation": "sa lako: I'm going.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-19",
+        "prompt": "What does 'O cei beka na yacamu (ni)?' mean?",
+        "choices": [
+          "What's his/her name?",
+          "Who?",
+          "Where are you going?",
+          "What's your name?"
+        ],
+        "answer": 3,
+        "explanation": "yacamu is your name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-20",
+        "prompt": "What does 'Na yacaqu o Meri.' mean?",
+        "choices": [
+          "His name's Michael.",
+          "I'm Peter.",
+          "My name is Mary.",
+          "Who?"
+        ],
+        "answer": 2,
+        "explanation": "yacaqu is my name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-21",
+        "prompt": "What does 'O yau o Pita.' mean?",
+        "choices": [
+          "My name is Mary.",
+          "I'm Peter.",
+          "His name's Michael.",
+          "Who?"
+        ],
+        "answer": 1,
+        "explanation": "O yau o + name introduces yourself.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-22",
+        "prompt": "What does 'O cei beka na yacana?' mean?",
+        "choices": [
+          "What's his/her name?",
+          "What's your name?",
+          "Who?",
+          "I'm Peter."
+        ],
+        "answer": 0,
+        "explanation": "yacana is his/her name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-23",
+        "prompt": "What does 'Na yacana o Maikeli.' mean?",
+        "choices": [
+          "My name is Mary.",
+          "I'm Peter.",
+          "What's your name?",
+          "His name's Michael."
+        ],
+        "answer": 3,
+        "explanation": "yacana is his/her name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-24",
+        "prompt": "What does 'O cei?' mean?",
+        "choices": [
+          "What?",
+          "Where?",
+          "Who?",
+          "Again"
+        ],
+        "answer": 2,
+        "explanation": "cei means who.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-25",
+        "prompt": "What does 'Tukuna tale mada.' mean?",
+        "choices": [
+          "Thank you.",
+          "Say it again please.",
+          "No problem!",
+          "Who?"
+        ],
+        "answer": 1,
+        "explanation": "tukuna is to say, tale is again.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-26",
+        "prompt": "What does 'O Maikeli na yacana.' mean?",
+        "choices": [
+          "Michael is his name.",
+          "His name's Michael.",
+          "I'm Peter.",
+          "Who?"
+        ],
+        "answer": 0,
+        "explanation": "The order is reversed for emphasis.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-27",
+        "prompt": "What does 'Sega na leqa!' mean?",
+        "choices": [
+          "Say it again",
+          "Thank you",
+          "Who?",
+          "No problem!"
+        ],
+        "answer": 3,
+        "explanation": "Literally 'no problem', meaning 'you're welcome'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-28",
+        "prompt": "What does 'Oi, vinaka.' mean?",
+        "choices": [
+          "No problem!",
+          "Say it again please.",
+          "Ok, thank you.",
+          "Who?"
+        ],
+        "answer": 2,
+        "explanation": "oi means I see.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-29",
+        "prompt": "What does 'beka' indicate?",
+        "choices": [
+          "a command",
+          "a question (uncertainty, perhaps)",
+          "the past tense",
+          "a place"
+        ],
+        "answer": 1,
+        "explanation": "beka is a word indicating question (uncertainty - perhaps).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-30",
+        "prompt": "What does 'yacamu (ni)' mean?",
+        "choices": [
+          "your name (plural/formal)",
+          "my name",
+          "his/her name",
+          "the name"
+        ],
+        "answer": 0,
+        "explanation": "yacamu is your name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-31",
+        "prompt": "What does 'na yaca' mean?",
+        "choices": [
+          "who",
+          "again",
+          "the shop",
+          "(the) name"
+        ],
+        "answer": 3,
+        "explanation": "yaca is name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-32",
+        "prompt": "What does 'na sitoa' mean?",
+        "choices": [
+          "the name",
+          "return",
+          "the shop (store)",
+          "town"
+        ],
+        "answer": 2,
+        "explanation": "sitoa is shop.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-33",
+        "prompt": "What does 'tukuna' mean?",
+        "choices": [
+          "return",
+          "(to) say",
+          "again",
+          "who"
+        ],
+        "answer": 1,
+        "explanation": "tukuna means to say.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-34",
+        "prompt": "What does 'tale' mean?",
+        "choices": [
+          "again",
+          "who",
+          "say",
+          "no"
+        ],
+        "answer": 0,
+        "explanation": "tale means again.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-35",
+        "prompt": "What does 'lesu' mean?",
+        "choices": [
+          "go",
+          "say",
+          "name",
+          "return"
+        ],
+        "answer": 3,
+        "explanation": "lesu means return.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-36",
+        "prompt": "What does 'sega' mean in the vocabulary list?",
+        "choices": [
+          "yes",
+          "who",
+          "no, none",
+          "thank you"
+        ],
+        "answer": 2,
+        "explanation": "sega means no, none.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-37",
+        "prompt": "In 'Au lako tiko i Nausori', what kind of word is 'i'?",
+        "choices": [
+          "a subject pronoun",
+          "a preposition before the place",
+          "a verb",
+          "a noun"
+        ],
+        "answer": 1,
+        "explanation": "Structure: pronoun + verb + tiko + preposition + noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-38",
+        "prompt": "In the structure 'Au lesu mai na sitoa', which word is the subject pronoun?",
+        "choices": [
+          "Au",
+          "lesu",
+          "mai",
+          "sitoa"
+        ],
+        "answer": 0,
+        "explanation": "Au is the subject pronoun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit25-m-39",
+        "prompt": "How do you answer the question 'O cei?'",
+        "choices": [
+          "Sega na leqa",
+          "Vinaka",
+          "Tale mada",
+          "O + the name (e.g. O Maikeli)"
+        ],
+        "answer": 3,
+        "explanation": "The Who question is O cei? answered O + name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit25-m-40",
+        "prompt": "Type the Fijian for 'Who?'",
+        "answer": "cei",
+        "explanation": "cei means who.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit25-m-41",
+        "prompt": "Type the Fijian for 'again'.",
+        "answer": "tale",
+        "explanation": "tale means again.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit25-m-42",
+        "prompt": "Type the Fijian for 'my name'.",
+        "answer": "yacaqu",
+        "explanation": "yacaqu is my name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit25-m-43",
+        "prompt": "Type the Fijian for 'his/her name'.",
+        "answer": "yacana",
+        "explanation": "yacana is his/her name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit25-m-44",
+        "prompt": "Type the Fijian for 'return'.",
+        "answer": "lesu",
+        "explanation": "lesu means return.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit25-m-45",
+        "prompt": "Type the Fijian for 'the shop (store)'.",
+        "answer": "na sitoa",
+        "explanation": "sitoa means shop.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit25-m-46",
+        "prompt": "Build: 'I'm going to Nausori.'",
+        "words": [
+          "nausori",
+          "mai",
+          "lesu",
+          "au",
+          "lako",
+          "tiko",
+          "i"
+        ],
+        "answer": "Au lako tiko i Nausori",
+        "explanation": "i is used with places.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit25-m-47",
+        "prompt": "Build: 'I'm returning from the store.'",
+        "words": [
+          "sitoa",
+          "tiko",
+          "lako",
+          "au",
+          "lesu",
+          "mai",
+          "na"
+        ],
+        "answer": "Au lesu mai na sitoa",
+        "explanation": "mai marks 'from'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit25-m-48",
+        "prompt": "Build: 'What's your name?'",
+        "words": [
+          "yacamu",
+          "yacaqu",
+          "yacana",
+          "o",
+          "cei",
+          "beka",
+          "na"
+        ],
+        "answer": "O cei beka na yacamu",
+        "explanation": "beka softens the question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit25-m-49",
+        "prompt": "Build: 'No problem!'",
+        "words": [
+          "tale",
+          "vinaka",
+          "leqa",
+          "sega",
+          "na"
+        ],
+        "answer": "Sega na leqa",
+        "explanation": "Also 'you're welcome'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit25-m-50",
+        "prompt": "Build: 'Say it again please.'",
+        "words": [
+          "vinaka",
+          "lesu",
+          "mada",
+          "tukuna",
+          "tale"
+        ],
+        "answer": "Tukuna tale mada",
+        "explanation": "mada softens the command.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-51",
+        "prompt": "Oni la'i ___?",
+        "translation": "Where are you going?",
+        "answer": "vei",
+        "explanation": "Activity 1B: the missing word is vei.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-52",
+        "prompt": "Oni ___ vinaka tiko?",
+        "translation": "How are you? (formal)",
+        "answer": "bulabula",
+        "explanation": "Activity 1B: Oni bulabula vinaka tiko?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-53",
+        "prompt": "Au ___ cakacaka.",
+        "translation": "I'm going to work.",
+        "answer": "la'i",
+        "explanation": "Activity 1B: Au la'i cakacaka.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-54",
+        "prompt": "Io, au ___ vinaka tiko.",
+        "translation": "Yes, I'm fine.",
+        "answer": "bula",
+        "explanation": "Activity 1B: Io, au bula vinaka tiko.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-55",
+        "prompt": "O Maikeli na ___.",
+        "translation": "Michael is his name.",
+        "answer": "yacana",
+        "explanation": "Activity B: yacana fills the blank.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-56",
+        "prompt": "Tukuna ___ mada.",
+        "translation": "Say it again please.",
+        "answer": "tale",
+        "explanation": "Activity B: tale fills the blank.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-57",
+        "prompt": "E ___ na leqa.",
+        "translation": "No problem.",
+        "answer": "sega",
+        "explanation": "Activity B: sega fills the blank.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit25-m-58",
+        "prompt": "Sa ___.",
+        "translation": "Good (thank you).",
+        "answer": "vinaka",
+        "explanation": "Activity B: vinaka fills the blank.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      25
+    ],
+    "manualPages": "15-18"
+  },
+  "unit26": {
+    "title": "What is this?",
+    "description": "Asking and answering the names of common objects",
+    "xp": 150,
+    "note": "The demonstratives are qo (this, near the speaker), qori (that, near the person being spoken to) and ya (that, away from both). Common nouns, which are all nouns that are not names, are usually preceded by the article na, which means both 'the' and 'a/an'; use e dua na for 'one, not more' or 'an unknown one'. The word beka softens a question. (iTaukei Language Training Manual, Lesson 2)",
+    "culture": [
+      {
+        "text": "Asking about the names of objects is vital for communication in second language learning, and knowing the names helps you understand the phrases or conversations people are engaged in.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 2"
+      },
+      {
+        "text": "Use these questions when conversing or working with friends, relatives, guests and strangers, in social settings such as homes, markets and playgrounds.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 2"
+      },
+      {
+        "text": "Knowing the name of an object can enable you to understand what is meant in a second-language sentence or phrase.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 2"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit26-m-1",
+        "prompt": "Match the demonstratives.",
+        "pairs": [
+          {
+            "fijian": "qo (oqo)",
+            "english": "this (near the speaker)"
+          },
+          {
+            "fijian": "qori (oqori)",
+            "english": "that (near the person being spoken to)"
+          },
+          {
+            "fijian": "ya (oya)",
+            "english": "that (away from both the speaker and the listener)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Fijian has three demonstratives."
+      },
+      {
+        "type": "matching",
+        "id": "unit26-m-2",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "na",
+            "english": "the"
+          },
+          {
+            "fijian": "ka",
+            "english": "thing, object"
+          },
+          {
+            "fijian": "cava",
+            "english": "what"
+          },
+          {
+            "fijian": "vosa",
+            "english": "speak"
+          },
+          {
+            "fijian": "vakamalua",
+            "english": "slowly"
+          },
+          {
+            "fijian": "na veivuke",
+            "english": "the help"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 2 vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit26-m-3",
+        "prompt": "Match the nouns.",
+        "pairs": [
+          {
+            "fijian": "na ivola",
+            "english": "the book"
+          },
+          {
+            "fijian": "na rula",
+            "english": "the ruler"
+          },
+          {
+            "fijian": "na vale",
+            "english": "the house"
+          },
+          {
+            "fijian": "na ivolanivuli",
+            "english": "the schoolbook (literally: the book of learning)"
+          },
+          {
+            "fijian": "na peni",
+            "english": "the pen"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 2 nouns."
+      },
+      {
+        "type": "matching",
+        "id": "unit26-m-4",
+        "prompt": "Match the Dialogue 1 questions.",
+        "pairs": [
+          {
+            "fijian": "Na cava (beka) qo?",
+            "english": "What is this? (near the speaker)"
+          },
+          {
+            "fijian": "Na cava (beka) qori?",
+            "english": "What is that? (near the listener)"
+          },
+          {
+            "fijian": "Na cava beka ya?",
+            "english": "What is that (over there)"
+          },
+          {
+            "fijian": "Na ivola cava (beka) qo?",
+            "english": "What book is this?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The 'what' questions."
+      },
+      {
+        "type": "matching",
+        "id": "unit26-m-5",
+        "prompt": "Match the Dialogue 1 answers.",
+        "pairs": [
+          {
+            "fijian": "Oqori na peni.",
+            "english": "That is a pen."
+          },
+          {
+            "fijian": "Oqo na rula.",
+            "english": "This is a ruler."
+          },
+          {
+            "fijian": "Ya na vale.",
+            "english": "That is a house."
+          },
+          {
+            "fijian": "Oqori na ivolanivuli.",
+            "english": "That is a school book."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The answers name the object."
+      },
+      {
+        "type": "matching",
+        "id": "unit26-m-6",
+        "prompt": "Match the Dialogue 1 requests.",
+        "pairs": [
+          {
+            "fijian": "Tukuna tale mada!",
+            "english": "Say it again!"
+          },
+          {
+            "fijian": "Vosa mada vakamalua.",
+            "english": "Please speak slowly."
+          },
+          {
+            "fijian": "Vinaka na veivuke.",
+            "english": "Thank you for your help."
+          },
+          {
+            "fijian": "Na i-vola-ni-vuli.",
+            "english": "A-school-book."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Polite requests in the classroom."
+      },
+      {
+        "type": "matching",
+        "id": "unit26-m-7",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "na vale",
+            "english": "a/the house, houses"
+          },
+          {
+            "fijian": "na ivola",
+            "english": "a/the book, books"
+          },
+          {
+            "fijian": "e dua na ivola",
+            "english": "one book"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "na is both 'the' and 'a/an'; e dua na is 'one, not more'."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-8",
+        "prompt": "What does 'qo' mean?",
+        "choices": [
+          "that (near the listener)",
+          "this (near the speaker)",
+          "that (far away)",
+          "what"
+        ],
+        "answer": 1,
+        "explanation": "qo is near the speaker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-9",
+        "prompt": "What does 'qori' mean?",
+        "choices": [
+          "that (near the person being spoken to)",
+          "this (near the speaker)",
+          "that (far from both)",
+          "the"
+        ],
+        "answer": 0,
+        "explanation": "qori is near the listener.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-10",
+        "prompt": "What does 'ya' mean?",
+        "choices": [
+          "this",
+          "that (near the listener)",
+          "thing",
+          "that (away from the speaker and the listener)"
+        ],
+        "answer": 3,
+        "explanation": "ya is distant from both.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-11",
+        "prompt": "Which demonstrative means 'this'?",
+        "choices": [
+          "qori",
+          "ya",
+          "qo",
+          "na"
+        ],
+        "answer": 2,
+        "explanation": "qo is this.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-12",
+        "prompt": "Which demonstrative points to something near the listener?",
+        "choices": [
+          "qo",
+          "qori",
+          "ya",
+          "cava"
+        ],
+        "answer": 1,
+        "explanation": "qori is that (near the listener).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-13",
+        "prompt": "Which demonstrative points to something far from both people?",
+        "choices": [
+          "ya",
+          "qo",
+          "qori",
+          "na"
+        ],
+        "answer": 0,
+        "explanation": "ya is over there.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-14",
+        "prompt": "What does 'na cava qo?' mean?",
+        "choices": [
+          "what is that?",
+          "who is that?",
+          "where is it?",
+          "what is this?"
+        ],
+        "answer": 3,
+        "explanation": "qo is this.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-15",
+        "prompt": "What does 'Na cava (beka) qo?' mean?",
+        "choices": [
+          "What is that? (near the listener)",
+          "What book is this?",
+          "What is this? (near the speaker)",
+          "Who is this?"
+        ],
+        "answer": 2,
+        "explanation": "qo is near the speaker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-16",
+        "prompt": "What does 'Na cava (beka) qori?' mean?",
+        "choices": [
+          "What is this?",
+          "What is that? (near the listener)",
+          "What is that (over there)",
+          "Say it again"
+        ],
+        "answer": 1,
+        "explanation": "qori is near the listener.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-17",
+        "prompt": "What does 'Na cava beka ya?' mean?",
+        "choices": [
+          "What is that (over there)",
+          "What is this?",
+          "What book is this?",
+          "What is that? (near the listener)"
+        ],
+        "answer": 0,
+        "explanation": "ya is far from both.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-18",
+        "prompt": "What does 'Na ivola cava (beka) qo?' mean?",
+        "choices": [
+          "What is this?",
+          "Say it again",
+          "Thank you for your help",
+          "What book is this?"
+        ],
+        "answer": 3,
+        "explanation": "cava follows the noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-19",
+        "prompt": "What does 'Oqori na peni.' mean?",
+        "choices": [
+          "This is a ruler.",
+          "That is a house.",
+          "That is a pen.",
+          "That is a school book."
+        ],
+        "answer": 2,
+        "explanation": "peni is pen.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-20",
+        "prompt": "What does 'Oqo na rula.' mean?",
+        "choices": [
+          "That is a pen.",
+          "This is a ruler.",
+          "That is a house.",
+          "This is a pen."
+        ],
+        "answer": 1,
+        "explanation": "rula is ruler.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-21",
+        "prompt": "What does 'Ya na vale.' mean?",
+        "choices": [
+          "That is a house.",
+          "That is a pen.",
+          "This is a ruler.",
+          "That is a school book."
+        ],
+        "answer": 0,
+        "explanation": "vale is house.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-22",
+        "prompt": "What does 'Oqori na ivolanivuli.' mean?",
+        "choices": [
+          "That is a pen.",
+          "This is a ruler.",
+          "That is a house.",
+          "That is a school book."
+        ],
+        "answer": 3,
+        "explanation": "ivolanivuli is school book.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-23",
+        "prompt": "What is 'na ivolanivuli' literally?",
+        "choices": [
+          "the house of learning",
+          "the pen of the school",
+          "the book of learning",
+          "the ruler"
+        ],
+        "answer": 2,
+        "explanation": "A compound: i-vola-ni-vuli.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-24",
+        "prompt": "What does 'Tukuna tale mada!' mean?",
+        "choices": [
+          "Please speak slowly.",
+          "Say it again!",
+          "Thank you for your help.",
+          "What is this?"
+        ],
+        "answer": 1,
+        "explanation": "tukuna tale = say again.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-25",
+        "prompt": "What does 'Vosa mada vakamalua.' mean?",
+        "choices": [
+          "Please speak slowly.",
+          "Say it again!",
+          "Thank you for your help.",
+          "What is that?"
+        ],
+        "answer": 0,
+        "explanation": "vosa is speak, vakamalua is slowly.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-26",
+        "prompt": "What does 'Vinaka na veivuke.' mean?",
+        "choices": [
+          "Please speak slowly.",
+          "Say it again!",
+          "What is this?",
+          "Thank you for your help."
+        ],
+        "answer": 3,
+        "explanation": "veivuke is the help.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-27",
+        "prompt": "What does 'vosa' mean?",
+        "choices": [
+          "slowly",
+          "again",
+          "speak",
+          "help"
+        ],
+        "answer": 2,
+        "explanation": "vosa is speak.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-28",
+        "prompt": "What does 'vakamalua' mean?",
+        "choices": [
+          "speak",
+          "slowly",
+          "help",
+          "what"
+        ],
+        "answer": 1,
+        "explanation": "vakamalua is slowly.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-29",
+        "prompt": "What does 'ka' mean?",
+        "choices": [
+          "thing, object",
+          "what",
+          "the",
+          "house"
+        ],
+        "answer": 0,
+        "explanation": "ka is thing, object.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-30",
+        "prompt": "What does 'cava' mean?",
+        "choices": [
+          "who",
+          "where",
+          "thing",
+          "what"
+        ],
+        "answer": 3,
+        "explanation": "cava is what.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-31",
+        "prompt": "What does 'na veivuke' mean?",
+        "choices": [
+          "the book",
+          "the house",
+          "the help",
+          "the ruler"
+        ],
+        "answer": 2,
+        "explanation": "veivuke is help.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-32",
+        "prompt": "What does 'na ivola' mean?",
+        "choices": [
+          "the ruler",
+          "the book",
+          "the house",
+          "the pen"
+        ],
+        "answer": 1,
+        "explanation": "ivola is book.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-33",
+        "prompt": "What does 'na rula' mean?",
+        "choices": [
+          "the ruler",
+          "the book",
+          "the house",
+          "the pen"
+        ],
+        "answer": 0,
+        "explanation": "rula is ruler.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-34",
+        "prompt": "What does 'na vale' mean?",
+        "choices": [
+          "the book",
+          "the ruler",
+          "the help",
+          "the house"
+        ],
+        "answer": 3,
+        "explanation": "vale is house.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-35",
+        "prompt": "Which article usually precedes common nouns?",
+        "choices": [
+          "o",
+          "e",
+          "na",
+          "ka"
+        ],
+        "answer": 2,
+        "explanation": "Common nouns are usually preceded by the article na.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-36",
+        "prompt": "What are 'common nouns'?",
+        "choices": [
+          "Only names of people",
+          "All nouns which are not names",
+          "Only names of places",
+          "Only verbs"
+        ],
+        "answer": 1,
+        "explanation": "They are the general words.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-37",
+        "prompt": "Na means:",
+        "choices": [
+          "both 'the' and 'a/an'",
+          "only 'the'",
+          "only 'a/an'",
+          "only 'this'"
+        ],
+        "answer": 0,
+        "explanation": "The one article na is both definite and indefinite.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-38",
+        "prompt": "What do you use for 'one, not more' or 'an unknown one'?",
+        "choices": [
+          "na only",
+          "o",
+          "qo",
+          "e dua na"
+        ],
+        "answer": 3,
+        "explanation": "If a/an means specifically one, use e dua na.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-39",
+        "prompt": "What does 'e dua na vale' mean?",
+        "choices": [
+          "the house",
+          "this house",
+          "one house",
+          "that house"
+        ],
+        "answer": 2,
+        "explanation": "e dua na gives a specific 'one'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-40",
+        "prompt": "In 'Na ivola cava beka qo?', where does 'cava' go in relation to the noun?",
+        "choices": [
+          "Before the noun",
+          "After the noun (ivola)",
+          "At the very end",
+          "It is not used"
+        ],
+        "answer": 1,
+        "explanation": "Structure: article + noun + cava + beka + demonstrative.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-41",
+        "prompt": "What is the order of the 'what is this?' question?",
+        "choices": [
+          "Na cava beka qo",
+          "Qo beka cava na",
+          "Beka na qo cava",
+          "Cava qo na beka"
+        ],
+        "answer": 0,
+        "explanation": "Question word 'what' + softener + demonstrative.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-42",
+        "prompt": "Which word is the 'softner' in the question?",
+        "choices": [
+          "na",
+          "cava",
+          "qo",
+          "beka"
+        ],
+        "answer": 3,
+        "explanation": "beka reduces the harshness of the question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-43",
+        "prompt": "Select the appropriate answer to 'Sa vakacava tiko?'",
+        "choices": [
+          "O Maciu",
+          "Oqo na ivolanivuli",
+          "Daumaka tiko",
+          "Oqori na peni"
+        ],
+        "answer": 2,
+        "explanation": "Practice 3D answers 'How are you?' with Daumaka tiko.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit26-m-44",
+        "prompt": "Select the appropriate answer to 'O cei na yacana?'",
+        "choices": [
+          "Daumaka tiko",
+          "O Maciu",
+          "Oqo na ivolanivuli",
+          "Oqori na peni"
+        ],
+        "answer": 1,
+        "explanation": "The 'who' question is answered with o plus the name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit26-m-45",
+        "prompt": "Type the Fijian for 'speak'.",
+        "answer": "vosa",
+        "explanation": "vosa means speak.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit26-m-46",
+        "prompt": "Type the Fijian for 'slowly'.",
+        "answer": "vakamalua",
+        "explanation": "vakamalua means slowly.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit26-m-47",
+        "prompt": "Type the Fijian for 'what'.",
+        "answer": "cava",
+        "explanation": "cava means what.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit26-m-48",
+        "prompt": "Type the Fijian for 'the house'.",
+        "answer": "na vale",
+        "explanation": "vale is house.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit26-m-49",
+        "prompt": "Type the Fijian for 'the ruler'.",
+        "answer": "na rula",
+        "explanation": "rula is ruler.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit26-m-50",
+        "prompt": "Type the Fijian for 'the book'.",
+        "answer": "na ivola",
+        "explanation": "ivola is book.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit26-m-51",
+        "prompt": "Build: 'What book is this?'",
+        "words": [
+          "qo",
+          "ya",
+          "qori",
+          "na",
+          "ivola",
+          "cava",
+          "beka"
+        ],
+        "answer": "Na ivola cava beka qo",
+        "explanation": "Practice 3C: unscrambled question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit26-m-52",
+        "prompt": "Build: 'One house.'",
+        "words": [
+          "ivola",
+          "vale",
+          "qo",
+          "e",
+          "dua",
+          "na"
+        ],
+        "answer": "E dua na vale",
+        "explanation": "Practice 3C: e dua na vale.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit26-m-53",
+        "prompt": "Build: 'What is that? (near the listener)'",
+        "words": [
+          "qo",
+          "qori",
+          "ya",
+          "na",
+          "cava",
+          "beka"
+        ],
+        "answer": "Na cava beka qori",
+        "explanation": "Practice 3C: unscrambled question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit26-m-54",
+        "prompt": "Build: 'What is that (over there)?'",
+        "words": [
+          "qo",
+          "ya",
+          "qori",
+          "na",
+          "cava",
+          "beka"
+        ],
+        "answer": "Na cava beka ya",
+        "explanation": "Practice 3C: unscrambled question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit26-m-55",
+        "prompt": "Build: 'Please speak slowly.'",
+        "words": [
+          "tale",
+          "tukuna",
+          "vakamalua",
+          "vosa",
+          "mada"
+        ],
+        "answer": "Vosa mada vakamalua",
+        "explanation": "Practice 3C: unscrambled request.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit26-m-56",
+        "prompt": "Na cava ___ qo?",
+        "translation": "What (perhaps) is this?",
+        "answer": "beka",
+        "explanation": "Practice 3B: beka softens the question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit26-m-57",
+        "prompt": "Tukuna ___ mada.",
+        "translation": "Say it again please.",
+        "answer": "tale",
+        "explanation": "Practice 3B: tale means again.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit26-m-58",
+        "prompt": "___ mada vakamalua.",
+        "translation": "Please speak slowly.",
+        "answer": "Vosa",
+        "explanation": "Practice 3B: vosa is speak.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit26-m-59",
+        "prompt": "Vinaka na ___.",
+        "translation": "Thank you for your help.",
+        "answer": "veivuke",
+        "explanation": "Practice 3B: veivuke is the help.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      26
+    ],
+    "manualPages": "19-22"
+  },
+  "unit27": {
+    "title": "Likes and Dislikes",
+    "description": "Eating, drinking, wanting (via) and being full (mamau)",
+    "xp": 150,
+    "note": "Via 'want' is followed only by verbs (Au via kana, 'I want to eat'; Au via gunu, 'I'm thirsty'). Negatives use sega ni: Au sega ni via kana, 'I am not hungry'. When a noun is the object of 'want', vinakata is used (Au vinakata na ka qo, 'I want this thing'). Fijian answers to negative questions fit the structure of the question, so E a sega ni lako? is answered Io, e a sega ni lako. The word beka softens questions, like 'perhaps' or 'might be'. (iTaukei Language Training Manual, Lesson 3)",
+    "culture": [
+      {
+        "text": "Mai kana! is a common expression throughout the Pacific, especially if you arrive at someone's home and they are already eating. It is considered impolite to eat in front of someone without inviting them to eat, and even people passing an open-sided house may hear 'Mai kana!'.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 3"
+      },
+      {
+        "text": "The invitation is usually just a polite acknowledgement, so do not feel pressure to accept; the polite answer is 'Vinaka vakalevu.' Use discernment if you do accept.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 3"
+      },
+      {
+        "text": "If you are asked whether you would like to eat or drink and you simply answer 'vinaka', in most cases that means 'No, thanks' and you won't get what is offered. If you want it, say 'Io,' followed by 'kerekere.'",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 3"
+      },
+      {
+        "text": "Knowing the local names of foods and drinks is important because market vendors, shop owners and villagers may only know the local names.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 3"
+      },
+      {
+        "text": "Expressing likes and dislikes is important to get the right services and preferences.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 3"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit27-m-1",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "kana",
+            "english": "eat"
+          },
+          {
+            "fijian": "kakana",
+            "english": "food"
+          },
+          {
+            "fijian": "gunu",
+            "english": "drink"
+          },
+          {
+            "fijian": "via",
+            "english": "to desire or wish, to want to"
+          },
+          {
+            "fijian": "mamau",
+            "english": "to be satisfied, full (food)"
+          },
+          {
+            "fijian": "vei?",
+            "english": "where? (question marker)"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 3 vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit27-m-2",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "via gunu",
+            "english": "to be thirsty; want to drink"
+          },
+          {
+            "fijian": "oti",
+            "english": "completed, accomplished, already"
+          },
+          {
+            "fijian": "kana vinaka",
+            "english": "tasty, good, appetizing, delicious"
+          },
+          {
+            "fijian": "vinaka vakalevu",
+            "english": "thanks a lot, thank you very much"
+          },
+          {
+            "fijian": "sa oti toka qo",
+            "english": "I have already eaten"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 3 vocabulary phrases."
+      },
+      {
+        "type": "matching",
+        "id": "unit27-m-3",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "Au via kana",
+            "english": "I want to eat"
+          },
+          {
+            "fijian": "Au via gunu",
+            "english": "I'm thirsty (I want to drink)"
+          },
+          {
+            "fijian": "Au sega ni via kana",
+            "english": "I am not hungry"
+          },
+          {
+            "fijian": "Au sega ni via gunu",
+            "english": "I am not thirsty"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Via 'want' is followed by verbs; sega ni makes it negative."
+      },
+      {
+        "type": "matching",
+        "id": "unit27-m-4",
+        "prompt": "Match each question with its answer (dialogue).",
+        "pairs": [
+          {
+            "fijian": "Lako mai, kana!",
+            "english": "Vinaka vakalevu. Au sa mamau."
+          },
+          {
+            "fijian": "O kana mai vei?",
+            "english": "Au kana mai taoni."
+          },
+          {
+            "fijian": "O kana cava?",
+            "english": "Au kana kari toa kei na raisi."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 1 pairs of lines."
+      },
+      {
+        "type": "matching",
+        "id": "unit27-m-5",
+        "prompt": "Match each question with its answer (dialogue 2).",
+        "pairs": [
+          {
+            "fijian": "Au via kana!",
+            "english": "Lako mai, kana!"
+          },
+          {
+            "fijian": "Au via gunu talega!",
+            "english": "Lako mai, mai gunu."
+          },
+          {
+            "fijian": "Kana vinaka dina na kakana!",
+            "english": "Kana vakalevu."
+          },
+          {
+            "fijian": "O sa mamau?",
+            "english": "Io, vinaka."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 2 pairs of lines."
+      },
+      {
+        "type": "matching",
+        "id": "unit27-m-6",
+        "prompt": "Match the drill prompt (T) with the answer (S).",
+        "pairs": [
+          {
+            "fijian": "O kana mai vei?",
+            "english": "Au kana mai vale."
+          },
+          {
+            "fijian": "Kana.",
+            "english": "Sa oti toka qo."
+          },
+          {
+            "fijian": "Kana vakalevu",
+            "english": "Vinaka vakalevu. Au sa mamau."
+          },
+          {
+            "fijian": "O sa mamau?",
+            "english": "Io, vinaka! Kana vinaka dina na kakana."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Question-answer drill."
+      },
+      {
+        "type": "matching",
+        "id": "unit27-m-7",
+        "prompt": "Match the spelling-exercise words.",
+        "pairs": [
+          {
+            "fijian": "taubale",
+            "english": "walk"
+          },
+          {
+            "fijian": "dredre",
+            "english": "laugh"
+          },
+          {
+            "fijian": "sogota",
+            "english": "to close"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Words glossed in the Lesson 3 practice."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-8",
+        "prompt": "What does 'Au via kana!' mean?",
+        "choices": [
+          "I want to drink!",
+          "I want to eat!",
+          "I am full.",
+          "I am not hungry."
+        ],
+        "answer": 1,
+        "explanation": "via means want to; kana means eat.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-9",
+        "prompt": "What does 'Au via gunu!' mean?",
+        "choices": [
+          "I'm thirsty (I want to drink)!",
+          "I want to eat!",
+          "I have already eaten.",
+          "I am full."
+        ],
+        "answer": 0,
+        "explanation": "gunu is drink.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-10",
+        "prompt": "What does 'via' mean?",
+        "choices": [
+          "to be full",
+          "to eat",
+          "to drink",
+          "to desire or wish, to want to"
+        ],
+        "answer": 3,
+        "explanation": "via is followed only by verbs.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-11",
+        "prompt": "What does 'kana' mean?",
+        "choices": [
+          "food",
+          "drink",
+          "eat",
+          "full"
+        ],
+        "answer": 2,
+        "explanation": "kana is the verb eat.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-12",
+        "prompt": "What does 'kakana' mean?",
+        "choices": [
+          "eat",
+          "food",
+          "drink",
+          "full"
+        ],
+        "answer": 1,
+        "explanation": "kakana is the noun food.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-13",
+        "prompt": "What does 'gunu' mean?",
+        "choices": [
+          "drink",
+          "eat",
+          "food",
+          "thirsty"
+        ],
+        "answer": 0,
+        "explanation": "gunu is the verb drink.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-14",
+        "prompt": "What does 'via gunu' mean?",
+        "choices": [
+          "to be full",
+          "to eat",
+          "to go",
+          "to be thirsty; want to drink"
+        ],
+        "answer": 3,
+        "explanation": "via gunu: thirsty.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-15",
+        "prompt": "What does 'mamau' mean?",
+        "choices": [
+          "thirsty",
+          "hungry",
+          "to be satisfied, full (food)",
+          "tasty"
+        ],
+        "answer": 2,
+        "explanation": "mamau is full.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-16",
+        "prompt": "What does 'Au sa mamau.' mean?",
+        "choices": [
+          "I am thirsty.",
+          "I am full (satisfied).",
+          "I want to eat.",
+          "I am not hungry."
+        ],
+        "answer": 1,
+        "explanation": "mamau is satisfied, full.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-17",
+        "prompt": "What does 'O sa mamau?' ask?",
+        "choices": [
+          "Are you full (satisfied)?",
+          "Are you thirsty?",
+          "Where are you going?",
+          "What are you eating?"
+        ],
+        "answer": 0,
+        "explanation": "mamau is full.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-18",
+        "prompt": "What does 'Kana vinaka' mean?",
+        "choices": [
+          "eat a lot",
+          "I am full",
+          "I have already eaten",
+          "tasty, good, appetizing, delicious"
+        ],
+        "answer": 3,
+        "explanation": "Kana vinaka (adj) is tasty.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-19",
+        "prompt": "What does 'Vinaka vakalevu' mean?",
+        "choices": [
+          "it is delicious",
+          "I am full",
+          "thanks a lot, thank you very much",
+          "I want to eat"
+        ],
+        "answer": 2,
+        "explanation": "vakalevu adds 'a lot'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-20",
+        "prompt": "What does 'Sa oti toka qo' mean?",
+        "choices": [
+          "I am thirsty",
+          "I have already eaten",
+          "I want to eat",
+          "I am not hungry"
+        ],
+        "answer": 1,
+        "explanation": "oti is completed.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-21",
+        "prompt": "What does 'oti' mean?",
+        "choices": [
+          "completed, accomplished, already",
+          "to want",
+          "to eat",
+          "food"
+        ],
+        "answer": 0,
+        "explanation": "oti is completed.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-22",
+        "prompt": "What does 'Vei?' mean?",
+        "choices": [
+          "who?",
+          "what?",
+          "when?",
+          "where? (question marker)"
+        ],
+        "answer": 3,
+        "explanation": "vei is a question marker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-23",
+        "prompt": "What is the polite answer to 'Mai kana!'?",
+        "choices": [
+          "Sega.",
+          "Kerekere.",
+          "Vinaka vakalevu.",
+          "Moce mada."
+        ],
+        "answer": 2,
+        "explanation": "The culture note gives Vinaka vakalevu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-24",
+        "prompt": "If you reply only 'vinaka' to an offer of food or drink, it is usually understood as:",
+        "choices": [
+          "Yes, please",
+          "No, thanks",
+          "Maybe",
+          "Thank you very much, I'll have it"
+        ],
+        "answer": 1,
+        "explanation": "If you want it, say 'Io' followed by 'kerekere'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-25",
+        "prompt": "How do you say you do want what is offered?",
+        "choices": [
+          "Io, followed by kerekere",
+          "Vinaka only",
+          "Sega",
+          "Moce"
+        ],
+        "answer": 0,
+        "explanation": "The manual says to say Io, then kerekere.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-26",
+        "prompt": "Why is 'Mai kana!' said?",
+        "choices": [
+          "It means goodbye",
+          "It means 'I'm hungry'",
+          "It is only said in church",
+          "It is a polite invitation to eat, especially if you arrive while people are eating"
+        ],
+        "answer": 3,
+        "explanation": "It is considered impolite to eat in front of someone without inviting them.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-27",
+        "prompt": "Which verb is used when the object of 'want' is a noun?",
+        "choices": [
+          "via",
+          "kana",
+          "vinakata",
+          "gunu"
+        ],
+        "answer": 2,
+        "explanation": "Au vinakata na ka qo, 'I want this thing'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-28",
+        "prompt": "What does 'Au vinakata na ka qo' mean?",
+        "choices": [
+          "I want to eat",
+          "I want this thing",
+          "I am thirsty",
+          "I have already eaten"
+        ],
+        "answer": 1,
+        "explanation": "vinakata is used with nouns.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-29",
+        "prompt": "'Via' want is followed only by:",
+        "choices": [
+          "verbs",
+          "nouns",
+          "adjectives",
+          "names"
+        ],
+        "answer": 0,
+        "explanation": "A noun object needs vinakata.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-30",
+        "prompt": "What does 'Au sega ni via kana' mean?",
+        "choices": [
+          "I am full",
+          "I want to eat",
+          "I have eaten",
+          "I am not hungry"
+        ],
+        "answer": 3,
+        "explanation": "sega ni makes via negative.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-31",
+        "prompt": "What does 'Au sega ni via gunu' mean?",
+        "choices": [
+          "I want to drink",
+          "I am hungry",
+          "I am not thirsty",
+          "I am full"
+        ],
+        "answer": 2,
+        "explanation": "sega is no, not.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-32",
+        "prompt": "How is a negative formed with 'via'?",
+        "choices": [
+          "Au + via + sega ni + verb",
+          "Au + sega ni + via + verb",
+          "Sega + au + via",
+          "Au + via + verb + sega"
+        ],
+        "answer": 1,
+        "explanation": "The subject is followed by sega ni and then via.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-33",
+        "prompt": "How does the Fijian answer to a negative question differ from English?",
+        "choices": [
+          "It fits the structure of the question",
+          "It fits the sense of the question",
+          "It is always 'sega'",
+          "It is always 'vinaka'"
+        ],
+        "answer": 0,
+        "explanation": "The English answer fits the sense; the Fijian answer fits the structure.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-34",
+        "prompt": "What does 'E a sega ni lako?' mean?",
+        "choices": [
+          "Will he go?",
+          "Where is he going?",
+          "He went.",
+          "Didn't he go?"
+        ],
+        "answer": 3,
+        "explanation": "A negative question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-35",
+        "prompt": "How is 'Didn't he go?' answered 'No, he didn't' in Fijian?",
+        "choices": [
+          "Sega, e a sega ni lako.",
+          "Io, e lako.",
+          "Io, e a sega ni lako.",
+          "Sega ni."
+        ],
+        "answer": 2,
+        "explanation": "Fijian answers fit the structure, so 'Io' is used.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-36",
+        "prompt": "What does 'beka' do in a question?",
+        "choices": [
+          "It makes the question negative",
+          "It reduces the harshness of the question",
+          "It marks the past tense",
+          "It means 'where'"
+        ],
+        "answer": 1,
+        "explanation": "The nearest meaning is 'perhaps' or 'might be'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-37",
+        "prompt": "Where does 'beka' fall in a question?",
+        "choices": [
+          "Immediately after the question words",
+          "At the end of the sentence",
+          "Before the verb 'kana'",
+          "Before the noun"
+        ],
+        "answer": 0,
+        "explanation": "'Beka' immediately falls after the question words or interrogative pronouns.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-38",
+        "prompt": "What does 'Kana vinaka dina na kakana!' mean?",
+        "choices": [
+          "I have already eaten.",
+          "I want to eat!",
+          "Where are you eating?",
+          "The food is really delicious!"
+        ],
+        "answer": 3,
+        "explanation": "kana vinaka is tasty; dina is really.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-39",
+        "prompt": "Which word is 'walk' in the spelling list?",
+        "choices": [
+          "dredre",
+          "sogota",
+          "taubale",
+          "tucake"
+        ],
+        "answer": 2,
+        "explanation": "Taubale (walk).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-40",
+        "prompt": "Which word is 'laugh'?",
+        "choices": [
+          "taubale",
+          "dredre",
+          "sogota",
+          "vakalevu"
+        ],
+        "answer": 1,
+        "explanation": "dredre (laugh).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-41",
+        "prompt": "Which word is 'to close'?",
+        "choices": [
+          "sogota",
+          "taubale",
+          "dredre",
+          "mamau"
+        ],
+        "answer": 0,
+        "explanation": "sogota (to close).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit27-m-42",
+        "prompt": "What does 'Lako mai, mai gunu.' invite someone to do?",
+        "choices": [
+          "Come and eat",
+          "Go home",
+          "Say it again",
+          "Come and drink"
+        ],
+        "answer": 3,
+        "explanation": "gunu is drink.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit27-m-43",
+        "prompt": "Type the Fijian for 'eat'.",
+        "answer": "kana",
+        "explanation": "kana is eat.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit27-m-44",
+        "prompt": "Type the Fijian for 'drink'.",
+        "answer": "gunu",
+        "explanation": "gunu is drink.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit27-m-45",
+        "prompt": "Type the Fijian for 'food'.",
+        "answer": "kakana",
+        "explanation": "kakana is food.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit27-m-46",
+        "prompt": "Type the Fijian for 'to be full (satisfied)'.",
+        "answer": "mamau",
+        "explanation": "mamau is full.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit27-m-47",
+        "prompt": "Type the Fijian for 'thank you very much'.",
+        "answer": "vinaka vakalevu",
+        "explanation": "Vinaka vakalevu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit27-m-48",
+        "prompt": "Type the Fijian for 'I want to eat'.",
+        "answer": "Au via kana",
+        "explanation": "via is want to.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit27-m-49",
+        "prompt": "Build: 'I want to drink.'",
+        "words": [
+          "mamau",
+          "kana",
+          "gunu",
+          "au",
+          "via"
+        ],
+        "answer": "Au via gunu",
+        "explanation": "via + verb.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit27-m-50",
+        "prompt": "Build: 'I am not hungry.'",
+        "words": [
+          "kana",
+          "sa",
+          "gunu",
+          "au",
+          "sega",
+          "ni",
+          "via"
+        ],
+        "answer": "Au sega ni via kana",
+        "explanation": "sega ni via.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit27-m-51",
+        "prompt": "Build: 'I have already eaten.'",
+        "words": [
+          "kana",
+          "qo",
+          "au",
+          "sa",
+          "oti",
+          "toka"
+        ],
+        "answer": "Sa oti toka qo",
+        "explanation": "oti is completed.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit27-m-52",
+        "prompt": "Build: 'I want this thing.'",
+        "words": [
+          "qo",
+          "cava",
+          "via",
+          "au",
+          "vinakata",
+          "na",
+          "ka"
+        ],
+        "answer": "Au vinakata na ka qo",
+        "explanation": "vinakata for noun objects.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit27-m-53",
+        "prompt": "Au ___ kana!",
+        "translation": "I want to eat!",
+        "answer": "via",
+        "explanation": "via means want to.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit27-m-54",
+        "prompt": "Au sega ni ___ gunu.",
+        "translation": "I am not thirsty.",
+        "answer": "via",
+        "explanation": "sega ni via + verb.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit27-m-55",
+        "prompt": "Vinaka ___.",
+        "translation": "Thank you very much.",
+        "answer": "vakalevu",
+        "explanation": "vakalevu adds 'a lot'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit27-m-56",
+        "prompt": "Au sa ___.",
+        "translation": "I am full (satisfied).",
+        "answer": "mamau",
+        "explanation": "mamau is full.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit27-m-57",
+        "prompt": "Au ___ na ka qo.",
+        "translation": "I want this thing.",
+        "answer": "vinakata",
+        "explanation": "vinakata is used when a noun is the object of 'want'.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      27
+    ],
+    "manualPages": "23-27"
+  },
+  "unit28": {
+    "title": "Where are you going?",
+    "description": "Asking and telling where you are going, plus common places",
+    "xp": 150,
+    "note": "Vei is an interrogative meaning 'where?' (O lako i vei? or O lai vei? 'Where are you going?'; O tiko mai vei? 'Where do you live?'; O lesu mai vei? 'Where have you returned from?'). Lai is a contraction of 'lako ki' (go to). Proper nouns, including names of people and places, independent pronouns and the word for 'who', are usually preceded by the article o (O Viti, O iko, O cei?). (iTaukei Language Training Manual, Lesson 4)",
+    "culture": [
+      {
+        "text": "Use these questions when being asked where you are going or coming from, or when you ask someone else; they are used in villages, towns, markets and shops.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 4"
+      },
+      {
+        "text": "Knowing the names of places lets you ask about whereabouts in villages and towns, even though you cannot yet converse fluently in the local dialect.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 4"
+      },
+      {
+        "text": "The word mokusiga means 'killing time', to do nothing in particular.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 4"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit28-m-1",
+        "prompt": "Match the places you can go.",
+        "pairs": [
+          {
+            "fijian": "Au la'i na makete",
+            "english": "I'm going to the market."
+          },
+          {
+            "fijian": "Au la'i na sitoa",
+            "english": "I'm going to the store (shop)"
+          },
+          {
+            "fijian": "Au la'i na koro",
+            "english": "I'm going to the village."
+          },
+          {
+            "fijian": "Au la'i na positovesi",
+            "english": "I'm going to the post office."
+          },
+          {
+            "fijian": "Au la'i valenibula",
+            "english": "I'm going to the hospital."
+          },
+          {
+            "fijian": "Au la'i na valenisoqo",
+            "english": "I'm going to the community hall"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "These are the sentences in Lesson 4."
+      },
+      {
+        "type": "matching",
+        "id": "unit28-m-2",
+        "prompt": "Match the places.",
+        "pairs": [
+          {
+            "fijian": "koro",
+            "english": "village"
+          },
+          {
+            "fijian": "koronivuli",
+            "english": "school"
+          },
+          {
+            "fijian": "baqe",
+            "english": "bank"
+          },
+          {
+            "fijian": "waqa",
+            "english": "boat"
+          },
+          {
+            "fijian": "positovesi",
+            "english": "post office"
+          },
+          {
+            "fijian": "gaunisala",
+            "english": "road"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Places for the question 'where's the...?'."
+      },
+      {
+        "type": "matching",
+        "id": "unit28-m-3",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "cakacaka",
+            "english": "work, action, occupation; to work, operate, do"
+          },
+          {
+            "fijian": "cava",
+            "english": "what?"
+          },
+          {
+            "fijian": "cakava",
+            "english": "to do, make, perform"
+          },
+          {
+            "fijian": "liu",
+            "english": "to go first, take the lead"
+          },
+          {
+            "fijian": "muri yani",
+            "english": "to go (follow) later"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 4 vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit28-m-4",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "osooso",
+            "english": "busy"
+          },
+          {
+            "fijian": "va qo",
+            "english": "over here (the side where you are)"
+          },
+          {
+            "fijian": "mokusiga",
+            "english": "'killing time' - to do nothing in particular"
+          },
+          {
+            "fijian": "lai",
+            "english": "contraction of 'lako ki', go to"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 4 vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit28-m-5",
+        "prompt": "Match the words with the meanings (Practice 5B).",
+        "pairs": [
+          {
+            "fijian": "cakacaka",
+            "english": "work, job"
+          },
+          {
+            "fijian": "muri yani",
+            "english": "to go (follow later)"
+          },
+          {
+            "fijian": "osooso",
+            "english": "busy"
+          },
+          {
+            "fijian": "liu",
+            "english": "taking the lead"
+          },
+          {
+            "fijian": "baqe",
+            "english": "bank"
+          },
+          {
+            "fijian": "positovesi",
+            "english": "post office"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "The manual's own matching exercise."
+      },
+      {
+        "type": "matching",
+        "id": "unit28-m-6",
+        "prompt": "Match the questions with the answers (Dialogue).",
+        "pairs": [
+          {
+            "fijian": "O (ni) lai vei?",
+            "english": "Au la'i cakacaka. O iko (kemuni)?"
+          },
+          {
+            "fijian": "Au se lako mada va qo!",
+            "english": "Au sa liu"
+          },
+          {
+            "fijian": "Oi, au na muri yani.",
+            "english": "Sa donu!"
+          },
+          {
+            "fijian": "Moce mada!",
+            "english": "Io, moce."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue 1 pairs."
+      },
+      {
+        "type": "matching",
+        "id": "unit28-m-7",
+        "prompt": "Match the 'where' questions.",
+        "pairs": [
+          {
+            "fijian": "O tiko mai vei?",
+            "english": "Where do you live?"
+          },
+          {
+            "fijian": "O lako i vei?",
+            "english": "Where are you going?"
+          },
+          {
+            "fijian": "O lai vei?",
+            "english": "Where are you going? (contracted)"
+          },
+          {
+            "fijian": "O lesu mai vei?",
+            "english": "Where have you returned/come back from?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "All use the question marker vei."
+      },
+      {
+        "type": "matching",
+        "id": "unit28-m-8",
+        "prompt": "Match the proper nouns.",
+        "pairs": [
+          {
+            "fijian": "O Viti",
+            "english": "Fiji"
+          },
+          {
+            "fijian": "O iko",
+            "english": "you (singular)"
+          },
+          {
+            "fijian": "O cei?",
+            "english": "Who?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Proper nouns are preceded by o."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-9",
+        "prompt": "What does 'O (ni) lai vei?' mean?",
+        "choices": [
+          "Where do you live?",
+          "Where are you going?",
+          "Who are you?",
+          "What is this?"
+        ],
+        "answer": 1,
+        "explanation": "vei is where.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-10",
+        "prompt": "What does 'Au la'i cakacaka' mean?",
+        "choices": [
+          "I'm going to work",
+          "I'm going to town",
+          "I'm going to the market",
+          "I'm busy"
+        ],
+        "answer": 0,
+        "explanation": "cakacaka is work.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-11",
+        "prompt": "What does 'Au la'i na makete' mean?",
+        "choices": [
+          "I'm going to the village.",
+          "I'm going to the store.",
+          "I'm going to the post office.",
+          "I'm going to the market."
+        ],
+        "answer": 3,
+        "explanation": "makete is market.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-12",
+        "prompt": "What does 'Au la'i na sitoa' mean?",
+        "choices": [
+          "I'm going to the market.",
+          "I'm going to the village.",
+          "I'm going to the store (shop)",
+          "I'm going to the hospital."
+        ],
+        "answer": 2,
+        "explanation": "sitoa is shop.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-13",
+        "prompt": "What does 'Au la'i na koro' mean?",
+        "choices": [
+          "I'm going to the market.",
+          "I'm going to the village.",
+          "I'm going to the hospital.",
+          "I'm going to the bank."
+        ],
+        "answer": 1,
+        "explanation": "koro is village.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-14",
+        "prompt": "What does 'Au la'i na positovesi' mean?",
+        "choices": [
+          "I'm going to the post office.",
+          "I'm going to the village.",
+          "I'm going to the market.",
+          "I'm going to the hospital."
+        ],
+        "answer": 0,
+        "explanation": "positovesi is post office.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-15",
+        "prompt": "What does 'Au la'i valenibula' mean?",
+        "choices": [
+          "I'm going to the community hall",
+          "I'm going to the market.",
+          "I'm going to the village.",
+          "I'm going to the hospital."
+        ],
+        "answer": 3,
+        "explanation": "valenibula is hospital.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-16",
+        "prompt": "What does 'Au la'i na valenisoqo' mean?",
+        "choices": [
+          "I'm going to the hospital.",
+          "I'm going to the village.",
+          "I'm going to the community hall",
+          "I'm going to work"
+        ],
+        "answer": 2,
+        "explanation": "valenisoqo is community hall.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-17",
+        "prompt": "What is the Fijian for 'hospital'?",
+        "choices": [
+          "valenisoqo",
+          "valenibula",
+          "positovesi",
+          "koronivuli"
+        ],
+        "answer": 1,
+        "explanation": "valenibula is hospital.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-18",
+        "prompt": "What is the Fijian for 'community hall'?",
+        "choices": [
+          "valenisoqo",
+          "valenibula",
+          "koronivuli",
+          "makete"
+        ],
+        "answer": 0,
+        "explanation": "valenisoqo is community hall.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-19",
+        "prompt": "What is the Fijian for 'market'?",
+        "choices": [
+          "sitoa",
+          "koro",
+          "baqe",
+          "makete"
+        ],
+        "answer": 3,
+        "explanation": "makete is market.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-20",
+        "prompt": "What does 'koronivuli' mean?",
+        "choices": [
+          "village",
+          "bank",
+          "school",
+          "hospital"
+        ],
+        "answer": 2,
+        "explanation": "koronivuli is school.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-21",
+        "prompt": "What does 'baqe' mean?",
+        "choices": [
+          "boat",
+          "bank",
+          "road",
+          "school"
+        ],
+        "answer": 1,
+        "explanation": "baqe is bank.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-22",
+        "prompt": "What does 'waqa' mean?",
+        "choices": [
+          "boat",
+          "bank",
+          "road",
+          "village"
+        ],
+        "answer": 0,
+        "explanation": "waqa is boat.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-23",
+        "prompt": "What does 'gaunisala' mean?",
+        "choices": [
+          "boat",
+          "bank",
+          "village",
+          "road"
+        ],
+        "answer": 3,
+        "explanation": "gaunisala is road.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-24",
+        "prompt": "What does 'cakacaka' mean?",
+        "choices": [
+          "busy",
+          "to do nothing",
+          "work, action, occupation",
+          "to go first"
+        ],
+        "answer": 2,
+        "explanation": "cakacaka is work.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-25",
+        "prompt": "What does 'cakava' mean?",
+        "choices": [
+          "to go first",
+          "to do, make, perform",
+          "busy",
+          "what"
+        ],
+        "answer": 1,
+        "explanation": "cakava is a verb.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-26",
+        "prompt": "What does 'liu' mean?",
+        "choices": [
+          "to go first, take the lead",
+          "to follow later",
+          "busy",
+          "over here"
+        ],
+        "answer": 0,
+        "explanation": "liu is to lead.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-27",
+        "prompt": "What does 'muri yani' mean?",
+        "choices": [
+          "to go first",
+          "busy",
+          "bank",
+          "to go (follow) later"
+        ],
+        "answer": 3,
+        "explanation": "muri yani is to follow later.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-28",
+        "prompt": "What does 'osooso' mean?",
+        "choices": [
+          "slow",
+          "work",
+          "busy",
+          "bank"
+        ],
+        "answer": 2,
+        "explanation": "osooso is busy.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-29",
+        "prompt": "What does 'va qo' mean?",
+        "choices": [
+          "over there",
+          "over here (the side where you are)",
+          "what",
+          "school"
+        ],
+        "answer": 1,
+        "explanation": "va qo is over here.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-30",
+        "prompt": "What does 'mokusiga' mean?",
+        "choices": [
+          "'killing time' - to do nothing in particular",
+          "busy",
+          "to go first",
+          "to work"
+        ],
+        "answer": 0,
+        "explanation": "mokusiga is killing time.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-31",
+        "prompt": "What is 'lai' a contraction of?",
+        "choices": [
+          "lako mai",
+          "lesu mai",
+          "la'i cakacaka",
+          "lako ki, 'go to'"
+        ],
+        "answer": 3,
+        "explanation": "Lai is a contraction of 'lako ki' go to.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-32",
+        "prompt": "What does 'O tiko mai vei?' mean?",
+        "choices": [
+          "Where are you going?",
+          "Who are you?",
+          "Where do you live?",
+          "What is this?"
+        ],
+        "answer": 2,
+        "explanation": "Literally, 'You live where?'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-33",
+        "prompt": "What does 'O lesu mai vei?' mean?",
+        "choices": [
+          "Where do you live?",
+          "Where have you returned/come back from?",
+          "Where are you going?",
+          "Who is going?"
+        ],
+        "answer": 1,
+        "explanation": "lesu is return.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-34",
+        "prompt": "What is the pattern for 'Please, where's the ...?'",
+        "choices": [
+          "E (I) vei beka na ...?",
+          "O cei beka na ...?",
+          "Na cava beka ...?",
+          "Au la'i na ..."
+        ],
+        "answer": 0,
+        "explanation": "E (I) vei beka na.......?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-35",
+        "prompt": "What is the pattern for 'Please, where's [a person's name]?'",
+        "choices": [
+          "Na cava beka o (name)?",
+          "Au la'i o (name)",
+          "O cei beka na (name)?",
+          "E (I) vei beka o (name)?"
+        ],
+        "answer": 3,
+        "explanation": "For people the article is o.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-36",
+        "prompt": "Which article usually precedes proper nouns?",
+        "choices": [
+          "na",
+          "e",
+          "o",
+          "i"
+        ],
+        "answer": 2,
+        "explanation": "Proper nouns are usually preceded by the article o.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-37",
+        "prompt": "What does 'O Viti' mean?",
+        "choices": [
+          "Pita",
+          "Fiji",
+          "Suva",
+          "you"
+        ],
+        "answer": 1,
+        "explanation": "Viti is Fiji.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-38",
+        "prompt": "What does 'O iko' mean?",
+        "choices": [
+          "you (singular)",
+          "Fiji",
+          "who",
+          "I"
+        ],
+        "answer": 0,
+        "explanation": "independent pronouns take o.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-39",
+        "prompt": "What does 'O cei?' mean?",
+        "choices": [
+          "What?",
+          "Where?",
+          "You",
+          "Who?"
+        ],
+        "answer": 3,
+        "explanation": "cei is who.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-40",
+        "prompt": "What does the word 'sega' do in 'Sega'?",
+        "choices": [
+          "It means where",
+          "It means yes",
+          "It means no",
+          "It means busy"
+        ],
+        "answer": 2,
+        "explanation": "sega is no.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit28-m-41",
+        "prompt": "In the Bible language, the proper noun article 'o' becomes:",
+        "choices": [
+          "na",
+          "ko",
+          "i",
+          "e"
+        ],
+        "answer": 1,
+        "explanation": "The manual says 'o' (or in the Bible language 'ko').",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit28-m-42",
+        "prompt": "Type the Fijian for 'village'.",
+        "answer": "koro",
+        "explanation": "koro is village.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit28-m-43",
+        "prompt": "Type the Fijian for 'bank'.",
+        "answer": "baqe",
+        "explanation": "baqe is bank.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit28-m-44",
+        "prompt": "Type the Fijian for 'boat'.",
+        "answer": "waqa",
+        "explanation": "waqa is boat.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit28-m-45",
+        "prompt": "Type the Fijian for 'road'.",
+        "answer": "gaunisala",
+        "explanation": "gaunisala is road.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit28-m-46",
+        "prompt": "Type the Fijian for 'busy'.",
+        "answer": "osooso",
+        "explanation": "osooso is busy.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit28-m-47",
+        "prompt": "Type the Fijian for 'work'.",
+        "answer": "cakacaka",
+        "explanation": "cakacaka is work.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit28-m-48",
+        "prompt": "Type the Fijian for 'post office'.",
+        "answer": "positovesi",
+        "explanation": "positovesi is post office.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit28-m-49",
+        "prompt": "Build: 'I'm going to the market.'",
+        "words": [
+          "koro",
+          "makete",
+          "vei",
+          "au",
+          "la'i",
+          "na"
+        ],
+        "answer": "Au la'i na makete",
+        "explanation": "makete is market.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit28-m-50",
+        "prompt": "Build: 'I'm going to the village.'",
+        "words": [
+          "makete",
+          "koro",
+          "sitoa",
+          "au",
+          "la'i",
+          "na"
+        ],
+        "answer": "Au la'i na koro",
+        "explanation": "koro is village.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit28-m-51",
+        "prompt": "Build: 'I'm going to work.'",
+        "words": [
+          "na",
+          "osooso",
+          "cakacaka",
+          "au",
+          "la'i"
+        ],
+        "answer": "Au la'i cakacaka",
+        "explanation": "cakacaka is work.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit28-m-52",
+        "prompt": "Build: 'I'm going first (taking the lead).'",
+        "words": [
+          "yani",
+          "muri",
+          "liu",
+          "au",
+          "sa"
+        ],
+        "answer": "Au sa liu",
+        "explanation": "liu is to lead.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit28-m-53",
+        "prompt": "Build: 'I will follow later.'",
+        "words": [
+          "liu",
+          "yani",
+          "sa",
+          "au",
+          "na",
+          "muri"
+        ],
+        "answer": "Au na muri yani",
+        "explanation": "muri yani is to follow later.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit28-m-54",
+        "prompt": "Build: 'Where have you returned from?'",
+        "words": [
+          "lako",
+          "vei",
+          "tiko",
+          "o",
+          "lesu",
+          "mai"
+        ],
+        "answer": "O lesu mai vei",
+        "explanation": "vei is where.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit28-m-55",
+        "prompt": "Build: 'I'm going over here, please.'",
+        "words": [
+          "qo",
+          "liu",
+          "muri",
+          "au",
+          "lako",
+          "mada",
+          "va"
+        ],
+        "answer": "Au lako mada va qo",
+        "explanation": "va qo is over here.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit28-m-56",
+        "prompt": "O (ni) la'i ___?",
+        "translation": "Where are you going?",
+        "answer": "vei",
+        "explanation": "vei is where.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit28-m-57",
+        "prompt": "Au la'i na ___.",
+        "translation": "I'm going to the village.",
+        "answer": "koro",
+        "explanation": "koro is village.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit28-m-58",
+        "prompt": "Au la'i ___.",
+        "translation": "I'm going to the hospital.",
+        "answer": "valenibula",
+        "explanation": "valenibula is hospital.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit28-m-59",
+        "prompt": "O tiko mai ___?",
+        "translation": "Where do you live?",
+        "answer": "vei",
+        "explanation": "vei is where.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit28-m-60",
+        "prompt": "Au na ___ yani.",
+        "translation": "I will follow later.",
+        "answer": "muri",
+        "explanation": "muri yani is to follow later.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      28
+    ],
+    "manualPages": "28-32"
+  },
+  "unit29": {
+    "title": "Talking about my family",
+    "description": "Family words, possessive suffixes qu, mu, na and asking about names of relatives",
+    "xp": 150,
+    "note": "Family words take possessive suffixes: -qu (my), -mu (your), -na (his/her), e.g. taciqu, tamamu, yacana. Taci-na is a younger sibling of the same sex, tuaka-na an older sibling of the same sex, and gane-na a sibling of the opposite sex (a male saying ganequ means 'my sister', a female means 'my brother'). The pattern for a relative's name is Na yaca i tamaqu o William, using the possessive marker i and the proper noun article o. (iTaukei Language Training Manual, Lesson 5)",
+    "culture": [
+      {
+        "text": "Knowing people and their families is vital to working with iTaukei people.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 5"
+      },
+      {
+        "text": "Mentioning your family members and how you relate to them is part of introducing yourself: after asking for your name, people will move on to your family members.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 5"
+      },
+      {
+        "text": "Talk about family in informal discussions with friends, guests and relatives, and in both formal and informal discussions when responding to questions about your family.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 5"
+      },
+      {
+        "text": "The manual's homework is to draw your host family's family tree, write how each person is related, and bring it to class to tell your LCF and fellow PCTs.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 5"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit29-m-1",
+        "prompt": "Match the family words.",
+        "pairs": [
+          {
+            "fijian": "vuvale",
+            "english": "family"
+          },
+          {
+            "fijian": "itubutubu",
+            "english": "parents"
+          },
+          {
+            "fijian": "tina",
+            "english": "mother"
+          },
+          {
+            "fijian": "tama",
+            "english": "father"
+          },
+          {
+            "fijian": "watiqu",
+            "english": "my husband/my wife"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Lesson 5 vocabulary."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-2",
+        "prompt": "Match the family words.",
+        "pairs": [
+          {
+            "fijian": "tuakaqu",
+            "english": "my older brother/sister (same sex)"
+          },
+          {
+            "fijian": "ganequ",
+            "english": "my brother/sister (opposite sex)"
+          },
+          {
+            "fijian": "taciqu",
+            "english": "my younger brother/sister (same sex)"
+          },
+          {
+            "fijian": "luvequ (tagane/yalewa)",
+            "english": "my son/daughter"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Siblings are named by age and sex relative to the speaker."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-3",
+        "prompt": "Match the suffixed words.",
+        "pairs": [
+          {
+            "fijian": "taci-na",
+            "english": "his younger brother/her younger sister"
+          },
+          {
+            "fijian": "tuaka-na",
+            "english": "his older brother/sister"
+          },
+          {
+            "fijian": "gane-na",
+            "english": "her brother or his sister"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Third person forms from the grammar focus."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-4",
+        "prompt": "Match the first-person suffixed words.",
+        "pairs": [
+          {
+            "fijian": "taci-qu",
+            "english": "my younger brother/sister (same sex)"
+          },
+          {
+            "fijian": "tuaka-qu",
+            "english": "my older brother/sister (same sex)"
+          },
+          {
+            "fijian": "gane-qu",
+            "english": "my sibling of the opposite sex"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "-qu means my."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-5",
+        "prompt": "Match the Kini and David lines.",
+        "pairs": [
+          {
+            "fijian": "O cei beka na yaca i tamamu?",
+            "english": "What is your father's name?"
+          },
+          {
+            "fijian": "Na yaca i tamaqu o William.",
+            "english": "My father's name is William."
+          },
+          {
+            "fijian": "O cei beka na yaca i tinamu?",
+            "english": "What is your mother's name?"
+          },
+          {
+            "fijian": "Na yaca i tinaqu o Nancy.",
+            "english": "My mother's name is Nancy."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue about parents."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-6",
+        "prompt": "Match the Kini and David lines.",
+        "pairs": [
+          {
+            "fijian": "O cei beka na yaca i tacimu?",
+            "english": "What is your brother's name?"
+          },
+          {
+            "fijian": "Na yaca i taciqu o Andrew",
+            "english": "My brother's name is Andrew."
+          },
+          {
+            "fijian": "O cei beka na yaca i ganemu?",
+            "english": "What is your sister's name?"
+          },
+          {
+            "fijian": "Na yaca i ganequ o Nicole.",
+            "english": "My sister's name is Nicole."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Dialogue about siblings."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-7",
+        "prompt": "Match the patterns.",
+        "pairs": [
+          {
+            "fijian": "Oqo o ___",
+            "english": "This is my ___"
+          },
+          {
+            "fijian": "Na yacana o ___",
+            "english": "Her name is ___"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Patterns for introducing family."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-8",
+        "prompt": "Match the useful expressions.",
+        "pairs": [
+          {
+            "fijian": "Sa mate o Buqu",
+            "english": "My (grandmother) passed away."
+          },
+          {
+            "fijian": "Isa...Au rarawa talega!",
+            "english": "I'm sorry to hear that."
+          },
+          {
+            "fijian": "E vakawati o koya",
+            "english": "He/She's married."
+          },
+          {
+            "fijian": "E sega ni vakawati",
+            "english": "He/She's single."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Useful expressions about family."
+      },
+      {
+        "type": "matching",
+        "id": "unit29-m-9",
+        "prompt": "Match the notes.",
+        "pairs": [
+          {
+            "fijian": "E sega na taciqu/tuakaqu/ganequ",
+            "english": "I don't have any siblings"
+          },
+          {
+            "fijian": "Au le dua ga",
+            "english": "I'm the only child."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Practice note."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-10",
+        "prompt": "What does 'vuvale' mean?",
+        "choices": [
+          "parents",
+          "family",
+          "father",
+          "mother"
+        ],
+        "answer": 1,
+        "explanation": "vuvale is family.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-11",
+        "prompt": "What does 'itubutubu' mean?",
+        "choices": [
+          "parents",
+          "family",
+          "mother",
+          "my husband/my wife"
+        ],
+        "answer": 0,
+        "explanation": "itubutubu is parents.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-12",
+        "prompt": "What does 'tina' mean?",
+        "choices": [
+          "father",
+          "parents",
+          "family",
+          "mother"
+        ],
+        "answer": 3,
+        "explanation": "tina is mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-13",
+        "prompt": "What does 'tama' mean?",
+        "choices": [
+          "mother",
+          "parents",
+          "father",
+          "son"
+        ],
+        "answer": 2,
+        "explanation": "tama is father.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-14",
+        "prompt": "What does 'watiqu' mean?",
+        "choices": [
+          "my father",
+          "my husband/my wife",
+          "my parents",
+          "my family"
+        ],
+        "answer": 1,
+        "explanation": "wati is spouse; -qu is my.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-15",
+        "prompt": "What does 'tuakaqu' mean?",
+        "choices": [
+          "my older brother/sister (same sex)",
+          "my younger brother/sister",
+          "my brother/sister (opposite sex)",
+          "my son/daughter"
+        ],
+        "answer": 0,
+        "explanation": "tuaka- is older.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-16",
+        "prompt": "What does 'ganequ' mean?",
+        "choices": [
+          "my older brother/sister (same sex)",
+          "my younger brother/sister (same sex)",
+          "my husband/wife",
+          "my brother/sister (opposite sex)"
+        ],
+        "answer": 3,
+        "explanation": "gane- is opposite sex.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-17",
+        "prompt": "What does 'taciqu' mean?",
+        "choices": [
+          "my older brother/sister (same sex)",
+          "my brother/sister (opposite sex)",
+          "my younger brother/sister (same sex)",
+          "my child"
+        ],
+        "answer": 2,
+        "explanation": "taci- is younger, same sex.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-18",
+        "prompt": "What does 'luvequ' mean?",
+        "choices": [
+          "my brother",
+          "my son/daughter",
+          "my parents",
+          "my husband"
+        ],
+        "answer": 1,
+        "explanation": "luve- is child; tagane is son and yalewa is daughter.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-19",
+        "prompt": "What does 'taci-na' mean?",
+        "choices": [
+          "his younger brother/her younger sister",
+          "his older brother/sister",
+          "her brother or his sister",
+          "my younger sibling"
+        ],
+        "answer": 0,
+        "explanation": "-na is his/her.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-20",
+        "prompt": "What does 'tuaka-na' mean?",
+        "choices": [
+          "his younger brother",
+          "her brother",
+          "my older brother",
+          "his older brother/sister"
+        ],
+        "answer": 3,
+        "explanation": "tuaka- is older.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-21",
+        "prompt": "What does 'gane-na' mean?",
+        "choices": [
+          "his older brother",
+          "her younger sister",
+          "her brother or his sister",
+          "my sister"
+        ],
+        "answer": 2,
+        "explanation": "Opposite sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-22",
+        "prompt": "A male says 'ganequ'. What does he mean?",
+        "choices": [
+          "my brother",
+          "my sister",
+          "my father",
+          "my wife"
+        ],
+        "answer": 1,
+        "explanation": "Opposite sex sibling: a male's gane is a sister.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-23",
+        "prompt": "A female says 'ganequ'. What does she mean?",
+        "choices": [
+          "my brother",
+          "my sister",
+          "my mother",
+          "my husband"
+        ],
+        "answer": 0,
+        "explanation": "Opposite sex sibling: a female's gane is a brother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-24",
+        "prompt": "For a male, 'taciqu' means:",
+        "choices": [
+          "my sister",
+          "my mother",
+          "my wife",
+          "my brother"
+        ],
+        "answer": 3,
+        "explanation": "Same sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-25",
+        "prompt": "For a female, 'taciqu' means:",
+        "choices": [
+          "my brother",
+          "my father",
+          "my sister",
+          "my husband"
+        ],
+        "answer": 2,
+        "explanation": "Same sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-26",
+        "prompt": "Which suffix means 'my'?",
+        "choices": [
+          "-mu",
+          "-qu",
+          "-na",
+          "-dra"
+        ],
+        "answer": 1,
+        "explanation": "-qu is first person singular.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-27",
+        "prompt": "Which suffix means 'your'?",
+        "choices": [
+          "-mu",
+          "-qu",
+          "-na",
+          "-dra"
+        ],
+        "answer": 0,
+        "explanation": "-mu is second person singular.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-28",
+        "prompt": "Which suffix means 'his/her'?",
+        "choices": [
+          "-qu",
+          "-mu",
+          "-dra",
+          "-na"
+        ],
+        "answer": 3,
+        "explanation": "-na is third person singular.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-29",
+        "prompt": "What does 'O cei beka na yaca i tamamu?' mean?",
+        "choices": [
+          "What is your mother's name?",
+          "What is your brother's name?",
+          "What is your father's name?",
+          "What is your sister's name?"
+        ],
+        "answer": 2,
+        "explanation": "tamamu is your father.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-30",
+        "prompt": "What does 'O cei beka na yaca i tinamu?' mean?",
+        "choices": [
+          "What is your father's name?",
+          "What is your mother's name?",
+          "What is your brother's name?",
+          "What is your sister's name?"
+        ],
+        "answer": 1,
+        "explanation": "tinamu is your mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-31",
+        "prompt": "What does 'O cei beka na yaca i tacimu?' mean?",
+        "choices": [
+          "What is your brother's name?",
+          "What is your father's name?",
+          "What is your sister's name?",
+          "What is your mother's name?"
+        ],
+        "answer": 0,
+        "explanation": "tacimu is your younger sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-32",
+        "prompt": "What does 'O cei beka na yaca i ganemu?' mean?",
+        "choices": [
+          "What is your brother's name?",
+          "What is your father's name?",
+          "What is your mother's name?",
+          "What is your sister's name?"
+        ],
+        "answer": 3,
+        "explanation": "ganemu is your opposite sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-33",
+        "prompt": "What does 'Na yaca i tamaqu o William.' mean?",
+        "choices": [
+          "My mother's name is Nancy.",
+          "My brother's name is Andrew.",
+          "My father's name is William.",
+          "My sister's name is Nicole."
+        ],
+        "answer": 2,
+        "explanation": "tamaqu is my father.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-34",
+        "prompt": "What does 'Na yaca i tinaqu o Nancy.' mean?",
+        "choices": [
+          "My father's name is William.",
+          "My mother's name is Nancy.",
+          "My brother's name is Andrew.",
+          "My sister's name is Nicole."
+        ],
+        "answer": 1,
+        "explanation": "tinaqu is my mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-35",
+        "prompt": "What does 'Na yaca i taciqu o Andrew' mean?",
+        "choices": [
+          "My brother's name is Andrew.",
+          "My father's name is William.",
+          "My mother's name is Nancy.",
+          "My sister's name is Nicole."
+        ],
+        "answer": 0,
+        "explanation": "taciqu is my brother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-36",
+        "prompt": "What does 'Na yaca i ganequ o Nicole.' mean?",
+        "choices": [
+          "My brother's name is Andrew.",
+          "My mother's name is Nancy.",
+          "My father's name is William.",
+          "My sister's name is Nicole."
+        ],
+        "answer": 3,
+        "explanation": "ganequ is my opposite sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-37",
+        "prompt": "What does 'Oqo o ___' mean?",
+        "choices": [
+          "Her name is ___",
+          "Where is ___?",
+          "This is my ___",
+          "I want ___"
+        ],
+        "answer": 2,
+        "explanation": "A pattern for introducing family.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-38",
+        "prompt": "What does 'Na yacana o ___' mean?",
+        "choices": [
+          "This is my ___",
+          "Her name is ___",
+          "Who is ___?",
+          "Where is ___?"
+        ],
+        "answer": 1,
+        "explanation": "yacana is his/her name.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-39",
+        "prompt": "Which word in 'O cei beka na yaca i tamamu?' is the possessive marker?",
+        "choices": [
+          "i",
+          "na",
+          "o",
+          "beka"
+        ],
+        "answer": 0,
+        "explanation": "i links the possessed noun to the possessor.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-40",
+        "prompt": "Which word is the proper noun article in 'Na yaca i tamaqu o William'?",
+        "choices": [
+          "na",
+          "i",
+          "qu",
+          "o"
+        ],
+        "answer": 3,
+        "explanation": "o precedes names.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-41",
+        "prompt": "What does 'E sega na taciqu/tuakaqu/ganequ' mean?",
+        "choices": [
+          "I'm the only child",
+          "He's married",
+          "I don't have any siblings",
+          "My grandmother passed away"
+        ],
+        "answer": 2,
+        "explanation": "sega is none.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-42",
+        "prompt": "What does 'Au le dua ga' mean?",
+        "choices": [
+          "I don't have any siblings",
+          "I'm the only child.",
+          "I'm married",
+          "I'm sorry"
+        ],
+        "answer": 1,
+        "explanation": "Au le dua ga.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-43",
+        "prompt": "What does 'Sa mate o Buqu' mean?",
+        "choices": [
+          "My (grandmother) passed away.",
+          "I'm sorry to hear that.",
+          "He/She's married.",
+          "He/She's single."
+        ],
+        "answer": 0,
+        "explanation": "buqu is my grandmother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-44",
+        "prompt": "What does 'Isa...Au rarawa talega!' mean?",
+        "choices": [
+          "My grandmother passed away.",
+          "He/She's married.",
+          "He/She's single.",
+          "I'm sorry to hear that."
+        ],
+        "answer": 3,
+        "explanation": "A sympathy expression.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-45",
+        "prompt": "What does 'E vakawati o koya' mean?",
+        "choices": [
+          "He/She's single.",
+          "I'm sorry to hear that.",
+          "He/She's married.",
+          "I'm the only child."
+        ],
+        "answer": 2,
+        "explanation": "vakawati is married.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-46",
+        "prompt": "What does 'E sega ni vakawati' mean?",
+        "choices": [
+          "He/She's married.",
+          "He/She's single.",
+          "I'm sorry to hear that.",
+          "I'm the only child."
+        ],
+        "answer": 1,
+        "explanation": "sega ni vakawati is not married.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-47",
+        "prompt": "Practice 7: 'O cei o Maciu? E ___na Sera.' (He is Sera's husband)",
+        "choices": [
+          "wati",
+          "tina",
+          "gane",
+          "taci"
+        ],
+        "answer": 0,
+        "explanation": "wati is spouse.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-48",
+        "prompt": "Practice 7: 'O cei o Sera? E ___na Daiana.' (She is Diana's mother)",
+        "choices": [
+          "wati",
+          "gane",
+          "luve",
+          "tina"
+        ],
+        "answer": 3,
+        "explanation": "tina is mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-49",
+        "prompt": "Practice 7: 'O cei o Daiana? E ___na Maikeli.' (She is Maikeli's sister)",
+        "choices": [
+          "taci",
+          "wati",
+          "gane",
+          "tina"
+        ],
+        "answer": 2,
+        "explanation": "Opposite sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-50",
+        "prompt": "Practice 7: 'O cei o Etuate? E ___na Tomasi.' (He is Tomasi's brother)",
+        "choices": [
+          "gane",
+          "taci",
+          "wati",
+          "luve"
+        ],
+        "answer": 1,
+        "explanation": "Same sex sibling (both male).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit29-m-51",
+        "prompt": "Practice 7: 'O cei o Maciu? E ___na Etuate.' (He is Etuate's grandfather)",
+        "choices": [
+          "bu",
+          "tina",
+          "taci",
+          "wati"
+        ],
+        "answer": 0,
+        "explanation": "bu is a grandparent (buqu is my grandmother).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit29-m-52",
+        "prompt": "Type the Fijian for 'mother'.",
+        "answer": "tina",
+        "explanation": "tina is mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit29-m-53",
+        "prompt": "Type the Fijian for 'father'.",
+        "answer": "tama",
+        "explanation": "tama is father.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit29-m-54",
+        "prompt": "Type the Fijian for 'family'.",
+        "answer": "vuvale",
+        "explanation": "vuvale is family.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit29-m-55",
+        "prompt": "Type the Fijian for 'parents'.",
+        "answer": "itubutubu",
+        "explanation": "itubutubu is parents.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit29-m-56",
+        "prompt": "Type the Fijian for 'my husband/my wife'.",
+        "answer": "watiqu",
+        "explanation": "watiqu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit29-m-57",
+        "prompt": "Type the Fijian for 'my younger brother/sister (same sex)'.",
+        "answer": "taciqu",
+        "explanation": "taciqu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit29-m-58",
+        "prompt": "Type the Fijian for 'my older brother/sister (same sex)'.",
+        "answer": "tuakaqu",
+        "explanation": "tuakaqu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit29-m-59",
+        "prompt": "Build: 'My father's name is William.'",
+        "words": [
+          "taciqu",
+          "tinaqu",
+          "william",
+          "na",
+          "yaca",
+          "i",
+          "tamaqu",
+          "o"
+        ],
+        "answer": "Na yaca i tamaqu o William",
+        "explanation": "tamaqu is my father.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit29-m-60",
+        "prompt": "Build: 'What is your mother's name?'",
+        "words": [
+          "tamamu",
+          "tinamu",
+          "ganemu",
+          "o",
+          "cei",
+          "beka",
+          "na",
+          "yaca",
+          "i"
+        ],
+        "answer": "O cei beka na yaca i tinamu",
+        "explanation": "tinamu is your mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit29-m-61",
+        "prompt": "Build: 'My sister's name is Nicole.'",
+        "words": [
+          "tamaqu",
+          "taciqu",
+          "nicole",
+          "na",
+          "yaca",
+          "i",
+          "ganequ",
+          "o"
+        ],
+        "answer": "Na yaca i ganequ o Nicole",
+        "explanation": "ganequ is my opposite sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit29-m-62",
+        "prompt": "Build: 'I'm the only child.'",
+        "words": [
+          "sega",
+          "ga",
+          "na",
+          "au",
+          "le",
+          "dua"
+        ],
+        "answer": "Au le dua ga",
+        "explanation": "Au le dua ga.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit29-m-63",
+        "prompt": "Build: 'He/She's single.'",
+        "words": [
+          "o",
+          "vakawati",
+          "koya",
+          "e",
+          "sega",
+          "ni"
+        ],
+        "answer": "E sega ni vakawati",
+        "explanation": "sega ni vakawati.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit29-m-64",
+        "prompt": "Na yaca i tamaqu o ___.",
+        "translation": "My father's name is William.",
+        "answer": "William",
+        "explanation": "The name follows the proper noun article o.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit29-m-65",
+        "prompt": "O cei beka na yaca i ___?",
+        "translation": "What is your mother's name?",
+        "answer": "tinamu",
+        "explanation": "tinamu is your mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit29-m-66",
+        "prompt": "E ___ o koya.",
+        "translation": "He/She's married.",
+        "answer": "vakawati",
+        "explanation": "vakawati is married.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit29-m-67",
+        "prompt": "O cei o Sera? E ___na Daiana.",
+        "translation": "Who is Sera? She is Diana's mother.",
+        "answer": "tina",
+        "explanation": "tina is mother.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit29-m-68",
+        "prompt": "O cei o Sulueti? E ___na Maikeli.",
+        "translation": "Who is Sulueti? She is Maikeli's wife.",
+        "answer": "wati",
+        "explanation": "wati is spouse.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit29-m-69",
+        "prompt": "O cei o Maikeli? E ___na Daiana.",
+        "translation": "Who is Maikeli? He is Diana's brother.",
+        "answer": "gane",
+        "explanation": "gane is the opposite sex sibling.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "sessionSize": 10,
+    "skills": [
+      29
+    ],
+    "manualPages": "33-38"
+  },
+  "unit30": {
+    "title": "Catching a bus / boat",
+    "description": "Ask and answer how to get somewhere and whether it is near or far.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "Fijian has no verb 'to be', so to ask about distance you use a subject and an adverb: E yawa? (Is it far?) and E voleka? (Is it near?). Fijians often use the contraction 'lai' for 'lako ki' or 'lako i' (go to), as in Au la'i Nausori. Add 'beka' after the verb and before the preposition to ask politely; without it you sound rude and forceful. With no question word, intonation alone marks a question. (iTaukei Language Training Manual, Lesson 6)",
+    "culture": [
+      {
+        "text": "Lesson 6 helps you ask and answer questions about how to get to a certain place so you can reach your destination safely, and ask whether a place is near or far when making travel plans.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 6"
+      },
+      {
+        "text": "Use these questions when visiting a new place or guiding someone there: in towns, villages, vans, buses and shops.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 6"
+      },
+      {
+        "text": "The manual says that using 'beka' makes a question polite; without it you sound rude and forceful.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 6"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit30-m-1",
+        "prompt": "Match the question to its meaning.",
+        "pairs": [
+          {
+            "fijian": "O la'i Nausori?",
+            "english": "Are you going to Nausori?"
+          },
+          {
+            "fijian": "Sa voleka?",
+            "english": "Is it getting close?"
+          },
+          {
+            "fijian": "E yawa?",
+            "english": "Is it far?"
+          },
+          {
+            "fijian": "E voleka?",
+            "english": "Is it close?"
+          },
+          {
+            "fijian": "E se yawa.",
+            "english": "It's still far."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit30-m-2",
+        "prompt": "Match the Fijian to the English.",
+        "pairs": [
+          {
+            "fijian": "Io",
+            "english": "Yes"
+          },
+          {
+            "fijian": "Moce mada",
+            "english": "Bye"
+          },
+          {
+            "fijian": "Se bera",
+            "english": "Not yet"
+          },
+          {
+            "fijian": "Sa vinaka",
+            "english": "Ok"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit30-m-3",
+        "prompt": "Match the bus phrases.",
+        "pairs": [
+          {
+            "fijian": "Au sa sobu i ke.",
+            "english": "I'm getting off here."
+          },
+          {
+            "fijian": "E vica na ivodovodo?",
+            "english": "How much is the fare?"
+          },
+          {
+            "fijian": "E ya rua na dola.",
+            "english": "Two dollars."
+          },
+          {
+            "fijian": "I vei na ikelekele ni basi?",
+            "english": "Where's the bus stand/bus stop?"
+          },
+          {
+            "fijian": "I vei na sala i Nadi?",
+            "english": "How do I get to Nadi?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit30-m-4",
+        "prompt": "Match the dialogue lines.",
+        "pairs": [
+          {
+            "fijian": "Au la'i Serea.",
+            "english": "I'm going to Serea."
+          },
+          {
+            "fijian": "Qo beka o Sawani?",
+            "english": "Is this Sawani?"
+          },
+          {
+            "fijian": "Sega, o Navatuvula.",
+            "english": "No, it's Navatuvula."
+          },
+          {
+            "fijian": "Oni la'i vei?",
+            "english": "Where are you going? (formal)"
+          },
+          {
+            "fijian": "Au la'i Nausori.",
+            "english": "I'm going to Nausori."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-5",
+        "prompt": "What does 'O la'i Nausori?' mean?",
+        "choices": [
+          "Is it far?",
+          "Are you going to Nausori?",
+          "Where's the bus stop?",
+          "I'm getting off here."
+        ],
+        "answer": 1,
+        "explanation": "Dialogue 1 line A: 'Are you going to Nausori?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-6",
+        "prompt": "What does 'Sa voleka?' mean?",
+        "choices": [
+          "Is it getting close?",
+          "Is it far?",
+          "How much is the fare?",
+          "Not yet."
+        ],
+        "answer": 0,
+        "explanation": "The manual glosses 'Sa voleka?' as 'Is it getting close?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-7",
+        "prompt": "How do you say 'Is it far?'",
+        "choices": [
+          "E voleka?",
+          "Sa voleka?",
+          "Se bera.",
+          "E yawa?"
+        ],
+        "answer": 3,
+        "explanation": "E + yawa: subject plus adverb, 'Is it far?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-8",
+        "prompt": "How do you say 'Is it close?'",
+        "choices": [
+          "E yawa?",
+          "E se yawa.",
+          "E voleka?",
+          "Au sa sobu i ke."
+        ],
+        "answer": 2,
+        "explanation": "E + voleka: subject plus adverb, 'Is it near?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-9",
+        "prompt": "What does 'E se yawa.' mean?",
+        "choices": [
+          "Is it far?",
+          "It's still far.",
+          "It's getting close.",
+          "Not yet."
+        ],
+        "answer": 1,
+        "explanation": "Sega, e se yawa = No, it's still far.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-10",
+        "prompt": "What does 'Sega, au la'i Vunidawa.' mean?",
+        "choices": [
+          "No, I'm going to Vunidawa.",
+          "No, it's Navatuvula.",
+          "Yes, I'm going to Nausori.",
+          "No, I'm going to Serea."
+        ],
+        "answer": 0,
+        "explanation": "Speaker B answers: 'No, I'm going to Vunidawa.'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-11",
+        "prompt": "What does 'Qo beka o Sawani?' mean?",
+        "choices": [
+          "Is this bus going to Matailobau?",
+          "What place is this?",
+          "Is it getting close?",
+          "Is this Sawani?"
+        ],
+        "answer": 3,
+        "explanation": "The manual translates it 'Is this Sawani?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-12",
+        "prompt": "What does 'E lako beka i Matailobau na basi qo?' mean?",
+        "choices": [
+          "Is this Matailobau?",
+          "Are you going to Matailobau?",
+          "Does this bus go to Matailobau?",
+          "Where's the bus stop?"
+        ],
+        "answer": 2,
+        "explanation": "The manual translates it 'Does this bus go to Matailobau?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-13",
+        "prompt": "What does 'Au sa sobu i ke.' mean?",
+        "choices": [
+          "I'm going to Suva.",
+          "I'm getting off here.",
+          "Not yet.",
+          "It's still far."
+        ],
+        "answer": 1,
+        "explanation": "'Au sa sobu i ke' = I'm getting off here.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-14",
+        "prompt": "What does 'Se bera.' mean?",
+        "choices": [
+          "Not yet.",
+          "Yes.",
+          "Bye.",
+          "Ok."
+        ],
+        "answer": 0,
+        "explanation": "'Se bera' = Not yet.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-15",
+        "prompt": "What does 'E vica na ivodovodo?' mean?",
+        "choices": [
+          "Where's the bus stop?",
+          "How do I get to Nadi?",
+          "Is it far?",
+          "How much is the fare?"
+        ],
+        "answer": 3,
+        "explanation": "'ivodovodo' is the fare in 'How much is the fare?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-16",
+        "prompt": "What does 'E ya rua na dola.' mean?",
+        "choices": [
+          "Two buses.",
+          "It's two o'clock.",
+          "Two dollars.",
+          "Not yet."
+        ],
+        "answer": 2,
+        "explanation": "The manual glosses it 'Two dollars.'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-17",
+        "prompt": "How do you ask 'Where's the bus stand/bus stop?'",
+        "choices": [
+          "I vei na sala i Nadi?",
+          "I vei na ikelekele ni basi?",
+          "E vica na ivodovodo?",
+          "Oni la'i vei?"
+        ],
+        "answer": 1,
+        "explanation": "The manual gives 'I vei na ikelekele ni basi?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-18",
+        "prompt": "How do you ask 'How do I get to Nadi?'",
+        "choices": [
+          "I vei na sala i Nadi?",
+          "I vei na ikelekele ni basi?",
+          "O la'i Nadi?",
+          "E vica na ivodovodo?"
+        ],
+        "answer": 0,
+        "explanation": "The manual gives 'I vei na sala i Nadi?'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-19",
+        "prompt": "Which word makes a question polite, used after the verb and before the preposition?",
+        "choices": [
+          "sega",
+          "mada",
+          "lai",
+          "beka"
+        ],
+        "answer": 3,
+        "explanation": "The manual: 'beka' is used when we ask questions politely; without it you sound rude and forceful.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-20",
+        "prompt": "In Fijian, 'lai' means the same as which pair?",
+        "choices": [
+          "sa oti",
+          "e se yawa",
+          "lako ki / lako i",
+          "qo beka"
+        ],
+        "answer": 2,
+        "explanation": "'Lai, lako ki or lako i' means 'go to'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-21",
+        "prompt": "How does the manual say a yes/no question without a question word is shown?",
+        "choices": [
+          "By adding 'beka' only",
+          "By intonation",
+          "By adding the verb 'to be'",
+          "By dropping the subject"
+        ],
+        "answer": 1,
+        "explanation": "Grammar focus: 'Questions without question words, intonation is used.'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-22",
+        "prompt": "Why is there no word for 'is' in 'E yawa?'",
+        "choices": [
+          "Fijian has no verb 'to be'",
+          "'E' means 'is'",
+          "The verb is hidden",
+          "It is a command"
+        ],
+        "answer": 0,
+        "explanation": "There is no verb to be in Fijian; a subject and an adverb are used.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-23",
+        "prompt": "What does 'Oni la'i vei?' mean?",
+        "choices": [
+          "Are you going to Suva?",
+          "Where's the bus stop?",
+          "What time is it?",
+          "Where are you going? (formal)"
+        ],
+        "answer": 3,
+        "explanation": "The manual labels 'Oni la'i vei?' as formal.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-24",
+        "prompt": "Which means 'Bye'?",
+        "choices": [
+          "Se bera",
+          "Vinaka",
+          "Moce mada",
+          "Io"
+        ],
+        "answer": 2,
+        "explanation": "Speaker A says 'Moce mada.' = Bye.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-25",
+        "prompt": "Correct the spelling: 'E vica ni ivodovodo?' should be",
+        "choices": [
+          "E vica ni ivodovodo?",
+          "E vica na ivodovodo?",
+          "E vika na ivodovodo?",
+          "E vica na ivodavoda?"
+        ],
+        "answer": 1,
+        "explanation": "Homework D: the article is 'na': E vica na ivodovodo?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-26",
+        "prompt": "Correct the spelling: 'E volika?' should be",
+        "choices": [
+          "E voleka?",
+          "E volika?",
+          "E vulika?",
+          "E voleki?"
+        ],
+        "answer": 0,
+        "explanation": "Homework D: the word is 'voleka' (near).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit30-m-27",
+        "prompt": "Type the Fijian for 'Is it far?'",
+        "answer": "E yawa?",
+        "explanation": "E + yawa = Is it far?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit30-m-28",
+        "prompt": "Type the Fijian for 'Not yet.'",
+        "answer": "Se bera",
+        "explanation": "'Se bera' = Not yet.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit30-m-29",
+        "prompt": "Type the Fijian for 'Bye.'",
+        "answer": "Moce mada",
+        "explanation": "Moce mada = Bye.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit30-m-30",
+        "prompt": "Type the Fijian for 'Yes.'",
+        "answer": "Io",
+        "explanation": "'Io' = Yes.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit30-m-31",
+        "prompt": "Build: 'Where's the bus stand/bus stop?'",
+        "words": [
+          "i",
+          "vei",
+          "na",
+          "ikelekele",
+          "ni",
+          "basi",
+          "sala",
+          "qo"
+        ],
+        "answer": "I vei na ikelekele ni basi?",
+        "explanation": "Homework C unscramble: I vei na ikelekele ni basi?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit30-m-32",
+        "prompt": "Build: 'I'm going to Serea.'",
+        "words": [
+          "au",
+          "la'i",
+          "serea",
+          "lako",
+          "sobu"
+        ],
+        "answer": "Au la'i Serea.",
+        "explanation": "Dialogue 1: Au la'i Serea.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit30-m-33",
+        "prompt": "Build: 'Does this bus go to Matailobau?'",
+        "words": [
+          "e",
+          "lako",
+          "beka",
+          "i",
+          "matailobau",
+          "na",
+          "basi",
+          "qo",
+          "sa",
+          "yawa"
+        ],
+        "answer": "E lako beka i Matailobau na basi qo?",
+        "explanation": "The polite 'beka' follows the verb 'lako' and precedes the preposition 'i'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit30-m-34",
+        "prompt": "Build: 'How much is the fare?'",
+        "words": [
+          "e",
+          "vica",
+          "na",
+          "ivodovodo",
+          "ni",
+          "dola"
+        ],
+        "answer": "E vica na ivodovodo?",
+        "explanation": "E vica na ivodovodo? = How much is the fare?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit30-m-37",
+        "prompt": "Au ___ sobu i ke.",
+        "translation": "I'm getting off here.",
+        "answer": "sa",
+        "explanation": "Homework B: Au sa sobu i ke.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit30-m-38",
+        "prompt": "E lako ___ i Matailobau na basi qo?",
+        "translation": "Does this bus go to Matailobau?",
+        "answer": "beka",
+        "explanation": "'beka' makes the question polite.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit30-m-39",
+        "prompt": "Sega, au ___ Vunidawa.",
+        "translation": "No, I'm going to Vunidawa.",
+        "answer": "la'i",
+        "explanation": "Dialogue 1: Sega, au la'i Vunidawa.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-40",
+        "prompt": "What does 'Sa vinaka.' mean?",
+        "choices": [
+          "Not yet.",
+          "Bye.",
+          "Yes.",
+          "Ok."
+        ],
+        "answer": 3,
+        "explanation": "The translation table glosses 'Sa vinaka' as 'Ok.'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-41",
+        "prompt": "Translate: 'Au la'i Nausori.'",
+        "choices": [
+          "Are you going to Nausori?",
+          "Is this Nausori?",
+          "I'm going to Nausori.",
+          "I'm getting off here."
+        ],
+        "answer": 2,
+        "explanation": "Au la'i Nausori = I'm going to Nausori.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit30-m-42",
+        "prompt": "What does 'Sega, o Navatuvula.' mean?",
+        "choices": [
+          "No, it's still far.",
+          "No, it's Navatuvula.",
+          "Is this Navatuvula?",
+          "No, I'm going to Serea."
+        ],
+        "answer": 1,
+        "explanation": "Speaker A's answer to 'Is this Sawani?'",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      30
+    ],
+    "manualPages": "39-42"
+  },
+  "unit31": {
+    "title": "Talking about the weather",
+    "description": "Ask and answer about the weather and compare places.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "To ask about the weather use the question word 'vakacava' (how): E vakacava na draki nikua? Answer with E draki + vinaka/ca/katakata. The marker 'a' shows the past (E a tau na uca = It rained) and 'na' shows the future (E na vakacava na draki ni mataka?). 'dau' means usually and, in front of verbs, adjectives, adverbs and times, can also mean an expert or a habit: daunivakasala = advisor, daukana = big eater. (iTaukei Language Training Manual, Lesson 8)",
+    "culture": [
+      {
+        "text": "Asking about the weather helps you plan daily activities, travel timing and duration, and what clothes to prepare.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 8"
+      },
+      {
+        "text": "Comparing weather in different places is useful for general information, or when you are about to travel to a new place and need to make arrangements.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 8"
+      },
+      {
+        "text": "In the dialogue, Jeff says it is always hot in Fiji, while in America it sometimes snows and is very cold.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 8"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit31-m-1",
+        "prompt": "Match the weather words.",
+        "pairs": [
+          {
+            "fijian": "draki",
+            "english": "weather"
+          },
+          {
+            "fijian": "cila",
+            "english": "to shine"
+          },
+          {
+            "fijian": "uca",
+            "english": "rain"
+          },
+          {
+            "fijian": "uca cevata",
+            "english": "snow"
+          },
+          {
+            "fijian": "batabata",
+            "english": "cold"
+          },
+          {
+            "fijian": "bula ni cagi",
+            "english": "strong wind"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-2",
+        "prompt": "Match the weather words.",
+        "pairs": [
+          {
+            "fijian": "katakata, tunumaka",
+            "english": "hot, humid"
+          },
+          {
+            "fijian": "taubi",
+            "english": "downpour"
+          },
+          {
+            "fijian": "tautauvata",
+            "english": "same"
+          },
+          {
+            "fijian": "duidui",
+            "english": "different"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-3",
+        "prompt": "Match the weather questions.",
+        "pairs": [
+          {
+            "fijian": "E vakacava na draki nikua?",
+            "english": "How is the weather today?"
+          },
+          {
+            "fijian": "E a vakacava na draki e nanoa?",
+            "english": "How was the weather yesterday?"
+          },
+          {
+            "fijian": "E na vakacava na draki ni mataka?",
+            "english": "How will the weather be tomorrow?"
+          },
+          {
+            "fijian": "E vakacava na draki mai Merika?",
+            "english": "How's the weather in America?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-4",
+        "prompt": "Match the weather sentences.",
+        "pairs": [
+          {
+            "fijian": "E a tau na uca.",
+            "english": "It rained."
+          },
+          {
+            "fijian": "E a lidi na yaseyase",
+            "english": "There was lightening"
+          },
+          {
+            "fijian": "E a draki vinaka",
+            "english": "It was a good weather"
+          },
+          {
+            "fijian": "E dau tau na uca",
+            "english": "It usually rains"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-5",
+        "prompt": "Match the seasons and directions.",
+        "pairs": [
+          {
+            "fijian": "Vula itubutubu",
+            "english": "spring"
+          },
+          {
+            "fijian": "Vula ikatakata",
+            "english": "summer"
+          },
+          {
+            "fijian": "Vula ibotabota",
+            "english": "autumn/fall"
+          },
+          {
+            "fijian": "Vula ibatabata",
+            "english": "winter"
+          },
+          {
+            "fijian": "Vualiku",
+            "english": "north"
+          },
+          {
+            "fijian": "Ceva",
+            "english": "south"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-6",
+        "prompt": "Match the directions and sky words.",
+        "pairs": [
+          {
+            "fijian": "Tokalau",
+            "english": "east"
+          },
+          {
+            "fijian": "Ra",
+            "english": "west"
+          },
+          {
+            "fijian": "Lomalagi",
+            "english": "sky"
+          },
+          {
+            "fijian": "Vunilagi",
+            "english": "horizon"
+          },
+          {
+            "fijian": "Iviu",
+            "english": "umbrella"
+          },
+          {
+            "fijian": "Jakete",
+            "english": "jacket"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-7",
+        "prompt": "Match the sea and storm words.",
+        "pairs": [
+          {
+            "fijian": "cagilaba /cava",
+            "english": "cyclone"
+          },
+          {
+            "fijian": "uto-ni-cagi",
+            "english": "centre of the cyclone"
+          },
+          {
+            "fijian": "wasawasa",
+            "english": "sea/ocean"
+          },
+          {
+            "fijian": "nota",
+            "english": "knots"
+          },
+          {
+            "fijian": "voravora",
+            "english": "rough"
+          },
+          {
+            "fijian": "veisokoyaki",
+            "english": "sailing to & from"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-8",
+        "prompt": "Match the remaining weather words.",
+        "pairs": [
+          {
+            "fijian": "vagauna/vakagauna",
+            "english": "at times/occasionally"
+          },
+          {
+            "fijian": "vakaroti",
+            "english": "advised"
+          },
+          {
+            "fijian": "toso",
+            "english": "to move"
+          },
+          {
+            "fijian": "sivia",
+            "english": "to go pass/surpass"
+          },
+          {
+            "fijian": "vakasalataki",
+            "english": "to be advised/advisory"
+          },
+          {
+            "fijian": "laurai",
+            "english": "to be seen"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit31-m-9",
+        "prompt": "Match the 'dau' words.",
+        "pairs": [
+          {
+            "fijian": "daunivakasala",
+            "english": "advisor"
+          },
+          {
+            "fijian": "daunifika",
+            "english": "accountant"
+          },
+          {
+            "fijian": "daumoce",
+            "english": "sleepy head"
+          },
+          {
+            "fijian": "daukana",
+            "english": "big eater"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-10",
+        "prompt": "What does 'draki' mean?",
+        "choices": [
+          "rain",
+          "weather",
+          "wind",
+          "sky"
+        ],
+        "answer": 1,
+        "explanation": "draki = Weather.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-11",
+        "prompt": "What does 'uca' mean?",
+        "choices": [
+          "rain",
+          "snow",
+          "cold",
+          "cyclone"
+        ],
+        "answer": 0,
+        "explanation": "uca = Rain.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-12",
+        "prompt": "What does 'uca cevata' mean?",
+        "choices": [
+          "rain",
+          "downpour",
+          "cold",
+          "snow"
+        ],
+        "answer": 3,
+        "explanation": "uca cevata = Snow.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-13",
+        "prompt": "What does 'batabata' mean?",
+        "choices": [
+          "hot, humid",
+          "different",
+          "cold",
+          "same"
+        ],
+        "answer": 2,
+        "explanation": "batabata = Cold.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-14",
+        "prompt": "What does 'katakata' mean?",
+        "choices": [
+          "cold",
+          "hot, humid",
+          "rough",
+          "free"
+        ],
+        "answer": 1,
+        "explanation": "katakata, tunumaka = hot, humid.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-15",
+        "prompt": "What does 'tautauvata' mean?",
+        "choices": [
+          "same",
+          "different",
+          "strong wind",
+          "to shine"
+        ],
+        "answer": 0,
+        "explanation": "tautauvata = Same.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-16",
+        "prompt": "What does 'duidui' mean?",
+        "choices": [
+          "same",
+          "weather",
+          "cold",
+          "different"
+        ],
+        "answer": 3,
+        "explanation": "duidui = Different.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-17",
+        "prompt": "What does 'taubi' mean?",
+        "choices": [
+          "drizzling",
+          "snow",
+          "downpour",
+          "to flash"
+        ],
+        "answer": 2,
+        "explanation": "taubi = downpour.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-18",
+        "prompt": "What does 'cila' mean?",
+        "choices": [
+          "to blow",
+          "to shine",
+          "to fall",
+          "to flash"
+        ],
+        "answer": 1,
+        "explanation": "cila = to shine.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-19",
+        "prompt": "Which word means 'strong wind'?",
+        "choices": [
+          "bula ni cagi",
+          "cagilaba",
+          "uca cevata",
+          "taubi"
+        ],
+        "answer": 0,
+        "explanation": "bula ni cagi = strong wind.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-20",
+        "prompt": "Which question word means 'how'?",
+        "choices": [
+          "cava",
+          "vica",
+          "vei",
+          "vakacava"
+        ],
+        "answer": 3,
+        "explanation": "The manual: question word 'vakacava' (how).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-21",
+        "prompt": "What does 'E vakacava na draki nikua?' mean?",
+        "choices": [
+          "How was the weather yesterday?",
+          "How will the weather be tomorrow?",
+          "How is the weather today?",
+          "How's the weather in America?"
+        ],
+        "answer": 2,
+        "explanation": "nikua = today.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-22",
+        "prompt": "What does 'E a vakacava na draki e nanoa?' mean?",
+        "choices": [
+          "How is the weather today?",
+          "How was the weather yesterday?",
+          "How will the weather be tomorrow?",
+          "How's the weather in Fiji?"
+        ],
+        "answer": 1,
+        "explanation": "The past marker 'a' and 'e nanoa' (yesterday).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-23",
+        "prompt": "What does 'E na vakacava na draki ni mataka?' mean?",
+        "choices": [
+          "How will the weather be tomorrow?",
+          "How was the weather yesterday?",
+          "How is the weather today?",
+          "How's the weather in America?"
+        ],
+        "answer": 0,
+        "explanation": "'na' marks the future and 'ni mataka' is tomorrow.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-24",
+        "prompt": "What does 'E vakacava na draki mai Merika?' mean?",
+        "choices": [
+          "How is the weather today?",
+          "Is it the same as in Fiji?",
+          "How will the weather be tomorrow?",
+          "How's the weather in America?"
+        ],
+        "answer": 3,
+        "explanation": "mai Merika = in America.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-25",
+        "prompt": "Which letter is the past tense marker?",
+        "choices": [
+          "e",
+          "na",
+          "a",
+          "ga"
+        ],
+        "answer": 2,
+        "explanation": "The manual: a = past tense marker.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-26",
+        "prompt": "What does 'E a tau na uca.' mean?",
+        "choices": [
+          "It is raining.",
+          "It rained.",
+          "It usually rains.",
+          "It snowed."
+        ],
+        "answer": 1,
+        "explanation": "E a tau na uca = It rained.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-27",
+        "prompt": "What does 'E dau tau na uca' mean?",
+        "choices": [
+          "It usually rains",
+          "It rained",
+          "It is a downpour",
+          "It will rain"
+        ],
+        "answer": 0,
+        "explanation": "dau = usually.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-28",
+        "prompt": "What does 'dau' mean?",
+        "choices": [
+          "yesterday",
+          "different",
+          "free",
+          "usually"
+        ],
+        "answer": 3,
+        "explanation": "dau = usually.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-29",
+        "prompt": "What does 'daunivakasala' mean?",
+        "choices": [
+          "accountant",
+          "sleepy head",
+          "advisor",
+          "big eater"
+        ],
+        "answer": 2,
+        "explanation": "daunivakasala = advisor.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-30",
+        "prompt": "What does 'daukana' mean?",
+        "choices": [
+          "advisor",
+          "big eater",
+          "accountant",
+          "sleepy head"
+        ],
+        "answer": 1,
+        "explanation": "daukana = big eater.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-31",
+        "prompt": "What does 'daumoce' mean?",
+        "choices": [
+          "sleepy head",
+          "advisor",
+          "accountant",
+          "big eater"
+        ],
+        "answer": 0,
+        "explanation": "daumoce = sleepy head.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-32",
+        "prompt": "What does 'daunifika' mean?",
+        "choices": [
+          "advisor",
+          "sleepy head",
+          "big eater",
+          "accountant"
+        ],
+        "answer": 3,
+        "explanation": "daunifika = accountant.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-33",
+        "prompt": "Which is the correct fill for 'E draki ___' meaning the weather is good?",
+        "choices": [
+          "cila",
+          "uca",
+          "vinaka",
+          "liwa"
+        ],
+        "answer": 2,
+        "explanation": "E draki + vinaka/ca/katakata = the weather is good/bad/hot.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-34",
+        "prompt": "What does 'E a lidi na yaseyase' mean?",
+        "choices": [
+          "It rained",
+          "There was lightening",
+          "It was a good weather",
+          "The wind is blowing"
+        ],
+        "answer": 1,
+        "explanation": "The manual's gloss: There was lightening.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-35",
+        "prompt": "What does 'E liwa na cagi' mean?",
+        "choices": [
+          "The wind is blowing",
+          "It's a strong wind",
+          "The rain is falling",
+          "The moon is shining"
+        ],
+        "answer": 0,
+        "explanation": "liwa = to blow.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-36",
+        "prompt": "What does 'E kaukaua na cagi' mean?",
+        "choices": [
+          "The wind is blowing gently",
+          "The wind is blowing",
+          "The rain is drizzling",
+          "It's a strong wind"
+        ],
+        "answer": 3,
+        "explanation": "kaukaua = strong.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-37",
+        "prompt": "What does 'E mudre na cagi' mean?",
+        "choices": [
+          "It's a strong wind",
+          "The wind is blowing",
+          "The wind is blowing gently",
+          "The rain is falling heavily"
+        ],
+        "answer": 2,
+        "explanation": "mudre = blow gently.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-38",
+        "prompt": "What does 'E tau bi na uca' mean?",
+        "choices": [
+          "The rain is drizzling",
+          "The rain is falling heavily",
+          "The rain is falling",
+          "It's a strong wind"
+        ],
+        "answer": 1,
+        "explanation": "tau bi = heavy fall.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-39",
+        "prompt": "What does 'E mirimiri na uca' mean?",
+        "choices": [
+          "The rain is drizzling",
+          "The rain is falling heavily",
+          "The sun is shining",
+          "The lightning flashes"
+        ],
+        "answer": 0,
+        "explanation": "mirimiri = drizzling.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-40",
+        "prompt": "What does 'E tibi na liva' mean?",
+        "choices": [
+          "The wind is blowing",
+          "The rain is drizzling",
+          "The moon is shining",
+          "The lightning flashes"
+        ],
+        "answer": 3,
+        "explanation": "tibi = to flash.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-41",
+        "prompt": "Practice 4 (dina or lasu): 'E cila na vula.' The moon is shining.",
+        "choices": [
+          "lasu (false)",
+          "it means the sun",
+          "dina (true)",
+          "it is a question"
+        ],
+        "answer": 2,
+        "explanation": "cila na siga/kalokalo/vula: the sun, stars or moon shine.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-42",
+        "prompt": "Practice 4 (dina or lasu): 'E mirimiri na siga.'",
+        "choices": [
+          "dina (true)",
+          "lasu (false)",
+          "dina, it is heavy rain",
+          "it is a question"
+        ],
+        "answer": 1,
+        "explanation": "mirimiri describes drizzling rain, not the sun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-43",
+        "prompt": "Practice 4 (dina or lasu): 'E cila na cagi.'",
+        "choices": [
+          "lasu (false)",
+          "dina (true)",
+          "dina, the wind shines",
+          "it means the rain"
+        ],
+        "answer": 0,
+        "explanation": "cila goes with siga, kalokalo or vula; the wind blows (liwa).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-44",
+        "prompt": "What does 'dina se lasu' ask you to decide?",
+        "choices": [
+          "day or night",
+          "hot or cold",
+          "near or far",
+          "true or false"
+        ],
+        "answer": 3,
+        "explanation": "Practice 4: True or False (dina se lasu).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-45",
+        "prompt": "What does 'iviu' mean?",
+        "choices": [
+          "jacket",
+          "sky",
+          "umbrella",
+          "horizon"
+        ],
+        "answer": 2,
+        "explanation": "Iviu = umbrella.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-46",
+        "prompt": "What does 'wasawasa' mean?",
+        "choices": [
+          "sky",
+          "sea/ocean",
+          "horizon",
+          "rough"
+        ],
+        "answer": 1,
+        "explanation": "wasawasa = sea/ocean.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-47",
+        "prompt": "What does 'Vualiku' mean?",
+        "choices": [
+          "north",
+          "south",
+          "east",
+          "west"
+        ],
+        "answer": 0,
+        "explanation": "Vualiku = north.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-48",
+        "prompt": "What does 'Tokalau' mean?",
+        "choices": [
+          "north",
+          "south",
+          "west",
+          "east"
+        ],
+        "answer": 3,
+        "explanation": "Tokalau = east.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-49",
+        "prompt": "What does 'cagilaba /cava' mean?",
+        "choices": [
+          "strong wind",
+          "knots",
+          "cyclone",
+          "sea/ocean"
+        ],
+        "answer": 2,
+        "explanation": "cagilaba/cava = cyclone.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit31-m-50",
+        "prompt": "Type the Fijian for 'weather'",
+        "answer": "draki",
+        "explanation": "draki = Weather.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit31-m-51",
+        "prompt": "Type the Fijian for 'rain'",
+        "answer": "uca",
+        "explanation": "uca = Rain.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit31-m-52",
+        "prompt": "Type the Fijian for 'cold'",
+        "answer": "batabata",
+        "explanation": "batabata = Cold.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit31-m-53",
+        "prompt": "Type the Fijian for 'umbrella'",
+        "answer": "iviu",
+        "explanation": "Iviu = umbrella.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit31-m-54",
+        "prompt": "Type the Fijian for 'to shine'",
+        "answer": "cila",
+        "explanation": "cila = to shine.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit31-m-55",
+        "prompt": "Type the Fijian for 'different'",
+        "answer": "duidui",
+        "explanation": "duidui = Different.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit31-m-56",
+        "prompt": "Build: 'How is the weather today?'",
+        "words": [
+          "e",
+          "vakacava",
+          "na",
+          "draki",
+          "nikua",
+          "a",
+          "mataka"
+        ],
+        "answer": "E vakacava na draki nikua?",
+        "explanation": "vakacava = how; nikua = today.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit31-m-57",
+        "prompt": "Build: 'How was the weather yesterday?'",
+        "words": [
+          "e",
+          "a",
+          "vakacava",
+          "na",
+          "draki",
+          "e",
+          "nanoa",
+          "na",
+          "nikua"
+        ],
+        "answer": "E a vakacava na draki e nanoa?",
+        "explanation": "The past marker 'a' follows E.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit31-m-58",
+        "prompt": "Build: 'It rained.'",
+        "words": [
+          "e",
+          "a",
+          "tau",
+          "na",
+          "uca",
+          "dau",
+          "cila"
+        ],
+        "answer": "E a tau na uca.",
+        "explanation": "E a tau na uca = It rained.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit31-m-59",
+        "prompt": "Build: 'The wind is blowing.'",
+        "words": [
+          "e",
+          "liwa",
+          "na",
+          "cagi",
+          "tau",
+          "uca"
+        ],
+        "answer": "E liwa na cagi.",
+        "explanation": "liwa = to blow.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-60",
+        "prompt": "E vakacava na ___ nikua?",
+        "translation": "How is the weather today?",
+        "answer": "draki",
+        "explanation": "draki = Weather.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-62",
+        "prompt": "E ___ na siga.",
+        "translation": "The sun is shining.",
+        "answer": "cila",
+        "explanation": "cila = to shine.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-63",
+        "prompt": "E tau na ___.",
+        "translation": "The rain is falling.",
+        "answer": "uca",
+        "explanation": "uca = Rain.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-64",
+        "prompt": "E ___ na cagi.",
+        "translation": "The wind is blowing.",
+        "answer": "liwa",
+        "explanation": "liwa = to blow.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-65",
+        "prompt": "E ___ sara.",
+        "translation": "It's totally different.",
+        "answer": "duidui",
+        "explanation": "Jeff: E duidui sara.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-66",
+        "prompt": "What does 'Sega! E duidui sara.' mean?",
+        "choices": [
+          "No! It's the same.",
+          "No! It's totally different.",
+          "Yes, it is cold.",
+          "How different?"
+        ],
+        "answer": 1,
+        "explanation": "Jeff's answer in the dialogue.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-67",
+        "prompt": "What does 'E duidui vakacava?' mean?",
+        "choices": [
+          "How different?",
+          "Is it the same as in Fiji?",
+          "How is the weather today?",
+          "It's totally different."
+        ],
+        "answer": 0,
+        "explanation": "vakacava = how.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-68",
+        "prompt": "What does 'Ena draki vinaka.' mean?",
+        "choices": [
+          "It was good.",
+          "It rained.",
+          "It is cold.",
+          "It will be good."
+        ],
+        "answer": 3,
+        "explanation": "Emosi's answer about tomorrow: 'It will be good.'",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-69",
+        "prompt": "What does 'E tautauvata kei na draki i Viti?' ask in the dialogue?",
+        "choices": [
+          "Is it different from America?",
+          "How is Fiji?",
+          "Is it the same as in Fiji?",
+          "Is it cold in Fiji?"
+        ],
+        "answer": 2,
+        "explanation": "Jo asks Jeff: is it the same as in Fiji?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-70",
+        "prompt": "In the dialogue, what does Emosi say about yesterday's afternoon?",
+        "choices": [
+          "It snowed",
+          "It rained and was windy",
+          "It was cold",
+          "It was calm and dry"
+        ],
+        "answer": 1,
+        "explanation": "E a taubi na uca ka bula talega na cagi.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-71",
+        "prompt": "In the dialogue, 'E dau lutu na uca cevata ena vula i batabata' says what about America?",
+        "choices": [
+          "It sometimes snows",
+          "It is always hot",
+          "It never rains",
+          "It is humid"
+        ],
+        "answer": 0,
+        "explanation": "uca cevata = snow; the dialogue says it snows and is very cold in America.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit31-m-72",
+        "prompt": "What does 'E katakata sara i Viti' say?",
+        "choices": [
+          "It's very cold in Fiji",
+          "It snows in Fiji",
+          "Fiji is the same as America",
+          "It's very hot in Fiji"
+        ],
+        "answer": 3,
+        "explanation": "katakata = hot.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit31-m-73",
+        "prompt": "Build: 'No! It's totally different.'",
+        "words": [
+          "sega",
+          "e",
+          "duidui",
+          "sara",
+          "tautauvata",
+          "na"
+        ],
+        "answer": "Sega! E duidui sara.",
+        "explanation": "Jeff's answer.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit31-m-74",
+        "prompt": "Build: 'How different?'",
+        "words": [
+          "e",
+          "duidui",
+          "vakacava",
+          "a",
+          "draki"
+        ],
+        "answer": "E duidui vakacava?",
+        "explanation": "Emosi's question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit31-m-75",
+        "prompt": "Build: 'It will be good.'",
+        "words": [
+          "ena",
+          "draki",
+          "vinaka",
+          "a",
+          "uca"
+        ],
+        "answer": "Ena draki vinaka.",
+        "explanation": "Emosi's answer.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-76",
+        "prompt": "Ena draki ___.",
+        "translation": "It will be good.",
+        "answer": "vinaka",
+        "explanation": "Emosi: Ena draki vinaka.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-77",
+        "prompt": "E duidui ___?",
+        "translation": "How different?",
+        "answer": "vakacava",
+        "explanation": "vakacava = how.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit31-m-78",
+        "prompt": "Vakacava na draki mai ___?",
+        "translation": "What's the weather like in America?",
+        "answer": "Merika",
+        "explanation": "Jo's question to Jeff.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      31
+    ],
+    "manualPages": "51-55"
+  },
+  "unit32": {
+    "title": "Numbers and counting",
+    "description": "Count from 1 to 100 and ask how many.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "Numbers 1-10 are dua, rua, tolu, va, lima, ono, vitu, walu, ciwa, tini. For 11-19 add tini and ka (and) in front of the number: tinikadua, tinikarua. Twenty and up put the number first and add sagavulu (-ty): ruasagavulu, tolusagavulu; 21 is ruasagavulu ka dua and 100 is duanadrau. Unlike adjectives, numbers come before the noun after the verbal particle 'e': E rua na motoka. Fijian has no separate plural noun form, so the number shows singular or plural; 'sega' replaces the number for none, and 'vica' means how many (with people add 'lewe'). (iTaukei Language Training Manual, Lesson 9)",
+    "culture": [
+      {
+        "text": "Fijian time as they say is the enemy of progress; when engaging with the locals it is important to work with time or else there will be no moving forward.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 9"
+      },
+      {
+        "text": "Counting is used when shopping in canteens, supermarkets and markets, and when selling goods and providing services.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 9"
+      },
+      {
+        "text": "Understanding counting in iTaukei keeps buying and selling of goods and services flowing when you communicate with locals.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 9"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit32-m-1",
+        "prompt": "Match the numbers 1-5.",
+        "pairs": [
+          {
+            "fijian": "Dua",
+            "english": "One"
+          },
+          {
+            "fijian": "Rua",
+            "english": "Two"
+          },
+          {
+            "fijian": "Tolu",
+            "english": "Three"
+          },
+          {
+            "fijian": "Va",
+            "english": "Four"
+          },
+          {
+            "fijian": "Lima",
+            "english": "Five"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit32-m-2",
+        "prompt": "Match the numbers 6-10.",
+        "pairs": [
+          {
+            "fijian": "Ono",
+            "english": "Six"
+          },
+          {
+            "fijian": "Vitu",
+            "english": "Seven"
+          },
+          {
+            "fijian": "Walu",
+            "english": "Eight"
+          },
+          {
+            "fijian": "Ciwa",
+            "english": "Nine"
+          },
+          {
+            "fijian": "Tini",
+            "english": "Ten"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit32-m-3",
+        "prompt": "Match the numbers 11-15.",
+        "pairs": [
+          {
+            "fijian": "Tinikadua",
+            "english": "11"
+          },
+          {
+            "fijian": "Tinikarua",
+            "english": "12"
+          },
+          {
+            "fijian": "Tinikatolu",
+            "english": "13"
+          },
+          {
+            "fijian": "Tinikava",
+            "english": "14"
+          },
+          {
+            "fijian": "Tinikalima",
+            "english": "15"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit32-m-4",
+        "prompt": "Match the numbers 16-20.",
+        "pairs": [
+          {
+            "fijian": "Tinikaono",
+            "english": "16"
+          },
+          {
+            "fijian": "Tinikavitu",
+            "english": "17"
+          },
+          {
+            "fijian": "Tinikawalu",
+            "english": "18"
+          },
+          {
+            "fijian": "Tinikaciwa",
+            "english": "19"
+          },
+          {
+            "fijian": "Ruasagavulu",
+            "english": "20"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit32-m-5",
+        "prompt": "Match the tens.",
+        "pairs": [
+          {
+            "fijian": "Tolusagavulu",
+            "english": "30"
+          },
+          {
+            "fijian": "Vasagavulu",
+            "english": "40"
+          },
+          {
+            "fijian": "Limasagavulu",
+            "english": "50"
+          },
+          {
+            "fijian": "Onosagavulu",
+            "english": "60"
+          },
+          {
+            "fijian": "Vitusagavulu",
+            "english": "70"
+          },
+          {
+            "fijian": "Walusagavulu",
+            "english": "80"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit32-m-6",
+        "prompt": "Match the large numbers.",
+        "pairs": [
+          {
+            "fijian": "Ciwasagavulu",
+            "english": "90"
+          },
+          {
+            "fijian": "Duanadrau",
+            "english": "100"
+          },
+          {
+            "fijian": "Ruasagavulu ka dua",
+            "english": "21"
+          },
+          {
+            "fijian": "Ruasagavulu ka rua",
+            "english": "22"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit32-m-7",
+        "prompt": "Match the sentences.",
+        "pairs": [
+          {
+            "fijian": "E rua na motoka.",
+            "english": "There are two cars."
+          },
+          {
+            "fijian": "E rua na noqu lori.",
+            "english": "I have two trucks."
+          },
+          {
+            "fijian": "E dua na nomu koli.",
+            "english": "You have one dog."
+          },
+          {
+            "fijian": "E tolu na nona talevoni.",
+            "english": "She has three phones."
+          },
+          {
+            "fijian": "E sega na kakana.",
+            "english": "There is no food."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit32-m-8",
+        "prompt": "Match the 'how many' questions.",
+        "pairs": [
+          {
+            "fijian": "E vica na koli?",
+            "english": "How many dogs are there?"
+          },
+          {
+            "fijian": "E vica na nomu koli?",
+            "english": "How many dogs do you have?"
+          },
+          {
+            "fijian": "E lewe vica na gone?",
+            "english": "How many children are there?"
+          },
+          {
+            "fijian": "E lewe vica na luvemu?",
+            "english": "How many children do you have?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-9",
+        "prompt": "What does 'Dua' mean?",
+        "choices": [
+          "Four",
+          "One",
+          "Six",
+          "Eight"
+        ],
+        "answer": 1,
+        "explanation": "Dua = One (1).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-10",
+        "prompt": "What does 'Rua' mean?",
+        "choices": [
+          "Two",
+          "Five",
+          "Seven",
+          "Nine"
+        ],
+        "answer": 0,
+        "explanation": "Rua = Two (2).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-11",
+        "prompt": "What does 'Tolu' mean?",
+        "choices": [
+          "Six",
+          "Eight",
+          "Ten",
+          "Three"
+        ],
+        "answer": 3,
+        "explanation": "Tolu = Three (3).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-12",
+        "prompt": "What does 'Va' mean?",
+        "choices": [
+          "Seven",
+          "Nine",
+          "Four",
+          "One"
+        ],
+        "answer": 2,
+        "explanation": "Va = Four (4).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-13",
+        "prompt": "What does 'Lima' mean?",
+        "choices": [
+          "Eight",
+          "Five",
+          "Ten",
+          "Two"
+        ],
+        "answer": 1,
+        "explanation": "Lima = Five (5).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-14",
+        "prompt": "What does 'Ono' mean?",
+        "choices": [
+          "Six",
+          "Nine",
+          "One",
+          "Three"
+        ],
+        "answer": 0,
+        "explanation": "Ono = Six (6).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-15",
+        "prompt": "What does 'Vitu' mean?",
+        "choices": [
+          "Ten",
+          "Two",
+          "Four",
+          "Seven"
+        ],
+        "answer": 3,
+        "explanation": "Vitu = Seven (7).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-16",
+        "prompt": "What does 'Walu' mean?",
+        "choices": [
+          "One",
+          "Three",
+          "Eight",
+          "Five"
+        ],
+        "answer": 2,
+        "explanation": "Walu = Eight (8).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-17",
+        "prompt": "What does 'Ciwa' mean?",
+        "choices": [
+          "Two",
+          "Nine",
+          "Four",
+          "Six"
+        ],
+        "answer": 1,
+        "explanation": "Ciwa = Nine (9).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-18",
+        "prompt": "What does 'Tini' mean?",
+        "choices": [
+          "Ten",
+          "Three",
+          "Five",
+          "Seven"
+        ],
+        "answer": 0,
+        "explanation": "Tini = Ten (10).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-19",
+        "prompt": "How do you say '1' in Fijian?",
+        "choices": [
+          "Tolu",
+          "Lima",
+          "Vitu",
+          "Dua"
+        ],
+        "answer": 3,
+        "explanation": "1 is Dua.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-20",
+        "prompt": "How do you say '3' in Fijian?",
+        "choices": [
+          "Lima",
+          "Vitu",
+          "Tolu",
+          "Ciwa"
+        ],
+        "answer": 2,
+        "explanation": "3 is Tolu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-21",
+        "prompt": "How do you say '5' in Fijian?",
+        "choices": [
+          "Vitu",
+          "Lima",
+          "Ciwa",
+          "Dua"
+        ],
+        "answer": 1,
+        "explanation": "5 is Lima.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-22",
+        "prompt": "How do you say '7' in Fijian?",
+        "choices": [
+          "Vitu",
+          "Ciwa",
+          "Dua",
+          "Tolu"
+        ],
+        "answer": 0,
+        "explanation": "7 is Vitu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-23",
+        "prompt": "How do you say '9' in Fijian?",
+        "choices": [
+          "Dua",
+          "Tolu",
+          "Lima",
+          "Ciwa"
+        ],
+        "answer": 3,
+        "explanation": "9 is Ciwa.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-24",
+        "prompt": "Type the Fijian for 'one' (1)",
+        "answer": "dua",
+        "explanation": "Dua = One.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-25",
+        "prompt": "Type the Fijian for 'three' (3)",
+        "answer": "tolu",
+        "explanation": "Tolu = Three.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-26",
+        "prompt": "Type the Fijian for 'five' (5)",
+        "answer": "lima",
+        "explanation": "Lima = Five.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-27",
+        "prompt": "Type the Fijian for 'seven' (7)",
+        "answer": "vitu",
+        "explanation": "Vitu = Seven.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-28",
+        "prompt": "Type the Fijian for 'nine' (9)",
+        "answer": "ciwa",
+        "explanation": "Ciwa = Nine.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-29",
+        "prompt": "Type the Fijian for 'eleven' (11)",
+        "answer": "tinikadua",
+        "explanation": "11-19 are formed with tini + ka + the number.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-30",
+        "prompt": "Type the Fijian for 'fifteen' (15)",
+        "answer": "tinikalima",
+        "explanation": "tini + ka + lima.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-31",
+        "prompt": "Type the Fijian for 'nineteen' (19)",
+        "answer": "tinikaciwa",
+        "explanation": "tini + ka + ciwa.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-32",
+        "prompt": "Type the Fijian for 'twenty' (20)",
+        "answer": "ruasagavulu",
+        "explanation": "rua (two) + sagavulu (-ty).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-33",
+        "prompt": "Type the Fijian for 'fifty' (50)",
+        "answer": "limasagavulu",
+        "explanation": "lima (five) + sagavulu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit32-m-34",
+        "prompt": "Type the Fijian for 'one hundred' (100)",
+        "answer": "duanadrau",
+        "explanation": "100 is Duanadrau.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-35",
+        "prompt": "What number is 'Tinikatolu'?",
+        "choices": [
+          "11",
+          "12",
+          "13",
+          "15"
+        ],
+        "answer": 2,
+        "explanation": "Tinikatolu = tini + ka + the number = 13.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-36",
+        "prompt": "What number is 'Tinikava'?",
+        "choices": [
+          "11",
+          "14",
+          "12",
+          "15"
+        ],
+        "answer": 1,
+        "explanation": "Tinikava = tini + ka + the number = 14.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-37",
+        "prompt": "What number is 'Tinikaono'?",
+        "choices": [
+          "16",
+          "11",
+          "12",
+          "15"
+        ],
+        "answer": 0,
+        "explanation": "Tinikaono = tini + ka + the number = 16.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-38",
+        "prompt": "What number is 'Tinikavitu'?",
+        "choices": [
+          "11",
+          "12",
+          "15",
+          "17"
+        ],
+        "answer": 3,
+        "explanation": "Tinikavitu = tini + ka + the number = 17.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-39",
+        "prompt": "What number is 'Tinikawalu'?",
+        "choices": [
+          "11",
+          "12",
+          "18",
+          "15"
+        ],
+        "answer": 2,
+        "explanation": "Tinikawalu = tini + ka + the number = 18.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-40",
+        "prompt": "What number is 'Ruasagavulu ka dua'?",
+        "choices": [
+          "22",
+          "21",
+          "12",
+          "20"
+        ],
+        "answer": 1,
+        "explanation": "Ruasagavulu ka dua = 21 (twenty and one).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-41",
+        "prompt": "What number is 'Ruasagavulu ka rua'?",
+        "choices": [
+          "22",
+          "21",
+          "12",
+          "20"
+        ],
+        "answer": 0,
+        "explanation": "Ruasagavulu ka rua = 22.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-42",
+        "prompt": "What number is 'Tolusagavulu'?",
+        "choices": [
+          "20",
+          "40",
+          "50",
+          "30"
+        ],
+        "answer": 3,
+        "explanation": "Tolusagavulu = 30.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-43",
+        "prompt": "What number is 'Vasagavulu'?",
+        "choices": [
+          "30",
+          "50",
+          "40",
+          "60"
+        ],
+        "answer": 2,
+        "explanation": "Vasagavulu = 40.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-44",
+        "prompt": "What number is 'Limasagavulu'?",
+        "choices": [
+          "40",
+          "50",
+          "60",
+          "70"
+        ],
+        "answer": 1,
+        "explanation": "Limasagavulu = 50.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-45",
+        "prompt": "What number is 'Onosagavulu'?",
+        "choices": [
+          "60",
+          "20",
+          "30",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "Onosagavulu = 60.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-46",
+        "prompt": "What number is 'Vitusagavulu'?",
+        "choices": [
+          "30",
+          "40",
+          "50",
+          "70"
+        ],
+        "answer": 3,
+        "explanation": "Vitusagavulu = 70.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-47",
+        "prompt": "What number is 'Walusagavulu'?",
+        "choices": [
+          "40",
+          "50",
+          "80",
+          "60"
+        ],
+        "answer": 2,
+        "explanation": "Walusagavulu = 80.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-48",
+        "prompt": "What are 11-19 formed from?",
+        "choices": [
+          "the number plus sagavulu",
+          "tini and ka (and) plus the number",
+          "sega plus the number",
+          "lewe plus the number"
+        ],
+        "answer": 1,
+        "explanation": "11-19 are formed by adding tini (ten) and ka (and) to the cardinal number.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-49",
+        "prompt": "What does 'sagavulu' correspond to?",
+        "choices": [
+          "-ty (as in twenty)",
+          "and",
+          "ten",
+          "hundred"
+        ],
+        "answer": 0,
+        "explanation": "Rua (two) followed by sagavulu (-ty).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-50",
+        "prompt": "Where do numbers go relative to the noun?",
+        "choices": [
+          "After the noun",
+          "At the end of the sentence",
+          "Replacing the noun",
+          "Before the noun"
+        ],
+        "answer": 3,
+        "explanation": "Numbers are an exception to the rule that adjectives follow nouns; they precede the noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-51",
+        "prompt": "Which particle is used before numbers rather than 'na'?",
+        "choices": [
+          "sa",
+          "ni",
+          "e",
+          "mai"
+        ],
+        "answer": 2,
+        "explanation": "The verbal particle 'e' is used before numbers; 'na' precedes the noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-52",
+        "prompt": "What does 'E rua na motoka.' mean?",
+        "choices": [
+          "I have two cars.",
+          "There are two cars.",
+          "There is no car.",
+          "How many cars?"
+        ],
+        "answer": 1,
+        "explanation": "E rua na motoka = There are two cars.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-53",
+        "prompt": "What does 'E rua na noqu lori.' mean?",
+        "choices": [
+          "I have two trucks.",
+          "You have two trucks.",
+          "There are two trucks.",
+          "She has two trucks."
+        ],
+        "answer": 0,
+        "explanation": "noqu marks 'my'; E rua na noqu lori = I have two trucks.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-54",
+        "prompt": "What does 'E dua na nomu koli.' mean?",
+        "choices": [
+          "I have one dog.",
+          "She has one dog.",
+          "There is no dog.",
+          "You have one dog."
+        ],
+        "answer": 3,
+        "explanation": "nomu = your: You have one dog.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-55",
+        "prompt": "What does 'E tolu na nona talevoni.' mean?",
+        "choices": [
+          "I have three phones.",
+          "You have three phones.",
+          "She has three phones.",
+          "There are three dogs."
+        ],
+        "answer": 2,
+        "explanation": "nona = her: She has three phones.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-56",
+        "prompt": "Which possessive is used in 'I have two trucks'?",
+        "choices": [
+          "nomu",
+          "noqu",
+          "nona",
+          "na"
+        ],
+        "answer": 1,
+        "explanation": "E rua na noqu lori.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-57",
+        "prompt": "Which possessive is used in 'You have one dog'?",
+        "choices": [
+          "nomu",
+          "noqu",
+          "nona",
+          "na"
+        ],
+        "answer": 0,
+        "explanation": "E dua na nomu koli.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-58",
+        "prompt": "Which possessive is used in 'She has three phones'?",
+        "choices": [
+          "noqu",
+          "nomu",
+          "na",
+          "nona"
+        ],
+        "answer": 3,
+        "explanation": "E tolu na nona talevoni.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-59",
+        "prompt": "What does 'motoka' mean in 'E rua na motoka'?",
+        "choices": [
+          "truck",
+          "phone",
+          "car",
+          "dog"
+        ],
+        "answer": 2,
+        "explanation": "E rua na motoka = There are two cars.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-60",
+        "prompt": "What does 'lori' mean in 'E rua na noqu lori'?",
+        "choices": [
+          "car",
+          "truck",
+          "phone",
+          "dog"
+        ],
+        "answer": 1,
+        "explanation": "I have two trucks.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-61",
+        "prompt": "What does 'koli' mean?",
+        "choices": [
+          "dog",
+          "truck",
+          "phone",
+          "food"
+        ],
+        "answer": 0,
+        "explanation": "E dua na nomu koli = You have one dog.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-62",
+        "prompt": "What does 'talevoni' mean?",
+        "choices": [
+          "car",
+          "dog",
+          "child",
+          "phone"
+        ],
+        "answer": 3,
+        "explanation": "E tolu na nona talevoni = She has three phones.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-63",
+        "prompt": "What does 'kakana' mean?",
+        "choices": [
+          "dog",
+          "phone",
+          "food",
+          "truck"
+        ],
+        "answer": 2,
+        "explanation": "E sega na kakana = There is no food.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-64",
+        "prompt": "What does 'E sega na kakana.' mean?",
+        "choices": [
+          "There are two foods.",
+          "There is no food.",
+          "I have food.",
+          "How much food?"
+        ],
+        "answer": 1,
+        "explanation": "'sega' replaces the number to say there is none.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-65",
+        "prompt": "What word replaces the number to say there is none of something?",
+        "choices": [
+          "sega",
+          "lewe",
+          "vica",
+          "sa"
+        ],
+        "answer": 0,
+        "explanation": "Negative numeral: use sega in place of the number.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-66",
+        "prompt": "What does 'vica' mean?",
+        "choices": [
+          "how",
+          "where",
+          "what",
+          "how many"
+        ],
+        "answer": 3,
+        "explanation": "The interrogative 'vica' means how many.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-67",
+        "prompt": "Which word is added with people (how many people)?",
+        "choices": [
+          "sega",
+          "noqu",
+          "lewe",
+          "tini"
+        ],
+        "answer": 2,
+        "explanation": "With people, add the word lewe.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-68",
+        "prompt": "What does 'E vica na koli?' mean?",
+        "choices": [
+          "How many dogs do you have?",
+          "How many dogs are there?",
+          "How many children are there?",
+          "There are two dogs."
+        ],
+        "answer": 1,
+        "explanation": "E vica na koli?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-69",
+        "prompt": "What does 'E vica na nomu koli?' mean?",
+        "choices": [
+          "How many dogs do you have?",
+          "How many dogs are there?",
+          "How many children do you have?",
+          "You have one dog."
+        ],
+        "answer": 0,
+        "explanation": "nomu = your.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-70",
+        "prompt": "What does 'E lewe vica na gone?' mean?",
+        "choices": [
+          "How many dogs are there?",
+          "How many children do you have?",
+          "I have two children.",
+          "How many children are there?"
+        ],
+        "answer": 3,
+        "explanation": "gone = children (child).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-71",
+        "prompt": "What does 'E lewe vica na luvemu?' mean?",
+        "choices": [
+          "How many children are there?",
+          "How many dogs do you have?",
+          "How many children do you have?",
+          "She has three children."
+        ],
+        "answer": 2,
+        "explanation": "luvemu = your children.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit32-m-72",
+        "prompt": "How do Fijian nouns show plural?",
+        "choices": [
+          "An 's' is added",
+          "The number before the noun shows it",
+          "A special plural ending",
+          "The article changes to 'ni'"
+        ],
+        "answer": 1,
+        "explanation": "There are no separate singular and plural noun forms; the number coming before the noun indicates which.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit32-m-73",
+        "prompt": "Build: 'There are two cars.'",
+        "words": [
+          "e",
+          "rua",
+          "na",
+          "motoka",
+          "tolu",
+          "koli"
+        ],
+        "answer": "E rua na motoka.",
+        "explanation": "E + number + na + noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit32-m-74",
+        "prompt": "Build: 'I have two trucks.'",
+        "words": [
+          "e",
+          "rua",
+          "na",
+          "noqu",
+          "lori",
+          "nomu",
+          "koli"
+        ],
+        "answer": "E rua na noqu lori.",
+        "explanation": "Add the possessive before the noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit32-m-75",
+        "prompt": "Build: 'You have one dog.'",
+        "words": [
+          "e",
+          "dua",
+          "na",
+          "nomu",
+          "koli",
+          "noqu",
+          "lori"
+        ],
+        "answer": "E dua na nomu koli.",
+        "explanation": "nomu = your.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit32-m-76",
+        "prompt": "Build: 'She has three phones.'",
+        "words": [
+          "e",
+          "tolu",
+          "na",
+          "nona",
+          "talevoni",
+          "noqu",
+          "motoka"
+        ],
+        "answer": "E tolu na nona talevoni.",
+        "explanation": "nona = her.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit32-m-77",
+        "prompt": "Build: 'There is no food.'",
+        "words": [
+          "e",
+          "sega",
+          "na",
+          "kakana",
+          "dua",
+          "koli"
+        ],
+        "answer": "E sega na kakana.",
+        "explanation": "sega replaces the number.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit32-m-78",
+        "prompt": "Build: 'How many dogs do you have?'",
+        "words": [
+          "e",
+          "vica",
+          "na",
+          "nomu",
+          "koli",
+          "lewe",
+          "gone"
+        ],
+        "answer": "E vica na nomu koli?",
+        "explanation": "vica = how many.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit32-m-79",
+        "prompt": "E ___ na motoka.",
+        "translation": "There are two cars.",
+        "answer": "rua",
+        "explanation": "E rua na motoka.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit32-m-80",
+        "prompt": "E dua na ___ koli.",
+        "translation": "You have one dog.",
+        "answer": "nomu",
+        "explanation": "nomu = your.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit32-m-81",
+        "prompt": "E tolu na ___ talevoni.",
+        "translation": "She has three phones.",
+        "answer": "nona",
+        "explanation": "nona = her.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit32-m-82",
+        "prompt": "E ___ na kakana.",
+        "translation": "There is no food.",
+        "answer": "sega",
+        "explanation": "sega replaces the number.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit32-m-83",
+        "prompt": "E ___ na koli?",
+        "translation": "How many dogs are there?",
+        "answer": "vica",
+        "explanation": "vica = how many.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit32-m-84",
+        "prompt": "E lewe vica na ___?",
+        "translation": "How many children are there?",
+        "answer": "gone",
+        "explanation": "With people, add lewe.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit32-m-85",
+        "prompt": "E rua na ___ lori.",
+        "translation": "I have two trucks.",
+        "answer": "noqu",
+        "explanation": "noqu = my.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      32
+    ],
+    "manualPages": "56-60"
+  },
+  "unit33": {
+    "title": "Telling time, days and months",
+    "description": "Ask the time, name days and months, and talk about birthdays.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "Telling time uses e + number + na + noun, with 'e' replaced by 'sa' for the present: Sa vica beka na kaloko? Sa tolu na kaloko. For minutes past use Sa oti na (hour) ena (minutes) na miniti; for minutes to use Sa vo e (minutes) na miniti me (hour); half past is Sa veimama na (hour). Ask the day with Na siga cava nikua? Ordinals are formed with 'i ka' before a number (Na i ka va ni siga), first is imatai, and the prefix 'vaka' makes numbers of frequency (vakatolu, vakarua). (iTaukei Language Training Manual, Lesson 9)",
+    "culture": [
+      {
+        "text": "Fijian time as they say is the enemy of progress; when engaging with the locals it is important to work with time or else there will be no moving forward.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 9"
+      },
+      {
+        "text": "Days and months are important so that activity planning and delivery are effective; use them when conversing with relatives, friends and counterparts.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 9"
+      },
+      {
+        "text": "The manual's homework asks you to write the time you usually go to bed, get up, and have breakfast and dinner, and share it in class the next day.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 9"
+      },
+      {
+        "text": "The manual suggests explaining other non-verbal gestures you know, for example what a wink means to Fijians in general.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 9"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit33-m-1",
+        "prompt": "Match the days of the week.",
+        "pairs": [
+          {
+            "fijian": "Moniti",
+            "english": "Monday"
+          },
+          {
+            "fijian": "Tusiti",
+            "english": "Tuesday"
+          },
+          {
+            "fijian": "Vukelulu",
+            "english": "Wednesday"
+          },
+          {
+            "fijian": "Lotulevu",
+            "english": "Thursday"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-2",
+        "prompt": "Match the days of the week.",
+        "pairs": [
+          {
+            "fijian": "Vakaraubuka",
+            "english": "Friday"
+          },
+          {
+            "fijian": "Vakarauwai",
+            "english": "Saturday"
+          },
+          {
+            "fijian": "Sigatabu",
+            "english": "Sunday"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-3",
+        "prompt": "Match the months.",
+        "pairs": [
+          {
+            "fijian": "Janueri",
+            "english": "January"
+          },
+          {
+            "fijian": "Veverueri",
+            "english": "February"
+          },
+          {
+            "fijian": "Maji",
+            "english": "March"
+          },
+          {
+            "fijian": "Epereli",
+            "english": "April"
+          },
+          {
+            "fijian": "Me",
+            "english": "May"
+          },
+          {
+            "fijian": "Jiune",
+            "english": "June"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-4",
+        "prompt": "Match the months.",
+        "pairs": [
+          {
+            "fijian": "Jiulai",
+            "english": "July"
+          },
+          {
+            "fijian": "Okosita",
+            "english": "August"
+          },
+          {
+            "fijian": "Seviteba",
+            "english": "September"
+          },
+          {
+            "fijian": "Okotova",
+            "english": "October"
+          },
+          {
+            "fijian": "Noveba",
+            "english": "November"
+          },
+          {
+            "fijian": "Tiseba",
+            "english": "December"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-5",
+        "prompt": "Match the time words.",
+        "pairs": [
+          {
+            "fijian": "gauna qo",
+            "english": "this time"
+          },
+          {
+            "fijian": "ena bogi",
+            "english": "last night"
+          },
+          {
+            "fijian": "bogi nikua",
+            "english": "tonight"
+          },
+          {
+            "fijian": "sigalevu",
+            "english": "noon"
+          },
+          {
+            "fijian": "nimataka",
+            "english": "tomorrow"
+          },
+          {
+            "fijian": "nikua",
+            "english": "today"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-6",
+        "prompt": "Match the time words.",
+        "pairs": [
+          {
+            "fijian": "nanoa",
+            "english": "yesterday"
+          },
+          {
+            "fijian": "macawa qo",
+            "english": "this week"
+          },
+          {
+            "fijian": "ena so na gauna",
+            "english": "sometimes"
+          },
+          {
+            "fijian": "dau",
+            "english": "usually"
+          },
+          {
+            "fijian": "gauna",
+            "english": "time"
+          },
+          {
+            "fijian": "siga",
+            "english": "day"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-7",
+        "prompt": "Match the time words.",
+        "pairs": [
+          {
+            "fijian": "mataka",
+            "english": "morning"
+          },
+          {
+            "fijian": "bogi",
+            "english": "night"
+          },
+          {
+            "fijian": "macawa",
+            "english": "week"
+          },
+          {
+            "fijian": "vula",
+            "english": "month"
+          },
+          {
+            "fijian": "yabaki",
+            "english": "year"
+          },
+          {
+            "fijian": "yakavi",
+            "english": "afternoon/ evening"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-8",
+        "prompt": "Match the time to the Fijian (1).",
+        "pairs": [
+          {
+            "fijian": "Sa oti na dua ena lima na miniti",
+            "english": "1:05"
+          },
+          {
+            "fijian": "Sa vo e tinikalima na miniti me tolu",
+            "english": "2:45"
+          },
+          {
+            "fijian": "Sa oti na tolu ena ruasagavulu na miniti",
+            "english": "3:20"
+          },
+          {
+            "fijian": "Sa vo e tini na miniti me lima",
+            "english": "4:50"
+          },
+          {
+            "fijian": "Sa oti na lima ena tinikalima na miniti",
+            "english": "5:15"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-9",
+        "prompt": "Match the time to the Fijian (2).",
+        "pairs": [
+          {
+            "fijian": "Sa veimama na vitu",
+            "english": "7:30"
+          },
+          {
+            "fijian": "Sa vo e tinikalima na miniti me ciwa",
+            "english": "8:45"
+          },
+          {
+            "fijian": "Sa ciwa na kaloko",
+            "english": "9:00"
+          },
+          {
+            "fijian": "Sa veimama na tini",
+            "english": "10:30"
+          },
+          {
+            "fijian": "Sa oti na tinikadua ena tinikalima na miniti",
+            "english": "11:15"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-10",
+        "prompt": "Match the time questions.",
+        "pairs": [
+          {
+            "fijian": "Sa vica beka na kaloko?",
+            "english": "What time is it?"
+          },
+          {
+            "fijian": "Sa tolu na kaloko.",
+            "english": "It's three o'clock."
+          },
+          {
+            "fijian": "Sa veimama na ono.",
+            "english": "It's half past six."
+          },
+          {
+            "fijian": "Sa vo e lima na miniti me ciwa",
+            "english": "It's five minutes to nine"
+          },
+          {
+            "fijian": "Sa oti na tolu ena tini na miniti.",
+            "english": "It's 3:10"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit33-m-11",
+        "prompt": "Match the birthday dialogue.",
+        "pairs": [
+          {
+            "fijian": "O sa yabaki vica?",
+            "english": "How old are you?"
+          },
+          {
+            "fijian": "Au sa yabaki ruasagavulukalima.",
+            "english": "I'm 25 years old."
+          },
+          {
+            "fijian": "Au sa yabaki tinikawalu.",
+            "english": "I'm 18."
+          },
+          {
+            "fijian": "O a sucu ena gauna cava?",
+            "english": "When is your birthday?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-12",
+        "prompt": "What does 'Moniti' mean?",
+        "choices": [
+          "Tuesday",
+          "Monday",
+          "Friday",
+          "Sunday"
+        ],
+        "answer": 1,
+        "explanation": "Moniti = Monday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-13",
+        "prompt": "What does 'Tusiti' mean?",
+        "choices": [
+          "Tuesday",
+          "Wednesday",
+          "Saturday",
+          "Monday"
+        ],
+        "answer": 0,
+        "explanation": "Tusiti = Tuesday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-14",
+        "prompt": "What does 'Vukelulu' mean?",
+        "choices": [
+          "Thursday",
+          "Sunday",
+          "Tuesday",
+          "Wednesday"
+        ],
+        "answer": 3,
+        "explanation": "Vukelulu = Wednesday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-15",
+        "prompt": "What does 'Lotulevu' mean?",
+        "choices": [
+          "Friday",
+          "Monday",
+          "Thursday",
+          "Wednesday"
+        ],
+        "answer": 2,
+        "explanation": "Lotulevu = Thursday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-16",
+        "prompt": "What does 'Vakaraubuka' mean?",
+        "choices": [
+          "Saturday",
+          "Friday",
+          "Tuesday",
+          "Thursday"
+        ],
+        "answer": 1,
+        "explanation": "Vakaraubuka = Friday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-17",
+        "prompt": "What does 'Vakarauwai' mean?",
+        "choices": [
+          "Saturday",
+          "Sunday",
+          "Wednesday",
+          "Friday"
+        ],
+        "answer": 0,
+        "explanation": "Vakarauwai = Saturday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-18",
+        "prompt": "What does 'Sigatabu' mean?",
+        "choices": [
+          "Monday",
+          "Thursday",
+          "Saturday",
+          "Sunday"
+        ],
+        "answer": 3,
+        "explanation": "Sigatabu = Sunday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-19",
+        "prompt": "What does 'Janueri' mean?",
+        "choices": [
+          "February",
+          "May",
+          "January",
+          "July"
+        ],
+        "answer": 2,
+        "explanation": "Janueri = January.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-20",
+        "prompt": "How do you say 'February' in Fijian?",
+        "choices": [
+          "Maji",
+          "Veverueri",
+          "Jiune",
+          "Okosita"
+        ],
+        "answer": 1,
+        "explanation": "February is Veverueri.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-21",
+        "prompt": "What does 'Maji' mean?",
+        "choices": [
+          "March",
+          "April",
+          "July",
+          "September"
+        ],
+        "answer": 0,
+        "explanation": "Maji = March.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-22",
+        "prompt": "How do you say 'April' in Fijian?",
+        "choices": [
+          "Me",
+          "Okosita",
+          "Okotova",
+          "Epereli"
+        ],
+        "answer": 3,
+        "explanation": "April is Epereli.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-23",
+        "prompt": "What does 'Me' mean?",
+        "choices": [
+          "June",
+          "September",
+          "May",
+          "November"
+        ],
+        "answer": 2,
+        "explanation": "Me = May.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-24",
+        "prompt": "How do you say 'June' in Fijian?",
+        "choices": [
+          "Jiulai",
+          "Jiune",
+          "Okotova",
+          "Tiseba"
+        ],
+        "answer": 1,
+        "explanation": "June is Jiune.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-25",
+        "prompt": "What does 'Jiulai' mean?",
+        "choices": [
+          "July",
+          "August",
+          "November",
+          "January"
+        ],
+        "answer": 0,
+        "explanation": "Jiulai = July.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-26",
+        "prompt": "How do you say 'August' in Fijian?",
+        "choices": [
+          "Seviteba",
+          "Tiseba",
+          "Veverueri",
+          "Okosita"
+        ],
+        "answer": 3,
+        "explanation": "August is Okosita.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-27",
+        "prompt": "What does 'Seviteba' mean?",
+        "choices": [
+          "October",
+          "January",
+          "September",
+          "March"
+        ],
+        "answer": 2,
+        "explanation": "Seviteba = September.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-28",
+        "prompt": "How do you say 'October' in Fijian?",
+        "choices": [
+          "Noveba",
+          "Okotova",
+          "Veverueri",
+          "Epereli"
+        ],
+        "answer": 1,
+        "explanation": "October is Okotova.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-29",
+        "prompt": "What does 'Noveba' mean?",
+        "choices": [
+          "November",
+          "December",
+          "March",
+          "May"
+        ],
+        "answer": 0,
+        "explanation": "Noveba = November.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-30",
+        "prompt": "How do you say 'December' in Fijian?",
+        "choices": [
+          "Janueri",
+          "Epereli",
+          "Jiune",
+          "Tiseba"
+        ],
+        "answer": 3,
+        "explanation": "December is Tiseba.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-31",
+        "prompt": "What does 'gauna qo' mean?",
+        "choices": [
+          "last night",
+          "tomorrow",
+          "this time",
+          "yesterday"
+        ],
+        "answer": 2,
+        "explanation": "gauna qo = this time.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-32",
+        "prompt": "What does 'bogi nikua' mean?",
+        "choices": [
+          "noon",
+          "tonight",
+          "yesterday",
+          "sometimes"
+        ],
+        "answer": 1,
+        "explanation": "bogi nikua = tonight.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-33",
+        "prompt": "What does 'nimataka' mean?",
+        "choices": [
+          "tomorrow",
+          "today",
+          "sometimes",
+          "time"
+        ],
+        "answer": 0,
+        "explanation": "nimataka = tomorrow.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-34",
+        "prompt": "What does 'nanoa' mean?",
+        "choices": [
+          "this week",
+          "time",
+          "morning",
+          "yesterday"
+        ],
+        "answer": 3,
+        "explanation": "nanoa = yesterday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-35",
+        "prompt": "What does 'ena so na gauna' mean?",
+        "choices": [
+          "usually",
+          "morning",
+          "sometimes",
+          "week"
+        ],
+        "answer": 2,
+        "explanation": "ena so na gauna = sometimes.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-36",
+        "prompt": "What does 'gauna' mean?",
+        "choices": [
+          "day",
+          "time",
+          "week",
+          "year"
+        ],
+        "answer": 1,
+        "explanation": "gauna = time.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-37",
+        "prompt": "What does 'mataka' mean?",
+        "choices": [
+          "morning",
+          "night",
+          "year",
+          "this time"
+        ],
+        "answer": 0,
+        "explanation": "mataka = morning.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-38",
+        "prompt": "What does 'macawa' mean?",
+        "choices": [
+          "month",
+          "this time",
+          "tonight",
+          "week"
+        ],
+        "answer": 3,
+        "explanation": "macawa = week.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-39",
+        "prompt": "What does 'yabaki' mean?",
+        "choices": [
+          "afternoon/ evening",
+          "tonight",
+          "year",
+          "tomorrow"
+        ],
+        "answer": 2,
+        "explanation": "yabaki = year.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-40",
+        "prompt": "How do you say 'tomorrow'?",
+        "choices": [
+          "nanoa",
+          "nimataka",
+          "nikua",
+          "mataka"
+        ],
+        "answer": 1,
+        "explanation": "nimataka = tomorrow (mataka alone is morning).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-41",
+        "prompt": "How do you say 'yesterday'?",
+        "choices": [
+          "nanoa",
+          "nikua",
+          "nimataka",
+          "yakavi"
+        ],
+        "answer": 0,
+        "explanation": "nanoa = yesterday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-42",
+        "prompt": "How do you say 'today'?",
+        "choices": [
+          "nanoa",
+          "nimataka",
+          "sigalevu",
+          "nikua"
+        ],
+        "answer": 3,
+        "explanation": "nikua = today.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-43",
+        "prompt": "How do you say 'week'?",
+        "choices": [
+          "vula",
+          "yabaki",
+          "macawa",
+          "siga"
+        ],
+        "answer": 2,
+        "explanation": "macawa = week.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-44",
+        "prompt": "How do you say 'year'?",
+        "choices": [
+          "vula",
+          "yabaki",
+          "macawa",
+          "siga"
+        ],
+        "answer": 1,
+        "explanation": "yabaki = year.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-45",
+        "prompt": "How do you say 'afternoon/ evening'?",
+        "choices": [
+          "yakavi",
+          "mataka",
+          "bogi",
+          "sigalevu"
+        ],
+        "answer": 0,
+        "explanation": "yakavi = afternoon/ evening.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-46",
+        "prompt": "What does 'Na siga cava nikua?' ask?",
+        "choices": [
+          "What time is it?",
+          "When is your birthday?",
+          "How old are you?",
+          "What day is today?"
+        ],
+        "answer": 3,
+        "explanation": "Na siga cava nikua? = The day what today?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-47",
+        "prompt": "What does 'Na siga cava enanoa?' ask?",
+        "choices": [
+          "What day is today?",
+          "What day is tomorrow?",
+          "What day was yesterday?",
+          "What time is it?"
+        ],
+        "answer": 2,
+        "explanation": "enanoa = yesterday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-48",
+        "prompt": "What does 'Na siga cava nimataka?' ask?",
+        "choices": [
+          "What day is today?",
+          "What day is tomorrow?",
+          "What day was yesterday?",
+          "When is your birthday?"
+        ],
+        "answer": 1,
+        "explanation": "nimataka = tomorrow.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-49",
+        "prompt": "What does 'Nikua na siga Moniti.' say?",
+        "choices": [
+          "Today is Monday.",
+          "Tomorrow is Monday.",
+          "Yesterday was Monday.",
+          "This week is Monday."
+        ],
+        "answer": 0,
+        "explanation": "Time expression + na siga + day.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-50",
+        "prompt": "What does 'Sa vica beka na kaloko?' mean?",
+        "choices": [
+          "How old are you?",
+          "What day is it?",
+          "How many are there?",
+          "What time is it?"
+        ],
+        "answer": 3,
+        "explanation": "kaloko = clock.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-51",
+        "prompt": "What does 'Sa tolu na kaloko.' mean?",
+        "choices": [
+          "It's half past three.",
+          "It's three minutes.",
+          "It's three o'clock.",
+          "There are three clocks."
+        ],
+        "answer": 2,
+        "explanation": "Sa + number + na kaloko.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-52",
+        "prompt": "What does 'Sa ciwa na kaloko' mean?",
+        "choices": [
+          "It's half past nine.",
+          "It's nine o'clock.",
+          "It's five to nine.",
+          "It's nine minutes."
+        ],
+        "answer": 1,
+        "explanation": "Sa ciwa na kaloko = 9:00.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-53",
+        "prompt": "What does 'Sa veimama na ono.' mean?",
+        "choices": [
+          "It's half past six.",
+          "It's six o'clock.",
+          "It's ten past six.",
+          "It's five to six."
+        ],
+        "answer": 0,
+        "explanation": "veimama = half past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-54",
+        "prompt": "What does 'veimama' indicate?",
+        "choices": [
+          "o'clock",
+          "minutes to",
+          "minutes past",
+          "half past"
+        ],
+        "answer": 3,
+        "explanation": "Listen and Practice: half past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-55",
+        "prompt": "What does 'Sa oti na va ena tini na miniti.' mean?",
+        "choices": [
+          "It's ten to four",
+          "It's half past four",
+          "It's 4:10",
+          "It's four o'clock"
+        ],
+        "answer": 2,
+        "explanation": "Sa oti na (hour) ena (minutes) na miniti.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-56",
+        "prompt": "What does 'Sa oti na tolu ena tini na miniti.' mean?",
+        "choices": [
+          "It's ten to three",
+          "It's 3:10",
+          "It's half past three",
+          "It's 10:03"
+        ],
+        "answer": 1,
+        "explanation": "oti = finish/past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-57",
+        "prompt": "Which formula gives minutes past the hour?",
+        "choices": [
+          "Sa oti na (hour) ena (minutes) na miniti.",
+          "Sa vo e (minutes) na miniti me (hour).",
+          "Sa veimama na (hour).",
+          "Sa (hour) na kaloko."
+        ],
+        "answer": 0,
+        "explanation": "The manual's formula for minutes past the hour.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-58",
+        "prompt": "Which formula gives minutes to the hour?",
+        "choices": [
+          "Sa oti na (hour) ena (minutes) na miniti.",
+          "Sa veimama na (hour).",
+          "Na siga cava nikua?",
+          "Sa vo e (minutes) na miniti me (hour) na kaloko."
+        ],
+        "answer": 3,
+        "explanation": "vo e = left/before; me = to.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-59",
+        "prompt": "What does 'Sa vo e lima na miniti me ciwa' mean?",
+        "choices": [
+          "It's nine past five",
+          "It's 5:09",
+          "It's five minutes to nine",
+          "It's half past nine"
+        ],
+        "answer": 2,
+        "explanation": "vo e = left/before; me = to.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-60",
+        "prompt": "What does 'oti' mean in 'Sa oti na tolu...'?",
+        "choices": [
+          "left/before",
+          "finish/past",
+          "half",
+          "minutes"
+        ],
+        "answer": 1,
+        "explanation": "Structure table: oti = finish/past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-61",
+        "prompt": "What does 'miniti' mean?",
+        "choices": [
+          "minutes",
+          "hours",
+          "half",
+          "days"
+        ],
+        "answer": 0,
+        "explanation": "na miniti = the minutes.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-62",
+        "prompt": "In 'Sa vica beka na kaloko?', what does 'beka' do?",
+        "choices": [
+          "It means how many",
+          "It means clock",
+          "It means is",
+          "It is a softener (please)"
+        ],
+        "answer": 3,
+        "explanation": "Softner in the grammar table; the translation gives 'please'.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-63",
+        "prompt": "Why is 'e' replaced by 'sa' when telling the time?",
+        "choices": [
+          "To show the past",
+          "To show a negative",
+          "To emphasize the immediate present",
+          "To show a question"
+        ],
+        "answer": 2,
+        "explanation": "The grammar note says sa emphasizes that the time is the immediate present.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-64",
+        "prompt": "What does 'O sa yabaki vica?' mean?",
+        "choices": [
+          "When is your birthday?",
+          "How old are you?",
+          "What time is it?",
+          "How many are there?"
+        ],
+        "answer": 1,
+        "explanation": "yabaki = year.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-65",
+        "prompt": "What does 'Au sa yabaki ruasagavulukalima.' mean?",
+        "choices": [
+          "I'm 25 years old.",
+          "I'm 15 years old.",
+          "I'm 18 years old.",
+          "I have 25 dogs."
+        ],
+        "answer": 0,
+        "explanation": "ruasagavulukalima = twenty-five.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-66",
+        "prompt": "What does 'Au sa yabaki tinikawalu.' mean?",
+        "choices": [
+          "I'm 25.",
+          "I'm 28.",
+          "I'm 8.",
+          "I'm 18."
+        ],
+        "answer": 3,
+        "explanation": "tinikawalu = 18.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-67",
+        "prompt": "What does 'O a sucu ena gauna cava?' mean?",
+        "choices": [
+          "How old are you?",
+          "What time is it?",
+          "When is your birthday?",
+          "What day is it?"
+        ],
+        "answer": 2,
+        "explanation": "Carl asks Savenaca.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-68",
+        "prompt": "What does 'Na i ka tinikalima ni siga ni vula o Okosita.' mean?",
+        "choices": [
+          "May 15th.",
+          "August 15th.",
+          "August 5th.",
+          "The fifth of August."
+        ],
+        "answer": 1,
+        "explanation": "Okosita = August; i ka + tinikalima = fifteenth.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-69",
+        "prompt": "How are ordinal numbers formed?",
+        "choices": [
+          "Place 'i ka' before a number",
+          "Add 'vaka' to a number",
+          "Add 'sega' before a number",
+          "Place 'lewe' before a number"
+        ],
+        "answer": 0,
+        "explanation": "Ordinals are formed by placing i ka before a number.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-70",
+        "prompt": "What does 'Na i ka va ni siga' mean?",
+        "choices": [
+          "The four days",
+          "Four times a day",
+          "The fortieth day",
+          "The fourth day"
+        ],
+        "answer": 3,
+        "explanation": "i ka + va = fourth.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-71",
+        "prompt": "What does 'Na i ka ruasagavulu ni gone' mean?",
+        "choices": [
+          "The twenty children.",
+          "The second child.",
+          "The twentieth child.",
+          "Twenty times a child."
+        ],
+        "answer": 2,
+        "explanation": "i ka + ruasagavulu = twentieth.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-72",
+        "prompt": "What is the word for 'first'?",
+        "choices": [
+          "i ka dua",
+          "imatai",
+          "vakadua",
+          "tinika"
+        ],
+        "answer": 1,
+        "explanation": "The word for first is imatai.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-73",
+        "prompt": "What does 'Na imatai ni vula' mean?",
+        "choices": [
+          "The first month.",
+          "The first day.",
+          "The first child.",
+          "The one month."
+        ],
+        "answer": 0,
+        "explanation": "imatai = first.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-74",
+        "prompt": "How are numbers of frequency formed?",
+        "choices": [
+          "Place 'i ka' before the number",
+          "Add 'sagavulu'",
+          "Add 'lewe'",
+          "Place the prefix 'vaka' onto the number"
+        ],
+        "answer": 3,
+        "explanation": "E.g. vakatolu = three times.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-75",
+        "prompt": "What does 'E a kana ika vakatolu.' mean?",
+        "choices": [
+          "He ate three fish",
+          "She showers twice a day",
+          "He ate fish three times",
+          "He is eating fish"
+        ],
+        "answer": 2,
+        "explanation": "vakatolu = three times.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit33-m-76",
+        "prompt": "What does 'E dau sili vakarua ena dua na siga' mean?",
+        "choices": [
+          "He ate fish three times",
+          "She showers twice a day.",
+          "She showered yesterday",
+          "She has two baths"
+        ],
+        "answer": 1,
+        "explanation": "vakarua = twice.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit33-m-77",
+        "prompt": "Type the Fijian for 'Monday'",
+        "answer": "Moniti",
+        "explanation": "Moniti = Monday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit33-m-78",
+        "prompt": "Type the Fijian for 'Sunday'",
+        "answer": "Sigatabu",
+        "explanation": "Sigatabu = Sunday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit33-m-79",
+        "prompt": "Type the Fijian for 'January'",
+        "answer": "Janueri",
+        "explanation": "Janueri = January.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit33-m-80",
+        "prompt": "Type the Fijian for 'December'",
+        "answer": "Tiseba",
+        "explanation": "Tiseba = December.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit33-m-81",
+        "prompt": "Type the Fijian for 'today'",
+        "answer": "nikua",
+        "explanation": "nikua = today.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit33-m-82",
+        "prompt": "Type the Fijian for 'half past'",
+        "answer": "veimama",
+        "explanation": "veimama = half past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit33-m-83",
+        "prompt": "Type the Fijian for 'first' (ordinal)",
+        "answer": "imatai",
+        "explanation": "The word for first is imatai.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-84",
+        "prompt": "Build: 'What time is it?'",
+        "words": [
+          "sa",
+          "vica",
+          "beka",
+          "na",
+          "kaloko",
+          "tolu",
+          "e"
+        ],
+        "answer": "Sa vica beka na kaloko?",
+        "explanation": "Sa + vica + beka + na + kaloko.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-85",
+        "prompt": "Build: 'It's three o'clock.'",
+        "words": [
+          "sa",
+          "tolu",
+          "na",
+          "kaloko",
+          "vica",
+          "beka"
+        ],
+        "answer": "Sa tolu na kaloko.",
+        "explanation": "Sa + number + na + kaloko.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-86",
+        "prompt": "Build: 'It's half past six.'",
+        "words": [
+          "sa",
+          "veimama",
+          "na",
+          "ono",
+          "oti",
+          "kaloko"
+        ],
+        "answer": "Sa veimama na ono.",
+        "explanation": "veimama = half past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-87",
+        "prompt": "Build: 'It's five minutes to nine'",
+        "words": [
+          "sa",
+          "vo",
+          "e",
+          "lima",
+          "na",
+          "miniti",
+          "me",
+          "ciwa",
+          "oti",
+          "ena"
+        ],
+        "answer": "Sa vo e lima na miniti me ciwa",
+        "explanation": "Sa vo e (minutes) na miniti me (hour).",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-88",
+        "prompt": "Build: 'It's 3:10'",
+        "words": [
+          "sa",
+          "oti",
+          "na",
+          "tolu",
+          "ena",
+          "tini",
+          "na",
+          "miniti",
+          "vo",
+          "me"
+        ],
+        "answer": "Sa oti na tolu ena tini na miniti.",
+        "explanation": "Sa oti na (hour) ena (minutes) na miniti.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-89",
+        "prompt": "Build: 'How old are you?'",
+        "words": [
+          "o",
+          "sa",
+          "yabaki",
+          "vica",
+          "kaloko",
+          "na"
+        ],
+        "answer": "O sa yabaki vica?",
+        "explanation": "yabaki = year.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-90",
+        "prompt": "Build: 'I'm 18.'",
+        "words": [
+          "au",
+          "sa",
+          "yabaki",
+          "tinikawalu",
+          "ruasagavulu",
+          "vica"
+        ],
+        "answer": "Au sa yabaki tinikawalu.",
+        "explanation": "Au sa yabaki + number.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit33-m-91",
+        "prompt": "Build: 'When is your birthday?'",
+        "words": [
+          "o",
+          "a",
+          "sucu",
+          "ena",
+          "gauna",
+          "cava",
+          "vica",
+          "siga"
+        ],
+        "answer": "O a sucu ena gauna cava?",
+        "explanation": "Carl's question.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-92",
+        "prompt": "Sa ___ beka na kaloko?",
+        "translation": "What time is it?",
+        "answer": "vica",
+        "explanation": "vica = how many.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-93",
+        "prompt": "Sa ___ na kaloko.",
+        "translation": "It's three o'clock.",
+        "answer": "tolu",
+        "explanation": "tolu = three.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-94",
+        "prompt": "Sa ___ na ono.",
+        "translation": "It's half past six.",
+        "answer": "veimama",
+        "explanation": "veimama = half past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-95",
+        "prompt": "Sa ___ na tolu ena tini na miniti.",
+        "translation": "It's 3:10",
+        "answer": "oti",
+        "explanation": "oti = finish/past.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-96",
+        "prompt": "Sa vo e lima na miniti ___ ciwa",
+        "translation": "It's five minutes to nine",
+        "answer": "me",
+        "explanation": "me = to.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-97",
+        "prompt": "Na siga cava ___?",
+        "translation": "What day is today?",
+        "answer": "nikua",
+        "explanation": "nikua = today.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-98",
+        "prompt": "Nikua na siga ___.",
+        "translation": "Today is Monday.",
+        "answer": "Moniti",
+        "explanation": "Moniti = Monday.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-99",
+        "prompt": "Au sa ___ tinikawalu.",
+        "translation": "I'm 18.",
+        "answer": "yabaki",
+        "explanation": "yabaki = year.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit33-m-100",
+        "prompt": "E dau sili ___ ena dua na siga",
+        "translation": "She showers twice a day.",
+        "answer": "vakarua",
+        "explanation": "vaka + rua = twice.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      33
+    ],
+    "manualPages": "61-70"
+  },
+  "unit34": {
+    "title": "Recreation, expressions, gestures",
+    "description": "Talk about free time, use common short phrases and read gestures.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "'dau' means usually and sits between the subject pronoun and the verb: Au dau qiri qita (I usually play guitar). For negative statements add 'sega ni' before 'dau': Au sega ni dau qiri qita. The singular subject pronouns are Au (1st person), O (2nd person) and E (3rd person). Short common phrases show people that you are part of their community, and non-verbal gestures are an important part of learning Fijian. (iTaukei Language Training Manual, Lesson 11)",
+    "culture": [
+      {
+        "text": "Knowing a person's favorite activities tells you what kind of personality he or she has, which helps you build relationships in your community.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 11"
+      },
+      {
+        "text": "Speaking common short phrases tells community members that you are part of them; you have captured their hearts and trust. Use them in villages, plantations, church and other social settings.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 11"
+      },
+      {
+        "text": "Gestures in the manual: yes = raise eyebrows; no = shake head side to side; come here = palm of hand down, waving towards your body; good/okay = nod head, thumbs up; money = palm outstretched; hailing a bus = arm stretched out towards bus; done/finished = both palms up; goodbye = wave hand.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 11"
+      },
+      {
+        "text": "More gestures: I don't like it = turn away and push hand backward; crazy = finger in circles near head; reprimanding someone = pointed or wagging finger. Go away, shhh and listen are the same as in the U.S.A. and Australia. Confirm gestures with Fijian friends, as there may be differences.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 11"
+      },
+      {
+        "text": "Often the real meaning in a conversation is communicated by gestures, facial expressions and body posture, not by words.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 11"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit34-m-1",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "dau",
+            "english": "usually"
+          },
+          {
+            "fijian": "gauna",
+            "english": "time"
+          },
+          {
+            "fijian": "galala",
+            "english": "free"
+          },
+          {
+            "fijian": "wilivola",
+            "english": "reading"
+          },
+          {
+            "fijian": "qiri qita",
+            "english": "play guitar"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-2",
+        "prompt": "Match the vocabulary.",
+        "pairs": [
+          {
+            "fijian": "lagasere",
+            "english": "sing a song"
+          },
+          {
+            "fijian": "iyaloyalo",
+            "english": "movie"
+          },
+          {
+            "fijian": "taleitaka",
+            "english": "like"
+          },
+          {
+            "fijian": "ivalu",
+            "english": "war"
+          },
+          {
+            "fijian": "sere ni lotu",
+            "english": "gospel song"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-3",
+        "prompt": "Match the phrases.",
+        "pairs": [
+          {
+            "fijian": "E dua beka e tiko i vale?",
+            "english": "Anybody home?"
+          },
+          {
+            "fijian": "Au sa lako sara ga qo.",
+            "english": "I'm going now. (immediately act on)"
+          },
+          {
+            "fijian": "Me'u vukei iko?",
+            "english": "Can I help you?"
+          },
+          {
+            "fijian": "Sa bogi levu.",
+            "english": "It's getting late (in the night)"
+          },
+          {
+            "fijian": "E rawa beka ni'u curu yani?",
+            "english": "Can I come in?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-4",
+        "prompt": "Match the phrases.",
+        "pairs": [
+          {
+            "fijian": "Dabe mada.",
+            "english": "Please, sit down."
+          },
+          {
+            "fijian": "Daru qai sota tale.",
+            "english": "We'll meet again later."
+          },
+          {
+            "fijian": "O lako beka i nakoro?",
+            "english": "Are you going to the village?"
+          },
+          {
+            "fijian": "Au via tarogi iko ena dua naka.",
+            "english": "May I ask you something?"
+          },
+          {
+            "fijian": "O rawa ni vakaraitaka vei au na vanua e tiko kina?",
+            "english": "Please show me the place."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-5",
+        "prompt": "Match the phrases.",
+        "pairs": [
+          {
+            "fijian": "E tiko ena koro e tarava.",
+            "english": "It's in the next village."
+          },
+          {
+            "fijian": "Gole na imawi.",
+            "english": "Turn to the left."
+          },
+          {
+            "fijian": "Gole na imatau.",
+            "english": "Turn to the right."
+          },
+          {
+            "fijian": "O cei na vanua qo?",
+            "english": "What place is this?"
+          },
+          {
+            "fijian": "O cei na yaca ni koro qo?",
+            "english": "What's the name of this village?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-6",
+        "prompt": "Match the phrases.",
+        "pairs": [
+          {
+            "fijian": "Au na la'i sobu ivei?",
+            "english": "Where will I get off?"
+          },
+          {
+            "fijian": "Vosoti au.",
+            "english": "Excuse me./ I'm sorry."
+          },
+          {
+            "fijian": "Kemuni.",
+            "english": "I beg you pardon. (To get someone's attention)"
+          },
+          {
+            "fijian": "Vosota.",
+            "english": "I'm sorry (for offending, hurting someone)"
+          },
+          {
+            "fijian": "Au sega ni kila.",
+            "english": "I don't know."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-7",
+        "prompt": "Match the phrases.",
+        "pairs": [
+          {
+            "fijian": "Wawa mada.",
+            "english": "Just a minute/ One moment please."
+          },
+          {
+            "fijian": "Tilou (Jilou).",
+            "english": "Sorry. (If invading someone's space)"
+          },
+          {
+            "fijian": "Au sega ni taura rawa.",
+            "english": "I didn't get it."
+          },
+          {
+            "fijian": "Au lako mada yani.",
+            "english": "Excuse me (may I go past you)?"
+          },
+          {
+            "fijian": "Mai!",
+            "english": "Sure (you may come past me)!"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-8",
+        "prompt": "Match the phrases.",
+        "pairs": [
+          {
+            "fijian": "Au sega ni taura rawa.",
+            "english": "I didn't get it."
+          },
+          {
+            "fijian": "Au lako mada yani.",
+            "english": "Excuse me (may I go past you)?"
+          },
+          {
+            "fijian": "Mai!",
+            "english": "Sure (you may come past me)!"
+          },
+          {
+            "fijian": "Tukuna tale mada.",
+            "english": "Please repeat."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit34-m-9",
+        "prompt": "Match the dialogue lines.",
+        "pairs": [
+          {
+            "fijian": "Na cava o dau cakava ena nomu gauna galala?",
+            "english": "What do you usually do in your free time?"
+          },
+          {
+            "fijian": "Au dau wilivola se sara iyaloyalo.",
+            "english": "I usually read or watch movies."
+          },
+          {
+            "fijian": "Au dau qiri qita se lagasere.",
+            "english": "I usually play guitar and sing."
+          },
+          {
+            "fijian": "Au dau taleitaka na iyaloyalo ni ivalu.",
+            "english": "I like watching war movies."
+          },
+          {
+            "fijian": "Au dau taleitaka na laga sere ni lotu.",
+            "english": "I like singing gospel songs."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-10",
+        "prompt": "What does 'dau' mean?",
+        "choices": [
+          "reading",
+          "usually",
+          "like",
+          "time"
+        ],
+        "answer": 1,
+        "explanation": "dau = usually.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-11",
+        "prompt": "How do you say 'time' in Fijian?",
+        "choices": [
+          "gauna",
+          "qiri qita",
+          "ivalu",
+          "galala"
+        ],
+        "answer": 0,
+        "explanation": "time is gauna.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-12",
+        "prompt": "What does 'galala' mean?",
+        "choices": [
+          "sing a song",
+          "gospel song",
+          "reading",
+          "free"
+        ],
+        "answer": 3,
+        "explanation": "galala = free.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-13",
+        "prompt": "How do you say 'reading' in Fijian?",
+        "choices": [
+          "iyaloyalo",
+          "dau",
+          "wilivola",
+          "qiri qita"
+        ],
+        "answer": 2,
+        "explanation": "reading is wilivola.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-14",
+        "prompt": "What does 'qiri qita' mean?",
+        "choices": [
+          "like",
+          "play guitar",
+          "time",
+          "sing a song"
+        ],
+        "answer": 1,
+        "explanation": "qiri qita = play guitar.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-15",
+        "prompt": "How do you say 'sing a song' in Fijian?",
+        "choices": [
+          "lagasere",
+          "ivalu",
+          "galala",
+          "iyaloyalo"
+        ],
+        "answer": 0,
+        "explanation": "sing a song is lagasere.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-16",
+        "prompt": "What does 'iyaloyalo' mean?",
+        "choices": [
+          "gospel song",
+          "reading",
+          "like",
+          "movie"
+        ],
+        "answer": 3,
+        "explanation": "iyaloyalo = movie.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-17",
+        "prompt": "How do you say 'like' in Fijian?",
+        "choices": [
+          "dau",
+          "qiri qita",
+          "taleitaka",
+          "ivalu"
+        ],
+        "answer": 2,
+        "explanation": "like is taleitaka.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-18",
+        "prompt": "What does 'ivalu' mean?",
+        "choices": [
+          "time",
+          "war",
+          "sing a song",
+          "gospel song"
+        ],
+        "answer": 1,
+        "explanation": "ivalu = war.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-19",
+        "prompt": "How do you say 'gospel song' in Fijian?",
+        "choices": [
+          "sere ni lotu",
+          "galala",
+          "iyaloyalo",
+          "dau"
+        ],
+        "answer": 0,
+        "explanation": "gospel song is sere ni lotu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-20",
+        "prompt": "What does 'E dua beka e tiko i vale?' mean?",
+        "choices": [
+          "It's getting late (in the night)",
+          "Are you going to the village?",
+          "Turn to the left.",
+          "Anybody home?"
+        ],
+        "answer": 3,
+        "explanation": "The manual translates it: Anybody home?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-21",
+        "prompt": "How do you say 'I'm going now. (immediately act on)'?",
+        "choices": [
+          "E rawa beka ni'u curu yani?",
+          "Au via tarogi iko ena dua naka.",
+          "Au sa lako sara ga qo.",
+          "Gole na imatau."
+        ],
+        "answer": 2,
+        "explanation": "The manual gives: Au sa lako sara ga qo.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-22",
+        "prompt": "What does 'Me'u vukei iko?' mean?",
+        "choices": [
+          "Please, sit down.",
+          "Can I help you?",
+          "Please show me the place.",
+          "What place is this?"
+        ],
+        "answer": 1,
+        "explanation": "The manual translates it: Can I help you?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-23",
+        "prompt": "What does 'Sa bogi levu.' mean?",
+        "choices": [
+          "It's getting late (in the night)",
+          "We'll meet again later.",
+          "It's in the next village.",
+          "What's the name of this village?"
+        ],
+        "answer": 0,
+        "explanation": "The manual translates it: It's getting late (in the night)",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-24",
+        "prompt": "How do you say 'Can I come in?'?",
+        "choices": [
+          "O lako beka i nakoro?",
+          "Gole na imawi.",
+          "Au na la'i sobu ivei?",
+          "E rawa beka ni'u curu yani?"
+        ],
+        "answer": 3,
+        "explanation": "The manual gives: E rawa beka ni'u curu yani?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-25",
+        "prompt": "What does 'Dabe mada.' mean?",
+        "choices": [
+          "May I ask you something?",
+          "Turn to the right.",
+          "Please, sit down.",
+          "Excuse me./ I'm sorry."
+        ],
+        "answer": 2,
+        "explanation": "The manual translates it: Please, sit down.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-26",
+        "prompt": "What does 'Daru qai sota tale.' mean?",
+        "choices": [
+          "Please show me the place.",
+          "We'll meet again later.",
+          "What place is this?",
+          "I beg you pardon. (To get someone's attention)"
+        ],
+        "answer": 1,
+        "explanation": "The manual translates it: We'll meet again later.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-27",
+        "prompt": "How do you say 'Are you going to the village?'?",
+        "choices": [
+          "O lako beka i nakoro?",
+          "E tiko ena koro e tarava.",
+          "O cei na yaca ni koro qo?",
+          "Vosota."
+        ],
+        "answer": 0,
+        "explanation": "The manual gives: O lako beka i nakoro?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-28",
+        "prompt": "What does 'Au via tarogi iko ena dua naka.' mean?",
+        "choices": [
+          "Turn to the left.",
+          "Where will I get off?",
+          "I don't know.",
+          "May I ask you something?"
+        ],
+        "answer": 3,
+        "explanation": "The manual translates it: May I ask you something?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-29",
+        "prompt": "What does 'O rawa ni vakaraitaka vei au na vanua e tiko kina?' mean?",
+        "choices": [
+          "Turn to the right.",
+          "Excuse me./ I'm sorry.",
+          "Please show me the place.",
+          "Just a minute/ One moment please."
+        ],
+        "answer": 2,
+        "explanation": "The manual translates it: Please show me the place.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-30",
+        "prompt": "How do you say 'It's in the next village.'?",
+        "choices": [
+          "O cei na vanua qo?",
+          "E tiko ena koro e tarava.",
+          "Kemuni.",
+          "Tilou (Jilou)."
+        ],
+        "answer": 1,
+        "explanation": "The manual gives: E tiko ena koro e tarava.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-31",
+        "prompt": "What does 'Gole na imawi.' mean?",
+        "choices": [
+          "Turn to the left.",
+          "What's the name of this village?",
+          "I'm sorry (for offending, hurting someone)",
+          "I didn't get it."
+        ],
+        "answer": 0,
+        "explanation": "The manual translates it: Turn to the left.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-32",
+        "prompt": "What does 'Gole na imatau.' mean?",
+        "choices": [
+          "Where will I get off?",
+          "I don't know.",
+          "Excuse me (may I go past you)?",
+          "Turn to the right."
+        ],
+        "answer": 3,
+        "explanation": "The manual translates it: Turn to the right.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-33",
+        "prompt": "How do you say 'What place is this?'?",
+        "choices": [
+          "Vosoti au.",
+          "Wawa mada.",
+          "O cei na vanua qo?",
+          "Mai!"
+        ],
+        "answer": 2,
+        "explanation": "The manual gives: O cei na vanua qo?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-34",
+        "prompt": "What does 'O cei na yaca ni koro qo?' mean?",
+        "choices": [
+          "I beg you pardon. (To get someone's attention)",
+          "What's the name of this village?",
+          "Sorry. (If invading someone's space)",
+          "Please repeat."
+        ],
+        "answer": 1,
+        "explanation": "The manual translates it: What's the name of this village?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-35",
+        "prompt": "What does 'Au na la'i sobu ivei?' mean?",
+        "choices": [
+          "Where will I get off?",
+          "I'm sorry (for offending, hurting someone)",
+          "I didn't get it.",
+          "Anybody home?"
+        ],
+        "answer": 0,
+        "explanation": "The manual translates it: Where will I get off?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-36",
+        "prompt": "How do you say 'Excuse me./ I'm sorry.'?",
+        "choices": [
+          "Au sega ni kila.",
+          "Au sa lako sara ga qo.",
+          "Dabe mada.",
+          "Vosoti au."
+        ],
+        "answer": 3,
+        "explanation": "The manual gives: Vosoti au.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-37",
+        "prompt": "What does 'Kemuni.' mean?",
+        "choices": [
+          "Just a minute/ One moment please.",
+          "Sure (you may come past me)!",
+          "I beg you pardon. (To get someone's attention)",
+          "Can I help you?"
+        ],
+        "answer": 2,
+        "explanation": "The manual translates it: I beg you pardon. (To get someone's attention)",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-38",
+        "prompt": "What does 'Vosota.' mean?",
+        "choices": [
+          "Please repeat.",
+          "I'm sorry (for offending, hurting someone)",
+          "It's getting late (in the night)",
+          "Are you going to the village?"
+        ],
+        "answer": 1,
+        "explanation": "The manual translates it: I'm sorry (for offending, hurting someone)",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-39",
+        "prompt": "How do you say 'I don't know.'?",
+        "choices": [
+          "Au sega ni kila.",
+          "Au sega ni taura rawa.",
+          "E dua beka e tiko i vale?",
+          "E rawa beka ni'u curu yani?"
+        ],
+        "answer": 0,
+        "explanation": "The manual gives: Au sega ni kila.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-40",
+        "prompt": "What does 'Wawa mada.' mean?",
+        "choices": [
+          "Excuse me (may I go past you)?",
+          "I'm going now. (immediately act on)",
+          "Please, sit down.",
+          "Just a minute/ One moment please."
+        ],
+        "answer": 3,
+        "explanation": "The manual translates it: Just a minute/ One moment please.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-41",
+        "prompt": "What does 'Tilou (Jilou).' mean?",
+        "choices": [
+          "Sure (you may come past me)!",
+          "Can I help you?",
+          "Sorry. (If invading someone's space)",
+          "We'll meet again later."
+        ],
+        "answer": 2,
+        "explanation": "The manual translates it: Sorry. (If invading someone's space)",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-42",
+        "prompt": "How do you say 'I didn't get it.'?",
+        "choices": [
+          "Tukuna tale mada.",
+          "Au sega ni taura rawa.",
+          "Sa bogi levu.",
+          "O lako beka i nakoro?"
+        ],
+        "answer": 1,
+        "explanation": "The manual gives: Au sega ni taura rawa.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-43",
+        "prompt": "What does 'Au lako mada yani.' mean?",
+        "choices": [
+          "Excuse me (may I go past you)?",
+          "Anybody home?",
+          "Can I come in?",
+          "May I ask you something?"
+        ],
+        "answer": 0,
+        "explanation": "The manual translates it: Excuse me (may I go past you)?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-44",
+        "prompt": "What does 'Mai!' mean?",
+        "choices": [
+          "I'm going now. (immediately act on)",
+          "Please, sit down.",
+          "Please show me the place.",
+          "Sure (you may come past me)!"
+        ],
+        "answer": 3,
+        "explanation": "The manual translates it: Sure (you may come past me)!",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-45",
+        "prompt": "How do you say 'Please repeat.'?",
+        "choices": [
+          "Me'u vukei iko?",
+          "Daru qai sota tale.",
+          "Tukuna tale mada.",
+          "E tiko ena koro e tarava."
+        ],
+        "answer": 2,
+        "explanation": "The manual gives: Tukuna tale mada.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-46",
+        "prompt": "What does 'Na cava o dau cakava ena nomu gauna galala?' mean?",
+        "choices": [
+          "What do you like to watch?",
+          "What do you usually do in your free time?",
+          "What songs do you sing?",
+          "What is your name?"
+        ],
+        "answer": 1,
+        "explanation": "dau = usually; gauna galala = free time.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-47",
+        "prompt": "What does 'Au dau wilivola se sara iyaloyalo.' mean?",
+        "choices": [
+          "I usually read or watch movies.",
+          "I like war movies.",
+          "I usually play guitar and sing.",
+          "I don't usually read."
+        ],
+        "answer": 0,
+        "explanation": "wilivola = reading; iyaloyalo = movie.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-48",
+        "prompt": "What does 'Au dau qiri qita se lagasere.' mean?",
+        "choices": [
+          "I usually read or watch movies.",
+          "I like gospel songs.",
+          "I sing every day.",
+          "I usually play guitar and sing."
+        ],
+        "answer": 3,
+        "explanation": "qiri qita = play guitar; lagasere = sing a song.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-49",
+        "prompt": "What does 'Na iyaloyalo vakacava o dau taleitaka?' ask?",
+        "choices": [
+          "What songs do you sing?",
+          "What do you do in free time?",
+          "What kind of movies do you like?",
+          "Do you read?"
+        ],
+        "answer": 2,
+        "explanation": "taleitaka = like.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-50",
+        "prompt": "What does 'Na sere vakacava o dau lagata?' ask?",
+        "choices": [
+          "What kind of movies do you like?",
+          "What kind of songs do you sing?",
+          "What do you usually do?",
+          "Where do you sing?"
+        ],
+        "answer": 1,
+        "explanation": "The kind of song you sing.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-51",
+        "prompt": "What does 'Au dau taleitaka na iyaloyalo ni ivalu.' mean?",
+        "choices": [
+          "I like watching war movies.",
+          "I like gospel songs.",
+          "I usually play guitar.",
+          "I don't like movies."
+        ],
+        "answer": 0,
+        "explanation": "ivalu = war.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-52",
+        "prompt": "What does 'Au dau taleitaka na laga sere ni lotu.' mean?",
+        "choices": [
+          "I like watching war movies.",
+          "I usually read.",
+          "I sing and play guitar.",
+          "I like singing gospel songs."
+        ],
+        "answer": 3,
+        "explanation": "sere ni lotu = gospel song.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-53",
+        "prompt": "Where does 'dau' go in a sentence?",
+        "choices": [
+          "At the end of the sentence",
+          "Before the subject pronoun",
+          "Between the subject pronoun and the verb",
+          "After the noun"
+        ],
+        "answer": 2,
+        "explanation": "Au dau qiri qita: pronoun + dau + verb + noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-54",
+        "prompt": "How do you make a statement negative with 'dau'?",
+        "choices": [
+          "Add 'sega ni' after the verb",
+          "Add 'sega ni' before 'dau'",
+          "Replace 'dau' with 'sega'",
+          "Add 'mada'"
+        ],
+        "answer": 1,
+        "explanation": "Au sega ni dau qiri qita.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-55",
+        "prompt": "What does 'Au sega ni dau qiri qita.' mean?",
+        "choices": [
+          "I don't usually play guitar.",
+          "I usually play guitar.",
+          "I played guitar.",
+          "I will play guitar."
+        ],
+        "answer": 0,
+        "explanation": "sega ni dau = negative of dau.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-56",
+        "prompt": "Which subject pronoun is 1st person singular?",
+        "choices": [
+          "O",
+          "E",
+          "Dau",
+          "Au"
+        ],
+        "answer": 3,
+        "explanation": "Au - 1st Person.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-57",
+        "prompt": "Which subject pronoun is 2nd person singular?",
+        "choices": [
+          "Au",
+          "E",
+          "O",
+          "Sega"
+        ],
+        "answer": 2,
+        "explanation": "O - 2nd Person.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-58",
+        "prompt": "Which subject pronoun is 3rd person singular?",
+        "choices": [
+          "Au",
+          "E",
+          "O",
+          "Dau"
+        ],
+        "answer": 1,
+        "explanation": "E - 3rd Person.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-59",
+        "prompt": "What does 'Au sega ni kila.' mean?",
+        "choices": [
+          "I don't know.",
+          "I didn't get it.",
+          "I'm sorry.",
+          "Please repeat."
+        ],
+        "answer": 0,
+        "explanation": "sega ni = negative.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-60",
+        "prompt": "What is a phrase, according to the manual?",
+        "choices": [
+          "A single word",
+          "A question word",
+          "A gesture",
+          "A unit of meaning that can be put together to make sentences"
+        ],
+        "answer": 3,
+        "explanation": "Phrases are units of meaning that can be put together to make up sentences.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-61",
+        "prompt": "In the gestures list, how do you indicate 'yes'?",
+        "choices": [
+          "Shake head side to side",
+          "Wave hand",
+          "Raise eyebrows",
+          "Finger in circles near head"
+        ],
+        "answer": 2,
+        "explanation": "Gestures table: yes = raise eyebrows.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-62",
+        "prompt": "In the gestures list, how do you indicate 'money'?",
+        "choices": [
+          "Both palms up",
+          "Palm outstretched",
+          "Wave hand",
+          "Arm stretched out"
+        ],
+        "answer": 1,
+        "explanation": "Gestures table: money = palm outstretched.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit34-m-63",
+        "prompt": "In the gestures list, what does 'both palms up' mean?",
+        "choices": [
+          "Done, finished",
+          "Yes",
+          "Come here",
+          "Goodbye"
+        ],
+        "answer": 0,
+        "explanation": "Gestures table: done, finished = both palms up.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-64",
+        "prompt": "Type the Fijian for 'usually'",
+        "answer": "dau",
+        "explanation": "dau = usually.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-65",
+        "prompt": "Type the Fijian for 'free'",
+        "answer": "galala",
+        "explanation": "galala = free.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-66",
+        "prompt": "Type the Fijian for 'like'",
+        "answer": "taleitaka",
+        "explanation": "taleitaka = like.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-67",
+        "prompt": "Type the Fijian for 'war'",
+        "answer": "ivalu",
+        "explanation": "ivalu = war.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-68",
+        "prompt": "Type the Fijian for 'Please, sit down.'",
+        "answer": "Dabe mada",
+        "explanation": "Dabe mada. = Please, sit down.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-69",
+        "prompt": "Type the Fijian for 'Please repeat.'",
+        "answer": "Tukuna tale mada",
+        "explanation": "Tukuna tale mada. = Please repeat.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-70",
+        "prompt": "Type the Fijian for 'I don't know.'",
+        "answer": "Au sega ni kila",
+        "explanation": "Au sega ni kila.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit34-m-71",
+        "prompt": "Type the Fijian for 'Sure (you may come past me)!'",
+        "answer": "Mai",
+        "explanation": "Mai! = Sure (you may come past me)!",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-72",
+        "prompt": "Build: 'I usually play guitar and sing.'",
+        "words": [
+          "au",
+          "dau",
+          "qiri",
+          "qita",
+          "se",
+          "lagasere",
+          "sega",
+          "ni"
+        ],
+        "answer": "Au dau qiri qita se lagasere.",
+        "explanation": "se = or.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-73",
+        "prompt": "Build: 'I don't usually play guitar.'",
+        "words": [
+          "au",
+          "sega",
+          "ni",
+          "dau",
+          "qiri",
+          "qita",
+          "wili",
+          "e"
+        ],
+        "answer": "Au sega ni dau qiri qita.",
+        "explanation": "sega ni goes before dau.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-74",
+        "prompt": "Build: 'Turn to the left.'",
+        "words": [
+          "gole",
+          "na",
+          "imawi",
+          "imatau",
+          "mada"
+        ],
+        "answer": "Gole na imawi.",
+        "explanation": "Gole na imawi.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-75",
+        "prompt": "Build: 'Turn to the right.'",
+        "words": [
+          "gole",
+          "na",
+          "imatau",
+          "imawi",
+          "mada"
+        ],
+        "answer": "Gole na imatau.",
+        "explanation": "Gole na imatau.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-76",
+        "prompt": "Build: 'I don't know.'",
+        "words": [
+          "au",
+          "sega",
+          "ni",
+          "kila",
+          "dau",
+          "taura"
+        ],
+        "answer": "Au sega ni kila.",
+        "explanation": "Au sega ni kila.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-77",
+        "prompt": "Build: 'Please, sit down.'",
+        "words": [
+          "dabe",
+          "mada",
+          "wawa",
+          "tale"
+        ],
+        "answer": "Dabe mada.",
+        "explanation": "Dabe mada.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-78",
+        "prompt": "Build: 'What place is this?'",
+        "words": [
+          "o",
+          "cei",
+          "na",
+          "vanua",
+          "qo",
+          "yaca",
+          "koro"
+        ],
+        "answer": "O cei na vanua qo?",
+        "explanation": "O cei na vanua qo?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit34-m-79",
+        "prompt": "Build: 'Can I help you?'",
+        "words": [
+          "me'u",
+          "vukei",
+          "iko",
+          "lako",
+          "sa"
+        ],
+        "answer": "Me'u vukei iko?",
+        "explanation": "Me'u vukei iko?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-80",
+        "prompt": "Au ___ qiri qita.",
+        "translation": "I usually play guitar.",
+        "answer": "dau",
+        "explanation": "dau = usually.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-81",
+        "prompt": "Au sega ni dau ___ qita.",
+        "translation": "I don't usually play guitar.",
+        "answer": "qiri",
+        "explanation": "qiri qita = play guitar.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-82",
+        "prompt": "Au dau ___ na iyaloyalo ni ivalu.",
+        "translation": "I like watching war movies.",
+        "answer": "taleitaka",
+        "explanation": "taleitaka = like.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-83",
+        "prompt": "Gole na ___.",
+        "translation": "Turn to the left.",
+        "answer": "imawi",
+        "explanation": "imawi = left.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-84",
+        "prompt": "Gole na ___.",
+        "translation": "Turn to the right.",
+        "answer": "imatau",
+        "explanation": "imatau = right.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-85",
+        "prompt": "Wawa ___.",
+        "translation": "Just a minute/ One moment please.",
+        "answer": "mada",
+        "explanation": "Wawa mada.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-86",
+        "prompt": "Au sega ni ___.",
+        "translation": "I don't know.",
+        "answer": "kila",
+        "explanation": "Au sega ni kila.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit34-m-87",
+        "prompt": "O cei na ___ ni koro qo?",
+        "translation": "What's the name of this village?",
+        "answer": "yaca",
+        "explanation": "yaca = name.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      34
+    ],
+    "manualPages": "77-82"
+  },
+  "unit35": {
+    "title": "Borrowing and Lending Things",
+    "description": "Ask to borrow household objects and ask for help with housing problems.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "In Fijian we don't say 'Can you do me a favor?'; we say 'kerekere', a word that introduces a request. The pattern is a polite apology, a subject pronoun, a verb, a possessive pronoun and a noun: Vosoti au! Au kerea nomu vokete! There is no auxiliary verb in Fijian: E ca tu means 'It is not working'. 'Tu' indicates a state of being, to exist, implying it has been that way for a while, or in that place for a while, as in E lako tu (He/She is gone). (iTaukei Language Training Manual, Lesson 12)",
+    "culture": [
+      {
+        "text": "Borrowing, or 'Kerekere', is a Fijian custom arising from living communally; villagers live interdependently rather than independently.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 12"
+      },
+      {
+        "text": "In villages, no man is an island: everyone borrows and lends, so knowing the common housing problems is vital for Volunteers.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 12"
+      },
+      {
+        "text": "Use these phrases when talking to friends and community members, out and about in the village, towns and cities, and in the house when in need of something.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 12"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "id": "unit35-m-1",
+        "prompt": "Match the household items.",
+        "pairs": [
+          {
+            "fijian": "Vatu ni yayani",
+            "english": "clothes iron"
+          },
+          {
+            "fijian": "teveli",
+            "english": "table"
+          },
+          {
+            "fijian": "barasi ni savasava",
+            "english": "scrubbing brush"
+          },
+          {
+            "fijian": "itataviraki",
+            "english": "broom"
+          },
+          {
+            "fijian": "Vokete",
+            "english": "bucket"
+          },
+          {
+            "fijian": "veleti",
+            "english": "plate"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit35-m-2",
+        "prompt": "Match the household items.",
+        "pairs": [
+          {
+            "fijian": "bilo",
+            "english": "cup/mug"
+          },
+          {
+            "fijian": "sitovu",
+            "english": "stove/oven"
+          },
+          {
+            "fijian": "gas",
+            "english": "gas burner flame"
+          },
+          {
+            "fijian": "cina",
+            "english": "light bulb"
+          },
+          {
+            "fijian": "wai",
+            "english": "water tap"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit35-m-3",
+        "prompt": "Match the dialogue lines.",
+        "pairs": [
+          {
+            "fijian": "Vosoti au!",
+            "english": "Excuse me!"
+          },
+          {
+            "fijian": "Io!",
+            "english": "Yes!"
+          },
+          {
+            "fijian": "Vinaka vakalevu.",
+            "english": "Thank you very much."
+          },
+          {
+            "fijian": "Sega na leqa.",
+            "english": "No problem."
+          },
+          {
+            "fijian": "Wawa mada!",
+            "english": "Wait a minute."
+          },
+          {
+            "fijian": "Qo!",
+            "english": "Here you are."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit35-m-4",
+        "prompt": "Match the borrowing lines.",
+        "pairs": [
+          {
+            "fijian": "Au kerea nomu vokete.",
+            "english": "Can I borrow your bucket?"
+          },
+          {
+            "fijian": "Au kerea nomu vatu ni yayani.",
+            "english": "Can I borrow your iron?"
+          },
+          {
+            "fijian": "Isa…E ca tu.",
+            "english": "I'm sorry! It's not working!"
+          },
+          {
+            "fijian": "Sa donu",
+            "english": "Ok!"
+          },
+          {
+            "fijian": "Vinaka.",
+            "english": "Thank you."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "matching",
+        "id": "unit35-m-5",
+        "prompt": "Match the housing problems.",
+        "pairs": [
+          {
+            "fijian": "Au kerea nomu veivuke",
+            "english": "Can you help me?"
+          },
+          {
+            "fijian": "Sa boko na livaliva.",
+            "english": "There is no power"
+          },
+          {
+            "fijian": "Sa ca na noqu sitovu.",
+            "english": "My stove isn't working."
+          },
+          {
+            "fijian": "Sa maca na wai.",
+            "english": "There is no water."
+          },
+          {
+            "fijian": "E tiko nomu sitovu?",
+            "english": "Do you have a stove?"
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "explanation": "Matched exactly as printed in the manual."
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-6",
+        "prompt": "What does 'Vatu ni yayani' mean?",
+        "choices": [
+          "scrubbing brush",
+          "clothes iron",
+          "plate",
+          "gas burner flame"
+        ],
+        "answer": 1,
+        "explanation": "Vatu ni yayani = clothes iron.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-7",
+        "prompt": "What is the Fijian for 'table'?",
+        "choices": [
+          "teveli",
+          "itataviraki",
+          "bilo",
+          "cina"
+        ],
+        "answer": 0,
+        "explanation": "table is teveli.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-8",
+        "prompt": "What does 'barasi ni savasava' mean?",
+        "choices": [
+          "bucket",
+          "stove/oven",
+          "water tap",
+          "scrubbing brush"
+        ],
+        "answer": 3,
+        "explanation": "barasi ni savasava = scrubbing brush.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-9",
+        "prompt": "What is the Fijian for 'broom'?",
+        "choices": [
+          "veleti",
+          "gas",
+          "itataviraki",
+          "Vatu ni yayani"
+        ],
+        "answer": 2,
+        "explanation": "broom is itataviraki.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-10",
+        "prompt": "What does 'Vokete' mean?",
+        "choices": [
+          "cup/mug",
+          "bucket",
+          "light bulb",
+          "table"
+        ],
+        "answer": 1,
+        "explanation": "Vokete = bucket.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-11",
+        "prompt": "What is the Fijian for 'plate'?",
+        "choices": [
+          "veleti",
+          "sitovu",
+          "wai",
+          "barasi ni savasava"
+        ],
+        "answer": 0,
+        "explanation": "plate is veleti.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-12",
+        "prompt": "What does 'bilo' mean?",
+        "choices": [
+          "gas burner flame",
+          "clothes iron",
+          "broom",
+          "cup/mug"
+        ],
+        "answer": 3,
+        "explanation": "bilo = cup/mug.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-13",
+        "prompt": "What is the Fijian for 'stove/oven'?",
+        "choices": [
+          "cina",
+          "teveli",
+          "sitovu",
+          "Vokete"
+        ],
+        "answer": 2,
+        "explanation": "stove/oven is sitovu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-14",
+        "prompt": "What does 'gas' mean?",
+        "choices": [
+          "water tap",
+          "gas burner flame",
+          "scrubbing brush",
+          "plate"
+        ],
+        "answer": 1,
+        "explanation": "gas = gas burner flame.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-15",
+        "prompt": "What is the Fijian for 'light bulb'?",
+        "choices": [
+          "cina",
+          "Vatu ni yayani",
+          "itataviraki",
+          "bilo"
+        ],
+        "answer": 0,
+        "explanation": "light bulb is cina.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-16",
+        "prompt": "What does 'wai' mean?",
+        "choices": [
+          "table",
+          "bucket",
+          "stove/oven",
+          "water tap"
+        ],
+        "answer": 3,
+        "explanation": "wai = water tap.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-17",
+        "prompt": "What does 'kerekere' introduce?",
+        "choices": [
+          "A greeting",
+          "A question about time",
+          "A request",
+          "A farewell"
+        ],
+        "answer": 2,
+        "explanation": "We don't say 'Can you do me a favor?'; we say 'kerekere', a word that introduces a request.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-18",
+        "prompt": "What does 'Vosoti au!' mean?",
+        "choices": [
+          "Thank you!",
+          "Excuse me!",
+          "Here you are.",
+          "No problem."
+        ],
+        "answer": 1,
+        "explanation": "Dialogue 1: Vosoti au! = Excuse me!",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-19",
+        "prompt": "What does 'Au kerea nomu vokete.' mean?",
+        "choices": [
+          "Can I borrow your bucket?",
+          "Do you have a bucket?",
+          "Here is a bucket.",
+          "I have no bucket."
+        ],
+        "answer": 0,
+        "explanation": "kerea = ask for/borrow; nomu = your.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-20",
+        "prompt": "What does 'Wawa mada! Qo!' mean?",
+        "choices": [
+          "Excuse me. No problem.",
+          "Thank you very much.",
+          "I'm sorry! It's not working!",
+          "Wait a minute. Here you are."
+        ],
+        "answer": 3,
+        "explanation": "B hands over the bucket.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-21",
+        "prompt": "What does 'Vinaka vakalevu.' mean?",
+        "choices": [
+          "No problem.",
+          "Excuse me!",
+          "Thank you very much.",
+          "Ok!"
+        ],
+        "answer": 2,
+        "explanation": "vakalevu = very much.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-22",
+        "prompt": "What does 'Sega na leqa.' mean?",
+        "choices": [
+          "Thank you very much.",
+          "No problem.",
+          "I'm sorry!",
+          "Here you are."
+        ],
+        "answer": 1,
+        "explanation": "Sega na leqa = No problem.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-23",
+        "prompt": "What does 'Isa…E ca tu.' mean?",
+        "choices": [
+          "I'm sorry! It's not working!",
+          "No problem.",
+          "Here you are.",
+          "Sure!"
+        ],
+        "answer": 0,
+        "explanation": "Dialogue 2: B refuses; the iron is not working.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-24",
+        "prompt": "What does 'Sa donu' mean?",
+        "choices": [
+          "No problem.",
+          "Thank you.",
+          "Excuse me!",
+          "Ok!"
+        ],
+        "answer": 3,
+        "explanation": "Sa donu = Ok!",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-25",
+        "prompt": "What does 'Au kerea nomu vatu ni yayani.' mean?",
+        "choices": [
+          "Can I borrow your bucket?",
+          "Do you have an iron?",
+          "Can I borrow your iron?",
+          "My iron isn't working."
+        ],
+        "answer": 2,
+        "explanation": "vatu ni yayani = clothes iron.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-26",
+        "prompt": "What does 'Au kerea nomu veivuke' mean?",
+        "choices": [
+          "Can I borrow your iron?",
+          "Can you help me?",
+          "There is no power",
+          "Do you have a stove?"
+        ],
+        "answer": 1,
+        "explanation": "veivuke = help.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-27",
+        "prompt": "What does 'Sa boko na livaliva.' mean?",
+        "choices": [
+          "There is no power",
+          "There is no water.",
+          "My stove isn't working.",
+          "Do you have a stove?"
+        ],
+        "answer": 0,
+        "explanation": "Practice 10 expression.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-28",
+        "prompt": "What does 'Sa ca na noqu sitovu.' mean?",
+        "choices": [
+          "There is no power",
+          "There is no water.",
+          "Do you have a stove?",
+          "My stove isn't working."
+        ],
+        "answer": 3,
+        "explanation": "noqu = my.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-29",
+        "prompt": "What does 'Sa maca na wai.' mean?",
+        "choices": [
+          "There is no power",
+          "My stove isn't working.",
+          "There is no water.",
+          "Can you help me?"
+        ],
+        "answer": 2,
+        "explanation": "wai = water.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-30",
+        "prompt": "What does 'E tiko nomu sitovu?' mean?",
+        "choices": [
+          "Is your stove working?",
+          "Do you have a stove?",
+          "Where is my stove?",
+          "There is no power"
+        ],
+        "answer": 1,
+        "explanation": "E + tiko + possessive + noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-31",
+        "prompt": "What does 'E ca tu' mean literally in the grammar table?",
+        "choices": [
+          "It is not working",
+          "It is gone",
+          "It is here",
+          "It is mine"
+        ],
+        "answer": 0,
+        "explanation": "Subject E + negative word ca + tu: It is not working; there is no auxiliary verb.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-32",
+        "prompt": "What does 'Tu' indicate?",
+        "choices": [
+          "A question",
+          "The past tense",
+          "Possession",
+          "A state of being, existing for a while"
+        ],
+        "answer": 3,
+        "explanation": "'Tu' = to be, a state of being, implying it has been that way for a while.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-33",
+        "prompt": "What does 'E lako tu.' mean?",
+        "choices": [
+          "He/ She is coming.",
+          "It is not working.",
+          "He/ She is gone.",
+          "There is no water."
+        ],
+        "answer": 2,
+        "explanation": "The manual's example for tu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-34",
+        "prompt": "Is there an auxiliary verb in Fijian?",
+        "choices": [
+          "Yes, 'tu'",
+          "No, there is none",
+          "Yes, 'kerea'",
+          "Yes, 'ca'"
+        ],
+        "answer": 1,
+        "explanation": "There is no auxillary verb in Fijian.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "id": "unit35-m-35",
+        "prompt": "What is the sentence pattern for asking to borrow?",
+        "choices": [
+          "Polite apology + subject + verb + possessive + noun",
+          "Noun + verb + article",
+          "Question word + number",
+          "Possessive + sega + noun"
+        ],
+        "answer": 0,
+        "explanation": "Vosoti au! Au kerea nomu vokete!",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-36",
+        "prompt": "Type the Fijian for 'bucket'",
+        "answer": "vokete",
+        "explanation": "Vokete = bucket.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-37",
+        "prompt": "Type the Fijian for 'table'",
+        "answer": "teveli",
+        "explanation": "teveli = table.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-38",
+        "prompt": "Type the Fijian for 'plate'",
+        "answer": "veleti",
+        "explanation": "veleti = plate.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-39",
+        "prompt": "Type the Fijian for 'cup/mug'",
+        "answer": "bilo",
+        "explanation": "bilo = cup/mug.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-40",
+        "prompt": "Type the Fijian for 'broom'",
+        "answer": "itataviraki",
+        "explanation": "itataviraki = broom.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-41",
+        "prompt": "Type the Fijian for 'light bulb'",
+        "answer": "cina",
+        "explanation": "cina = light bulb.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-42",
+        "prompt": "Type the Fijian for 'water tap'",
+        "answer": "wai",
+        "explanation": "wai = water tap.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-43",
+        "prompt": "Type the Fijian for 'Excuse me!'",
+        "answer": "Vosoti au",
+        "explanation": "Vosoti au! = Excuse me!",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "id": "unit35-m-44",
+        "prompt": "Type the Fijian for 'Thank you very much.'",
+        "answer": "Vinaka vakalevu",
+        "explanation": "Vinaka vakalevu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit35-m-45",
+        "prompt": "Build: 'Can I borrow your bucket?'",
+        "words": [
+          "au",
+          "kerea",
+          "nomu",
+          "vokete",
+          "noqu",
+          "teveli"
+        ],
+        "answer": "Au kerea nomu vokete.",
+        "explanation": "Au kerea + nomu + noun.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit35-m-46",
+        "prompt": "Build: 'Can I borrow your iron?'",
+        "words": [
+          "au",
+          "kerea",
+          "nomu",
+          "vatu",
+          "ni",
+          "yayani",
+          "bilo",
+          "ca"
+        ],
+        "answer": "Au kerea nomu vatu ni yayani.",
+        "explanation": "vatu ni yayani = clothes iron.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit35-m-47",
+        "prompt": "Build: 'My stove isn't working.'",
+        "words": [
+          "sa",
+          "ca",
+          "na",
+          "noqu",
+          "sitovu",
+          "nomu",
+          "maca"
+        ],
+        "answer": "Sa ca na noqu sitovu.",
+        "explanation": "noqu = my.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit35-m-48",
+        "prompt": "Build: 'There is no water.'",
+        "words": [
+          "sa",
+          "maca",
+          "na",
+          "wai",
+          "boko",
+          "cina"
+        ],
+        "answer": "Sa maca na wai.",
+        "explanation": "Sa maca na wai.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit35-m-49",
+        "prompt": "Build: 'Do you have a stove?'",
+        "words": [
+          "e",
+          "tiko",
+          "nomu",
+          "sitovu",
+          "noqu",
+          "ca"
+        ],
+        "answer": "E tiko nomu sitovu?",
+        "explanation": "E tiko nomu sitovu?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit35-m-50",
+        "prompt": "Build: 'No problem.'",
+        "words": [
+          "sega",
+          "na",
+          "leqa",
+          "vinaka",
+          "donu"
+        ],
+        "answer": "Sega na leqa.",
+        "explanation": "Sega na leqa.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "id": "unit35-m-51",
+        "prompt": "Build: 'Thank you very much.'",
+        "words": [
+          "vinaka",
+          "vakalevu",
+          "sega",
+          "leqa"
+        ],
+        "answer": "Vinaka vakalevu.",
+        "explanation": "Vinaka vakalevu.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-52",
+        "prompt": "Au kerea nomu ___.",
+        "translation": "Can I borrow your bucket?",
+        "answer": "vokete",
+        "explanation": "Vokete = bucket.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-53",
+        "prompt": "Au ___ nomu vokete.",
+        "translation": "Can I borrow your bucket?",
+        "answer": "kerea",
+        "explanation": "Au kerea nomu vokete = Can I borrow your bucket?",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-54",
+        "prompt": "Isa…E ___ tu.",
+        "translation": "I'm sorry! It's not working!",
+        "answer": "ca",
+        "explanation": "E ca tu = It is not working.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-55",
+        "prompt": "Sa ___ na wai.",
+        "translation": "There is no water.",
+        "answer": "maca",
+        "explanation": "Sa maca na wai = There is no water.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-56",
+        "prompt": "Sa ___ na livaliva.",
+        "translation": "There is no power",
+        "answer": "boko",
+        "explanation": "Sa boko na livaliva.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-57",
+        "prompt": "E tiko nomu ___?",
+        "translation": "Do you have a stove?",
+        "answer": "sitovu",
+        "explanation": "sitovu = stove/oven.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-58",
+        "prompt": "___ na leqa.",
+        "translation": "No problem.",
+        "answer": "Sega",
+        "explanation": "Sega na leqa.",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "id": "unit35-m-59",
+        "prompt": "Au kerea ___ veivuke",
+        "translation": "Can you help me?",
+        "answer": "nomu",
+        "explanation": "Au kerea nomu veivuke.",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      35
+    ],
+    "manualPages": "83-87"
+  },
+  "unit36": {
+    "title": "Lesson 13: Body parts and possessive suffixes",
+    "description": "External and internal body parts, the question 'What part of the body is this?', and possessive suffixes like ligaqu and uluqu.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "Body parts take possessive suffixes: -qu (my), -mu (your), -na (his/her), and the dual, paucal and plural forms such as -drau, -daru, -dratou, -datou, -dra and -da, as in liga + qu = ligaqu (my hand). The suffixes attach to the names of the major body parts and internal parts of the body, with a few exceptions. To ask 'What part of the body is this?' say Na tiki ni yago cava qo? (iTaukei Language Training Manual, Lesson 13)",
+    "culture": [
+      {
+        "text": "Asking about someone's wellbeing is an expression of kindness and shows that you care; since most villagers find it hard to ask this in English, it is better to know the iTaukei expression, and you can also express your own wellbeing if they ask. Use it when talking to friends and community members, out and about in villages, towns and cities.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "Knowing the iTaukei body parts is important because most conversation and activities in the community evolve around body parts. Use them when talking to friends and community members in the house, village and towns.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "In Fijian culture, talking about private body parts is taboo and is not openly discussed in certain settings such as with the family. Taboo relationships include brothers and sisters, parents with their children's spouses, and children with their Momo (uncle) and Nei (aunt). In other settings a euphemism is normally used to refer to private body parts.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "Your LCF will point at each part of the body and say its name; listen and repeat after him/her for pronunciation.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "ulu",
+            "english": "head"
+          },
+          {
+            "fijian": "ucu",
+            "english": "nose"
+          },
+          {
+            "fijian": "gusu",
+            "english": "mouth"
+          },
+          {
+            "fijian": "domo",
+            "english": "neck"
+          },
+          {
+            "fijian": "daku",
+            "english": "back"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit36-m-1",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "kete",
+            "english": "stomach"
+          },
+          {
+            "fijian": "liga",
+            "english": "hand"
+          },
+          {
+            "fijian": "duru",
+            "english": "knee"
+          },
+          {
+            "fijian": "yava",
+            "english": "leg"
+          },
+          {
+            "fijian": "draunilulu",
+            "english": "hair"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit36-m-2",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "yadre",
+            "english": "forehead"
+          },
+          {
+            "fijian": "mata",
+            "english": "face"
+          },
+          {
+            "fijian": "daliga",
+            "english": "ear"
+          },
+          {
+            "fijian": "balu",
+            "english": "cheek"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit36-m-3",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ulu' mean?",
+        "choices": [
+          "stomach",
+          "head",
+          "face",
+          "neck"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"ulu\" as \"head\".",
+        "id": "unit36-m-4",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'nose'?",
+        "choices": [
+          "liga",
+          "ucu",
+          "daliga",
+          "daku"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"ucu\" as \"nose\".",
+        "id": "unit36-m-5",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'gusu' mean?",
+        "choices": [
+          "knee",
+          "cheek",
+          "stomach",
+          "mouth"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"gusu\" as \"mouth\".",
+        "id": "unit36-m-6",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'neck'?",
+        "choices": [
+          "yava",
+          "ulu",
+          "liga",
+          "domo"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"domo\" as \"neck\".",
+        "id": "unit36-m-7",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'daku' mean?",
+        "choices": [
+          "hair",
+          "back",
+          "nose",
+          "knee"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"daku\" as \"back\".",
+        "id": "unit36-m-8",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'stomach'?",
+        "choices": [
+          "yadre",
+          "kete",
+          "gusu",
+          "yava"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"kete\" as \"stomach\".",
+        "id": "unit36-m-9",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'liga' mean?",
+        "choices": [
+          "face",
+          "neck",
+          "hair",
+          "hand"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"liga\" as \"hand\".",
+        "id": "unit36-m-10",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'knee'?",
+        "choices": [
+          "daliga",
+          "daku",
+          "yadre",
+          "duru"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"duru\" as \"knee\".",
+        "id": "unit36-m-11",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'yava' mean?",
+        "choices": [
+          "cheek",
+          "leg",
+          "stomach",
+          "face"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"yava\" as \"leg\".",
+        "id": "unit36-m-12",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'hair'?",
+        "choices": [
+          "ulu",
+          "draunilulu",
+          "liga",
+          "daliga"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"draunilulu\" as \"hair\".",
+        "id": "unit36-m-13",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'yadre' mean?",
+        "choices": [
+          "nose",
+          "knee",
+          "cheek",
+          "forehead"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"yadre\" as \"forehead\".",
+        "id": "unit36-m-14",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'face'?",
+        "choices": [
+          "gusu",
+          "yava",
+          "ulu",
+          "mata"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"mata\" as \"face\".",
+        "id": "unit36-m-15",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'daliga' mean?",
+        "choices": [
+          "neck",
+          "ear",
+          "hair",
+          "nose"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"daliga\" as \"ear\".",
+        "id": "unit36-m-16",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'cheek'?",
+        "choices": [
+          "daku",
+          "balu",
+          "yadre",
+          "gusu"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"balu\" as \"cheek\".",
+        "id": "unit36-m-17",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'head'",
+        "answer": "ulu",
+        "explanation": "The manual glosses \"ulu\" as \"head\".",
+        "id": "unit36-m-18",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'stomach'",
+        "answer": "kete",
+        "explanation": "The manual glosses \"kete\" as \"stomach\".",
+        "id": "unit36-m-19",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'hand'",
+        "answer": "liga",
+        "explanation": "The manual glosses \"liga\" as \"hand\".",
+        "id": "unit36-m-20",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "dra",
+            "english": "blood"
+          },
+          {
+            "fijian": "sui",
+            "english": "bone"
+          },
+          {
+            "fijian": "uto",
+            "english": "heart"
+          },
+          {
+            "fijian": "ivi",
+            "english": "kidney"
+          },
+          {
+            "fijian": "yate",
+            "english": "liver"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit36-m-21",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "yatevuso",
+            "english": "lung"
+          },
+          {
+            "fijian": "saresare",
+            "english": "rib"
+          },
+          {
+            "fijian": "kuli",
+            "english": "skin"
+          },
+          {
+            "fijian": "bati",
+            "english": "teeth"
+          },
+          {
+            "fijian": "itilotilo",
+            "english": "throat"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit36-m-22",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "yame",
+            "english": "tongue"
+          },
+          {
+            "fijian": "wawa",
+            "english": "intestine"
+          },
+          {
+            "fijian": "mona",
+            "english": "brains"
+          },
+          {
+            "fijian": "ua",
+            "english": "veins"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit36-m-23",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'dra' mean?",
+        "choices": [
+          "lung",
+          "blood",
+          "intestine",
+          "kidney"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"dra\" as \"blood\".",
+        "id": "unit36-m-24",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'bone'?",
+        "choices": [
+          "saresare",
+          "sui",
+          "mona",
+          "yate"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"sui\" as \"bone\".",
+        "id": "unit36-m-25",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'uto' mean?",
+        "choices": [
+          "skin",
+          "veins",
+          "lung",
+          "heart"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"uto\" as \"heart\".",
+        "id": "unit36-m-26",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'kidney'?",
+        "choices": [
+          "bati",
+          "dra",
+          "saresare",
+          "ivi"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"ivi\" as \"kidney\".",
+        "id": "unit36-m-27",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'yate' mean?",
+        "choices": [
+          "throat",
+          "liver",
+          "bone",
+          "skin"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"yate\" as \"liver\".",
+        "id": "unit36-m-28",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'lung'?",
+        "choices": [
+          "yame",
+          "yatevuso",
+          "uto",
+          "bati"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"yatevuso\" as \"lung\".",
+        "id": "unit36-m-29",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'saresare' mean?",
+        "choices": [
+          "intestine",
+          "kidney",
+          "throat",
+          "rib"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"saresare\" as \"rib\".",
+        "id": "unit36-m-30",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'skin'?",
+        "choices": [
+          "mona",
+          "yate",
+          "yame",
+          "kuli"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"kuli\" as \"skin\".",
+        "id": "unit36-m-31",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'bati' mean?",
+        "choices": [
+          "veins",
+          "teeth",
+          "lung",
+          "intestine"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"bati\" as \"teeth\".",
+        "id": "unit36-m-32",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'throat'?",
+        "choices": [
+          "dra",
+          "itilotilo",
+          "saresare",
+          "mona"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"itilotilo\" as \"throat\".",
+        "id": "unit36-m-33",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'yame' mean?",
+        "choices": [
+          "bone",
+          "skin",
+          "veins",
+          "tongue"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"yame\" as \"tongue\".",
+        "id": "unit36-m-34",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'intestine'?",
+        "choices": [
+          "uto",
+          "bati",
+          "dra",
+          "wawa"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"wawa\" as \"intestine\".",
+        "id": "unit36-m-35",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'mona' mean?",
+        "choices": [
+          "kidney",
+          "brains",
+          "throat",
+          "bone"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"mona\" as \"brains\".",
+        "id": "unit36-m-36",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'veins'?",
+        "choices": [
+          "yate",
+          "ua",
+          "yame",
+          "uto"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"ua\" as \"veins\".",
+        "id": "unit36-m-37",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'heart'",
+        "answer": "uto",
+        "explanation": "The manual glosses \"uto\" as \"heart\".",
+        "id": "unit36-m-38",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'liver'",
+        "answer": "yate",
+        "explanation": "The manual glosses \"yate\" as \"liver\".",
+        "id": "unit36-m-39",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which Fijian word names the 'head', the word used in the one word build-up (uluqu, ulumu, uluna)?",
+        "choices": [
+          "liga",
+          "duru",
+          "ulu",
+          "kete"
+        ],
+        "answer": 2,
+        "explanation": "The one word build-up on p. 91 starts from \"ulu\" (head).",
+        "id": "unit36-m-40",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'What part of the body is this?'",
+        "words": [
+          "na",
+          "tiki",
+          "ni",
+          "yago",
+          "cava",
+          "qo",
+          "kete",
+          "uluqu",
+          "oqo"
+        ],
+        "answer": "Na tiki ni yago cava qo?",
+        "explanation": "Printed as \"What part of the body is this?\" (the, part, of, body, what, this).",
+        "id": "unit36-m-41",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Na tiki ni ___ cava qo?",
+        "translation": "What part of the body is this?",
+        "answer": "yago",
+        "explanation": "\"yago\" is the body; the question is literally \"the part of body what this\".",
+        "id": "unit36-m-42",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Filipe points at the stomach and asks 'Na tiki ni yago cava qo?'. What does Isoa answer?",
+        "choices": [
+          "Liga",
+          "Ulu",
+          "Duru",
+          "Kete"
+        ],
+        "answer": 3,
+        "explanation": "Dialogue 1: Isoa answers \"Kete\" (stomach).",
+        "id": "unit36-m-43",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Na tiki ni yago cava qo?' mean?",
+        "choices": [
+          "What part of the body is this?",
+          "What is your name?",
+          "How much is this?",
+          "What sickness do you have?"
+        ],
+        "answer": 0,
+        "explanation": "Printed gloss: \"What part of the body is this?\"",
+        "id": "unit36-m-44",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'Na tiki ni yago cava qo?', which word is the question word 'what'?",
+        "choices": [
+          "tiki",
+          "cava",
+          "yago",
+          "qo"
+        ],
+        "answer": 1,
+        "explanation": "The grammar table glosses cava as \"what\" and qo as \"this\".",
+        "id": "unit36-m-45",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'Na tiki ni yago cava qo?', what does 'tiki' mean?",
+        "choices": [
+          "body",
+          "what",
+          "part",
+          "this"
+        ],
+        "answer": 2,
+        "explanation": "The grammar table glosses tiki as \"part\".",
+        "id": "unit36-m-46",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'Na tiki ni yago cava qo?', which word is the function word 'of'?",
+        "choices": [
+          "na",
+          "ni",
+          "qo",
+          "cava"
+        ],
+        "answer": 1,
+        "explanation": "The grammar table lists ni as the function word \"of\".",
+        "id": "unit36-m-47",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which suffix means 'my', as in ligaqu (my hand)?",
+        "choices": [
+          "-qu",
+          "-na",
+          "-mu",
+          "-da"
+        ],
+        "answer": 0,
+        "explanation": "ligaqu is printed as \"my hand\".",
+        "id": "unit36-m-48",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligana' mean?",
+        "choices": [
+          "his/her hand",
+          "my hand",
+          "your hand",
+          "our hands (many)"
+        ],
+        "answer": 0,
+        "explanation": "The suffix -na gives \"his/her hand\".",
+        "id": "unit36-m-49",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligamu' mean?",
+        "choices": [
+          "my hand",
+          "your hand",
+          "his/her hand",
+          "their hands (many)"
+        ],
+        "answer": 1,
+        "explanation": "The suffix -mu gives \"your hand\".",
+        "id": "unit36-m-50",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligadrau' mean?",
+        "choices": [
+          "our hands (dual)",
+          "their hands (paucal)",
+          "their hands (dual)",
+          "your hand"
+        ],
+        "answer": 2,
+        "explanation": "The suffix -drau gives \"their hands (dual)\".",
+        "id": "unit36-m-51",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligadaru' mean?",
+        "choices": [
+          "their hands (dual)",
+          "our hands (many)",
+          "his/her hand",
+          "our hands (dual)"
+        ],
+        "answer": 3,
+        "explanation": "The suffix -daru gives \"our hands (dual)\".",
+        "id": "unit36-m-52",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligadratou' mean?",
+        "choices": [
+          "their hands (paucal)",
+          "our hands (paucal)",
+          "their hands (many)",
+          "my hand"
+        ],
+        "answer": 0,
+        "explanation": "The suffix -dratou gives \"their hands (paucal)\".",
+        "id": "unit36-m-53",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligadatou' mean?",
+        "choices": [
+          "their hands (paucal)",
+          "our hands (paucal)",
+          "our hands (many)",
+          "your hand"
+        ],
+        "answer": 1,
+        "explanation": "The suffix -datou gives \"our hands (paucal)\".",
+        "id": "unit36-m-54",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligadra' mean?",
+        "choices": [
+          "our hands (many)",
+          "their hands (dual)",
+          "their hands (many)",
+          "my hand"
+        ],
+        "answer": 2,
+        "explanation": "The suffix -dra gives \"their hands (many)\".",
+        "id": "unit36-m-55",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'ligada' mean?",
+        "choices": [
+          "their hands (many)",
+          "our hands (dual)",
+          "his/her hand",
+          "our hands (many)"
+        ],
+        "answer": 3,
+        "explanation": "The suffix -da gives \"our hands (many)\".",
+        "id": "unit36-m-56",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each possessive form of 'liga' with its English.",
+        "pairs": [
+          {
+            "fijian": "ligaqu",
+            "english": "my hand"
+          },
+          {
+            "fijian": "ligana",
+            "english": "his/ her hand"
+          },
+          {
+            "fijian": "ligamu",
+            "english": "your hand"
+          },
+          {
+            "fijian": "ligadrau",
+            "english": "their hands (dual)"
+          },
+          {
+            "fijian": "ligadaru",
+            "english": "our hands (dual)"
+          }
+        ],
+        "explanation": "The suffix after liga shows the owner.",
+        "id": "unit36-m-57",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the possessive forms with the English.",
+        "pairs": [
+          {
+            "fijian": "ligadratou",
+            "english": "their hands (paucal)"
+          },
+          {
+            "fijian": "ligadatou",
+            "english": "our hands (paucal)"
+          },
+          {
+            "fijian": "ligadra",
+            "english": "their hands (many)"
+          },
+          {
+            "fijian": "ligada",
+            "english": "our hands (many)"
+          }
+        ],
+        "explanation": "The -dratou/-datou/-dra/-da suffixes are paucal and plural owners.",
+        "id": "unit36-m-58",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'my hand'",
+        "answer": "ligaqu",
+        "explanation": "liga + qu = ligaqu, \"my hand\".",
+        "id": "unit36-m-59",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'your hand'",
+        "answer": "ligamu",
+        "explanation": "liga + mu = ligamu, \"your hand\".",
+        "id": "unit36-m-60",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which suffix means 'our hands (many)' on 'liga'?",
+        "choices": [
+          "dra",
+          "datou",
+          "da",
+          "daru"
+        ],
+        "answer": 2,
+        "explanation": "ligada is \"our hands (many)\".",
+        "id": "unit36-m-61",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the examples of possessive suffixes on internal body parts.",
+        "pairs": [
+          {
+            "fijian": "noqu wawa",
+            "english": "my intestine"
+          },
+          {
+            "fijian": "nomudrau mona",
+            "english": "your (2) brains"
+          },
+          {
+            "fijian": "noda yatevuso",
+            "english": "our (many) lungs"
+          },
+          {
+            "fijian": "nona ua",
+            "english": "his/ her veins"
+          },
+          {
+            "fijian": "nodra ivi",
+            "english": "their (many) kidneys"
+          }
+        ],
+        "explanation": "These examples are printed on p. 91.",
+        "id": "unit36-m-62",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'noda yatevuso' mean?",
+        "choices": [
+          "their (many) kidneys",
+          "our (many) lungs",
+          "my intestine",
+          "his/ her veins"
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss: \"our(many) lungs\".",
+        "id": "unit36-m-63",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'their (many) kidneys'?",
+        "choices": [
+          "noda ivi",
+          "nona ivi",
+          "noqu ivi",
+          "nodra ivi"
+        ],
+        "answer": 3,
+        "explanation": "nodra ivi = their (many) kidneys.",
+        "id": "unit36-m-64",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'nomudrau mona' mean?",
+        "choices": [
+          "your (2) brains",
+          "my brains",
+          "his/ her brains",
+          "our (many) brains"
+        ],
+        "answer": 0,
+        "explanation": "Printed gloss: \"your (2) brains\".",
+        "id": "unit36-m-65",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'nona ua' mean?",
+        "choices": [
+          "my veins",
+          "your (2) veins",
+          "his/ her veins",
+          "their (many) veins"
+        ],
+        "answer": 2,
+        "explanation": "Printed gloss: \"his/ her veins\".",
+        "id": "unit36-m-66",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'my intestine'",
+        "answer": "noqu wawa",
+        "explanation": "Printed example: \"noqu wawa\" = my intestine.",
+        "id": "unit36-m-67",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the one word build-up words.",
+        "pairs": [
+          {
+            "fijian": "uluqu",
+            "english": "my head"
+          },
+          {
+            "fijian": "ulumu",
+            "english": "your head"
+          },
+          {
+            "fijian": "uluna",
+            "english": "his/ her head"
+          },
+          {
+            "fijian": "ulu",
+            "english": "head"
+          }
+        ],
+        "explanation": "Practice 5 builds from ulu (head).",
+        "id": "unit36-m-68",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the build-up phrases with the English.",
+        "pairs": [
+          {
+            "fijian": "na uluqu",
+            "english": "(the) my head"
+          },
+          {
+            "fijian": "oqo na uluqu",
+            "english": "this is my head"
+          },
+          {
+            "fijian": "oqori na ulumu",
+            "english": "that is your head"
+          },
+          {
+            "fijian": "oya na uluna",
+            "english": "that is his/ her head"
+          }
+        ],
+        "explanation": "oqo = this, oqori = that (near you), oya = that (over there).",
+        "id": "unit36-m-69",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'uluna' mean?",
+        "choices": [
+          "my head",
+          "your head",
+          "head",
+          "his/ her head"
+        ],
+        "answer": 3,
+        "explanation": "Practice 5: uluna = his/ her head.",
+        "id": "unit36-m-70",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'your head'?",
+        "choices": [
+          "uluqu",
+          "ulumu",
+          "uluna",
+          "ulu"
+        ],
+        "answer": 1,
+        "explanation": "Practice 5: ulumu = your head.",
+        "id": "unit36-m-71",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'this is my head'?",
+        "choices": [
+          "oqo na uluqu",
+          "oqori na ulumu",
+          "oya na uluna",
+          "na uluqu"
+        ],
+        "answer": 0,
+        "explanation": "Practice 5: oqo na uluqu = this is my head.",
+        "id": "unit36-m-72",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which phrase means 'that is his/ her head'?",
+        "choices": [
+          "oqo na uluqu",
+          "oqori na ulumu",
+          "oya na uluna",
+          "na ulumu"
+        ],
+        "answer": 2,
+        "explanation": "Practice 5: oya na uluna = that is his/ her head.",
+        "id": "unit36-m-73",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'This is my head.'",
+        "words": [
+          "oqo",
+          "na",
+          "uluqu",
+          "oya",
+          "ulumu",
+          "oqori"
+        ],
+        "answer": "Oqo na uluqu.",
+        "explanation": "Practice 5: oqo na uluqu = this is my head.",
+        "id": "unit36-m-74",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'That is your head.'",
+        "words": [
+          "oqori",
+          "na",
+          "ulumu",
+          "oqo",
+          "uluna",
+          "oya"
+        ],
+        "answer": "Oqori na ulumu.",
+        "explanation": "Practice 5: oqori na ulumu = that is your head.",
+        "id": "unit36-m-75",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Oya na ___.",
+        "translation": "That is his/ her head.",
+        "answer": "uluna",
+        "explanation": "oya na uluna = that is his/ her head.",
+        "id": "unit36-m-76",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Oqo na ___.",
+        "translation": "This is my head.",
+        "answer": "uluqu",
+        "explanation": "oqo na uluqu = this is my head.",
+        "id": "unit36-m-77",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'your head'",
+        "answer": "ulumu",
+        "explanation": "Practice 5: ulumu = your head.",
+        "id": "unit36-m-78",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      36
+    ],
+    "manualPages": "88-91"
+  },
+  "unit37": {
+    "title": "Lesson 13: Sickness and symptoms",
+    "description": "Ask what is wrong, describe pain and injuries, and name symptoms like vuce and drakusi.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "Ask about illness with O tauvimate cava? (What sickness do you have?) or Na cava e manati iko? (What is the matter with you?). Describe symptoms with Au tauvimate (I am sick), E mosi na ____ (My ____ hurts, lit. It hurts, my ____), Au mavoa (I am hurt) and E ramusu na ____ (My ____ is broken), putting a possessive body part such as ketequ, uluqu, ligaqu or yavaqu in the blank. For other people use koya, rau, ratou or ira with Na cava e manati ... ? (iTaukei Language Training Manual, Lesson 13)",
+    "culture": [
+      {
+        "text": "The manual has you practise the sickness dialogues with a classmate, switching roles and talking about the minor ailments you face while staying with your host family.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "Your LCF teaches a song about body parts (Uluqu, tabaqu, duruqu, yavaqu) and leads a Simon says game; you can substitute other body parts and possessive pronouns.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "vulaci",
+            "english": "pale"
+          },
+          {
+            "fijian": "buno batabata",
+            "english": "cold sweat"
+          },
+          {
+            "fijian": "vuce",
+            "english": "swollen"
+          },
+          {
+            "fijian": "wadadamu",
+            "english": "reddish"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit37-m-1",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "buno",
+            "english": "sweat"
+          },
+          {
+            "fijian": "drakusi",
+            "english": "rash"
+          },
+          {
+            "fijian": "damudamu",
+            "english": "red"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit37-m-2",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'vulaci' mean?",
+        "choices": [
+          "rash",
+          "pale",
+          "sweat",
+          "reddish"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"vulaci\" as \"pale\".",
+        "id": "unit37-m-3",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'cold sweat'?",
+        "choices": [
+          "damudamu",
+          "buno batabata",
+          "drakusi",
+          "vulaci"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"buno batabata\" as \"cold sweat\".",
+        "id": "unit37-m-4",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'vuce' mean?",
+        "choices": [
+          "pale",
+          "red",
+          "rash",
+          "swollen"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"vuce\" as \"swollen\".",
+        "id": "unit37-m-5",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'reddish'?",
+        "choices": [
+          "buno batabata",
+          "vulaci",
+          "vuce",
+          "wadadamu"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"wadadamu\" as \"reddish\".",
+        "id": "unit37-m-6",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'buno' mean?",
+        "choices": [
+          "swollen",
+          "sweat",
+          "pale",
+          "reddish"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"buno\" as \"sweat\".",
+        "id": "unit37-m-7",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'rash'?",
+        "choices": [
+          "wadadamu",
+          "drakusi",
+          "vuce",
+          "buno batabata"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"drakusi\" as \"rash\".",
+        "id": "unit37-m-8",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'damudamu' mean?",
+        "choices": [
+          "sweat",
+          "swollen",
+          "rash",
+          "red"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"damudamu\" as \"red\".",
+        "id": "unit37-m-9",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'pale'",
+        "answer": "vulaci",
+        "explanation": "The manual glosses \"vulaci\" as \"pale\".",
+        "id": "unit37-m-10",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'rash'",
+        "answer": "drakusi",
+        "explanation": "The manual glosses \"drakusi\" as \"rash\".",
+        "id": "unit37-m-11",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the questions about symptoms with the English.",
+        "pairs": [
+          {
+            "fijian": "O tauvimate cava?",
+            "english": "What sickness do you have?"
+          },
+          {
+            "fijian": "Na cava e manati iko?",
+            "english": "What is the matter with you?"
+          },
+          {
+            "fijian": "Na mate cava e tauvi iko?",
+            "english": "What sickness do you catch?"
+          }
+        ],
+        "explanation": "Three ways to ask about symptoms (p. 92).",
+        "id": "unit37-m-12",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the phrases with the English.",
+        "pairs": [
+          {
+            "fijian": "Au tauvimate.",
+            "english": "I am sick."
+          },
+          {
+            "fijian": "Au mavoa.",
+            "english": "I am hurt. (I have a wound)"
+          }
+        ],
+        "explanation": "Phrases for describing symptoms (p. 92).",
+        "id": "unit37-m-13",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'O tauvimate cava?' mean?",
+        "choices": [
+          "What sickness do you have?",
+          "What is the matter with you?",
+          "I am sick.",
+          "I am hurt."
+        ],
+        "answer": 0,
+        "explanation": "Printed gloss: \"What sickness do you have?\"",
+        "id": "unit37-m-14",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Na cava e manati iko?' mean?",
+        "choices": [
+          "What sickness do you have?",
+          "What is the matter with you?",
+          "My head hurts.",
+          "I am sick."
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss: \"What is the matter with you?\"",
+        "id": "unit37-m-15",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Na mate cava e tauvi iko?' mean?",
+        "choices": [
+          "What is the matter with you?",
+          "I am hurt.",
+          "What sickness do you catch?",
+          "What's your name?"
+        ],
+        "answer": 2,
+        "explanation": "Printed gloss: \"What sickness do you catch?\"",
+        "id": "unit37-m-16",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'I am sick'?",
+        "choices": [
+          "Au mavoa.",
+          "E mosi na uluqu.",
+          "O tauvimate cava?",
+          "Au tauvimate."
+        ],
+        "answer": 3,
+        "explanation": "Au tauvimate = I am sick.",
+        "id": "unit37-m-17",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Au mavoa.' mean?",
+        "choices": [
+          "I am sick.",
+          "I am hurt. (I have a wound)",
+          "My leg is broken.",
+          "My head hurts."
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss: \"I am hurt. (I have a wound)\"",
+        "id": "unit37-m-18",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'E mosi na ketequ' mean?",
+        "choices": [
+          "My stomach is broken.",
+          "My head hurts.",
+          "My stomach hurts.",
+          "I am sick."
+        ],
+        "answer": 2,
+        "explanation": "E mosi na ____ = My ____ hurts; ketequ is \"my stomach\" (kete + qu).",
+        "id": "unit37-m-19",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'E mosi na uluqu' mean?",
+        "choices": [
+          "My head hurts.",
+          "My hand is broken.",
+          "My stomach hurts.",
+          "I am hurt."
+        ],
+        "answer": 0,
+        "explanation": "E mosi na ____ = My ____ hurts; uluqu is \"my head\".",
+        "id": "unit37-m-20",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'E ramusu na ligaqu' mean?",
+        "choices": [
+          "My hand hurts.",
+          "My leg is broken.",
+          "My head hurts.",
+          "My hand is broken."
+        ],
+        "answer": 3,
+        "explanation": "E ramusu na ____ = My ____ is broken; ligaqu is \"my hand\".",
+        "id": "unit37-m-21",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'E ramusu na yavaqu' mean?",
+        "choices": [
+          "My hand is broken.",
+          "My leg is broken.",
+          "My leg hurts.",
+          "I am hurt."
+        ],
+        "answer": 1,
+        "explanation": "E ramusu na ____ = My ____ is broken; yavaqu is \"my leg\" (yava + qu).",
+        "id": "unit37-m-22",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word means 'hurts' in 'E ____ na ketequ'?",
+        "choices": [
+          "ramusu",
+          "mavoa",
+          "mosi",
+          "vuce"
+        ],
+        "answer": 2,
+        "explanation": "E mosi na ____ = My ____ hurts.",
+        "id": "unit37-m-23",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word means 'is broken' in 'E ____ na ligaqu'?",
+        "choices": [
+          "ramusu",
+          "mosi",
+          "mavoa",
+          "buno"
+        ],
+        "answer": 0,
+        "explanation": "E ramusu na ____ = My ____ is broken.",
+        "id": "unit37-m-24",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'My head hurts.'",
+        "words": [
+          "e",
+          "mosi",
+          "na",
+          "uluqu",
+          "ramusu",
+          "ketequ",
+          "ligaqu"
+        ],
+        "answer": "E mosi na uluqu.",
+        "explanation": "E mosi na ____ = My ____ hurts.",
+        "id": "unit37-m-25",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'My hand is broken.'",
+        "words": [
+          "e",
+          "ramusu",
+          "na",
+          "ligaqu",
+          "mosi",
+          "yavaqu",
+          "uluqu"
+        ],
+        "answer": "E ramusu na ligaqu.",
+        "explanation": "E ramusu na ____ = My ____ is broken.",
+        "id": "unit37-m-26",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'My stomach hurts.'",
+        "words": [
+          "e",
+          "mosi",
+          "na",
+          "ketequ",
+          "ramusu",
+          "yavaqu",
+          "uluqu"
+        ],
+        "answer": "E mosi na ketequ.",
+        "explanation": "E mosi na ____ = My ____ hurts.",
+        "id": "unit37-m-27",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'What is the matter with you?'",
+        "words": [
+          "na",
+          "cava",
+          "e",
+          "manati",
+          "iko",
+          "tauvimate",
+          "mosi",
+          "mavoa"
+        ],
+        "answer": "Na cava e manati iko?",
+        "explanation": "Printed gloss: \"What is the matter with you?\"",
+        "id": "unit37-m-28",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'What sickness do you have?'",
+        "words": [
+          "o",
+          "tauvimate",
+          "cava",
+          "manati",
+          "iko",
+          "mosi"
+        ],
+        "answer": "O tauvimate cava?",
+        "explanation": "Printed gloss: \"What sickness do you have?\"",
+        "id": "unit37-m-29",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "E ramusu na ___.",
+        "translation": "My leg is broken.",
+        "answer": "yavaqu",
+        "explanation": "The practice phrase lists ligaqu and yavaqu after \"E ramusu na\".",
+        "id": "unit37-m-30",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "E ___ na ketequ.",
+        "translation": "My stomach hurts.",
+        "answer": "mosi",
+        "explanation": "E mosi na ____ = My ____ hurts.",
+        "id": "unit37-m-31",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "O ___ cava?",
+        "translation": "What sickness do you have?",
+        "answer": "tauvimate",
+        "explanation": "O tauvimate cava? = What sickness do you have?",
+        "id": "unit37-m-32",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Au ___.",
+        "translation": "I am hurt. (I have a wound)",
+        "answer": "mavoa",
+        "explanation": "Au mavoa = I am hurt (I have a wound).",
+        "id": "unit37-m-33",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'I am sick'",
+        "answer": "Au tauvimate",
+        "explanation": "Au tauvimate = I am sick.",
+        "id": "unit37-m-34",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'My head hurts' (3 words)",
+        "answer": "E mosi na uluqu",
+        "explanation": "E mosi na ____ = My ____ hurts.",
+        "id": "unit37-m-35",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In the dialogue, Filipe greets Mita with 'Yadra vinaka Mita. Na cava e manati iko?'. What does the second sentence ask?",
+        "choices": [
+          "What is your name?",
+          "How much is it?",
+          "What is the matter with you?",
+          "What sickness do you catch?"
+        ],
+        "answer": 2,
+        "explanation": "Na cava e manati iko? = What is the matter with you?",
+        "id": "unit37-m-36",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In the dialogue, Mita says 'Au tauvimate.' What is she telling Filipe?",
+        "choices": [
+          "I am sick.",
+          "I am hurt.",
+          "My head hurts.",
+          "Good morning."
+        ],
+        "answer": 0,
+        "explanation": "Au tauvimate = I am sick.",
+        "id": "unit37-m-37",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In the dialogue, Mita says 'E mosi na ketequ.' Which body part hurts?",
+        "choices": [
+          "head",
+          "stomach",
+          "leg",
+          "hand"
+        ],
+        "answer": 1,
+        "explanation": "ketequ = my stomach (kete + qu).",
+        "id": "unit37-m-38",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In the dialogue, Filipe says 'E vuce levu na yavaqu.' Which body part is affected?",
+        "choices": [
+          "stomach",
+          "head",
+          "hand",
+          "leg"
+        ],
+        "answer": 3,
+        "explanation": "yavaqu = my leg; vuce = swollen.",
+        "id": "unit37-m-39",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In the second dialogue Epeli says 'Au tauvimate tiko.' What does the printed table gloss this as?",
+        "choices": [
+          "I am hurt.",
+          "What sickness do you have?",
+          "I am sick.",
+          "My stomach hurts."
+        ],
+        "answer": 2,
+        "explanation": "The table glosses \"Au tauvimate tiko.\" as \"I am sick.\"",
+        "id": "unit37-m-40",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In the second dialogue, Maciu answers 'E mosi na ketequ' to the question 'Na cava e manati iko?'. What is he saying?",
+        "choices": [
+          "My stomach hurts.",
+          "My head hurts.",
+          "My leg is broken.",
+          "I am hurt."
+        ],
+        "answer": 0,
+        "explanation": "E mosi na ketequ = My stomach hurts.",
+        "id": "unit37-m-41",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'I am sick.' (with tiko)",
+        "words": [
+          "au",
+          "tauvimate",
+          "tiko",
+          "mavoa",
+          "mosi",
+          "iko"
+        ],
+        "answer": "Au tauvimate tiko.",
+        "explanation": "The second dialogue and table use \"Au tauvimate tiko.\"",
+        "id": "unit37-m-42",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'Na cava e manati koya?' what does 'koya' refer to?",
+        "choices": [
+          "they (two)",
+          "he/she (one person)",
+          "they (few)",
+          "they (many)"
+        ],
+        "answer": 1,
+        "explanation": "koya is the 3rd person singular long pronoun.",
+        "id": "unit37-m-43",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'Na cava e manati rau?' what does 'rau' refer to?",
+        "choices": [
+          "they (two)",
+          "he/she",
+          "they (few)",
+          "they (many)"
+        ],
+        "answer": 0,
+        "explanation": "rau is the 3rd person dual long pronoun.",
+        "id": "unit37-m-44",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'Na cava e manati ratou?' what does 'ratou' refer to?",
+        "choices": [
+          "he/she",
+          "they (two)",
+          "they (a few, paucal)",
+          "they (many)"
+        ],
+        "answer": 2,
+        "explanation": "ratou is the 3rd person paucal long pronoun.",
+        "id": "unit37-m-45",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'Na cava e manati ira?' what does 'ira' refer to?",
+        "choices": [
+          "he/she",
+          "they (two)",
+          "they (a few, paucal)",
+          "they (many)"
+        ],
+        "answer": 3,
+        "explanation": "ira is the 3rd person plural long pronoun.",
+        "id": "unit37-m-46",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The practice example answers 'Na cava e manati koya?' with 'E mosi na uluna.' What does the answer say?",
+        "choices": [
+          "My head hurts.",
+          "His/her head hurts.",
+          "His/her hand is broken.",
+          "Their heads are swollen."
+        ],
+        "answer": 1,
+        "explanation": "uluna = his/ her head; so the answer is \"His/her head hurts.\"",
+        "id": "unit37-m-47",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'His/her head hurts.'",
+        "words": [
+          "e",
+          "mosi",
+          "na",
+          "uluna",
+          "uluqu",
+          "ramusu",
+          "ligana"
+        ],
+        "answer": "E mosi na uluna.",
+        "explanation": "Practice 13's printed example answer: E mosi na uluna.",
+        "id": "unit37-m-48",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Na cava e manati ___?",
+        "translation": "What is the matter with him/her?",
+        "answer": "koya",
+        "explanation": "koya is the singular 3rd person pronoun (he/she).",
+        "id": "unit37-m-49",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Na cava e manati ___?",
+        "translation": "What is the matter with them (two)?",
+        "answer": "rau",
+        "explanation": "rau is the dual 3rd person pronoun.",
+        "id": "unit37-m-50",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      37
+    ],
+    "manualPages": "92-97"
+  },
+  "unit38": {
+    "title": "Lesson 13: Questionnaire, story and emotions",
+    "description": "Ask a health questionnaire, read a story about sick children, and learn emotion words and their cultural meaning.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "The village questionnaire asks name (O cei na yacamu?), age (O sa yabaki vica?), family size, how many are working, and whether the person was sick in the last five years (O bau tauvimate ena lima na yabaki sa oti?). Some emotions do not translate directly: for example dokadoka means both 'proud' and 'show-off', cudru covers both 'frustrated' and 'anger', and madua means 'embarrassed' but more closely 'ashamed'. (iTaukei Language Training Manual, Lesson 13)",
+    "culture": [
+      {
+        "text": "Use formal language with chiefs, people of high status, strangers and the elderly; use informal language with children and people you know well.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "Basic emotions such as happiness, anger, sadness, fear and surprise translate across most languages, but some emotions and the words describing them are culturally defined and do not translate directly between English and Fijian.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "In Fijian 'stressed' is rendered as 'tired inside'; 'proud' uses the same word as 'show-off'; 'frustrated' uses the word for anger; 'bored' means something like 'making you lazy'. In America boredom is usually associated with being anxious for something to do.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "'Sorry', 'regret' and 'remorse' are covered by veivutuni, closer to 'repentant'. 'Curious' (viavia kila) is positive in English but in Fiji tends to mean 'nosy' or 'wanting to know too much'; madua ('embarrassed') means more 'ashamed'. Keep these differences in mind in both languages, since the same language can carry completely different meanings.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      },
+      {
+        "text": "Homework: use the questionnaire to ask at least four people from different families in your village.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 13"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "prompt": "Match the questionnaire questions with the English.",
+        "pairs": [
+          {
+            "fijian": "O cei na yacamu?",
+            "english": "What's your name?"
+          },
+          {
+            "fijian": "O sa yabaki vica?",
+            "english": "How old are you?"
+          },
+          {
+            "fijian": "Dou lewe vica na lewe ni vuvale?",
+            "english": "How many are there in the family?"
+          }
+        ],
+        "explanation": "Homework questionnaire, p. 97.",
+        "id": "unit38-m-1",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the questionnaire questions with the English.",
+        "pairs": [
+          {
+            "fijian": "E vica e cakacaka tiko?",
+            "english": "How many are working?"
+          },
+          {
+            "fijian": "O bau tauvimate ena lima na yabaki sa oti?",
+            "english": "Did you get sick in the last 5 years?"
+          },
+          {
+            "fijian": "Ke io, o a tauvimate cava?",
+            "english": "If yes, what sickness did you get?"
+          }
+        ],
+        "explanation": "Homework questionnaire, pp. 97-98.",
+        "id": "unit38-m-2",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'O cei na yacamu?' mean?",
+        "choices": [
+          "How many are there in the family?",
+          "What's your name?",
+          "How many are working?",
+          "Did you get sick in the last 5 years?"
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss: \"What's your name?\"",
+        "id": "unit38-m-3",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you ask: 'How old are you?'",
+        "choices": [
+          "Dou lewe vica na lewe ni vuvale?",
+          "O bau tauvimate ena lima na yabaki sa oti?",
+          "O cei na yacamu?",
+          "O sa yabaki vica?"
+        ],
+        "answer": 3,
+        "explanation": "Printed gloss: \"How old are you?\"",
+        "id": "unit38-m-4",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Dou lewe vica na lewe ni vuvale?' mean?",
+        "choices": [
+          "Did you get sick in the last 5 years?",
+          "If yes, what sickness did you get?",
+          "What's your name?",
+          "How many are there in the family?"
+        ],
+        "answer": 3,
+        "explanation": "Printed gloss: \"How many are there in the family?\"",
+        "id": "unit38-m-5",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you ask: 'How many are working?'",
+        "choices": [
+          "O bau tauvimate ena lima na yabaki sa oti?",
+          "E vica e cakacaka tiko?",
+          "O cei na yacamu?",
+          "Dou lewe vica na lewe ni vuvale?"
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss: \"How many are working?\"",
+        "id": "unit38-m-6",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'O bau tauvimate ena lima na yabaki sa oti?' mean?",
+        "choices": [
+          "What's your name?",
+          "Did you get sick in the last 5 years?",
+          "How old are you?",
+          "How many are there in the family?"
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss: \"Did you get sick in the last 5 years?\"",
+        "id": "unit38-m-7",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you ask: 'If yes, what sickness did you get?'",
+        "choices": [
+          "O cei na yacamu?",
+          "Dou lewe vica na lewe ni vuvale?",
+          "O bau tauvimate ena lima na yabaki sa oti?",
+          "Ke io, o a tauvimate cava?"
+        ],
+        "answer": 3,
+        "explanation": "Printed gloss: \"If yes, what sickness did you get?\"",
+        "id": "unit38-m-8",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'What's your name?'",
+        "words": [
+          "o",
+          "cei",
+          "na",
+          "yacamu",
+          "yabaki",
+          "vica",
+          "sa"
+        ],
+        "answer": "O cei na yacamu?",
+        "explanation": "Printed gloss: \"What's your name?\"",
+        "id": "unit38-m-9",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'How old are you?'",
+        "words": [
+          "o",
+          "sa",
+          "yabaki",
+          "vica",
+          "cei",
+          "yacamu",
+          "na"
+        ],
+        "answer": "O sa yabaki vica?",
+        "explanation": "Printed gloss: \"How old are you?\"",
+        "id": "unit38-m-10",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'How many are working?'",
+        "words": [
+          "e",
+          "vica",
+          "e",
+          "cakacaka",
+          "tiko",
+          "lewe",
+          "vuvale",
+          "dou"
+        ],
+        "answer": "E vica e cakacaka tiko?",
+        "explanation": "Printed gloss: \"How many are working?\"",
+        "id": "unit38-m-11",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "O ___ na yacamu?",
+        "translation": "What's your name?",
+        "answer": "cei",
+        "explanation": "O cei na yacamu? = What's your name?",
+        "id": "unit38-m-12",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "O sa yabaki ___?",
+        "translation": "How old are you?",
+        "answer": "vica",
+        "explanation": "O sa yabaki vica? = How old are you?",
+        "id": "unit38-m-13",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Dou lewe vica na lewe ni ___?",
+        "translation": "How many are there in the family?",
+        "answer": "vuvale",
+        "explanation": "vuvale = family.",
+        "id": "unit38-m-14",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'How old are you?'",
+        "answer": "O sa yabaki vica",
+        "explanation": "O sa yabaki vica? = How old are you?",
+        "id": "unit38-m-15",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which Fijian word in the questionnaire means 'family'?",
+        "choices": [
+          "vuvale",
+          "yabaki",
+          "yacamu",
+          "cakacaka"
+        ],
+        "answer": 0,
+        "explanation": "The questionnaire uses lewe ni vuvale for the number in the family.",
+        "id": "unit38-m-16",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the emotion words with their English.",
+        "pairs": [
+          {
+            "fijian": "dokadoka",
+            "english": "proud (also show-off)"
+          },
+          {
+            "fijian": "cudru",
+            "english": "frustrated (same word as anger)"
+          },
+          {
+            "fijian": "vakavucesa",
+            "english": "bored (making you lazy)"
+          }
+        ],
+        "explanation": "Emotion words from the cultural note on pp. 101-102.",
+        "id": "unit38-m-17",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the emotion words with their English.",
+        "pairs": [
+          {
+            "fijian": "veivutuni",
+            "english": "sorry, regret, remorse (repentant)"
+          },
+          {
+            "fijian": "viavia kila",
+            "english": "curious (nosy)"
+          },
+          {
+            "fijian": "madua",
+            "english": "embarrassed (ashamed)"
+          }
+        ],
+        "explanation": "Emotion words from the cultural note on pp. 101-102.",
+        "id": "unit38-m-18",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How is the English 'proud' translated in the manual?",
+        "choices": [
+          "vakavucesa",
+          "dokadoka",
+          "veivutuni",
+          "madua"
+        ],
+        "answer": 1,
+        "explanation": "The manual translates \"proud\" as dokadoka.",
+        "id": "unit38-m-19",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'cudru' mean?",
+        "choices": [
+          "sorry",
+          "curious",
+          "proud",
+          "frustrated"
+        ],
+        "answer": 3,
+        "explanation": "The manual translates \"frustrated\" as cudru.",
+        "id": "unit38-m-20",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How is the English 'bored' translated in the manual?",
+        "choices": [
+          "viavia kila",
+          "madua",
+          "cudru",
+          "vakavucesa"
+        ],
+        "answer": 3,
+        "explanation": "The manual translates \"bored\" as vakavucesa.",
+        "id": "unit38-m-21",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'veivutuni' mean?",
+        "choices": [
+          "embarrassed",
+          "sorry",
+          "proud",
+          "bored"
+        ],
+        "answer": 1,
+        "explanation": "The manual translates \"sorry\" as veivutuni.",
+        "id": "unit38-m-22",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How is the English 'curious' translated in the manual?",
+        "choices": [
+          "dokadoka",
+          "viavia kila",
+          "cudru",
+          "veivutuni"
+        ],
+        "answer": 1,
+        "explanation": "The manual translates \"curious\" as viavia kila.",
+        "id": "unit38-m-23",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'madua' mean?",
+        "choices": [
+          "frustrated",
+          "bored",
+          "curious",
+          "embarrassed"
+        ],
+        "answer": 3,
+        "explanation": "The manual translates \"embarrassed\" as madua.",
+        "id": "unit38-m-24",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word is used for both 'proud' and for someone who is a 'show-off'?",
+        "choices": [
+          "madua",
+          "dokadoka",
+          "cudru",
+          "veivutuni"
+        ],
+        "answer": 1,
+        "explanation": "\"Proud\" is translated as dokadoka, the same word used to indicate a show-off.",
+        "id": "unit38-m-25",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word is used for 'frustrated' and also for 'anger'?",
+        "choices": [
+          "dokadoka",
+          "vakavucesa",
+          "madua",
+          "cudru"
+        ],
+        "answer": 3,
+        "explanation": "\"Frustrated\" is translated as the same word for anger, cudru.",
+        "id": "unit38-m-26",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word means something like 'making you lazy' and translates 'bored'?",
+        "choices": [
+          "vakavucesa",
+          "viavia kila",
+          "veivutuni",
+          "cudru"
+        ],
+        "answer": 0,
+        "explanation": "vakavucesa means something like \"making you lazy\".",
+        "id": "unit38-m-27",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word, closer to 'repentant', is used instead of 'sorry', 'regret' or 'remorse'?",
+        "choices": [
+          "madua",
+          "dokadoka",
+          "veivutuni",
+          "vakavucesa"
+        ],
+        "answer": 2,
+        "explanation": "veivutuni can also be a verb, \"to repent\".",
+        "id": "unit38-m-28",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In Fiji, which word for 'curious' tends to mean 'nosy' or 'wanting to know too much'?",
+        "choices": [
+          "madua",
+          "viavia kila",
+          "cudru",
+          "dokadoka"
+        ],
+        "answer": 1,
+        "explanation": "viavia kila has a negative connotation in Fiji.",
+        "id": "unit38-m-29",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word translates 'embarrassed' but more closely means 'ashamed'?",
+        "choices": [
+          "veivutuni",
+          "cudru",
+          "vakavucesa",
+          "madua"
+        ],
+        "answer": 3,
+        "explanation": "There is no separate Fijian word for the milder English 'embarrassment'.",
+        "id": "unit38-m-30",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian word for 'ashamed / embarrassed'",
+        "answer": "madua",
+        "explanation": "madua translates 'embarrassed' but more closely means 'ashamed'.",
+        "id": "unit38-m-31",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian word for 'bored'",
+        "answer": "vakavucesa",
+        "explanation": "vakavucesa = bored (making you lazy).",
+        "id": "unit38-m-32",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Story: 'E rau veiwatini o Jone kei Mere. E tolu na luvedrau...' How many children do Jone and Mere have, answering 'E vica na luvei Jone kei Mere?'",
+        "choices": [
+          "E rua na luvedrau.",
+          "E lima na luvedrau.",
+          "E tolu na luvedrau.",
+          "E vitu na luvedrau."
+        ],
+        "answer": 2,
+        "explanation": "The story says \"E tolu na luvedrau\".",
+        "id": "unit38-m-33",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Story question: 'Na cava e manati Pita?' What does the story say?",
+        "choices": [
+          "E mosi na tabana.",
+          "E buno katakata o koya.",
+          "E vulaci na yagona.",
+          "E sa oca o rau."
+        ],
+        "answer": 0,
+        "explanation": "Pita (age ten, yabaki tini): \"E mosi na tabana.\"",
+        "id": "unit38-m-34",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Story question: 'Na mate cava e tauvi Ana?' What does the story say?",
+        "choices": [
+          "E mosi na tabana.",
+          "E buno katakata o koya.",
+          "E vulaci na yagona.",
+          "E vuce na baluna."
+        ],
+        "answer": 1,
+        "explanation": "Ana (age five): \"E buno katakata o koya.\"",
+        "id": "unit38-m-35",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Story question: 'Na cava e manati Miri?' What does the story say?",
+        "choices": [
+          "E mosi na tabana.",
+          "E buno katakata o koya.",
+          "E tolu na luvedrau.",
+          "E vulaci na yagona ka vuce na baluna."
+        ],
+        "answer": 3,
+        "explanation": "Miri: \"E vulaci na yagona ka vuce na baluna.\"",
+        "id": "unit38-m-36",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Complete: 'E sa yabaki ___ o Ana.'",
+        "choices": [
+          "lima",
+          "vitu",
+          "ono",
+          "tinikarua"
+        ],
+        "answer": 0,
+        "explanation": "Story: \"Na luvedrau yabaki lima o Ana.\"",
+        "id": "unit38-m-37",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Complete: 'E rau sa ___ na veiwatini.'",
+        "choices": [
+          "marau",
+          "tauvimate",
+          "oca",
+          "rarawa"
+        ],
+        "answer": 2,
+        "explanation": "The story ends: \"E sa oca o rau na veiwatini.\"",
+        "id": "unit38-m-38",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Story: 'E ratou tiko e vei na matavuvale nei Jone kei Mere?' What is the printed answer?",
+        "choices": [
+          "E ratou tiko e vale na matavuvale nei Jone kei Mere.",
+          "E ratou tiko e valenibula kei Vuniwai na matavuvale nei Jone kei Mere.",
+          "E rau veiwatini o Jone kei Mere.",
+          "E sa oca o rau na veiwatini."
+        ],
+        "answer": 1,
+        "explanation": "The manual prints this as the example answer.",
+        "id": "unit38-m-39",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "True or false? 'E luvei Jone kei Mere o Pita. E buno katakata o koya.' (Pita has a fever.)",
+        "choices": [
+          "False",
+          "True",
+          "Not stated",
+          "Both Pita and Ana"
+        ],
+        "answer": 0,
+        "explanation": "Pita has a sore tabana; it is Ana who is buno katakata.",
+        "id": "unit38-m-40",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "True or false? 'E buno katakata o Ana.'",
+        "choices": [
+          "True",
+          "False",
+          "Not stated",
+          "Only Miri"
+        ],
+        "answer": 0,
+        "explanation": "Story: \"Na luvedrau yabaki lima o Ana. E buno katakata o koya.\"",
+        "id": "unit38-m-41",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In the story, which two parents' names appear in 'E rau veiwatini o ___ kei ___'?",
+        "choices": [
+          "Pita kei Ana",
+          "Ana kei Miri",
+          "Mere kei Pita",
+          "Jone kei Mere"
+        ],
+        "answer": 3,
+        "explanation": "The story opens: \"E rau veiwatini o Jone kei Mere.\"",
+        "id": "unit38-m-42",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      38
+    ],
+    "manualPages": "97-102"
+  },
+  "unit39": {
+    "title": "Lesson 15: Shopping",
+    "description": "Ask the cost of things, name clothes and colours, and say money amounts.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "Ask the price with E vica na isau ni dua na ______? (What's the cost of one ______?), E ya vica na ______? or E vica na kena isau? (What's the price of this?); the answer is E rua na dola ($2). Kena ('its') often comes before the thing it refers to, as in Na kena isau na dalo (the dalo price). Say money as number + na dola and number + na sede, e.g. 10 na dola, 30 na sede. Colours follow the noun: vinivo karakarawa (blue dress). (iTaukei Language Training Manual, Lesson 15)",
+    "culture": [
+      {
+        "text": "Asking and answering questions about goods in iTaukei will enhance your services when you deal with shopkeepers, canteen owners and market vendors; it is necessary to know this up front because you will be involved in the new CEEP program.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 15"
+      },
+      {
+        "text": "Bargaining can be done in the market (for non-food items), duty free shops, retail shops and roadside stalls and vendors, but not in the market for food items, supermarkets and food stores. Ask for the 'special price' and use the Fijian phrases you learn to get a better deal.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 15"
+      },
+      {
+        "text": "After buying it is almost a norm to express satisfaction or dissatisfaction (price, size, quality, etc.), in most cases satisfaction; when selling, it is important to understand your customers' feedback.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 15"
+      },
+      {
+        "text": "What people wear in cities and towns differs greatly from village clothing. Women and young girls in the village would never wear clothes that expose a lot of their body or wear shorts or slacks, and villagers do not appreciate visitors from urban areas dressing this way.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 15"
+      },
+      {
+        "text": "Homework: practise the one word build-up with your host family, ask them to make up their own, and read it in class the next day.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Lesson 15"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "sote",
+            "english": "shirt"
+          },
+          {
+            "fijian": "tarausese balavu",
+            "english": "long trousers"
+          },
+          {
+            "fijian": "tarausese lekaleka",
+            "english": "short trousers"
+          },
+          {
+            "fijian": "sitokini",
+            "english": "socks"
+          },
+          {
+            "fijian": "sulu vakataga",
+            "english": "sulu with pockets"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit39-m-1",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "beleti",
+            "english": "belt"
+          },
+          {
+            "fijian": "neketai",
+            "english": "necktie"
+          },
+          {
+            "fijian": "siqeleti",
+            "english": "T-shirt"
+          },
+          {
+            "fijian": "vinivo",
+            "english": "dress"
+          },
+          {
+            "fijian": "liku",
+            "english": "skirt"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit39-m-2",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "suluira",
+            "english": "long skirt"
+          },
+          {
+            "fijian": "suluvakatoga",
+            "english": "wrap around sulu"
+          },
+          {
+            "fijian": "tavoi",
+            "english": "handkerchief"
+          },
+          {
+            "fijian": "kote",
+            "english": "top"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit39-m-3",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'sote' mean?",
+        "choices": [
+          "belt",
+          "shirt",
+          "wrap around sulu",
+          "socks"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"sote\" as \"shirt\".",
+        "id": "unit39-m-4",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'long trousers'?",
+        "choices": [
+          "neketai",
+          "tarausese balavu",
+          "tavoi",
+          "sulu vakataga"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"tarausese balavu\" as \"long trousers\".",
+        "id": "unit39-m-5",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'tarausese lekaleka' mean?",
+        "choices": [
+          "T-shirt",
+          "top",
+          "belt",
+          "short trousers"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"tarausese lekaleka\" as \"short trousers\".",
+        "id": "unit39-m-6",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'socks'?",
+        "choices": [
+          "vinivo",
+          "sote",
+          "neketai",
+          "sitokini"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"sitokini\" as \"socks\".",
+        "id": "unit39-m-7",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'sulu vakataga' mean?",
+        "choices": [
+          "skirt",
+          "sulu with pockets",
+          "long trousers",
+          "T-shirt"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"sulu vakataga\" as \"sulu with pockets\".",
+        "id": "unit39-m-8",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'belt'?",
+        "choices": [
+          "suluira",
+          "beleti",
+          "tarausese lekaleka",
+          "vinivo"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"beleti\" as \"belt\".",
+        "id": "unit39-m-9",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'neketai' mean?",
+        "choices": [
+          "wrap around sulu",
+          "socks",
+          "skirt",
+          "necktie"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"neketai\" as \"necktie\".",
+        "id": "unit39-m-10",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'T-shirt'?",
+        "choices": [
+          "tavoi",
+          "sulu vakataga",
+          "suluira",
+          "siqeleti"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"siqeleti\" as \"T-shirt\".",
+        "id": "unit39-m-11",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'vinivo' mean?",
+        "choices": [
+          "top",
+          "dress",
+          "belt",
+          "wrap around sulu"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"vinivo\" as \"dress\".",
+        "id": "unit39-m-12",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'skirt'?",
+        "choices": [
+          "sote",
+          "liku",
+          "neketai",
+          "tavoi"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"liku\" as \"skirt\".",
+        "id": "unit39-m-13",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'suluira' mean?",
+        "choices": [
+          "long trousers",
+          "T-shirt",
+          "top",
+          "long skirt"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"suluira\" as \"long skirt\".",
+        "id": "unit39-m-14",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'wrap around sulu'?",
+        "choices": [
+          "tarausese lekaleka",
+          "vinivo",
+          "sote",
+          "suluvakatoga"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"suluvakatoga\" as \"wrap around sulu\".",
+        "id": "unit39-m-15",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'tavoi' mean?",
+        "choices": [
+          "socks",
+          "handkerchief",
+          "skirt",
+          "long trousers"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"tavoi\" as \"handkerchief\".",
+        "id": "unit39-m-16",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'top'?",
+        "choices": [
+          "sulu vakataga",
+          "kote",
+          "suluira",
+          "tarausese lekaleka"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"kote\" as \"top\".",
+        "id": "unit39-m-17",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'shirt'",
+        "answer": "sote",
+        "explanation": "The manual glosses \"sote\" as \"shirt\".",
+        "id": "unit39-m-18",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'socks'",
+        "answer": "sitokini",
+        "explanation": "The manual glosses \"sitokini\" as \"socks\".",
+        "id": "unit39-m-19",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'dress'",
+        "answer": "vinivo",
+        "explanation": "The manual glosses \"vinivo\" as \"dress\".",
+        "id": "unit39-m-20",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "loaloa",
+            "english": "black"
+          },
+          {
+            "fijian": "vulavula",
+            "english": "white"
+          },
+          {
+            "fijian": "karakarawa",
+            "english": "blue"
+          },
+          {
+            "fijian": "drokadroka",
+            "english": "green"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit39-m-21",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "lokaloka",
+            "english": "purple"
+          },
+          {
+            "fijian": "damudamu",
+            "english": "red"
+          },
+          {
+            "fijian": "dromodromo",
+            "english": "yellow"
+          },
+          {
+            "fijian": "masikuvui",
+            "english": "brown"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit39-m-22",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "seninawanawa",
+            "english": "orange"
+          },
+          {
+            "fijian": "tavutonotono",
+            "english": "spotted"
+          },
+          {
+            "fijian": "oriori",
+            "english": "striped"
+          },
+          {
+            "fijian": "duiroka",
+            "english": "multicolored"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit39-m-23",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'loaloa' mean?",
+        "choices": [
+          "red",
+          "black",
+          "multicolored",
+          "green"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"loaloa\" as \"black\".",
+        "id": "unit39-m-24",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'white'?",
+        "choices": [
+          "dromodromo",
+          "vulavula",
+          "loaloa",
+          "lokaloka"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"vulavula\" as \"white\".",
+        "id": "unit39-m-25",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'karakarawa' mean?",
+        "choices": [
+          "brown",
+          "white",
+          "red",
+          "blue"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"karakarawa\" as \"blue\".",
+        "id": "unit39-m-26",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'green'?",
+        "choices": [
+          "seninawanawa",
+          "karakarawa",
+          "dromodromo",
+          "drokadroka"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"drokadroka\" as \"green\".",
+        "id": "unit39-m-27",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'lokaloka' mean?",
+        "choices": [
+          "spotted",
+          "purple",
+          "green",
+          "brown"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"lokaloka\" as \"purple\".",
+        "id": "unit39-m-28",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'red'?",
+        "choices": [
+          "oriori",
+          "damudamu",
+          "lokaloka",
+          "seninawanawa"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"damudamu\" as \"red\".",
+        "id": "unit39-m-29",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'dromodromo' mean?",
+        "choices": [
+          "multicolored",
+          "red",
+          "spotted",
+          "yellow"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"dromodromo\" as \"yellow\".",
+        "id": "unit39-m-30",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'brown'?",
+        "choices": [
+          "loaloa",
+          "dromodromo",
+          "oriori",
+          "masikuvui"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"masikuvui\" as \"brown\".",
+        "id": "unit39-m-31",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'seninawanawa' mean?",
+        "choices": [
+          "white",
+          "orange",
+          "multicolored",
+          "green"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"seninawanawa\" as \"orange\".",
+        "id": "unit39-m-32",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'spotted'?",
+        "choices": [
+          "karakarawa",
+          "tavutonotono",
+          "seninawanawa",
+          "loaloa"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"tavutonotono\" as \"spotted\".",
+        "id": "unit39-m-33",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'oriori' mean?",
+        "choices": [
+          "green",
+          "white",
+          "red",
+          "striped"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"oriori\" as \"striped\".",
+        "id": "unit39-m-34",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'multicolored'?",
+        "choices": [
+          "lokaloka",
+          "karakarawa",
+          "dromodromo",
+          "duiroka"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"duiroka\" as \"multicolored\".",
+        "id": "unit39-m-35",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'blue'",
+        "answer": "karakarawa",
+        "explanation": "The manual glosses \"karakarawa\" as \"blue\".",
+        "id": "unit39-m-36",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'red'",
+        "answer": "damudamu",
+        "explanation": "The manual glosses \"damudamu\" as \"red\".",
+        "id": "unit39-m-37",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the shop dialogue lines with the English.",
+        "pairs": [
+          {
+            "fijian": "Yadra vinaka!",
+            "english": "Good morning!"
+          },
+          {
+            "fijian": "Au kerea e dua na ibinibini.",
+            "english": "Can I have one heap?"
+          },
+          {
+            "fijian": "Qori.",
+            "english": "There you are!"
+          },
+          {
+            "fijian": "Vinaka vakalevu na volivoli.",
+            "english": "Thank you very much for shopping."
+          }
+        ],
+        "explanation": "Dialogue 1, pp. 108-109.",
+        "id": "unit39-m-38",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'E vica na isau ni dua na ibinibini maqo?' mean?",
+        "choices": [
+          "How much is the cost of one heap of mangoes?",
+          "Can I have one heap?",
+          "It's $2.00",
+          "Where can one buy a shirt?"
+        ],
+        "answer": 0,
+        "explanation": "Printed gloss on p. 108.",
+        "id": "unit39-m-39",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'It's $2:00'?",
+        "choices": [
+          "E tini na dola.",
+          "E rua na dola.",
+          "E vica na dola.",
+          "E ruasagavulu na dola."
+        ],
+        "answer": 1,
+        "explanation": "Tomasi answers \"E rua na dola.\"",
+        "id": "unit39-m-40",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Au kerea e dua na ibinibini' mean?",
+        "choices": [
+          "How much is one heap?",
+          "There you are!",
+          "Can I have one heap?",
+          "Thank you very much."
+        ],
+        "answer": 2,
+        "explanation": "Printed gloss: \"Can I have one heap?\"",
+        "id": "unit39-m-41",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Qori. Vinaka vakalevu na volivoli.' mean?",
+        "choices": [
+          "Good morning! It's $2.",
+          "Can I have one heap?",
+          "How much is the cost?",
+          "There you are! Thank you very much for shopping."
+        ],
+        "answer": 3,
+        "explanation": "Printed gloss on p. 108.",
+        "id": "unit39-m-42",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'How much is the cost of one heap of mangoes?'",
+        "words": [
+          "e",
+          "vica",
+          "na",
+          "isau",
+          "ni",
+          "dua",
+          "na",
+          "ibinibini",
+          "maqo",
+          "dola",
+          "kerea",
+          "qori"
+        ],
+        "answer": "E vica na isau ni dua na ibinibini maqo?",
+        "explanation": "Dialogue 1, Peter's question.",
+        "id": "unit39-m-43",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'It is two dollars.'",
+        "words": [
+          "e",
+          "rua",
+          "na",
+          "dola",
+          "vica",
+          "isau",
+          "ni"
+        ],
+        "answer": "E rua na dola.",
+        "explanation": "Dialogue 1: E rua na dola.",
+        "id": "unit39-m-44",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'Can I have one heap?'",
+        "words": [
+          "au",
+          "kerea",
+          "e",
+          "dua",
+          "na",
+          "ibinibini",
+          "isau",
+          "dola",
+          "vica"
+        ],
+        "answer": "Au kerea e dua na ibinibini.",
+        "explanation": "Dialogue 1, Peter's request.",
+        "id": "unit39-m-45",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "E vica na ___ ni dua na ibinibini maqo?",
+        "translation": "How much is the cost of one heap of mangoes?",
+        "answer": "isau",
+        "explanation": "isau = cost.",
+        "id": "unit39-m-46",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Au ___ e dua na ibinibini.",
+        "translation": "Can I have one heap?",
+        "answer": "kerea",
+        "explanation": "kerea = request (word-by-word gloss \"I request\").",
+        "id": "unit39-m-47",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Qori. Vinaka vakalevu na ___.",
+        "translation": "There you are. Thank you very much for shopping.",
+        "answer": "volivoli",
+        "explanation": "volivoli = shopping.",
+        "id": "unit39-m-48",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the words from the 'how much' structure with their English.",
+        "pairs": [
+          {
+            "fijian": "E vica",
+            "english": "how much"
+          },
+          {
+            "fijian": "isau",
+            "english": "cost"
+          },
+          {
+            "fijian": "ibinibini",
+            "english": "heap"
+          },
+          {
+            "fijian": "dola",
+            "english": "dollars"
+          },
+          {
+            "fijian": "vakalevu",
+            "english": "very much"
+          }
+        ],
+        "explanation": "Word-by-word glosses on p. 109.",
+        "id": "unit39-m-49",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In 'E vica na isau ni dua na ibinibini maqo?' which word is 'the cost'?",
+        "choices": [
+          "ibinibini",
+          "maqo",
+          "isau",
+          "dua"
+        ],
+        "answer": 2,
+        "explanation": "The structure table glosses isau as \"cost\".",
+        "id": "unit39-m-50",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which phrase asks 'What's the price of this?'",
+        "choices": [
+          "E vica na kena isau?",
+          "E vica na dola?",
+          "E rua na dola.",
+          "Na cava qo?"
+        ],
+        "answer": 0,
+        "explanation": "Printed in the list of ways to ask for the cost.",
+        "id": "unit39-m-51",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'E ya vica na ________?' mean?",
+        "choices": [
+          "What's the price of this?",
+          "How much is the __________?",
+          "Can there be a discount?",
+          "What is this?"
+        ],
+        "answer": 1,
+        "explanation": "Printed in the list of ways to ask for cost.",
+        "id": "unit39-m-52",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'E vica na isau ni dua na ______?' ask?",
+        "choices": [
+          "How much is the __________?",
+          "What's the price of this?",
+          "Where can one buy ______?",
+          "What's the cost of one ______?"
+        ],
+        "answer": 3,
+        "explanation": "Printed gloss: \"What's the cost of one ______?\"",
+        "id": "unit39-m-53",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word can be translated as 'its' and often precedes the thing it refers to?",
+        "choices": [
+          "isau",
+          "vica",
+          "kena",
+          "qori"
+        ],
+        "answer": 2,
+        "explanation": "The manual calls kena the possessive pronoun \"its\".",
+        "id": "unit39-m-54",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Na kena levu na sote' mean?",
+        "choices": [
+          "shirt size (big)",
+          "the dalo price",
+          "the shirt is cheap",
+          "its price the dalo"
+        ],
+        "answer": 0,
+        "explanation": "Lit. \"its bigness the shirt\".",
+        "id": "unit39-m-55",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Na kena isau na dalo' mean?",
+        "choices": [
+          "shirt size (big)",
+          "the dalo price",
+          "how much is the dalo",
+          "its bigness the shirt"
+        ],
+        "answer": 1,
+        "explanation": "Lit. \"its price the dalo\".",
+        "id": "unit39-m-56",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'its price' (the possessive word, two words)",
+        "answer": "kena isau",
+        "explanation": "kena isau = its price (Na kena isau na dalo).",
+        "id": "unit39-m-57",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say $10.30 in the manual's formula?",
+        "choices": [
+          "30 na dola, 10 na sede",
+          "10 na sede, 30 na dola",
+          "1030 na dola",
+          "10 na dola, 30 na sede"
+        ],
+        "answer": 3,
+        "explanation": "Printed: \"$10.30 - 10 na dola, 30 na sede\".",
+        "id": "unit39-m-58",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the Fijian for $38.00?",
+        "choices": [
+          "tolusagavulu ka walu na dola",
+          "ciwasagavulu ka lima na sede",
+          "walusagavulu ka tolu na dola",
+          "38 na sede"
+        ],
+        "answer": 0,
+        "explanation": "Printed on p. 110.",
+        "id": "unit39-m-59",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the Fijian for $0.95?",
+        "choices": [
+          "tolusagavulu ka walu na dola",
+          "ciwasagavulu ka lima na sede",
+          "95 na dola",
+          "lima na sede"
+        ],
+        "answer": 1,
+        "explanation": "Printed: \"$0.95 - 95 na sede ciwasagavulu ka lima na sede.\"",
+        "id": "unit39-m-60",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the money words.",
+        "pairs": [
+          {
+            "fijian": "dola",
+            "english": "dollar"
+          },
+          {
+            "fijian": "sede",
+            "english": "cents"
+          }
+        ],
+        "explanation": "Money is said as number + na dola, then number + na sede.",
+        "id": "unit39-m-61",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In '30 na sede', what does 'sede' mean?",
+        "choices": [
+          "dollars",
+          "shirt",
+          "cents",
+          "heap"
+        ],
+        "answer": 2,
+        "explanation": "sede is used for cents in the money formula.",
+        "id": "unit39-m-62",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Dialogue 2 lines with the English.",
+        "pairs": [
+          {
+            "fijian": "I vei na sitoa ni volitaki sote?",
+            "english": "Where can one buy a shirt?"
+          },
+          {
+            "fijian": "O rawa ni voli sote vei Jacks.",
+            "english": "You can buy a shirt from Jacks."
+          },
+          {
+            "fijian": "E sau vinaka?",
+            "english": "Is it a good price?"
+          },
+          {
+            "fijian": "E rawa ni lutusobu?",
+            "english": "Can there be a discount?"
+          }
+        ],
+        "explanation": "Dialogue 2, pp. 111.",
+        "id": "unit39-m-63",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'I vei na sitoa ni volitaki sote?' mean?",
+        "choices": [
+          "Is it a good price?",
+          "Where can one buy a shirt?",
+          "Can there be a discount?",
+          "What is this?"
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss on p. 111.",
+        "id": "unit39-m-64",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you ask 'Is it a good price?'",
+        "choices": [
+          "E sau vinaka?",
+          "E rawa ni lutusobu?",
+          "E vica na kena isau?",
+          "Na cava qo?"
+        ],
+        "answer": 0,
+        "explanation": "E sau vinaka? = Is it a good price?",
+        "id": "unit39-m-65",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you ask 'Can there be a discount?'",
+        "choices": [
+          "E sau vinaka?",
+          "E vica na isau?",
+          "Au kerea e dua.",
+          "E rawa ni lutusobu?"
+        ],
+        "answer": 3,
+        "explanation": "E rawa ni lutu sobu? = It can/possible fall down?",
+        "id": "unit39-m-66",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'O rawa ni voli sote vei Jacks' mean?",
+        "choices": [
+          "Can there be a discount?",
+          "Where can one buy a shirt?",
+          "You can buy a shirt from Jacks.",
+          "It is a good price."
+        ],
+        "answer": 2,
+        "explanation": "Printed gloss: \"You can buy a shirt from Jacks.\"",
+        "id": "unit39-m-67",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In Dialogue 2 the shirt costs 'e ruasagavulu na dola'. How much is that?",
+        "choices": [
+          "$10",
+          "$20",
+          "$2",
+          "$200"
+        ],
+        "answer": 1,
+        "explanation": "ruasagavulu is twenty.",
+        "id": "unit39-m-68",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Mela says 'Io! E tini na dola ke lutusobu.' What is the price with a discount?",
+        "choices": [
+          "$10",
+          "$20",
+          "$2",
+          "$100"
+        ],
+        "answer": 0,
+        "explanation": "tini = ten.",
+        "id": "unit39-m-69",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'Where can one buy a shirt?'",
+        "words": [
+          "i",
+          "vei",
+          "na",
+          "sitoa",
+          "ni",
+          "volitaki",
+          "sote",
+          "voli",
+          "vei",
+          "dola"
+        ],
+        "answer": "I vei na sitoa ni volitaki sote?",
+        "explanation": "Dialogue 2, Ura's question.",
+        "id": "unit39-m-70",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'Can there be a discount?'",
+        "words": [
+          "e",
+          "rawa",
+          "ni",
+          "lutusobu",
+          "sau",
+          "vinaka",
+          "voli"
+        ],
+        "answer": "E rawa ni lutusobu?",
+        "explanation": "Dialogue 2: E rawa ni lutusobu?",
+        "id": "unit39-m-71",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "E ___ vinaka?",
+        "translation": "Is it a good price?",
+        "answer": "sau",
+        "explanation": "sau = price (\"good price?\").",
+        "id": "unit39-m-72",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "O rawa ni voli sote ___ Jacks.",
+        "translation": "You can buy a shirt from Jacks.",
+        "answer": "vei",
+        "explanation": "vei = from.",
+        "id": "unit39-m-73",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "E rawa ni ___?",
+        "translation": "Can there be a discount?",
+        "answer": "lutusobu",
+        "explanation": "lutu sobu = fall down; used for a discount.",
+        "id": "unit39-m-74",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'shop' (as in 'sitoa ni volitaki sote'): the word for shop",
+        "answer": "sitoa",
+        "explanation": "The structure table glosses sitoa as \"shop\".",
+        "id": "unit39-m-75",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Dialogue 3 questions with the English.",
+        "pairs": [
+          {
+            "fijian": "Na cava qo?",
+            "english": "What is this?"
+          },
+          {
+            "fijian": "Na cava qori?",
+            "english": "What is that (near you)?"
+          },
+          {
+            "fijian": "Na cava oya?",
+            "english": "What is that (over there)?"
+          },
+          {
+            "fijian": "Na isulu cava qo?",
+            "english": "What clothing is this?"
+          },
+          {
+            "fijian": "Na tarausese cava?",
+            "english": "What trousers are these?"
+          }
+        ],
+        "explanation": "Dialogue 3, p. 112.",
+        "id": "unit39-m-76",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the answers with the English.",
+        "pairs": [
+          {
+            "fijian": "Qori na kote.",
+            "english": "That's a top."
+          },
+          {
+            "fijian": "Qo na vinivo.",
+            "english": "This is a dress."
+          },
+          {
+            "fijian": "Oya na sitokini.",
+            "english": "Those are a pair of socks."
+          },
+          {
+            "fijian": "Na tarausese lekaleka.",
+            "english": "Short trousers."
+          },
+          {
+            "fijian": "Na vinivo balavu.",
+            "english": "It's a long dress."
+          }
+        ],
+        "explanation": "Dialogue 3, p. 112.",
+        "id": "unit39-m-77",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word means 'this' in Dialogue 3?",
+        "choices": [
+          "qo",
+          "qori",
+          "oya",
+          "cava"
+        ],
+        "answer": 0,
+        "explanation": "qo = this, qori = that (near you), oya = that (over there).",
+        "id": "unit39-m-78",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word means 'that (near you)'?",
+        "choices": [
+          "qo",
+          "qori",
+          "oya",
+          "na"
+        ],
+        "answer": 1,
+        "explanation": "Na cava qori? = What is that (near you)?",
+        "id": "unit39-m-79",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word means 'that (over there)'?",
+        "choices": [
+          "qo",
+          "qori",
+          "oya",
+          "cava"
+        ],
+        "answer": 2,
+        "explanation": "Na cava oya? = What is that (over there)?",
+        "id": "unit39-m-80",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'What clothing is this?'",
+        "choices": [
+          "Na cava qo?",
+          "Na tarausese cava?",
+          "Na vinivo cava?",
+          "Na isulu cava qo?"
+        ],
+        "answer": 3,
+        "explanation": "Printed gloss: \"What clothing is this?\"",
+        "id": "unit39-m-81",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Na tarausese cava?' mean?",
+        "choices": [
+          "What clothing is this?",
+          "What trousers are these?",
+          "What dress is this?",
+          "What is that?"
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss: \"What trousers are these?\"",
+        "id": "unit39-m-82",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Na vinivo cava?' mean?",
+        "choices": [
+          "What dress is this?",
+          "What trousers are these?",
+          "What clothing is this?",
+          "What is this?"
+        ],
+        "answer": 0,
+        "explanation": "Printed gloss: \"What dress is this?\"",
+        "id": "unit39-m-83",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Qori na siqeleti.' mean in Dialogue 3?",
+        "choices": [
+          "That's a top.",
+          "Those are a pair of socks.",
+          "That's a singlet.",
+          "It's a long dress."
+        ],
+        "answer": 2,
+        "explanation": "Dialogue 3 glosses it as \"That's a singlet.\" (the vocabulary list glosses siqeleti as T-shirt).",
+        "id": "unit39-m-84",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'Oya na sitokini.' mean?",
+        "choices": [
+          "That's a top.",
+          "This is a dress.",
+          "Short trousers.",
+          "Those are a pair of socks."
+        ],
+        "answer": 3,
+        "explanation": "Printed gloss: \"Those are a pair of socks.\"",
+        "id": "unit39-m-85",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'This is a dress.'",
+        "words": [
+          "qo",
+          "na",
+          "vinivo",
+          "qori",
+          "kote",
+          "oya"
+        ],
+        "answer": "Qo na vinivo.",
+        "explanation": "Dialogue 3: Qo na vinivo.",
+        "id": "unit39-m-86",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'That is a top.'",
+        "words": [
+          "qori",
+          "na",
+          "kote",
+          "qo",
+          "vinivo",
+          "oya"
+        ],
+        "answer": "Qori na kote.",
+        "explanation": "Dialogue 3: Qori na kote.",
+        "id": "unit39-m-87",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'What is that (over there)?'",
+        "words": [
+          "na",
+          "cava",
+          "oya",
+          "qo",
+          "qori",
+          "vinivo"
+        ],
+        "answer": "Na cava oya?",
+        "explanation": "Dialogue 3: Na cava oya?",
+        "id": "unit39-m-88",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Na ___ qori?",
+        "translation": "What is that (near you)?",
+        "answer": "cava",
+        "explanation": "cava = what.",
+        "id": "unit39-m-89",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Na tarausese ___.",
+        "translation": "Short trousers.",
+        "answer": "lekaleka",
+        "explanation": "tarausese lekaleka = short trousers.",
+        "id": "unit39-m-90",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "Na vinivo ___.",
+        "translation": "It's a long dress.",
+        "answer": "balavu",
+        "explanation": "balavu = long.",
+        "id": "unit39-m-91",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the one word build-up lines with the English.",
+        "pairs": [
+          {
+            "fijian": "karakarawa",
+            "english": "blue"
+          },
+          {
+            "fijian": "vinivo karakarawa",
+            "english": "blue dress"
+          },
+          {
+            "fijian": "noqu vinivo karakarawa",
+            "english": "my blue dress"
+          },
+          {
+            "fijian": "na noqu vinivo karakarawa",
+            "english": "(the) my blue dress"
+          }
+        ],
+        "explanation": "Practice 15 builds up a sentence from the colour word.",
+        "id": "unit39-m-92",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'na noqu vinivo e karakarawa' mean?",
+        "choices": [
+          "(the) my blue dress",
+          "(the) my dress is blue",
+          "my blue dress",
+          "blue dress"
+        ],
+        "answer": 1,
+        "explanation": "Printed gloss on p. 114.",
+        "id": "unit39-m-93",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'na noqu vinivo e roka karakarawa' mean?",
+        "choices": [
+          "(the) my dress is blue",
+          "my blue dress",
+          "(the) my dress is blue in color",
+          "blue dress"
+        ],
+        "answer": 2,
+        "explanation": "Printed gloss on p. 114.",
+        "id": "unit39-m-94",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'blue dress'?",
+        "choices": [
+          "vinivo karakarawa",
+          "karakarawa vinivo",
+          "noqu vinivo",
+          "vinivo e karakarawa"
+        ],
+        "answer": 0,
+        "explanation": "Practice 15: vinivo karakarawa = blue dress.",
+        "id": "unit39-m-95",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'my blue dress'?",
+        "choices": [
+          "vinivo karakarawa",
+          "na noqu vinivo",
+          "vinivo noqu",
+          "noqu vinivo karakarawa"
+        ],
+        "answer": 3,
+        "explanation": "Practice 15: noqu vinivo karakarawa = my blue dress.",
+        "id": "unit39-m-96",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: '(the) my dress is blue'",
+        "words": [
+          "na",
+          "noqu",
+          "vinivo",
+          "e",
+          "karakarawa",
+          "roka",
+          "vulavula",
+          "sote"
+        ],
+        "answer": "na noqu vinivo e karakarawa",
+        "explanation": "Practice 15 build-up.",
+        "id": "unit39-m-97",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "sentence_builder",
+        "prompt": "Build: 'blue dress'",
+        "words": [
+          "vinivo",
+          "karakarawa",
+          "noqu",
+          "na",
+          "loaloa"
+        ],
+        "answer": "vinivo karakarawa",
+        "explanation": "Practice 15 build-up.",
+        "id": "unit39-m-98",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "cloze",
+        "prompt": "na noqu vinivo e ___",
+        "translation": "(the) my dress is blue",
+        "answer": "karakarawa",
+        "explanation": "The colour word comes after e.",
+        "id": "unit39-m-99",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      39
+    ],
+    "manualPages": "107-114"
+  },
+  "unit40": {
+    "title": "Appendix 2: Handy list of Fijian verbs",
+    "description": "32 base verbs with their English meanings and intransitive and transitive forms, plus the history of the Fijian language.",
+    "xp": 150,
+    "sessionSize": 10,
+    "note": "The handy list gives each base verb with its English meaning, an intransitive form and a transitive form, for example voli (to buy, shop) with volivoli/veivoli (intransitive) and voli-a (transitive). Some verbs have no intransitive form (shown as --), such as vakayaga (to use), whose transitive form is vakayaga-taka. (iTaukei Language Training Manual, Appendix 2)",
+    "culture": [
+      {
+        "text": "Fijian belongs to the Austronesian language family (Oceanic sub-family), which spreads from Madagascar to Hawaii and Easter Island; the languages in this family are mutually indecipherable but share some common words.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      },
+      {
+        "text": "Little is known about Fijian before European and American traders arrived in the late 18th and early 19th century and first wrote the words down. The 'standard' language used in the manual was chosen from several dialects, and Fijian is still strongest in its oral rather than written tradition.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      },
+      {
+        "text": "Methodist missionaries David Cargill and William Cross arrived at Lakeba (Lau) in 1835 from Tonga. Cargill, the more accomplished linguist, developed through trial and error the consistent alphabet still in use today and wrote the first dictionary and grammar.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      },
+      {
+        "text": "Cargill thought one Bible translation in the Lauan dialect would serve all Fijians, but his successor John Hunt disagreed. In the mid-1840s the missionaries chose a single dialect, Bauan, partly because of its similarity to other dialects and the political power of the chiefs of that little island.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      },
+      {
+        "text": "The standard Fijian used in the Bible translation (and today) is not identical to na Vosa Vakabau, but because David Hazelwood codified it in his grammar and dictionary it is still usually called 'Bauan'.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      },
+      {
+        "text": "In the early 20th century European residents and colonial officials complained that the spelling did not follow English phonetics, but Cargill's alphabet stayed in use except on colonial documents and some government maps, where Nadi is spelled 'Nandi' and Sigatoka 'Singatoka'.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      },
+      {
+        "text": "The most notable recent additions are borrowed English words, some Fijianized like veleti (plate) and some unchanged like 'fit tiko' (in good shape).",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      },
+      {
+        "text": "Vernacular documents common in Fijian households include the Bible, the Methodist hymn book, the weekly newspaper Nai Lalakai, the monthly magazine Na Mata and the Na Viti school books; government and NGO documents in Fijian and English are also good resources to expand your vocabulary at your site.",
+        "sources": [
+          "[14]"
+        ],
+        "ref": "Appendix 1"
+      }
+    ],
+    "exercises": [
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "voli",
+            "english": "to buy, shop"
+          },
+          {
+            "fijian": "kau",
+            "english": "to take"
+          },
+          {
+            "fijian": "biu",
+            "english": "to leave, to place, to put"
+          },
+          {
+            "fijian": "tei",
+            "english": "to farm, to plant"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-1",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "lave",
+            "english": "to lift, raise"
+          },
+          {
+            "fijian": "caqe",
+            "english": "to kick"
+          },
+          {
+            "fijian": "vakayaga",
+            "english": "to use"
+          },
+          {
+            "fijian": "talei",
+            "english": "to treasure, to value"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-2",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "qoli",
+            "english": "to fish"
+          },
+          {
+            "fijian": "vakania",
+            "english": "to feed"
+          },
+          {
+            "fijian": "susu",
+            "english": "to raise, to grow"
+          },
+          {
+            "fijian": "siko",
+            "english": "to visit"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-3",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "vuli",
+            "english": "to study"
+          },
+          {
+            "fijian": "gunu",
+            "english": "to drink"
+          },
+          {
+            "fijian": "kerea",
+            "english": "to request"
+          },
+          {
+            "fijian": "vinakata",
+            "english": "to want, to need"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-4",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "rai",
+            "english": "to see"
+          },
+          {
+            "fijian": "kila",
+            "english": "to know, to understand"
+          },
+          {
+            "fijian": "sara",
+            "english": "to observe, to witness"
+          },
+          {
+            "fijian": "keli",
+            "english": "to dig"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-5",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "vakamacala",
+            "english": "to explain"
+          },
+          {
+            "fijian": "vakarai",
+            "english": "to show, display"
+          },
+          {
+            "fijian": "rere",
+            "english": "to fear"
+          },
+          {
+            "fijian": "vesu",
+            "english": "to tie"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-6",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "taro",
+            "english": "to ask, to question"
+          },
+          {
+            "fijian": "sau",
+            "english": "to answer, to respond"
+          },
+          {
+            "fijian": "caka",
+            "english": "to do, to make"
+          },
+          {
+            "fijian": "sava",
+            "english": "to clean clothes"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-7",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match the Fijian with the English.",
+        "pairs": [
+          {
+            "fijian": "were",
+            "english": "to weed, cut grass"
+          },
+          {
+            "fijian": "sogo",
+            "english": "to close"
+          },
+          {
+            "fijian": "dola",
+            "english": "to open"
+          },
+          {
+            "fijian": "cabe",
+            "english": "to climb, to ascend"
+          }
+        ],
+        "explanation": "These pairs are printed together in the manual's vocabulary.",
+        "id": "unit40-m-8",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'voli' mean?",
+        "choices": [
+          "to kick",
+          "to buy, shop",
+          "to visit",
+          "to know, to understand"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"voli\" as \"to buy, shop\".",
+        "id": "unit40-m-9",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to take'?",
+        "choices": [
+          "vakayaga",
+          "kau",
+          "vuli",
+          "sara"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"kau\" as \"to take\".",
+        "id": "unit40-m-10",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'biu' mean?",
+        "choices": [
+          "to treasure, to value",
+          "to drink",
+          "to dig",
+          "to leave, to place, to put"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"biu\" as \"to leave, to place, to put\".",
+        "id": "unit40-m-11",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to farm, to plant'?",
+        "choices": [
+          "qoli",
+          "kerea",
+          "vakamacala",
+          "tei"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"tei\" as \"to farm, to plant\".",
+        "id": "unit40-m-12",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'lave' mean?",
+        "choices": [
+          "to feed",
+          "to lift, raise",
+          "to want, to need",
+          "to show, display"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"lave\" as \"to lift, raise\".",
+        "id": "unit40-m-13",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to kick'?",
+        "choices": [
+          "susu",
+          "caqe",
+          "rai",
+          "rere"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"caqe\" as \"to kick\".",
+        "id": "unit40-m-14",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'vakayaga' mean?",
+        "choices": [
+          "to visit",
+          "to know, to understand",
+          "to tie",
+          "to use"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"vakayaga\" as \"to use\".",
+        "id": "unit40-m-15",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to treasure, to value'?",
+        "choices": [
+          "vuli",
+          "sara",
+          "taro",
+          "talei"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"talei\" as \"to treasure, to value\".",
+        "id": "unit40-m-16",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'qoli' mean?",
+        "choices": [
+          "to drink",
+          "to fish",
+          "to dig",
+          "to answer, to respond"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"qoli\" as \"to fish\".",
+        "id": "unit40-m-17",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to feed'?",
+        "choices": [
+          "kerea",
+          "vakania",
+          "vakamacala",
+          "caka"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"vakania\" as \"to feed\".",
+        "id": "unit40-m-18",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'susu' mean?",
+        "choices": [
+          "to want, to need",
+          "to show, display",
+          "to clean clothes",
+          "to raise, to grow"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"susu\" as \"to raise, to grow\".",
+        "id": "unit40-m-19",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to visit'?",
+        "choices": [
+          "rai",
+          "rere",
+          "were",
+          "siko"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"siko\" as \"to visit\".",
+        "id": "unit40-m-20",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'vuli' mean?",
+        "choices": [
+          "to know, to understand",
+          "to study",
+          "to tie",
+          "to close"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"vuli\" as \"to study\".",
+        "id": "unit40-m-21",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to drink'?",
+        "choices": [
+          "sara",
+          "gunu",
+          "taro",
+          "dola"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"gunu\" as \"to drink\".",
+        "id": "unit40-m-22",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'kerea' mean?",
+        "choices": [
+          "to dig",
+          "to climb, to ascend",
+          "to know, to understand",
+          "to request"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"kerea\" as \"to request\".",
+        "id": "unit40-m-23",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to want, to need'?",
+        "choices": [
+          "vakamacala",
+          "caka",
+          "voli",
+          "vinakata"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"vinakata\" as \"to want, to need\".",
+        "id": "unit40-m-24",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'rai' mean?",
+        "choices": [
+          "to clean clothes",
+          "to see",
+          "to take",
+          "to dig"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"rai\" as \"to see\".",
+        "id": "unit40-m-25",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to know, to understand'?",
+        "choices": [
+          "rere",
+          "kila",
+          "were",
+          "biu"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"kila\" as \"to know, to understand\".",
+        "id": "unit40-m-26",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'sara' mean?",
+        "choices": [
+          "to tie",
+          "to close",
+          "to farm, to plant",
+          "to observe, to witness"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"sara\" as \"to observe, to witness\".",
+        "id": "unit40-m-27",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to dig'?",
+        "choices": [
+          "taro",
+          "dola",
+          "lave",
+          "keli"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"keli\" as \"to dig\".",
+        "id": "unit40-m-28",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'vakamacala' mean?",
+        "choices": [
+          "to answer, to respond",
+          "to explain",
+          "to climb, to ascend",
+          "to kick"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"vakamacala\" as \"to explain\".",
+        "id": "unit40-m-29",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to show, display'?",
+        "choices": [
+          "caka",
+          "vakarai",
+          "voli",
+          "vakayaga"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"vakarai\" as \"to show, display\".",
+        "id": "unit40-m-30",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'rere' mean?",
+        "choices": [
+          "to clean clothes",
+          "to take",
+          "to treasure, to value",
+          "to fear"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"rere\" as \"to fear\".",
+        "id": "unit40-m-31",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to tie'?",
+        "choices": [
+          "were",
+          "biu",
+          "qoli",
+          "vesu"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"vesu\" as \"to tie\".",
+        "id": "unit40-m-32",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'taro' mean?",
+        "choices": [
+          "to close",
+          "to ask, to question",
+          "to farm, to plant",
+          "to feed"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"taro\" as \"to ask, to question\".",
+        "id": "unit40-m-33",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to answer, to respond'?",
+        "choices": [
+          "dola",
+          "sau",
+          "lave",
+          "susu"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"sau\" as \"to answer, to respond\".",
+        "id": "unit40-m-34",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'caka' mean?",
+        "choices": [
+          "to climb, to ascend",
+          "to kick",
+          "to visit",
+          "to do, to make"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"caka\" as \"to do, to make\".",
+        "id": "unit40-m-35",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to clean clothes'?",
+        "choices": [
+          "voli",
+          "vakayaga",
+          "vuli",
+          "sava"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"sava\" as \"to clean clothes\".",
+        "id": "unit40-m-36",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'were' mean?",
+        "choices": [
+          "to take",
+          "to weed, cut grass",
+          "to treasure, to value",
+          "to drink"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"were\" as \"to weed, cut grass\".",
+        "id": "unit40-m-37",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to close'?",
+        "choices": [
+          "biu",
+          "sogo",
+          "qoli",
+          "kerea"
+        ],
+        "answer": 1,
+        "explanation": "The manual glosses \"sogo\" as \"to close\".",
+        "id": "unit40-m-38",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'dola' mean?",
+        "choices": [
+          "to farm, to plant",
+          "to feed",
+          "to want, to need",
+          "to open"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"dola\" as \"to open\".",
+        "id": "unit40-m-39",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you say 'to climb, to ascend'?",
+        "choices": [
+          "susu",
+          "rai",
+          "biu",
+          "cabe"
+        ],
+        "answer": 3,
+        "explanation": "The manual glosses \"cabe\" as \"to climb, to ascend\".",
+        "id": "unit40-m-40",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'to buy, shop'",
+        "answer": "voli",
+        "explanation": "The manual glosses \"voli\" as \"to buy, shop\".",
+        "id": "unit40-m-41",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'to study'",
+        "answer": "vuli",
+        "explanation": "The manual glosses \"vuli\" as \"to study\".",
+        "id": "unit40-m-42",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'to drink'",
+        "answer": "gunu",
+        "explanation": "The manual glosses \"gunu\" as \"to drink\".",
+        "id": "unit40-m-43",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'to see'",
+        "answer": "rai",
+        "explanation": "The manual glosses \"rai\" as \"to see\".",
+        "id": "unit40-m-44",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'to ask, to question'",
+        "answer": "taro",
+        "explanation": "The manual glosses \"taro\" as \"to ask, to question\".",
+        "id": "unit40-m-45",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the Fijian for 'to open'",
+        "answer": "dola",
+        "explanation": "The manual glosses \"dola\" as \"to open\".",
+        "id": "unit40-m-46",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each base verb with its transitive form.",
+        "pairs": [
+          {
+            "fijian": "voli",
+            "english": "voli-a"
+          },
+          {
+            "fijian": "kau",
+            "english": "kau-ta"
+          },
+          {
+            "fijian": "qoli",
+            "english": "qoli-va"
+          },
+          {
+            "fijian": "gunu",
+            "english": "gunu-va"
+          }
+        ],
+        "explanation": "Transitive forms are printed in the Transitive column of Appendix 2.",
+        "id": "unit40-m-47",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each base verb with its transitive form.",
+        "pairs": [
+          {
+            "fijian": "rai",
+            "english": "rai-ca"
+          },
+          {
+            "fijian": "keli",
+            "english": "keli-a"
+          },
+          {
+            "fijian": "vesu",
+            "english": "vesu-ka"
+          },
+          {
+            "fijian": "taro",
+            "english": "taro-ga"
+          }
+        ],
+        "explanation": "Transitive forms are printed in the Transitive column of Appendix 2.",
+        "id": "unit40-m-48",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each base verb with its transitive form.",
+        "pairs": [
+          {
+            "fijian": "sau",
+            "english": "sau-ma"
+          },
+          {
+            "fijian": "sogo",
+            "english": "sogo-ta"
+          },
+          {
+            "fijian": "dola",
+            "english": "dola-va"
+          },
+          {
+            "fijian": "cabe",
+            "english": "cabe-ta"
+          }
+        ],
+        "explanation": "Transitive forms are printed in the Transitive column of Appendix 2.",
+        "id": "unit40-m-49",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'voli' in Appendix 2?",
+        "choices": [
+          "gunu-va",
+          "voli-a",
+          "vesu-ka",
+          "sogo-ta"
+        ],
+        "answer": 1,
+        "explanation": "The manual lists voli with the transitive form voli-a.",
+        "id": "unit40-m-50",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'kau' in Appendix 2?",
+        "choices": [
+          "rai-ca",
+          "taro-ga",
+          "kau-ta",
+          "dola-va"
+        ],
+        "answer": 2,
+        "explanation": "The manual lists kau with the transitive form kau-ta.",
+        "id": "unit40-m-51",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'qoli' in Appendix 2?",
+        "choices": [
+          "keli-a",
+          "sau-ma",
+          "cabe-ta",
+          "qoli-va"
+        ],
+        "answer": 3,
+        "explanation": "The manual lists qoli with the transitive form qoli-va.",
+        "id": "unit40-m-52",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'gunu' in Appendix 2?",
+        "choices": [
+          "gunu-va",
+          "vesu-ka",
+          "sogo-ta",
+          "voli-a"
+        ],
+        "answer": 0,
+        "explanation": "The manual lists gunu with the transitive form gunu-va.",
+        "id": "unit40-m-53",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'rai' in Appendix 2?",
+        "choices": [
+          "taro-ga",
+          "rai-ca",
+          "dola-va",
+          "kau-ta"
+        ],
+        "answer": 1,
+        "explanation": "The manual lists rai with the transitive form rai-ca.",
+        "id": "unit40-m-54",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'keli' in Appendix 2?",
+        "choices": [
+          "sau-ma",
+          "cabe-ta",
+          "keli-a",
+          "qoli-va"
+        ],
+        "answer": 2,
+        "explanation": "The manual lists keli with the transitive form keli-a.",
+        "id": "unit40-m-55",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'vesu' in Appendix 2?",
+        "choices": [
+          "sogo-ta",
+          "voli-a",
+          "gunu-va",
+          "vesu-ka"
+        ],
+        "answer": 3,
+        "explanation": "The manual lists vesu with the transitive form vesu-ka.",
+        "id": "unit40-m-56",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'taro' in Appendix 2?",
+        "choices": [
+          "taro-ga",
+          "dola-va",
+          "kau-ta",
+          "rai-ca"
+        ],
+        "answer": 0,
+        "explanation": "The manual lists taro with the transitive form taro-ga.",
+        "id": "unit40-m-57",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'sau' in Appendix 2?",
+        "choices": [
+          "cabe-ta",
+          "sau-ma",
+          "qoli-va",
+          "keli-a"
+        ],
+        "answer": 1,
+        "explanation": "The manual lists sau with the transitive form sau-ma.",
+        "id": "unit40-m-58",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'sogo' in Appendix 2?",
+        "choices": [
+          "voli-a",
+          "gunu-va",
+          "sogo-ta",
+          "vesu-ka"
+        ],
+        "answer": 2,
+        "explanation": "The manual lists sogo with the transitive form sogo-ta.",
+        "id": "unit40-m-59",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'dola' in Appendix 2?",
+        "choices": [
+          "kau-ta",
+          "rai-ca",
+          "taro-ga",
+          "dola-va"
+        ],
+        "answer": 3,
+        "explanation": "The manual lists dola with the transitive form dola-va.",
+        "id": "unit40-m-60",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'cabe' in Appendix 2?",
+        "choices": [
+          "cabe-ta",
+          "qoli-va",
+          "keli-a",
+          "sau-ma"
+        ],
+        "answer": 0,
+        "explanation": "The manual lists cabe with the transitive form cabe-ta.",
+        "id": "unit40-m-61",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each base verb with its intransitive form.",
+        "pairs": [
+          {
+            "fijian": "voli",
+            "english": "volivoli, veivoli"
+          },
+          {
+            "fijian": "tei",
+            "english": "teitei"
+          },
+          {
+            "fijian": "kerea",
+            "english": "kerekere"
+          },
+          {
+            "fijian": "siko",
+            "english": "veisiko"
+          }
+        ],
+        "explanation": "Intransitive forms are printed in the Intransitive column of Appendix 2.",
+        "id": "unit40-m-62",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "matching",
+        "prompt": "Match each base verb with its intransitive form.",
+        "pairs": [
+          {
+            "fijian": "sara",
+            "english": "sarasara"
+          },
+          {
+            "fijian": "keli",
+            "english": "kelikeli"
+          },
+          {
+            "fijian": "vesu",
+            "english": "vesuvesu"
+          },
+          {
+            "fijian": "sava",
+            "english": "savasava"
+          }
+        ],
+        "explanation": "Intransitive forms are printed in the Intransitive column of Appendix 2.",
+        "id": "unit40-m-63",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'voli' in Appendix 2?",
+        "choices": [
+          "kerekere",
+          "sarasara",
+          "volivoli, veivoli",
+          "vesuvesu"
+        ],
+        "answer": 2,
+        "explanation": "The manual lists voli with the intransitive form volivoli, veivoli.",
+        "id": "unit40-m-64",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'tei' in Appendix 2?",
+        "choices": [
+          "veisiko",
+          "kelikeli",
+          "savasava",
+          "teitei"
+        ],
+        "answer": 3,
+        "explanation": "The manual lists tei with the intransitive form teitei.",
+        "id": "unit40-m-65",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'kerea' in Appendix 2?",
+        "choices": [
+          "kerekere",
+          "sarasara",
+          "vesuvesu",
+          "volivoli, veivoli"
+        ],
+        "answer": 0,
+        "explanation": "The manual lists kerea with the intransitive form kerekere.",
+        "id": "unit40-m-66",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'siko' in Appendix 2?",
+        "choices": [
+          "kelikeli",
+          "veisiko",
+          "savasava",
+          "teitei"
+        ],
+        "answer": 1,
+        "explanation": "The manual lists siko with the intransitive form veisiko.",
+        "id": "unit40-m-67",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'sara' in Appendix 2?",
+        "choices": [
+          "vesuvesu",
+          "volivoli, veivoli",
+          "sarasara",
+          "kerekere"
+        ],
+        "answer": 2,
+        "explanation": "The manual lists sara with the intransitive form sarasara.",
+        "id": "unit40-m-68",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'keli' in Appendix 2?",
+        "choices": [
+          "savasava",
+          "teitei",
+          "veisiko",
+          "kelikeli"
+        ],
+        "answer": 3,
+        "explanation": "The manual lists keli with the intransitive form kelikeli.",
+        "id": "unit40-m-69",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'vesu' in Appendix 2?",
+        "choices": [
+          "vesuvesu",
+          "volivoli, veivoli",
+          "kerekere",
+          "sarasara"
+        ],
+        "answer": 0,
+        "explanation": "The manual lists vesu with the intransitive form vesuvesu.",
+        "id": "unit40-m-70",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the intransitive form of 'sava' in Appendix 2?",
+        "choices": [
+          "teitei",
+          "savasava",
+          "veisiko",
+          "kelikeli"
+        ],
+        "answer": 1,
+        "explanation": "The manual lists sava with the intransitive form savasava.",
+        "id": "unit40-m-71",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which of these verbs has no intransitive form (printed '--') in Appendix 2?",
+        "choices": [
+          "vakayaga",
+          "gunu",
+          "rai",
+          "cabe"
+        ],
+        "answer": 0,
+        "explanation": "vakayaga (to use) shows \"--\" for intransitive and vakayaga-taka as transitive.",
+        "id": "unit40-m-72",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'vakayaga' (to use)?",
+        "choices": [
+          "vakayaga-ta",
+          "vakayaga-taka",
+          "vakayaga-va",
+          "vakayaga-ka"
+        ],
+        "answer": 1,
+        "explanation": "Printed as vakayaga-taka.",
+        "id": "unit40-m-73",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'vakarai' (to show, display)?",
+        "choices": [
+          "vakarai-ca",
+          "vakarai-ta",
+          "vakarai-taka",
+          "vakarai-va"
+        ],
+        "answer": 2,
+        "explanation": "Printed as vakarai-taka.",
+        "id": "unit40-m-74",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'talei' (to treasure, to value)?",
+        "choices": [
+          "talei-ta",
+          "talei-va",
+          "talei-ga",
+          "talei-taka"
+        ],
+        "answer": 3,
+        "explanation": "Printed as talei-taka.",
+        "id": "unit40-m-75",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the transitive form of 'rere' (to fear)?",
+        "choices": [
+          "rere-vaka",
+          "rere-ta",
+          "rere-va",
+          "rere-ka"
+        ],
+        "answer": 0,
+        "explanation": "Printed as rere-vaka.",
+        "id": "unit40-m-76",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the base verb for 'to dig'",
+        "answer": "keli",
+        "explanation": "keli = to dig; transitive keli-a.",
+        "id": "unit40-m-77",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the base verb for 'to climb, to ascend'",
+        "answer": "cabe",
+        "explanation": "cabe = to climb, to ascend.",
+        "id": "unit40-m-78",
+        "sources": [
+          "[14]"
+        ]
+      },
+      {
+        "type": "typing",
+        "prompt": "Type the base verb for 'to visit'",
+        "answer": "siko",
+        "explanation": "siko = to visit; intransitive veisiko.",
+        "id": "unit40-m-79",
+        "sources": [
+          "[14]"
+        ]
+      }
+    ],
+    "skills": [
+      40
+    ],
+    "manualPages": "115-117"
+  }
+
 };
 
 // Skill tree structure for the home page
@@ -6921,7 +29370,179 @@ const SKILL_TREE = [
     xp: 150,
     prerequisites: ["unit20"],
     unlocked: false
+  },
+  {
+    id: "unit22",
+    title: "Grammar Basics",
+    description: "Tense markers, prepositions, conjunctions and demonstratives",
+    icon: "📘",
+    xp: 150,
+    prerequisites: ["unit21"],
+    unlocked: false
+  },
+  {
+    id: "unit23",
+    title: "Pronouns & Possession",
+    description: "Short and long pronouns, and the types of possession",
+    icon: "👥",
+    xp: 150,
+    prerequisites: ["unit22"],
+    unlocked: false
+  },
+  {
+    id: "unit24",
+    title: "Greetings",
+    description: "Formal and informal hello, how are you, goodbye",
+    icon: "👋",
+    xp: 150,
+    prerequisites: ["unit23"],
+    unlocked: false
+  },
+  {
+    id: "unit25",
+    title: "Morning & Names",
+    description: "Good morning, returning, asking someone's name",
+    icon: "🌅",
+    xp: 150,
+    prerequisites: ["unit24"],
+    unlocked: false
+  },
+  {
+    id: "unit26",
+    title: "What is this?",
+    description: "Naming objects with qo, qori and ya",
+    icon: "📖",
+    xp: 150,
+    prerequisites: ["unit25"],
+    unlocked: false
+  },
+  {
+    id: "unit27",
+    title: "Likes & Dislikes",
+    description: "Food, drink, wanting and being full",
+    icon: "🍽️",
+    xp: 150,
+    prerequisites: ["unit26"],
+    unlocked: false
+  },
+  {
+    id: "unit28",
+    title: "Where are you going?",
+    description: "Places, directions and the question word vei",
+    icon: "🧭",
+    xp: 150,
+    prerequisites: ["unit27"],
+    unlocked: false
+  },
+  {
+    id: "unit29",
+    title: "My Family",
+    description: "Family members and possessive suffixes",
+    icon: "👨‍👩‍👧",
+    xp: 150,
+    prerequisites: ["unit28"],
+    unlocked: false
+  },
+  {
+    id: "unit30",
+    title: "Catching a bus",
+    description: "Ask where a bus goes and how far it is",
+    icon: "🚌",
+    xp: 150,
+    prerequisites: ["unit29"],
+    unlocked: false
+  },
+  {
+    id: "unit31",
+    title: "The weather",
+    description: "Talk about today's, past and future weather",
+    icon: "🌦️",
+    xp: 150,
+    prerequisites: ["unit30"],
+    unlocked: false
+  },
+  {
+    id: "unit32",
+    title: "Numbers 1-100",
+    description: "Count, possession and 'how many'",
+    icon: "🔢",
+    xp: 150,
+    prerequisites: ["unit31"],
+    unlocked: false
+  },
+  {
+    id: "unit33",
+    title: "Time, days, months",
+    description: "Tell the time, days, months and birthdays",
+    icon: "🕒",
+    xp: 150,
+    prerequisites: ["unit32"],
+    unlocked: false
+  },
+  {
+    id: "unit34",
+    title: "Recreation & phrases",
+    description: "Hobbies, common phrases and gestures",
+    icon: "🎸",
+    xp: 150,
+    prerequisites: ["unit33"],
+    unlocked: false
+  },
+  {
+    id: "unit35",
+    title: "Borrowing & lending",
+    description: "Kerekere: ask to borrow household items",
+    icon: "🪣",
+    xp: 150,
+    prerequisites: ["unit34"],
+    unlocked: false
+  },
+  {
+    id: "unit36",
+    title: "Body Parts",
+    description: "Name body parts and add possessive suffixes",
+    icon: "🧍",
+    xp: 150,
+    prerequisites: ["unit35"],
+    unlocked: false
+  },
+  {
+    id: "unit37",
+    title: "Sickness",
+    description: "Describe symptoms and ask what is wrong",
+    icon: "🤒",
+    xp: 150,
+    prerequisites: ["unit36"],
+    unlocked: false
+  },
+  {
+    id: "unit38",
+    title: "Survey & Emotions",
+    description: "Health questionnaire, a story and emotion words",
+    icon: "📋",
+    xp: 150,
+    prerequisites: ["unit37"],
+    unlocked: false
+  },
+  {
+    id: "unit39",
+    title: "Shopping",
+    description: "Prices, clothes, colours and bargaining",
+    icon: "🛍️",
+    xp: 150,
+    prerequisites: ["unit38"],
+    unlocked: false
+  },
+  {
+    id: "unit40",
+    title: "Handy Verbs",
+    description: "Common verbs and their transitive forms",
+    icon: "📝",
+    xp: 150,
+    prerequisites: ["unit39"],
+    unlocked: false
   }
+
 ];
 
 // Sources reference object for in-app display
@@ -6938,7 +29559,8 @@ const SOURCES = {
   "[10]": "Glosbe - Fijian-English dictionary",
   "[11]": "Wiktionary",
   "[12]": "Twinkl Fijian Colour Display Posters",
-  "[13]": "Gatty, Ronald. Fijian-English Dictionary: with notes on Fijian culture and natural history. Suva, Fiji: R. Gatty, 2009."
+  "[13]": "Gatty, Ronald. Fijian-English Dictionary: with notes on Fijian culture and natural history. Suva, Fiji: R. Gatty, 2009.",
+  "[14]": "U.S. Peace Corps / Fiji, iTaukei Language Training Manual, Group 101 (revised March 2026) — primary source; wins over every other source where they differ"
 };
 
 // Pronunciation Guide — from Lessons in Fijian [1], "Spelling and Pronunciation"
