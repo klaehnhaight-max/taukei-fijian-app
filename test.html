@@ -1851,10 +1851,10 @@
             const due = win.DataManager.getWrongAnswersForReview();
             assert(due.length === 1 && due[0].wordId === wordId, 'the word is due');
             assert(App.wordReviewExercise(wordId).prompt.startsWith('What does'), 'new words: recognise the Fijian');
-            p.words[wordId].stage = 2;
-            assert(App.vocabSlotOf(App.wordReviewExercise(wordId)).format === 'mc-e2f', 'then recall it');
+            p.words[wordId].stage = 1;
+            assert(App.wordReviewExercise(wordId).type === 'typing', 'from the second review on, type it');
             p.words[wordId].stage = 4;
-            assert(App.wordReviewExercise(wordId).type === 'typing', 'then type it');
+            assert(App.wordReviewExercise(wordId).type === 'typing', 'still typing later');
             App.startReviewWith(due);
             assert(App.currentLesson.exercises.length === 1 && App.wordIdOf(App.currentLesson.exercises[0]) === wordId, 'review session asks about the word');
             App.currentScreen = 'home';
@@ -2428,6 +2428,48 @@
               App._comeback = null;
               localStorage.removeItem('taukei_comeback_seen');
             }
+          }
+        },
+        {
+          name: 'type sooner: replays turn every 4th word pick into typing; Hard mode types all',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const pool = App.buildVocabPool(win.LESSONS.unit7.exercises);
+            const fits = pool.entries.filter(e => App.vocabFitsSlot(e, { format: 'typing' }));
+            const slots = fits.slice(0, 8).map((e, i) => ({
+              id: 'tst-e2f-' + i, type: 'multiple_choice', prompt: `Which word means '${e.english}'?`,
+              choices: [e.fijian, 'x', 'y', 'z'], answer: 0, sources: ['[1]']
+            }));
+            const count = list => list.filter(ex => ex.type === 'typing').length;
+            try {
+              win.HardMode.set(false);
+              DM.progress.completedLessons = [];
+              assert(count(App.varyLessonVocab('unit7', win.LESSONS.unit7.exercises, slots)) === 0, 'first time through: no typing swaps');
+              DM.progress.completedLessons = ['unit7'];
+              assert(count(App.varyLessonVocab('unit7', win.LESSONS.unit7.exercises, slots)) === 2, 'replay: 2 of 8 become typing');
+              win.HardMode.set(true);
+              DM.progress.completedLessons = [];
+              assert(count(App.varyLessonVocab('unit7', win.LESSONS.unit7.exercises, slots)) === 8, 'hard mode: all typing');
+              const wordId = App.wordIdForKey('unit7', fits[0].key);
+              DM.progress.words = { [wordId]: { stage: 0, due: 0 } };
+              assert(App.wordReviewExercise(wordId).type === 'typing', 'hard mode: new review words are typed too');
+            } finally {
+              win.HardMode.set(false);
+              win.localStorage.removeItem('taukei_recent_vocab');
+            }
+          }
+        },
+        {
+          name: 'Hard mode switch in Settings',
+          fn: () => {
+            win.HardMode.set(false);
+            const page = win.App.renderSettings ? win.App.renderSettings() : null;
+            const sw = (page || win.document).querySelector('.hard-mode-switch');
+            assert(sw && sw.getAttribute('aria-checked') === 'false', 'switch shows off');
+            sw.click();
+            assert(win.HardMode.isOn() && sw.getAttribute('aria-checked') === 'true', 'switch turns it on');
+            sw.click();
+            assert(!win.HardMode.isOn(), 'and off again');
           }
         },
         {
