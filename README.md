@@ -43,6 +43,9 @@ Every pull request and push to `main` runs two checks on GitHub Actions
   fails if any test fails. To run it locally, install Playwright first
   (`npm install --no-save playwright && npx playwright install chromium`).
 
+Changes land through pull requests. A pull request merges into `main` (and so
+goes live on GitHub Pages) only after both checks pass.
+
 ## Structure
 
 - `index.html` — Single self-contained HTML app (all HTML, CSS, JS in one file)
