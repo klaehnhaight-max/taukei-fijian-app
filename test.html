@@ -331,7 +331,7 @@
           }
         },
         {
-          name: 'a lapse at max interval resets intervalIndex to 0 and un-graduates',
+          name: 'a lapse at max interval steps intervalIndex back two, due in 1 day, and un-graduates',
           fn: () => {
             resetProgress();
             const ex = { id: 'test_ex_lapse', type: 'typing', prompt: 'p', answer: 'a' };
@@ -339,7 +339,11 @@
             win.DataManager.recordCorrectAnswer(ex);
             const e = get(); e.intervalIndex = 5; e.correctStreak = 1; e.mastered = true;
             win.DataManager.recordWrongAnswer(ex);
-            assert(get().intervalIndex === 0, `expected intervalIndex 0 after lapse, got ${get().intervalIndex}`);
+            assert(get().intervalIndex === 3, `expected intervalIndex 3 after lapse, got ${get().intervalIndex}`);
+            assert(Math.abs(get().nextReviewAt - Date.now() - 86400000) < 5000, 'due again in 1 day');
+            get().intervalIndex = 1;
+            win.DataManager.recordWrongAnswer(ex);
+            assert(get().intervalIndex === 0, `never below 0, got ${get().intervalIndex}`);
             assert(get().mastered === false, 'a lapse must un-graduate a mastered item');
             assert(get().correctStreak === 0, `expected correctStreak 0, got ${get().correctStreak}`);
           }
@@ -1807,7 +1811,7 @@
           }
         },
         {
-          name: 'word schedule: 1 day, then growing intervals; a miss starts again; 90 days masters',
+          name: 'word schedule: 1 day, then growing intervals; a miss steps back two stages; 90 days masters',
           fn: () => {
             const DM = win.DataManager, DAY = 86400000;
             const id = 'unit1|bula';
@@ -1827,7 +1831,11 @@
             DM.recordWord(id, true);
             assert(c.mastered, 'right at the 90-day step masters the word');
             DM.recordWord(id, false);
-            assert(!c.mastered && c.stage === 0 && c.lapses === 1, 'a miss un-masters and starts again');
+            assert(!c.mastered && c.stage === 3 && c.lapses === 1, 'a miss un-masters and steps back two stages');
+            assert(Math.abs(c.due - Date.now() - DAY) < 5000, 'a missed word comes back in 1 day');
+            c.stage = 1;
+            DM.recordWord(id, false);
+            assert(c.stage === 0 && c.lapses === 2, 'never below stage 0');
           }
         },
         {
@@ -1992,6 +2000,85 @@
             const b = { lastModified: 1, words: { w9002: { stage: 4, updatedAt: 20 }, w9003: { stage: 0, updatedAt: 5 } } };
             const m = win.DataManager.mergeProgress(a, b);
             assert(m.words.w9001.stage === 3 && m.words.w9003 && m.words.w9002.stage === 4, JSON.stringify(m.words));
+          }
+        },
+        {
+          name: 'recordPairWrong on a tracked pair steps back two intervals, due in 1 day',
+          fn: () => {
+            const DM = win.DataManager;
+            DM.recordPairCorrect('test_match_sb', 0, { fijian: 'moce', english: 'goodbye' });
+            const wa = DM.progress.wrongAnswers.find(w => w.exerciseId === 'test_match_sb::pair::0');
+            wa.intervalIndex = 4; wa.mastered = true;
+            DM.recordPairWrong('test_match_sb', 0, { fijian: 'moce', english: 'goodbye' });
+            assert(wa.intervalIndex === 2 && !wa.mastered, `expected 2, got ${wa.intervalIndex}`);
+            assert(Math.abs(wa.nextReviewAt - Date.now() - 86400000) < 5000, 'due again in 1 day');
+          }
+        },
+        {
+          name: 'Review tab lists tricky words (4+ misses) and hides the list when there are none',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            DM.recordWord('unit1|bula', true);
+            App.go('review');
+            let c = win.document.getElementById('app-container');
+            assert(!/Tricky words/.test(c.textContent), 'hidden when empty');
+            for (let i = 0; i < 4; i++) DM.recordWord('unit1|bula', false);
+            assert(DM.getTrickyWords().length === 1 && DM.getTrickyWords()[0] === 'unit1|bula', 'bula is tricky');
+            App.go('home'); App.go('review');
+            c = win.document.getElementById('app-container');
+            const e = App.wordEntry('unit1|bula');
+            assert(/Tricky words/.test(c.textContent), 'list shown');
+            const row = c.querySelector('.tricky-words .row');
+            assert(row && row.textContent.includes(e.fijian) && row.textContent.includes(e.english), 'shows Fijian and English');
+            if (e.explanation) assert(row.textContent.includes(e.explanation), 'shows the note');
+            App.go('home');
+          }
+        },
+        {
+          name: 'mixed practice: shown with 2+ finished units, favours lower stages, capped, crosses units',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const ids = (unit) => App.vocabPoolOf(unit).entries.map(e => App.wordIdForKey(unit, e.key));
+            const u1 = ids('unit1'), u2 = ids('unit2');
+            [...u1, ...u2].forEach(id => DM.recordWord(id, true));
+            DM.recordWord(ids('unit3')[0], true);
+            DM.completeLesson('unit1', 100);
+            App.go('review');
+            assert(!win.document.querySelector('.mixed-practice-btn'), 'hidden with one finished unit');
+            DM.completeLesson('unit2', 100);
+            App.go('home'); App.go('review');
+            assert(win.document.querySelector('.mixed-practice-btn'), 'shown with two finished units');
+            const pool = DM.mixedPracticePool();
+            assert(pool.length === u1.length + u2.length, 'only finished units');
+            assert(DM.mixedPracticeWeight({ stage: 0 }) > DM.mixedPracticeWeight({ stage: 4 }), 'lower stages weigh more');
+            assert(DM.mixedPracticeWeight({ stage: 5, mastered: true }) === 1, 'mastered words still possible');
+            const entries = DM.getMixedPracticeEntries(() => 0);
+            assert(entries.length === Math.min(20, pool.length), `capped at the session max, got ${entries.length}`);
+            assert(entries.every(e => e.wordId && pool.includes(e.wordId)), 'entries are words from the pool');
+            assert(new Set(entries.map(e => e.wordId)).size === entries.length, 'no repeats');
+            App.go('home');
+          }
+        },
+        {
+          name: 'mixed practice moves only words that were due',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const ids = (unit) => App.vocabPoolOf(unit).entries.map(e => App.wordIdForKey(unit, e.key));
+            const a = ids('unit1')[0], b = ids('unit2')[0];
+            DM.recordWord(a, true); DM.recordWord(b, true);
+            DM.completeLesson('unit1', 100); DM.completeLesson('unit2', 100);
+            DM.progress.words[b].due = Date.now() - 1;
+            const before = JSON.stringify(DM.progress.words[a]);
+            App.startMixedPractice();
+            assert(App.currentLesson.isMixedPractice && App.currentLesson.exercises.length === 2, 'session built');
+            const exA = App.currentLesson.exercises.find(ex => App.wordIdOf(ex) === a);
+            const exB = App.currentLesson.exercises.find(ex => App.wordIdOf(ex) === b);
+            App.recordResult(exA, false);
+            assert(JSON.stringify(DM.progress.words[a]) === before, 'a miss on a word that was not due changes nothing');
+            App.recordResult(exB, true);
+            assert(DM.progress.words[b].stage === 1, 'a due word advances');
+            assert(App.exerciseResults.length === 2, 'both answers still count for the session');
+            App.reviewMode = false; App.currentLesson = null; App.currentScreen = 'home';
           }
         },
         {
