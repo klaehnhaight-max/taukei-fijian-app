@@ -1,0 +1,33 @@
+name: Daily reminders
+
+# Every 15 minutes, send a push notification to each device whose reminder
+# time has passed and that hasn't practised today. See
+# scripts/send-reminders.js. GitHub may start scheduled runs a few minutes
+# late, so a reminder can arrive up to ~15-20 minutes after its time.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-reminders
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install web-push
+        run: npm install --no-save --no-package-lock web-push@3.6.7
+      - name: Send due reminders
+        env:
+          PUSH_SECRET: ${{ secrets.PUSH_SECRET }}
+        run: node scripts/send-reminders.js

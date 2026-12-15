@@ -6300,6 +6300,7 @@
         DataManager.saveProgress();
         await this.registerBackground();
         this.schedule();
+        await this.syncPush();
       },
 
       setTime(time) {
@@ -6307,6 +6308,82 @@
         p.reminder = { ...this.settings(), time };
         DataManager.saveProgress();
         this.schedule();
+        this.syncPush();
+      },
+
+      // ---- Push (reminders that arrive with the app closed) ----------------
+      // The device subscribes to Web Push and saves its subscription, reminder
+      // time, time zone and the last day it practised in Firestore under a
+      // random id (pushSubscriptions/<id>). A GitHub Actions job checks every
+      // 15 minutes and sends the reminder (scripts/send-reminders.js). Works
+      // on Android, desktop, and iPhone when the app is on the Home Screen.
+      PUSH_PUBLIC_KEY: 'BHWC2VMZSBr9M-VIYWqWz4nFclhSdWwHvg_iy0fAw2e-76oJ0Z-y3OXTv6Y1wj6oyK3G1CaFvXAFmsnw_vncBzA',
+      PUSH_ID_KEY: 'taukei_push_id',
+      PUSH_SENT_KEY: 'taukei_push_sent',
+
+      pushSupported() {
+        return 'serviceWorker' in navigator && 'PushManager' in window && typeof firebaseConfig !== 'undefined';
+      },
+
+      pushId() {
+        let id = localStorage.getItem(this.PUSH_ID_KEY);
+        if (!id) {
+          const bytes = new Uint8Array(16);
+          crypto.getRandomValues(bytes);
+          id = 'd' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+          localStorage.setItem(this.PUSH_ID_KEY, id);
+        }
+        return id;
+      },
+
+      keyBytes(base64url) {
+        const b64 = base64url.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - base64url.length % 4) % 4);
+        return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      },
+
+      // The Firestore document for this device, as REST fields.
+      pushDoc(sub) {
+        const st = this.settings();
+        const json = sub.toJSON();
+        let tz = 'UTC';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { /* keep UTC */ }
+        return {
+          endpoint: { stringValue: json.endpoint },
+          keys: { mapValue: { fields: { p256dh: { stringValue: json.keys.p256dh }, auth: { stringValue: json.keys.auth } } } },
+          time: { stringValue: st.time },
+          tz: { stringValue: tz },
+          on: { booleanValue: !!st.on },
+          practisedDay: { stringValue: this.practisedToday() ? DataManager.dayKey() : '' },
+          updatedAt: { stringValue: new Date().toISOString() }
+        };
+      },
+
+      // Bring this device's push subscription in line with the setting.
+      // Writes only when something changed (at most a few times a day).
+      async syncPush() {
+        try {
+          if (!this.pushSupported() || !this.canNotify() || !navigator.onLine) return;
+          const st = this.settings();
+          const hadId = !!localStorage.getItem(this.PUSH_ID_KEY);
+          if (!st.on && !hadId) return;
+          const reg = await navigator.serviceWorker.ready;
+          let sub = await reg.pushManager.getSubscription();
+          if (!sub && st.on) {
+            sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.keyBytes(this.PUSH_PUBLIC_KEY) });
+          }
+          if (!sub) return;
+          const fields = this.pushDoc(sub);
+          const signature = JSON.stringify([fields.endpoint, fields.time, fields.tz, fields.on, fields.practisedDay]);
+          if (localStorage.getItem(this.PUSH_SENT_KEY) === signature) return;
+          const mask = Object.keys(fields).map(f => 'updateMask.fieldPaths=' + f).join('&');
+          const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/pushSubscriptions/${this.pushId()}?key=${firebaseConfig.apiKey}&${mask}`;
+          const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+          if (res.ok) localStorage.setItem(this.PUSH_SENT_KEY, signature);
+        } catch (e) { /* offline or push unavailable: the next save tries again */ }
+      },
+
+      pushActive() {
+        return !!localStorage.getItem(this.PUSH_SENT_KEY) && this.canNotify() && this.pushSupported();
       },
 
       canNotify() {
@@ -6318,6 +6395,8 @@
         if (!('Notification' in window)) return `This browser can't show notifications. Add the reminder to your calendar to get it at ${t}.`;
         if (Notification.permission === 'denied') return `Notifications are blocked for this app. Add the reminder to your calendar, or allow notifications in your browser settings.`;
         if (!this.canNotify()) return `Add the reminder to your calendar to get it at ${t} every day.`;
+        if (this.pushActive()) return `You'll get a notification at about ${t} on this device on days you haven't practised yet, even with the app closed.`;
+        if (!('PushManager' in window) && /iPhone|iPad/.test(navigator.userAgent)) return `On iPhone, add this app to your Home Screen (Share, then Add to Home Screen) to get notifications. Or add the reminder to your calendar.`;
         return `You'll get a notification at ${t} if you haven't practised, when your browser lets the app run. For one that always arrives, add it to your calendar too.`;
       },
 
@@ -6370,6 +6449,7 @@
           if (old && old.notifiedDay) state.notifiedDay = old.notifiedDay;
           await c.put(new Request(this.STATE_URL), new Response(JSON.stringify(state), { headers: { 'Content-Type': 'application/json' } }));
         }).catch(() => {});
+        this.syncPush();
       },
 
       // A daily repeating calendar event at the reminder time, with an alert.
