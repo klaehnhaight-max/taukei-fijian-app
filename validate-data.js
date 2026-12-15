@@ -21,6 +21,7 @@
  *      word question has a permanent word id (run node scripts/build-lexicon.js).
  *  13. Every multiple_choice choiceNotes key is one of its choices (not the
  *      answer), and each note is at most 2 sentences / 160 characters.
+ *  14. Every dialogue: turns have speaker + Fijian; player turns have 3-4 choices and an in-range answer.
  *
  * Exits non-zero and prints offending ids if any check fails.
  */
@@ -283,6 +284,40 @@ for (const unitId of Object.keys(LESSONS)) {
     if (!Array.isArray(ex.sources) || ex.sources.length === 0) {
       failures.push(`exercise ${ex.id}: cites no sources`);
     }
+  }
+}
+
+// ─── Check 14: dialogue exercises ─────────────────────────────────
+// Each turn has a speaker and a Fijian line; a player turn (one with
+// choices) offers 3-4 distinct lines, one of which is the turn's own line.
+for (const unitId of Object.keys(LESSONS)) {
+  const unit = LESSONS[unitId];
+  if (!unit || !unit.exercises) continue;
+  for (const ex of unit.exercises) {
+    if (ex.type !== 'dialogue') continue;
+    checked++;
+    const where = `dialogue ${ex.id}`;
+    if (!ex.title || !ex.prompt) failures.push(`${where}: needs a title and a prompt`);
+    if (!Array.isArray(ex.turns) || ex.turns.length < 2) { failures.push(`${where}: needs at least 2 turns`); continue; }
+    let playerTurns = 0;
+    ex.turns.forEach((t, i) => {
+      if (!t || !t.speaker || !t.fijian || typeof t.fijian !== 'string') failures.push(`${where}: turn ${i + 1} needs a speaker and a Fijian line`);
+      if (t && t.english != null && (typeof t.english !== 'string' || !t.english.trim())) failures.push(`${where}: turn ${i + 1} has an empty English line`);
+      if (!t || t.choices === undefined) return;
+      playerTurns++;
+      if (!Array.isArray(t.choices) || t.choices.length < 3 || t.choices.length > 4) {
+        failures.push(`${where}: turn ${i + 1} needs 3-4 choices`);
+        return;
+      }
+      if (new Set(t.choices).size !== t.choices.length) failures.push(`${where}: turn ${i + 1} repeats a choice`);
+      if (!Number.isInteger(t.answer) || t.answer < 0 || t.answer >= t.choices.length) {
+        failures.push(`${where}: turn ${i + 1} answer index out of range`);
+      } else if (t.choices[t.answer] !== t.fijian) {
+        failures.push(`${where}: turn ${i + 1} answer is not the turn's own line`);
+      }
+    });
+    if (playerTurns === 0) failures.push(`${where}: has no player turns (turns with choices)`);
+    if (!Array.isArray(ex.sources) || !ex.sources.length) failures.push(`${where}: cites no sources`);
   }
 }
 

@@ -8993,6 +8993,92 @@ const LESSONS = {
     ],
     "exercises": [
       {
+        "type": "dialogue",
+        "id": "unit24-dialogue",
+        "title": "Meeting someone formally",
+        "prompt": "Meeting someone formally: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "Ni Bula",
+            "english": "Greetings, hello"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Ni Bula",
+            "english": "Hello",
+            "choices": [
+              "Io, moce mada",
+              "Ni Bula",
+              "Io, o yau talega."
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "O'ni bulabula vinaka tiko?",
+            "english": "How are you?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Io, au bula vinaka tiko. O kemuni?",
+            "english": "Yes, I'm fine. What about you?",
+            "choices": [
+              "Io, au bula vinaka tiko. O kemuni?",
+              "Au la'i taoni. Oni lai vei?",
+              "Io, moce mada"
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Io, o yau talega.",
+            "english": "Yes, me too."
+          },
+          {
+            "speaker": "A",
+            "fijian": "Oni la'i vei?",
+            "english": "Where are you going?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Au la'i taoni. Oni lai vei?",
+            "english": "I'm going to town. Where are you going?",
+            "choices": [
+              "Io, au bula vinaka tiko. O kemuni?",
+              "Ni Bula",
+              "Au la'i taoni. Oni lai vei?"
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au la'i cakacaka.",
+            "english": "I'm going to work."
+          },
+          {
+            "speaker": "A",
+            "fijian": "Ni moce",
+            "english": "Bye."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Io, moce mada",
+            "english": "Ok! Bye for now.",
+            "choices": [
+              "Au la'i taoni. Oni lai vei?",
+              "Io, moce mada",
+              "Io, au bula vinaka tiko. O kemuni?"
+            ],
+            "answer": 1
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 1, formal greetings (iTaukei Language Training Manual, p. 12)."
+      },
+      {
         "type": "matching",
         "id": "unit24-m-1",
         "prompt": "Match the formal Dialogue 1 lines.",
@@ -10185,6 +10271,119 @@ const LESSONS = {
     ],
     "exercises": [
       {
+        "type": "dialogue",
+        "id": "unit25-dialogue",
+        "title": "Good morning, where are you going?",
+        "prompt": "Good morning, where are you going?: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "(Ni) Yadra!",
+            "english": "Good morning (formal)"
+          },
+          {
+            "speaker": "B",
+            "fijian": "(Ni) Yadra vinaka!",
+            "english": "Good morning (formal)",
+            "choices": [
+              "(Ni) Yadra vinaka!",
+              "Moce mada",
+              "O (ni) lesu mai vei?"
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Vakacava tiko?",
+            "english": "How are you?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Daumaka tiko! O kemuni (iko)?",
+            "english": "Good! What about you? (formal)",
+            "choices": [
+              "O (ni) lesu mai vei?",
+              "Moce mada",
+              "Daumaka tiko! O kemuni (iko)?"
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Io, vakalailai.",
+            "english": "So, so"
+          },
+          {
+            "speaker": "B",
+            "fijian": "O (ni) lai vei?",
+            "english": "Where are you going?",
+            "choices": [
+              "(Ni) Yadra vinaka!",
+              "O (ni) lai vei?",
+              "Daumaka tiko! O kemuni (iko)?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au lako tiko i Nausori.",
+            "english": "I'm going to Nausori."
+          },
+          {
+            "speaker": "B",
+            "fijian": "O (ni) lesu mai vei?",
+            "english": "Where are you returning from?",
+            "choices": [
+              "O (ni) lesu mai vei?",
+              "Daumaka tiko! O kemuni (iko)?",
+              "(Ni) Yadra vinaka!"
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au lesu mai na sitoa",
+            "english": "I'm returning from the store"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Vinaka, au sa lako.",
+            "english": "Thank you, I'm going.",
+            "choices": [
+              "(Ni) Yadra vinaka!",
+              "O (ni) lai vei?",
+              "Vinaka, au sa lako."
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Io, vinaka.",
+            "english": "Yes, thank you."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Moce mada",
+            "english": "Bye for now",
+            "choices": [
+              "Daumaka tiko! O kemuni (iko)?",
+              "Moce mada",
+              "O (ni) lesu mai vei?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Moce.",
+            "english": "Bye."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 3, a morning greeting (iTaukei Language Training Manual, p. 15)."
+      },
+      {
         "type": "matching",
         "id": "unit25-m-1",
         "prompt": "Match the Dialogue 3 lines (morning greeting).",
@@ -11195,6 +11394,119 @@ const LESSONS = {
       }
     ],
     "exercises": [
+      {
+        "type": "dialogue",
+        "id": "unit26-dialogue",
+        "title": "What is this?",
+        "prompt": "What is this?: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "Na cava (beka) qo?",
+            "english": "What is this? (near the speaker)"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Oqori na peni.",
+            "english": "That is a pen.",
+            "choices": [
+              "Oqori na peni.",
+              "Oqo na rula.",
+              "Ya na vale."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Na cava (beka) qori?",
+            "english": "What is that? (near the listener)"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Oqo na rula.",
+            "english": "This is a ruler.",
+            "choices": [
+              "Oqori na peni.",
+              "Oqo na rula.",
+              "Ya na vale."
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Na cava beka ya?",
+            "english": "What is that (over there)"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Ya na vale.",
+            "english": "That is a house.",
+            "choices": [
+              "Oqo na rula.",
+              "Oqori na peni.",
+              "Ya na vale."
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Na ivola cava (beka) qo?",
+            "english": "What book is this?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Oqori na ivolanivuli.",
+            "english": "That is a school book.",
+            "choices": [
+              "Oqori na ivolanivuli.",
+              "Oqori na peni.",
+              "Ya na vale."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Tukuna tale mada!",
+            "english": "Say it again!"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Na ivolanivuli.",
+            "english": "A school book.",
+            "choices": [
+              "Oqo na rula.",
+              "Na ivolanivuli.",
+              "Ya na vale."
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Vosa mada vakamalua.",
+            "english": "Please speak slowly."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Na i-vola-ni-vuli.",
+            "english": "A-school-book.",
+            "choices": [
+              "Oqori na peni.",
+              "Oqo na rula.",
+              "Na i-vola-ni-vuli."
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Vinaka na veivuke.",
+            "english": "Thank you for your help."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 1: qo is near the speaker, qori near the listener, ya over there (iTaukei Language Training Manual, p. 20)."
+      },
       {
         "type": "matching",
         "id": "unit26-m-1",
@@ -12225,6 +12537,66 @@ const LESSONS = {
     ],
     "exercises": [
       {
+        "type": "dialogue",
+        "id": "unit27-dialogue",
+        "title": "Come and eat!",
+        "prompt": "Come and eat!: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "Lako mai, kana!"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Vinaka vakalevu. Au sa mamau.",
+            "english": "Thank you very much. I am full (satisfied).",
+            "choices": [
+              "Vinaka vakalevu. Au sa mamau.",
+              "Au kana mai taoni.",
+              "O sa mamau?"
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "O kana mai vei?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Au kana mai taoni.",
+            "choices": [
+              "Au kana kari toa kei na raisi.",
+              "Au kana mai taoni.",
+              "Kana vakalevu."
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "O kana cava?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Au kana kari toa kei na raisi.",
+            "choices": [
+              "Au kana mai taoni.",
+              "Lako mai, mai gunu.",
+              "Au kana kari toa kei na raisi."
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Oi vinaka!",
+            "english": "Ok, thank you."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "The manual prints this dialogue in Fijian only, so some lines have no English (iTaukei Language Training Manual, p. 23)."
+      },
+      {
         "type": "matching",
         "id": "unit27-m-1",
         "prompt": "Match the vocabulary.",
@@ -13201,6 +13573,80 @@ const LESSONS = {
       }
     ],
     "exercises": [
+      {
+        "type": "dialogue",
+        "id": "unit28-dialogue",
+        "title": "Where are you going?",
+        "prompt": "Where are you going?: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "O (ni) lai vei?",
+            "english": "Where are you going?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Au la'i cakacaka. O iko (kemuni)?",
+            "english": "I'm going to work. And you?",
+            "choices": [
+              "Au la'i cakacaka. O iko (kemuni)?",
+              "Sa donu!",
+              "Io, moce."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au se lako mada va qo!"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Au sa liu",
+            "english": "I'm going first (taking the lead).",
+            "choices": [
+              "Au la'i cakacaka. O iko (kemuni)?",
+              "Au sa liu",
+              "O (ni) lai vei?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Oi, au na muri yani."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Sa donu!",
+            "english": "Ok!",
+            "choices": [
+              "O (ni) lai vei?",
+              "Au la'i cakacaka. O iko (kemuni)?",
+              "Sa donu!"
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Moce mada!",
+            "english": "Bye."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Io, moce.",
+            "english": "Ok, bye!",
+            "choices": [
+              "Io, moce.",
+              "Au sa liu",
+              "O (ni) lai vei?"
+            ],
+            "answer": 0
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "The manual prints this dialogue in Fijian only, so some lines have no English (iTaukei Language Training Manual, p. 28)."
+      },
       {
         "type": "matching",
         "id": "unit28-m-1",
@@ -14262,6 +14708,82 @@ const LESSONS = {
       }
     ],
     "exercises": [
+      {
+        "type": "dialogue",
+        "id": "unit29-dialogue",
+        "title": "Kini asks David about his family",
+        "prompt": "Kini asks David about his family: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "Kini",
+            "fijian": "O cei beka na yaca i tamamu?",
+            "english": "What is your father's name?"
+          },
+          {
+            "speaker": "David",
+            "fijian": "Na yaca i tamaqu o William.",
+            "english": "My father's name is William.",
+            "choices": [
+              "Na yaca i tamaqu o William.",
+              "Na yaca I tinaqu o Nancy.",
+              "Na yaca i ganequ o Nicole."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "Kini",
+            "fijian": "O cei beka na yaca i tinamu?",
+            "english": "What is your mother's name?"
+          },
+          {
+            "speaker": "David",
+            "fijian": "Na yaca I tinaqu o Nancy.",
+            "english": "My mother's name is Nancy.",
+            "choices": [
+              "Na yaca i tamaqu o William.",
+              "Na yaca I tinaqu o Nancy.",
+              "Na yaca i taciqu o Andrew"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "Kini",
+            "fijian": "O cei beka na yaca I tacimu?",
+            "english": "What is your brother's name?"
+          },
+          {
+            "speaker": "David",
+            "fijian": "Na yaca i taciqu o Andrew",
+            "english": "My brother's name is Andrew.",
+            "choices": [
+              "Na yaca i ganequ o Nicole.",
+              "Na yaca I tinaqu o Nancy.",
+              "Na yaca i taciqu o Andrew"
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "Kini",
+            "fijian": "O cei beka na yaca i ganemu?",
+            "english": "What is your sister's name?"
+          },
+          {
+            "speaker": "David",
+            "fijian": "Na yaca i ganequ o Nicole.",
+            "english": "My sister's name is Nicole.",
+            "choices": [
+              "Na yaca i taciqu o Andrew",
+              "Na yaca i ganequ o Nicole.",
+              "Na yaca i tamaqu o William."
+            ],
+            "answer": 1
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Spelled as printed, with the manual's handwritten fix of taca to yaca (iTaukei Language Training Manual, p. 35)."
+      },
       {
         "type": "matching",
         "id": "unit29-m-1",
@@ -15428,6 +15950,114 @@ const LESSONS = {
     ],
     "exercises": [
       {
+        "type": "dialogue",
+        "id": "unit30-dialogue",
+        "title": "On the bus to Vunidawa",
+        "prompt": "On the bus to Vunidawa: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "O la'i Nausori?",
+            "english": "Are you going to Nausori?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Sega, au la'i Vunidawa. O iko?",
+            "english": "No, I'm going to Vunidawa. And you?",
+            "choices": [
+              "Sega, au la'i Vunidawa. O iko?",
+              "Qo beka o Sawani?",
+              "Io, moce."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au la'i Serea.",
+            "english": "I'm going to Serea."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Sa voleka?",
+            "english": "Is it getting close?",
+            "choices": [
+              "Io, moce.",
+              "Sa voleka?",
+              "Oi, vinaka! Au sa sobu ike!"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Sega, e se yawa.",
+            "english": "No, it's still far."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Qo beka o Sawani?",
+            "english": "Is this Sawani?",
+            "choices": [
+              "Io, moce.",
+              "Sega, au la'i Vunidawa. O iko?",
+              "Qo beka o Sawani?"
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "A",
+            "fijian": "Sega, o Navatuvula.",
+            "english": "No, it's Navatuvula."
+          },
+          {
+            "speaker": "B",
+            "fijian": "E lako beka i Matailobau na basi qo?",
+            "english": "Does this bus go to Matailobau?",
+            "choices": [
+              "E lako beka i Matailobau na basi qo?",
+              "Io, moce.",
+              "Sega, au la'i Vunidawa. O iko?"
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Io.",
+            "english": "Yes."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Oi, vinaka! Au sa sobu ike!",
+            "english": "Thank you. I'm getting off here!",
+            "choices": [
+              "Qo beka o Sawani?",
+              "Oi, vinaka! Au sa sobu ike!",
+              "Sega, au la'i Vunidawa. O iko?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Moce mada.",
+            "english": "Bye."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Io, moce.",
+            "english": "Ok, bye!",
+            "choices": [
+              "Sa voleka?",
+              "Qo beka o Sawani?",
+              "Io, moce."
+            ],
+            "answer": 2
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 1, on the bus from Nausori towards Korovou (iTaukei Language Training Manual, p. 39-40)."
+      },
+      {
         "type": "matching",
         "id": "unit30-m-1",
         "prompt": "Match the question to its meaning.",
@@ -16133,6 +16763,76 @@ const LESSONS = {
       }
     ],
     "exercises": [
+      {
+        "type": "dialogue",
+        "id": "unit31-dialogue",
+        "title": "Talking about the weather",
+        "prompt": "Talking about the weather: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "Jo",
+            "fijian": "E a vakacava na draki e nanoa?",
+            "english": "What was yesterday's weather like?"
+          },
+          {
+            "speaker": "Emosi",
+            "fijian": "E a cila katakata na siga, ia ena yakavi, e a taubi na uca ka bula talega na cagi.",
+            "english": "The sunshine was hot, but it rained and was windy in the afternoon.",
+            "choices": [
+              "E a cila katakata na siga, ia ena yakavi, e a taubi na uca ka bula talega na cagi.",
+              "Ena draki vinaka. Au nanuma ni na katakata tale ga na siga.",
+              "Sega! E duidui sara."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "Jo",
+            "fijian": "E na vakacava na draki ni mataka?",
+            "english": "How about tomorrow's weather?"
+          },
+          {
+            "speaker": "Emosi",
+            "fijian": "Ena draki vinaka. Au nanuma ni na katakata tale ga na siga.",
+            "english": "It will be good. I think the sunshine will be bright and hot.",
+            "choices": [
+              "E a cila katakata na siga, ia ena yakavi, e a taubi na uca ka bula talega na cagi.",
+              "Ena draki vinaka. Au nanuma ni na katakata tale ga na siga.",
+              "E duidui vakacava?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "Jo",
+            "fijian": "Jeff, vakacava na draki mai Merika, e tautauvata kei na draki i Viti?",
+            "english": "What's the weather like in America, Jeff? Is it the same as in Fiji?"
+          },
+          {
+            "speaker": "Jeff",
+            "fijian": "Sega! E duidui sara.",
+            "english": "No! It's totally different."
+          },
+          {
+            "speaker": "Emosi",
+            "fijian": "E duidui vakacava?",
+            "english": "How different?",
+            "choices": [
+              "E na vakacava na draki ni mataka?",
+              "Ena draki vinaka. Au nanuma ni na katakata tale ga na siga.",
+              "E duidui vakacava?"
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "Jeff",
+            "fijian": "E katakata sara i Viti ena levu na gauna, ia mai Merika, e dau lutu na uca cevata ena vula i batabata.",
+            "english": "It's always hot in Fiji, but sometimes it snows in America and it's very cold."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 1: you are Emosi, talking with Jo and Jeff (iTaukei Language Training Manual, p. 51-52)."
+      },
       {
         "type": "matching",
         "id": "unit31-m-1",
@@ -18917,6 +19617,55 @@ const LESSONS = {
     ],
     "exercises": [
       {
+        "type": "dialogue",
+        "id": "unit33-dialogue",
+        "title": "When is your birthday?",
+        "prompt": "When is your birthday?: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "Savenaca",
+            "fijian": "O sa yabaki vica?",
+            "english": "How old are you?"
+          },
+          {
+            "speaker": "Carl",
+            "fijian": "Au sa yabaki ruasagavulukalima. O iko?",
+            "english": "I'm 25 years old. How about you?",
+            "choices": [
+              "Au sa yabaki ruasagavulukalima. O iko?",
+              "Na i ka tinikalima ni siga ni vula o Okosita.",
+              "Sa tolu na kaloko."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "Savenaca",
+            "fijian": "Au sa yabaki tinikawalu.",
+            "english": "I'm 18."
+          },
+          {
+            "speaker": "Carl",
+            "fijian": "O a sucu ena gauna cava?",
+            "english": "When is your birthday?",
+            "choices": [
+              "O sa yabaki vica?",
+              "O a sucu ena gauna cava?",
+              "Sa vica beka na kaloko?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "Savenaca",
+            "fijian": "Na i ka tinikalima ni siga ni vula o Okosita.",
+            "english": "August 15th."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Carl and Savenaca ask about age and birthdays (iTaukei Language Training Manual, p. 69)."
+      },
+      {
         "type": "matching",
         "id": "unit33-m-1",
         "prompt": "Match the days of the week.",
@@ -20676,6 +21425,55 @@ const LESSONS = {
     ],
     "exercises": [
       {
+        "type": "dialogue",
+        "id": "unit34-dialogue",
+        "title": "Free time",
+        "prompt": "Free time: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "Na cava o dau cakava ena nomu gauna galala?",
+            "english": "What do you usually do in your free time?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Au dau wilivola se sara iyaloyalo. O iko?",
+            "english": "I usually read or watch movies. What about you?",
+            "choices": [
+              "Au dau wilivola se sara iyaloyalo. O iko?",
+              "Au dau taleitaka na iyaloyalo ni ivalu. Na sere vakacava o dau lagata?",
+              "Au dau taleitaka na laga sere ni lotu."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au dau qiri qita se lagasere. Na iyaloyalo vakacava o dau taleitaka?",
+            "english": "I usually play guitar and sing. What kind of movies do you like?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Au dau taleitaka na iyaloyalo ni ivalu. Na sere vakacava o dau lagata?",
+            "english": "I like watching war movies. What kind of songs do you sing?",
+            "choices": [
+              "Au dau wilivola se sara iyaloyalo. O iko?",
+              "Au dau taleitaka na iyaloyalo ni ivalu. Na sere vakacava o dau lagata?",
+              "Na cava o dau cakava ena nomu gauna galala?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au dau taleitaka na laga sere ni lotu.",
+            "english": "I like singing gospel songs."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 1 on hobbies, with dau 'usually' (iTaukei Language Training Manual, p. 78)."
+      },
+      {
         "type": "matching",
         "id": "unit34-m-1",
         "prompt": "Match the vocabulary.",
@@ -22165,6 +22963,66 @@ const LESSONS = {
       }
     ],
     "exercises": [
+      {
+        "type": "dialogue",
+        "id": "unit35-dialogue",
+        "title": "Lending a bucket",
+        "prompt": "Lending a bucket: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "A",
+            "fijian": "Vosoti au!",
+            "english": "Excuse me!"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Io!",
+            "english": "Yes!",
+            "choices": [
+              "Io!",
+              "Sega na leqa.",
+              "Isa…E ca tu."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "A",
+            "fijian": "Au kerekere. Au kerea nomu vokete.",
+            "english": "Can I borrow your bucket?"
+          },
+          {
+            "speaker": "B",
+            "fijian": "Io! Wawa mada! Qo!",
+            "english": "Sure! Wait a minute. Here you are.",
+            "choices": [
+              "Sega na leqa.",
+              "Io! Wawa mada! Qo!",
+              "Vinaka."
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "A",
+            "fijian": "Vinaka vakalevu.",
+            "english": "Thank you very much."
+          },
+          {
+            "speaker": "B",
+            "fijian": "Sega na leqa.",
+            "english": "No problem.",
+            "choices": [
+              "Io! Wawa mada! Qo!",
+              "Isa…E ca tu.",
+              "Sega na leqa."
+            ],
+            "answer": 2
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 1: someone asks to borrow your bucket (iTaukei Language Training Manual, p. 85)."
+      },
       {
         "type": "matching",
         "id": "unit35-m-1",
@@ -24518,6 +25376,53 @@ const LESSONS = {
     ],
     "exercises": [
       {
+        "type": "dialogue",
+        "id": "unit37-dialogue",
+        "title": "Filipe and Mita at the hospital",
+        "prompt": "Filipe and Mita at the hospital: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "Filipe",
+            "fijian": "Yadra vinaka Mita. Na cava e manati iko?",
+            "english": "Good morning Mita. What is the matter with you?"
+          },
+          {
+            "speaker": "Mita",
+            "fijian": "Yadra Filipe. Au tauvimate.",
+            "english": "Morning Filipe. I am sick.",
+            "choices": [
+              "Yadra Filipe. Au tauvimate.",
+              "E vuce levu na yavaqu.",
+              "O tauvimate cava?"
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "Filipe",
+            "fijian": "O tauvimate cava?",
+            "english": "What sickness do you have?"
+          },
+          {
+            "speaker": "Mita",
+            "fijian": "E mosi na ketequ. Au sega ni moce ena bogi. O tauvimate cava?",
+            "choices": [
+              "Yadra Filipe. Au tauvimate.",
+              "E mosi na ketequ. Au sega ni moce ena bogi. O tauvimate cava?",
+              "Na cava e manati iko?"
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "Filipe",
+            "fijian": "E vuce levu na yavaqu."
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "You are Mita. Lines the manual does not gloss have no English (iTaukei Language Training Manual, p. 92)."
+      },
+      {
         "type": "matching",
         "prompt": "Match the Fijian with the English.",
         "pairs": [
@@ -26088,6 +26993,77 @@ const LESSONS = {
       }
     ],
     "exercises": [
+      {
+        "type": "dialogue",
+        "id": "unit39-dialogue",
+        "title": "Buying mangoes",
+        "prompt": "Buying mangoes: pick each of your replies.",
+        "turns": [
+          {
+            "speaker": "Peter",
+            "fijian": "Yadra",
+            "english": "Morning",
+            "choices": [
+              "Yadra",
+              "Vinaka.",
+              "Au kerea e dua na ibinibini."
+            ],
+            "answer": 0
+          },
+          {
+            "speaker": "Tomasi",
+            "fijian": "Yadra vinaka!",
+            "english": "Good morning!"
+          },
+          {
+            "speaker": "Peter",
+            "fijian": "E vica na isau ni dua na ibinibini maqo?",
+            "english": "How much is the cost of one heap of mangoes?",
+            "choices": [
+              "I vei na sitoa ni volitaki sote?",
+              "E vica na isau ni dua na ibinibini maqo?",
+              "Vinaka."
+            ],
+            "answer": 1
+          },
+          {
+            "speaker": "Tomasi",
+            "fijian": "E rua na dola. ($2)",
+            "english": "It's $2:00"
+          },
+          {
+            "speaker": "Peter",
+            "fijian": "Au kerea e dua na ibinibini.",
+            "english": "Can I have one heap?",
+            "choices": [
+              "E vica na isau ni dua na ibinibini maqo?",
+              "I vei na sitoa ni volitaki sote?",
+              "Au kerea e dua na ibinibini."
+            ],
+            "answer": 2
+          },
+          {
+            "speaker": "Tomasi",
+            "fijian": "Qori. Vinaka vakalevu na volivoli.",
+            "english": "There you are! Thank you very much for shopping."
+          },
+          {
+            "speaker": "Peter",
+            "fijian": "Vinaka.",
+            "english": "Thank you.",
+            "choices": [
+              "Vinaka.",
+              "Yadra",
+              "E vica na isau ni dua na ibinibini maqo?"
+            ],
+            "answer": 0
+          }
+        ],
+        "sources": [
+          "[14]"
+        ],
+        "note": "Dialogue 1 at the market: you are Peter (iTaukei Language Training Manual, p. 108)."
+      },
       {
         "type": "matching",
         "prompt": "Match the Fijian with the English.",
