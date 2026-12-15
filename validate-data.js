@@ -19,6 +19,8 @@
  *  11. Every unit's grammar note names its chapter; culture notes cite known sources.
  *  12. lexicon.js (the master word list) is up to date with data.js, so every
  *      word question has a permanent word id (run node scripts/build-lexicon.js).
+ *  13. Every multiple_choice choiceNotes key is one of its choices (not the
+ *      answer), and each note is at most 2 sentences / 160 characters.
  *
  * Exits non-zero and prints offending ids if any check fails.
  */
@@ -322,6 +324,36 @@ try {
   }
 } catch (e) {
   console.warn('⚠️  contradiction check could not run: ' + e.message);
+}
+
+// ─── Check 13: choiceNotes on multiple_choice exercises ───────────
+// A note explains why one wrong choice is wrong. The whole explanation the
+// learner sees stays at most 2 short sentences, so each note is short too.
+// Sentence counting matches index.html's sentenceCount.
+function sentenceCount(text) {
+  const t = String(text || '').replace(/\b(Ch|p|pp|e\.g|i\.e)\.\s/g, '$1 ').trim();
+  if (!t) return 0;
+  return (t.match(/[.!?]+['’"”)]*(?=\s|$)/g) || []).length || 1;
+}
+for (const unitId of Object.keys(LESSONS)) {
+  const unit = LESSONS[unitId];
+  if (!unit || !unit.exercises) continue;
+  for (const ex of unit.exercises) {
+    if (ex.choiceNotes === undefined) continue;
+    checked++;
+    if (ex.type !== 'multiple_choice' || !ex.choiceNotes || typeof ex.choiceNotes !== 'object') {
+      failures.push(`${ex.id}: choiceNotes belongs only on multiple_choice exercises, as an object`);
+      continue;
+    }
+    for (const [choice, note] of Object.entries(ex.choiceNotes)) {
+      const idx = (ex.choices || []).indexOf(choice);
+      if (idx === -1) failures.push(`${ex.id}: choiceNotes key "${choice}" is not one of its choices`);
+      else if (idx === ex.answer) failures.push(`${ex.id}: choiceNotes key "${choice}" is the right answer`);
+      if (typeof note !== 'string' || !note.trim()) { failures.push(`${ex.id}: choiceNotes "${choice}" is empty`); continue; }
+      if (note.length > 160) failures.push(`${ex.id}: choiceNotes "${choice}" is ${note.length} characters (max 160)`);
+      if (sentenceCount(note) > 2) failures.push(`${ex.id}: choiceNotes "${choice}" is more than 2 sentences`);
+    }
+  }
 }
 
 // ─── Report ────────────────────────────────────────────────────────

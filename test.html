@@ -1581,6 +1581,61 @@
           }
         },
         {
+          name: 'a wrong choice with a hand-written note shows that note in the feedback',
+          fn: () => {
+            const ex = win.LESSONS.unit22.exercises.find(e => e.id === 'unit22-m-8');
+            assert(ex && ex.choiceNotes && ex.choiceNotes.a, 'unit22-m-8 has a note on "a"');
+            win.App.currentLesson = { id: '__mcnote__', title: 't', xp: 10, exercises: [ex], isReview: false };
+            win.App.currentExerciseIndex = 0;
+            win.App.exerciseResults = [];
+            win.App.currentScreen = 'lesson';
+            win.App.render();
+            Array.from(win.document.querySelectorAll('.choice-btn')).find(b => b.textContent === 'a').click();
+            const fb = win.document.querySelector('.feedback').textContent;
+            assert(fb.includes(ex.choiceNotes.a), `feedback should explain the picked choice, got: ${fb}`);
+            assert(fb.includes('Correct answer') && fb.includes('na'), 'still names the answer');
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'wrong-choice explanation is note first and never more than 2 sentences',
+          fn: () => {
+            const App = win.App;
+            assert(App.sentenceCount('One. Two (Lessons in Fijian, Ch. 1).') === 2, 'Ch. does not end a sentence');
+            const ex = { id: '__t__', type: 'multiple_choice', prompt: 'p', choices: ['x', 'y', 'z'], answer: 0,
+              explanation: 'Short reason.', choiceNotes: { y: 'Y is something else.' } };
+            assert(App.wrongChoiceExplanation(ex, 'y') === 'Y is something else. Short reason.', 'note plus a 1-sentence explanation');
+            assert(App.wrongChoiceExplanation(ex, 'z') === 'Short reason.', 'no note: the explanation as before');
+            const long = { ...ex, explanation: 'First sentence. Second sentence.' };
+            assert(App.wrongChoiceExplanation(long, 'y') === 'Y is something else.', 'a longer explanation is dropped, not stacked');
+            let checked = 0;
+            Object.values(win.LESSONS).forEach(l => l.exercises.forEach(e => {
+              if (!e.choiceNotes) return;
+              Object.keys(e.choiceNotes).forEach(c => {
+                assert(App.sentenceCount(App.wrongChoiceExplanation(e, c)) <= 2, `${e.id} "${c}" is over 2 sentences`);
+                checked++;
+              });
+            }));
+            assert(checked >= 20, `expected hand-written notes, found ${checked}`);
+          }
+        },
+        {
+          name: 'a wrong word choice says what the picked word means, from the unit',
+          fn: () => {
+            const App = win.App;
+            const e2f = win.LESSONS.unit1.exercises.find(e => e.id === 'unit1-3'); // Which word means 'no'?
+            assert(App.wrongChoiceNote(e2f, 'Moce') === "Moce means 'Goodbye'.", `got: ${App.wrongChoiceNote(e2f, 'Moce')}`);
+            const f2e = win.LESSONS.unit1.exercises.find(e => e.id === 'unit1-8'); // What does 'Moce' mean?
+            assert(App.wrongChoiceNote(f2e, 'see you later') === "'see you later' is Sota tale.", `got: ${App.wrongChoiceNote(f2e, 'see you later')}`);
+            assert(App.wrongChoiceNote(f2e, 'hello') === "'hello' is Bula.", `got: ${App.wrongChoiceNote(f2e, 'hello')}`);
+            // Grammar questions without notes, and unknown words, get nothing invented.
+            const grammar = { id: 'unit1-x', type: 'multiple_choice', prompt: 'Why?', choices: ['a', 'b'], answer: 0 };
+            assert(App.wrongChoiceNote(grammar, 'b') === null, 'no note for a grammar question without choiceNotes');
+            const unknown = { ...e2f, choices: [...e2f.choices, 'Zzzq'] };
+            assert(App.wrongChoiceNote(unknown, 'Zzzq') === null, 'no note for a word not in the data');
+          }
+        },
+        {
           name: 'sign-in screen shows a label for the email field',
           fn: () => {
             win.App.currentScreen = 'auth';
