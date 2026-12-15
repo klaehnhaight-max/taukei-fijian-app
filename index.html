@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-2sdZeRLxBpMFvCI0+x1hzoD0vmQcrO+ONC8KGv+uOLE=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-YfxHnIY2INTE07fSVrxdyo9i8BEA5OftHAZ/xaj2ZC0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -780,7 +780,7 @@
     /* A floating pill. It shrinks to icons while the page scrolls down,
        and grows into a shortcuts menu when a tab is pressed and held. */
     .tabbar {
-      --tab-w: min(76px, calc((100vw - 34px) / 4));
+      --tab-w: min(72px, calc((100vw - 34px) / 5));
       position: absolute;
       left: 50%; bottom: calc(var(--safe-bottom) + 10px);
       z-index: 20;
@@ -846,6 +846,7 @@
     #tab-home.tapped svg { animation: tabBook 0.55s var(--ease-out); }
     #review-btn.tapped svg { animation: tabSpin 0.6s var(--ease-out); }
     #tab-sounds.tapped svg { animation: tabPulse 0.6s ease-in-out; }
+    #tab-words.tapped svg { animation: tabPulse 0.6s ease-in-out; }
     #settings-btn.tapped svg { animation: tabGear 0.6s var(--ease-out); }
     @keyframes tabBook { 0% { transform: scale(0.8, 0.9); } 45% { transform: scale(1.18, 1.06) translateY(-2px); } 100% { transform: none; } }
     @keyframes tabSpin { 0% { transform: rotate(0) scale(0.9); } 100% { transform: rotate(360deg) scale(1); } }
@@ -898,6 +899,26 @@
     .nav-menu:active { transform: scale(0.9); background: var(--fill); }
     .nav-menu svg { width: 22px; height: 22px; }
     .nav-menu[hidden] { display: none; }
+    /* Words (phrasebook) tab */
+    .words-search {
+      position: sticky; top: 0; z-index: 2;
+      padding: 4px 0 10px;
+      background: var(--bg);
+    }
+    .words-search .typing-input { min-height: 46px; font-size: 17px; }
+    .words-topics {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .words-topics::-webkit-scrollbar { display: none; }
+    .words-topic {
+      flex: none; border: 0; border-radius: 999px; padding: 7px 14px;
+      background: var(--surface-alt); color: var(--text); font-size: 14px; font-weight: 600;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .words-topic[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary); }
+    .words-results .row-title { font-weight: 600; }
+    .words-results .row-meta { display: block; font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
     .tab-badge {
       position: absolute;
       top: 5px;
@@ -1461,6 +1482,10 @@
         <button class="tab" type="button" data-tab="review" id="review-btn">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
           <span>Review</span><span class="tab-badge" id="review-badge"></span>
+        </button>
+        <button class="tab" type="button" data-tab="words" id="tab-words">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9"/></svg>
+          <span>Words</span>
         </button>
         <button class="tab" type="button" data-tab="pronunciation" id="tab-sounds">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
@@ -3536,6 +3561,8 @@
           if (due > 0) add('🔄', `Review ${due} word${due === 1 ? '' : 's'} now`, () => { from('review'); App._transition = 'cover'; App.startReview(); });
           else add('🔄', 'Open Review', () => from('review'));
           progress('review');
+        } else if (tab === 'words') {
+          add('🔎', 'Search words', () => { from('words'); const i = document.getElementById('words-input'); if (i) i.focus(); });
         } else if (tab === 'pronunciation') {
           add('🔤', 'Open Sounds', () => from('pronunciation'));
           add('📚', 'Sources', () => { from('pronunciation'); App.go('sources', 'push'); });
@@ -3830,6 +3857,7 @@
       SCREENS: {
         home: { title: 'Learn', tab: 'home' },
         review: { title: 'Review', tab: 'review' },
+        words: { title: 'Words', tab: 'words' },
         pronunciation: { title: 'Sounds', tab: 'pronunciation' },
         settings: { title: 'Settings', tab: 'settings' },
         sources: { title: 'Sources', pushed: true },
@@ -3838,7 +3866,7 @@
         lesson: { immersive: true },
         completion: { immersive: true }
       },
-      TAB_ORDER: ['home', 'review', 'pronunciation', 'settings'],
+      TAB_ORDER: ['home', 'review', 'words', 'pronunciation', 'settings'],
       parentScreen: 'settings',
       _transition: null,
       _renderedKey: null,
@@ -4394,6 +4422,8 @@
           container.appendChild(this.renderReview());
         } else if (this.currentScreen === 'completion') {
           container.appendChild(this.renderCompletion());
+        } else if (this.currentScreen === 'words') {
+          container.appendChild(this.renderWords());
         } else if (this.currentScreen === 'pronunciation') {
           container.appendChild(this.renderPronunciation());
         } else if (this.currentScreen === 'sources') {
@@ -6803,6 +6833,168 @@
           this.makeRow({ title: 'Next 7 days', value: String(up.week) }),
           this.makeRow({ title: 'Later', value: String(up.later) })
         ], ids.length ? `${ids.length} word${ids.length === 1 ? '' : 's'} on your schedule, ${mastered} mastered.` : null);
+      },
+
+      // ---- Words tab: a searchable phrasebook ------------------------------
+      // Built from the master word list (lexicon.js), so every entry already
+      // has its glosses (training manual [14] first), units and sources.
+      WORD_TOPICS: [
+        { id: 'phrases', label: 'Everyday phrases', units: ['unit1', 'unit24', 'unit25', 'unit34', 'unit35'], phrasesOnly: true },
+        { id: 'people', label: 'Family & people', units: ['unit3', 'unit4', 'unit23', 'unit29'] },
+        { id: 'health', label: 'Body & health', units: ['unit5', 'unit36', 'unit37', 'unit38'] },
+        { id: 'food', label: 'Food & shopping', units: ['unit7', 'unit27', 'unit39'] },
+        { id: 'travel', label: 'Getting around', units: ['unit20', 'unit28', 'unit30'] },
+        { id: 'time', label: 'Numbers & time', units: ['unit2', 'unit17', 'unit32', 'unit33'] },
+        { id: 'nature', label: 'Nature & weather', units: ['unit6', 'unit11', 'unit12', 'unit31'] },
+        { id: 'verbs', label: 'Verbs', units: ['unit9', 'unit14', 'unit40'] }
+      ],
+      wordsQuery: '',
+      wordsTopic: null,
+      WORDS_LIMIT: 80,
+
+      wordsKey(s) {
+        return String(s == null ? '' : s).toLowerCase().normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+      },
+
+      wordsAll() {
+        if (this._wordsAll) return this._wordsAll;
+        const list = (typeof LEXICON !== 'undefined' && Array.isArray(LEXICON) ? LEXICON : [])
+          .filter(e => !e.retired && (e.units || []).some(u => LESSONS[u]))
+          .map(e => ({
+            e,
+            f: this.wordsKey(e.fijian),
+            alias: (e.aliases || []).map(a => this.wordsKey(a)),
+            en: (e.english || []).map(g => this.wordsKey(g))
+          }));
+        list.sort((a, b) => a.f.localeCompare(b.f));
+        this._wordsAll = list;
+        return list;
+      },
+
+      // 0 = exact, 1 = starts with, 2 = a word starts with, 3 = contains.
+      wordsScore(text, q) {
+        if (!text) return 9;
+        if (text === q) return 0;
+        if (text.startsWith(q)) return 1;
+        if ((' ' + text).includes(' ' + q)) return 2;
+        return text.includes(q) ? 3 : 9;
+      },
+
+      searchWords(query, topicId) {
+        const q = this.wordsKey(query);
+        let list = this.wordsAll();
+        const topic = this.WORD_TOPICS.find(t => t.id === topicId);
+        if (topic) {
+          list = list.filter(w => w.e.units.some(u => topic.units.includes(u))
+            && (!topic.phrasesOnly || /\s/.test(w.e.fijian.trim())));
+        }
+        if (!q) return list;
+        const scored = [];
+        list.forEach(w => {
+          const fs = Math.min(this.wordsScore(w.f, q), ...w.alias.map(a => this.wordsScore(a, q)));
+          // Each gloss is also split on / , ; so "leg / foot" matches "foot".
+          const parts = w.en.concat(...(w.e.english || []).map(g => g.split(/[\/,;]/).map(x => this.wordsKey(x))));
+          const es = Math.min(9, ...parts.map(x => this.wordsScore(x, q)));
+          const score = Math.min(fs, es);
+          if (score < 9) scored.push({ w, score });
+        });
+        scored.sort((a, b) => a.score - b.score || a.w.f.length - b.w.f.length || a.w.f.localeCompare(b.w.f));
+        return scored.map(x => x.w);
+      },
+
+      // Where a word is taught: the training manual's unit first.
+      wordsUnitLabel(e) {
+        const units = (e.units || []).filter(u => LESSONS[u]);
+        // Units 22 and up are the training manual's own units.
+        const manual = units.find(u => Number(u.replace(/^unit/, '')) >= 22);
+        const u = manual || units[0];
+        if (!u) return '';
+        return `Unit ${u.replace(/^unit/, '')}: ${LESSONS[u].title}`;
+      },
+
+      renderWordsResults(box) {
+        box.innerHTML = '';
+        const results = this.searchWords(this.wordsQuery, this.wordsTopic);
+        const shown = results.slice(0, this.WORDS_LIMIT);
+        if (!shown.length) {
+          const p = document.createElement('p');
+          p.className = 'group-footer words-empty';
+          p.textContent = 'No words found. Try English or Fijian, or a shorter word.';
+          box.appendChild(p);
+          return;
+        }
+        const rows = shown.map(({ e }) => {
+          const row = this.makeRow({ title: e.fijian, sub: (e.english || []).join('; ') });
+          row.classList.add('word-row');
+          row.lang = 'fj';
+          row.querySelector('.row-sub').lang = 'en';
+          const meta = document.createElement('span');
+          meta.className = 'row-meta';
+          meta.textContent = [this.wordsUnitLabel(e), (e.sources || []).join('')].filter(Boolean).join(' · ');
+          row.querySelector('.row-main').appendChild(meta);
+          return row;
+        });
+        const extra = results.length - shown.length;
+        this.makeGroup(box, null, rows, extra > 0
+          ? `Showing ${shown.length} of ${results.length}. Type more to narrow it down.`
+          : `${results.length} ${results.length === 1 ? 'word' : 'words'}. Sources are listed under Settings › Sources.`);
+      },
+
+      renderWords() {
+        const div = document.createElement('div');
+        div.className = 'home-screen words-screen';
+        div.appendChild(this.pageHead('Words', 'Search in English or Fijian.'));
+
+        const bar = document.createElement('div');
+        bar.className = 'words-search';
+        const input = document.createElement('input');
+        input.type = 'search';
+        input.id = 'words-input';
+        input.className = 'typing-input';
+        input.placeholder = 'e.g. thank you, vinaka';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.setAttribute('autocapitalize', 'off');
+        input.setAttribute('aria-label', 'Search words');
+        input.value = this.wordsQuery;
+        bar.appendChild(input);
+        div.appendChild(bar);
+
+        const topics = document.createElement('div');
+        topics.className = 'words-topics';
+        topics.setAttribute('role', 'group');
+        topics.setAttribute('aria-label', 'Topics');
+        const results = document.createElement('div');
+        results.className = 'words-results';
+        results.setAttribute('aria-live', 'polite');
+        const topicBtn = (id, label) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'words-topic';
+          b.dataset.topic = id || '';
+          b.textContent = label;
+          b.setAttribute('aria-pressed', String((this.wordsTopic || null) === (id || null)));
+          b.addEventListener('click', () => {
+            this.wordsTopic = id || null;
+            topics.querySelectorAll('.words-topic').forEach(x =>
+              x.setAttribute('aria-pressed', String(x.dataset.topic === (id || ''))));
+            this.renderWordsResults(results);
+          });
+          return b;
+        };
+        topics.appendChild(topicBtn(null, 'All'));
+        this.WORD_TOPICS.forEach(t => topics.appendChild(topicBtn(t.id, t.label)));
+        div.appendChild(topics);
+
+        input.addEventListener('input', () => {
+          this.wordsQuery = input.value;
+          this.renderWordsResults(results);
+        });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
+        div.appendChild(results);
+        this.renderWordsResults(results);
+        return div;
       },
 
       renderPronunciation() {

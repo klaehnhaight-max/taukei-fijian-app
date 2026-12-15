@@ -714,6 +714,39 @@
           }
         },
         {
+          name: 'Words tab: search finds words in English and Fijian, topics filter',
+          fn: () => {
+            const App = win.App, doc = win.document;
+            assert(App.TAB_ORDER.includes('words'), 'Words is a tab');
+            assert(doc.querySelector('#tabbar .tab[data-tab="words"]'), 'Words tab button exists');
+            App.wordsQuery = ''; App.wordsTopic = null;
+            App.go('words');
+            const input = doc.getElementById('words-input');
+            assert(input, 'search box is shown');
+            assert(doc.querySelectorAll('.words-results .word-row').length > 0, 'words are listed before typing');
+            input.value = 'thank you';
+            input.dispatchEvent(new win.Event('input'));
+            const first = doc.querySelector('.words-results .word-row .row-title');
+            assert(first && /vinaka/i.test(first.textContent), 'English search puts vinaka first, got ' + (first && first.textContent));
+            input.value = 'VINAKA';
+            input.dispatchEvent(new win.Event('input'));
+            const titles = Array.from(doc.querySelectorAll('.words-results .word-row .row-title')).map(t => t.textContent);
+            assert(titles.length && /vinaka/i.test(titles[0]), 'Fijian search is case-insensitive');
+            const meta = doc.querySelector('.words-results .row-meta').textContent;
+            assert(/Unit \d+/.test(meta) && /\[\d+\]/.test(meta), 'each word shows its unit and source: ' + meta);
+            assert(App.searchWords('mosi', null).length > 0, 'macron-free search finds words');
+            assert(App.searchWords('zzzqqq', null).length === 0, 'nonsense finds nothing');
+            input.value = '';
+            input.dispatchEvent(new win.Event('input'));
+            doc.querySelector('.words-topic[data-topic="phrases"]').click();
+            const phrases = App.searchWords('', 'phrases');
+            assert(phrases.length > 0 && phrases.every(w => /\s/.test(w.e.fijian.trim())), 'Everyday phrases are phrases');
+            assert(doc.querySelector('.words-topic[data-topic="phrases"]').getAttribute('aria-pressed') === 'true', 'topic shows as picked');
+            App.wordsTopic = null; App.wordsQuery = '';
+            App.go('home');
+          }
+        },
+        {
           name: 'pronunciation hint does not leak answer before typing exercise is answered',
           fn: () => {
             resetProgress();
