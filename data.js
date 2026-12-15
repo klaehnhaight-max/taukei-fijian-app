@@ -38,7 +38,7 @@ const LESSONS = {
     xp: 100,
     sessionSize: 9, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [1, 3, 4],
-    note: "Greetings come in pairs: Sa bula → Ni sa bula, Sa yadra → Ni sa yadra, Sa moce → Ni sa moce. Ni is the polite or plural 'you'. Add saka ('sir, madam') for respect, and mada or beka to soften a request (Lessons in Fijian, Ch. 1).",
+    note: "Greetings come in pairs: Sa bula → Ni sa bula, Sa yadra → Ni sa yadra, Sa moce → Ni sa moce. Ni is the polite or plural 'you'. Add saka ('sir, madam') for respect, and mada or beka to soften a request (Lessons in Fijian, Ch. 1). The training manual's version of these words is in the unit “Greetings and Saying Goodbye”; where they differ, use that one.",
     // Culture notes: each line cites its numbered source (see SOURCES).
     culture: [
       { text: "Bula literally means 'health' or 'life'.", sources: ["[9]"] },
@@ -334,9 +334,9 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit1-pc1-mc7",
         prompt: "What does 'Vosoti au' mean?",
-        choices: ["Is it right?", "Pardon me", "the Fijian language", "Good evening / Good night"],
+        choices: ["Is it right?", "Excuse me", "the Fijian language", "Good evening / Good night"],
         answer: 1,
-        explanation: "'Vosoti au' means Pardon me — from the Peace Corps course, Lessons in Fijian (1968), Ch. 1.",
+        explanation: "'Vosoti au' means Excuse me (the training manual's gloss) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 1.",
         sources: ["[1]"],
       },
       {
@@ -420,7 +420,7 @@ const LESSONS = {
     xp: 100,
     sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [2],
-    note: "Numbers work like verbs: E rua na gone means 'There are two children' (literally 'are-two the children'). E dua na before a noun means 'a / an'. 11–19 are tinika + number (tinikadua = 11); tens put the number first, then sagavulu: ruasagavulu = 20 (iTaukei Language Training Manual, Lesson 9; Lessons in Fijian, Ch. 2, 3, 8).",
+    note: "Numbers work like verbs: E rua na gone means 'There are two children' (literally 'are-two the children'). E dua na before a noun means 'a / an'. 11–19 are tinika + number (tinikadua = 11); tens put the number first, then sagavulu: ruasagavulu = 20 (iTaukei Language Training Manual, Lesson 9; Lessons in Fijian, Ch. 2, 3, 8). The training manual's version of these words is in the unit “Numbers and counting”; where they differ, use that one.",
     exercises: [
             {
         type: "matching",
@@ -678,7 +678,7 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit2-pc1-mc6",
-        prompt: "What does 'drau' mean?",
+        prompt: "What does 'drau' mean when counting?",
         choices: ["100 (hundred)", "4 (four)", "7 (seven)", "15 (fifteen)"],
         answer: 0,
         explanation: "'duanadrau' means 100 (hundred) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
@@ -965,7 +965,7 @@ const LESSONS = {
     xp: 120,
     sessionSize: 5, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [1, 2, 5, 6],
-    note: "Family words take the possessive as an ending, not a separate word: tama 'father' → tamaqu 'my father', tamamu 'your father', tamana 'his/her father'. With a person's name, add -i: tinai Jone 'John's mother' (Lessons in Fijian, Ch. 6).",
+    note: "Family words take the possessive as an ending, not a separate word: tama 'father' → tamaqu 'my father', tamamu 'your father', tamana 'his/her father'. With a person's name, add -i: tinai Jone 'John's mother' (Lessons in Fijian, Ch. 6). The training manual's version of these words is in the unit “Talking about my family”; where they differ, use that one.",
     exercises: [
             {
               type: "matching",
@@ -1167,9 +1167,9 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit4-pc1-mc1",
         prompt: "What does 'watiqu' mean?",
-        choices: ["family", "my spouse (husband or wife)", "family group (household)", "my grandchild"],
+        choices: ["family", "my husband/my wife", "family group (household)", "my grandchild"],
         answer: 1,
-        explanation: "'watiqu' means my spouse (husband or wife) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
+        explanation: "'watiqu' means my husband/my wife — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
         sources: ["[1]"],
       },
       {
@@ -1185,9 +1185,9 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit4-pc1-mc3",
         prompt: "What does 'luvequ' mean?",
-        choices: ["my in-law, niece or nephew", "family group (household)", "my child", "my grandfather"],
+        choices: ["my in-law, niece or nephew", "family group (household)", "my son/daughter", "my grandfather"],
         answer: 2,
-        explanation: "'luvequ' means my child — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
+        explanation: "'luvequ' means my son/daughter (my child) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
         sources: ["[1]"],
       },
       {
@@ -1217,7 +1217,7 @@ const LESSONS = {
     xp: 110,
     sessionSize: 5, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [2],
-    note: "Body parts work like family words: the possessive is an ending. uluqu 'my head', ligamu 'your hand', matana 'his/her eye', matai Jone 'John's eye'. Sa mosi na uluqu = 'My head aches' (Lessons in Fijian, Ch. 6).",
+    note: "Body parts work like family words: the possessive is an ending. uluqu 'my head', ligamu 'your hand', matana 'his/her eye', matai Jone 'John's eye'. Sa mosi na uluqu = 'My head aches' (Lessons in Fijian, Ch. 6). The training manual's version of these words is in the unit “Lesson 13: Body parts and possessive suffixes”; where they differ, use that one.",
     exercises: [
             {
         type: "matching",
@@ -1307,9 +1307,9 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit5-pool3",
         prompt: "What does 'bati' mean?",
-        choices: ["ear", "eye", "tooth", "leg / foot"],
+        choices: ["ear", "eye", "teeth", "leg / foot"],
         answer: 2,
-        explanation: "'bati' means tooth — from the vocabulary taught in unit5-1-a's matching exercise.",
+        explanation: "'bati' means teeth (the training manual's gloss) — from the vocabulary taught in unit5-1-a's matching exercise.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -2562,7 +2562,7 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit8-pc1-mc5",
-        prompt: "What does 'beka' mean?",
+        prompt: "What does 'beka' mean in a question?",
         choices: ["how about / how", "who", "why", "perhaps (softens a question)"],
         answer: 3,
         explanation: "'beka' means perhaps (softens a question) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 1.",
@@ -3113,7 +3113,7 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit11-pool3",
-        prompt: "What does 'gata' mean?",
+        prompt: "What does 'gata' mean (the animal)?",
         choices: ["snake", "animal", "dog", "worm"],
         answer: 0,
         explanation: "'gata' means snake — from the vocabulary taught in unit11-1's matching exercise.",
@@ -3153,7 +3153,7 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit11-d1-mc2",
-        prompt: "What does 'beka' mean?",
+        prompt: "What does 'beka' mean (the animal)?",
         choices: ["bird", "frog", "flying fox / fruit bat", "fish"],
         answer: 2,
         explanation: "'beka' means flying fox / fruit bat — new vocabulary from Gatty's Fijian-English Dictionary (2009).",
@@ -3300,7 +3300,7 @@ const LESSONS = {
       {
         type: "multiple_choice",
         id: "unit11-pc1-mc10",
-        prompt: "What does 'mē' mean?",
+        prompt: "What does 'mē' mean (the animal)?",
         choices: ["bird", "goat", "pig", "rat"],
         answer: 1,
         explanation: "'mē' means goat — from the Peace Corps course, Lessons in Fijian (1968), Spelling and Pronunciation.",
@@ -4955,9 +4955,9 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit14-pc1-mc1",
         prompt: "What does 'qoli' mean?",
-        choices: ["stroll, go for a walk", "ask for (something)", "to know", "fish with a net"],
+        choices: ["stroll, go for a walk", "ask for (something)", "to know", "to fish"],
         answer: 3,
-        explanation: "'qoli' means fish with a net — from the Peace Corps course, Lessons in Fijian (1968), Ch. 3.",
+        explanation: "'qoli' means to fish (the training manual's gloss; Lessons in Fijian adds: with a net) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 3.",
         sources: ["[1]"],
       },
       {
@@ -5018,9 +5018,9 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit14-pc1-mc8",
         prompt: "What does 'cudru' mean?",
-        choices: ["to fear", "be angry", "sail", "wash (it)"],
+        choices: ["to fear", "be angry, frustrated", "sail", "wash (it)"],
         answer: 1,
-        explanation: "'cudru' means be angry — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
+        explanation: "'cudru' means be angry, frustrated — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
         sources: ["[1]"],
       },
       {
@@ -5162,9 +5162,9 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit14-pc1-mc24",
         prompt: "What does 'kerea' mean?",
-        choices: ["ask for (something)", "to swim", "love, care for", "to fear"],
+        choices: ["to request, ask for", "to swim", "love, care for", "to fear"],
         answer: 0,
-        explanation: "'kerea' means ask for (something) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
+        explanation: "'kerea' means to request, ask for (something) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 6.",
         sources: ["[1]"],
       },
       {
@@ -9686,7 +9686,7 @@ const LESSONS = {
         "prompt": "Which means 'yes' when your name is called?",
         "choices": [
           "o",
-          "io",
+          "moce",
           "oi",
           "sega"
         ],
@@ -11001,7 +11001,7 @@ const LESSONS = {
       {
         "type": "sentence_builder",
         "id": "unit25-m-48",
-        "prompt": "Build: 'What's your name?'",
+        "prompt": "Build: 'What's your name?' (softened with beka)",
         "words": [
           "yacamu",
           "yacaqu",
@@ -12078,7 +12078,7 @@ const LESSONS = {
       {
         "type": "sentence_builder",
         "id": "unit26-m-54",
-        "prompt": "Build: 'What is that (over there)?'",
+        "prompt": "Build: 'What is that (over there)?' (softened with beka)",
         "words": [
           "qo",
           "ya",
@@ -19419,7 +19419,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit33-m-23",
-        "prompt": "What does 'Me' mean?",
+        "prompt": "What does 'Me' mean (the month)?",
         "choices": [
           "June",
           "September",
@@ -21364,7 +21364,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit34-m-37",
-        "prompt": "What does 'Kemuni.' mean?",
+        "prompt": "What does 'Kemuni.' mean when said on its own?",
         "choices": [
           "Just a minute/ One moment please.",
           "Sure (you may come past me)!",
@@ -21476,7 +21476,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit34-m-44",
-        "prompt": "What does 'Mai!' mean?",
+        "prompt": "What does 'Mai!' mean as a reply?",
         "choices": [
           "I'm going now. (immediately act on)",
           "Please, sit down.",
@@ -22467,7 +22467,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit35-m-16",
-        "prompt": "What does 'wai' mean?",
+        "prompt": "What does 'wai' mean around the house?",
         "choices": [
           "table",
           "bucket",

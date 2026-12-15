@@ -311,6 +311,19 @@ for (const unitId of Object.keys(LESSONS)) {
   if (!lex.ok) failures.push(lex.message);
 }
 
+// ─── Warnings: answers that contradict each other ─────────────────
+// Printed only; never fails the run. See scripts/check-contradictions.js.
+try {
+  const cc = require('./scripts/check-contradictions.js');
+  const warnings = cc.formatWarnings(cc.findContradictions(LESSONS));
+  if (warnings.length) {
+    console.warn('⚠️  ' + warnings.length + ' possible contradiction(s) between exercises (warnings only):');
+    warnings.forEach(w => console.warn('  - ' + w));
+  }
+} catch (e) {
+  console.warn('⚠️  contradiction check could not run: ' + e.message);
+}
+
 // ─── Report ────────────────────────────────────────────────────────
 if (failures.length > 0) {
   console.error('❌ ' + failures.length + ' validation failure(s) found (' + checked + ' checks run):');
