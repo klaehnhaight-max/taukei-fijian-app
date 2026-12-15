@@ -21,7 +21,7 @@ service cloud.firestore {
       }
       allow create, update: if id.size() >= 24 && id.size() <= 64 && validSub();
       allow delete: if id.size() >= 24;
-      allow read, write: if request.auth != null && request.auth.uid == 'REMINDER_BOT_UID';
+      allow read, write: if request.auth != null && request.auth.uid == '0v02KIzJdzWw1YBjfR0UeP6Ae8x2';
     }
   }
 }
