@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-08Jvi8JCv3lWmK6MpK5y58blEQSoPwoPhN3cyfM1jXA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-75YaQI44N8kW4inIt2jtPp7UFcMb0jMZVYwggrUmQto=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -6883,7 +6883,8 @@
         'auth/wrong-password': 'Wrong email or password.',
         'auth/user-not-found': 'Wrong email or password.',
         'auth/email-already-in-use': 'An account already uses that email. Tap Sign In instead.',
-        'auth/weak-password': 'Password must be at least 6 characters.',
+        'auth/weak-password': 'Please choose a longer password (at least 8 characters).',
+        'auth/password-does-not-meet-requirements': 'Please choose a stronger password: at least 8 characters, not a common one.',
         'auth/missing-password': 'Enter your password.',
         'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
         'auth/network-request-failed': 'No connection. Check your internet and try again.',
@@ -6977,9 +6978,12 @@
         signUpBtn.textContent = 'Sign Up';
         signUpBtn.onclick = () => {
           const password = passwordInput.value;
-          if (password.length < 6) {
+          const common = ['password', '12345678', '123456789', 'qwertyui', 'iloveyou', 'abc12345', 'password1', 'fijifiji', 'bulabula'];
+          const weak = password.length < 8 ? 'Password must be at least 8 characters'
+            : (common.includes(password.toLowerCase()) || /^(.)\1+$/.test(password)) ? 'That password is too easy to guess. Please pick another.' : '';
+          if (weak) {
             const errorEl = document.getElementById('auth-error');
-            errorEl.textContent = 'Password must be at least 6 characters';
+            errorEl.textContent = weak;
             errorEl.style.display = 'block';
             return;
           }
