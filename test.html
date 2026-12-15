@@ -2615,6 +2615,84 @@
           }
         },
         {
+          name: 'dialogue: other lines appear on their own, right replies join the transcript and count as correct',
+          fn: () => {
+            const ex = win.ExerciseIndex.resolve('unit30-dialogue');
+            assert(ex && ex.type === 'dialogue', 'unit30-dialogue resolves by id');
+            win.App.currentLesson = { id: '__dlg__', title: 't', xp: 10, exercises: [ex], isReview: false };
+            win.App.currentExerciseIndex = 0;
+            win.App.exerciseResults = [];
+            win.App.currentScreen = 'lesson';
+            win.App.render();
+            const doc = win.document;
+            const lines = () => Array.from(doc.querySelectorAll('.dialogue-line'));
+            assert(lines().length === 1 && lines()[0].textContent.includes(ex.turns[0].fijian), 'first line is the other speaker\'s');
+            assert(lines()[0].textContent.includes(ex.turns[0].english), 'English shown under the line');
+            const playerTurns = ex.turns.filter(t => t.choices);
+            playerTurns.forEach((t, n) => {
+              const btns = Array.from(doc.querySelectorAll('.dialogue .choice-btn'));
+              assert(btns.length === t.choices.length, `turn ${n + 1}: shows its ${t.choices.length} choices`);
+              assert(!doc.querySelector('.feedback'), 'no verdict before the end');
+              btns.find(b => b.textContent === t.fijian).click();
+              assert(lines().some(l => l.classList.contains('mine') && l.textContent.includes(t.fijian)), `turn ${n + 1}: reply joins the transcript`);
+            });
+            assert(lines().length === ex.turns.length, `every turn is in the transcript (${lines().length}/${ex.turns.length})`);
+            assert(!doc.querySelector('.dialogue .choice-btn'), 'no choices left at the end');
+            assert(doc.querySelector('.feedback.correct'), 'shows a correct verdict');
+            assert(win.App.exerciseResults.length === 1 && win.App.exerciseResults[0].correct === true, 'recorded once, as correct');
+            const wa = win.DataManager.progress.wrongAnswers.find(w => w.exerciseId === ex.id);
+            assert(wa && wa.correctReps === 1 && wa.nextReviewAt > Date.now(), 'tracked as a correct answer, not due now');
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'dialogue: a wrong reply shows the right line, carries on, and sends the dialogue to review',
+          fn: () => {
+            const ex = win.ExerciseIndex.resolve('unit24-dialogue');
+            win.App.currentLesson = { id: '__dlg__', title: 't', xp: 10, exercises: [ex], isReview: false };
+            win.App.currentExerciseIndex = 0;
+            win.App.exerciseResults = [];
+            win.App.currentScreen = 'lesson';
+            win.App.render();
+            const doc = win.document;
+            const playerTurns = ex.turns.filter(t => t.choices);
+            playerTurns.forEach((t, n) => {
+              const btns = Array.from(doc.querySelectorAll('.dialogue .choice-btn'));
+              // Wrong on the first reply only; right afterwards.
+              const pick = n === 0 ? t.choices.find(c => c !== t.fijian) : t.fijian;
+              btns.find(b => b.textContent === pick).click();
+              if (n === 0) {
+                const missed = doc.querySelector('.dialogue-line.missed');
+                assert(missed && missed.querySelector('.dialogue-fijian').textContent === t.fijian, 'the right line joins the transcript');
+                assert(missed.textContent.includes(pick), 'the wrong pick is named');
+                assert(doc.querySelector('.dialogue .choice-btn'), 'the conversation carries on');
+              }
+            });
+            assert(doc.querySelectorAll('.dialogue-line.missed').length === 1, 'only the wrong turn is marked');
+            assert(doc.querySelector('.feedback.incorrect'), 'verdict is incorrect');
+            assert(win.App.exerciseResults.length === 1 && win.App.exerciseResults[0].correct === false, 'recorded once, as wrong');
+            const wa = win.DataManager.progress.wrongAnswers.find(w => w.exerciseId === ex.id);
+            assert(wa && wa.type === 'dialogue' && wa.turns === undefined, 'in review, stored by id only');
+            const rebuilt = win.App.buildReviewExercises([wa]);
+            assert(rebuilt.length === 1 && rebuilt[0].turns === ex.turns, 'review rebuilds the dialogue from data.js');
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'dialogue: kept out of placement and left intact by lesson variation',
+          fn: () => {
+            const units = Object.keys(win.LESSONS).filter(u => win.LESSONS[u].exercises.some(e => e.type === 'dialogue'));
+            assert(units.length > 0, 'data has dialogues');
+            units.forEach(u => {
+              assert(!win.App.placementQuestions(u).some(e => e.type === 'dialogue'), `${u}: no dialogue in placement`);
+              const all = win.LESSONS[u].exercises;
+              const dlg = all.find(e => e.type === 'dialogue');
+              const out = win.App.varyLessonSentences(u, all, win.App.varyLessonVocab(u, all, win.App.varyLessonMatching(u, all, [dlg])));
+              assert(out.length === 1 && out[0] === dlg, `${u}: dialogue passes through variation unchanged`);
+            });
+          }
+        },
+        {
           name: 'storage event from another tab refreshes the header and unlocks',
           fn: () => {
             resetProgress();

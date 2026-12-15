@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-Xbv8ZU9TPahkWwdoi+di9U4p6toHlmTflrfkZtPqvO0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-LdISYI5EGhD/rIYQyvDxLZZQ7LcbMHQmzoI7/BUTvMQ=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1028,6 +1028,16 @@
     .choice-btn:disabled { pointer-events: none; }
     .choice-btn:disabled:not(.correct):not(.incorrect) { opacity: 0.55; }
 
+    /* Dialogue: a chat transcript; the learner's lines sit on the right */
+    .dialogue-log { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .dialogue-line { max-width: 88%; align-self: flex-start; padding: 8px 12px; border-radius: var(--radius-m); background: var(--surface-alt); }
+    .dialogue-line.mine { align-self: flex-end; background: var(--primary-soft); }
+    .dialogue-line.missed { box-shadow: inset 0 0 0 2px var(--incorrect); }
+    .dialogue-speaker { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .dialogue-fijian { display: block; font-size: 17px; color: var(--text); }
+    .dialogue-english, .dialogue-picked { display: block; font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+    .dialogue-picked { color: var(--incorrect); }
+
     /* Matching */
     .matching-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .match-column { display: flex; flex-direction: column; gap: 10px; }
@@ -1863,7 +1873,7 @@
       // rebuilds them from the current data.js, so a correction to a word
       // reaches review right away and saved progress stays small.
       CONTENT_FIELDS: ['prompt', 'answer', 'choices', 'pairs', 'words', 'translation',
-        'altAnswers', 'explanation', 'note', 'sources', 'choiceNotes'],
+        'altAnswers', 'explanation', 'note', 'sources', 'choiceNotes', 'title', 'turns'],
 
       // Shared by the record* functions to build a new tracked entry.
       _buildTrackedEntry(exercise, extraFields) {
@@ -6316,6 +6326,9 @@
           case 'cloze':
             card.appendChild(this.renderTyping(exercise));
             break;
+          case 'dialogue':
+            card.appendChild(this.renderDialogue(exercise));
+            break;
         }
 
         // Sources
@@ -6600,6 +6613,99 @@
         container.appendChild(rightColumn);
 
         return container;
+      },
+
+      // A conversation from the manual: the other speaker's lines appear on
+      // their own; at each of the learner's turns (a turn with choices) they
+      // pick the reply, which joins the transcript. A wrong pick shows the
+      // right line and carries on; the exercise is correct only if every
+      // reply was.
+      renderDialogue(exercise) {
+        const wrap = document.createElement('div');
+        wrap.className = 'dialogue';
+        const log = document.createElement('div');
+        log.className = 'dialogue-log';
+        log.setAttribute('role', 'log');
+        const choiceList = document.createElement('div');
+        choiceList.className = 'choice-list';
+        wrap.append(log, choiceList);
+
+        const turns = exercise.turns || [];
+        const playerTurn = turns.find(t => Array.isArray(t.choices));
+        const player = playerTurn ? playerTurn.speaker : null;
+        const named = player && player.length > 1; // "Peter", not "B"
+        let i = 0;
+        let wrong = 0;
+
+        const addLine = (turn, picked) => {
+          const mine = turn.speaker === player;
+          const line = document.createElement('div');
+          line.className = 'dialogue-line' + (mine ? ' mine' : '') + (picked != null ? ' missed' : '');
+          const who = document.createElement('span');
+          who.className = 'dialogue-speaker';
+          who.textContent = mine ? (named ? `You (${turn.speaker})` : 'You') : turn.speaker;
+          const fj = document.createElement('span');
+          fj.className = 'dialogue-fijian';
+          fj.lang = 'fj';
+          fj.textContent = turn.fijian;
+          line.append(who, fj);
+          if (turn.english) {
+            const en = document.createElement('span');
+            en.className = 'dialogue-english';
+            en.textContent = turn.english;
+            line.appendChild(en);
+          }
+          if (picked != null) {
+            const note = document.createElement('span');
+            note.className = 'dialogue-picked';
+            note.textContent = `✗ You picked: ${picked}`;
+            line.appendChild(note);
+          }
+          log.appendChild(line);
+        };
+
+        const finish = () => {
+          choiceList.remove();
+          const allRight = wrong === 0;
+          this.recordResult(exercise, allRight);
+          const card = document.getElementById(`exercise-${this.currentExerciseIndex}`) || wrap.parentElement;
+          const total = turns.filter(t => Array.isArray(t.choices)).length;
+          let message = allRight ? '✓ Every reply was right!'
+            : `✗ ${wrong} of ${total} replies ${wrong === 1 ? 'was' : 'were'} wrong. The right lines are in the conversation above.`;
+          if (exercise.note) message += ` ${exercise.note}`;
+          if (card) {
+            const fb = this.showFeedback(card, allRight ? 'correct' : 'incorrect', message);
+            fb.focus({ preventScroll: true });
+          }
+        };
+
+        const advance = () => {
+          while (i < turns.length && !Array.isArray(turns[i].choices)) addLine(turns[i++]);
+          if (i >= turns.length) { finish(); return; }
+          const turn = turns[i];
+          choiceList.replaceChildren();
+          this.shuffleArray([...turn.choices]).forEach(choice => {
+            const btn = document.createElement('button');
+            btn.className = 'choice-btn';
+            btn.lang = 'fj';
+            btn.textContent = choice;
+            btn.addEventListener('click', () => {
+              const right = choice === turn.choices[turn.answer];
+              if (!right) wrong++;
+              addLine(turn, right ? null : choice);
+              i++;
+              advance();
+              const next = choiceList.querySelector('.choice-btn');
+              if (next && choiceList.isConnected) {
+                next.focus({ preventScroll: true });
+                if (choiceList.scrollIntoView) choiceList.scrollIntoView({ block: 'nearest' });
+              }
+            });
+            choiceList.appendChild(btn);
+          });
+        };
+        advance();
+        return wrap;
       },
 
       renderSentenceBuilder(exercise) {
@@ -6914,7 +7020,8 @@
           multiple_choice: 'Multiple Choice',
           typing: 'Typing',
           sentence_builder: 'Sentence Building',
-          cloze: 'Cloze'
+          cloze: 'Cloze',
+          dialogue: 'Conversation'
         };
         for (const r of results) {
           const type = r.exercise?.type || 'unknown';
@@ -6998,6 +7105,7 @@
               // Include altAnswers and translation if present
               if (ex.altAnswers) entry.altAnswers = ex.altAnswers;
               if (ex.translation) entry.translation = ex.translation;
+              if (ex.turns) { entry.turns = ex.turns; entry.title = ex.title; }
               return entry;
             });
             this.startReviewWith(reviewEntries);
@@ -7080,7 +7188,7 @@
         div.appendChild(card);
 
         const preview = this.buildReviewExercises(due.slice(0, 8));
-        const labels = { matching: 'Matching', multiple_choice: 'Multiple choice', typing: 'Typing', sentence_builder: 'Sentence building', cloze: 'Fill in the blank' };
+        const labels = { matching: 'Matching', multiple_choice: 'Multiple choice', typing: 'Typing', sentence_builder: 'Sentence building', cloze: 'Fill in the blank', dialogue: 'Conversation' };
         this.makeGroup(div, 'Due now', preview.map(ex => this.makeRow({ title: String(ex.prompt), sub: labels[ex.type] || null })),
           due.length > preview.length ? `And ${due.length - preview.length} more.` : null);
         this.renderPracticeExtras(div);
