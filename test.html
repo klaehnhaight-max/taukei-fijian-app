@@ -1679,7 +1679,9 @@
             App.exerciseResults = [];
             App.recordPairResult(ex, 0, false);
             const p = win.DataManager.progress;
-            assert(p.words['unit1|bula'] && p.words['unit1|bula'].lapses === 1, 'the miss is on the word schedule');
+            const bulaId = App.wordIdOfPair(ex, ex.pairs[0]);
+            assert(/^w\d{4}$/.test(bulaId), 'word-list id: ' + bulaId);
+            assert(p.words[bulaId] && p.words[bulaId].lapses === 1, 'the miss is on the word schedule');
             assert(!p.wrongAnswers.some(w => w.exerciseId.startsWith(ex.id)), 'nothing is filed under the generated id');
             App.recordExerciseResultOnly(ex, true);
             assert(!(p.exerciseMastery || {})[ex.id], 'generated matching does not add mastery records');
@@ -1736,7 +1738,8 @@
             const entry = pool.entries.find(e => App.vocabFitsSlot(e, { format: 'typing' }) && App.sentenceTokens(e.fijian).length === 1);
             const f2e = App.makeVocabExercise('unit7', { format: 'mc-f2e' }, entry, pool);
             const typing = App.makeVocabExercise('unit7', { format: 'typing' }, entry, pool);
-            const wordId = 'unit7|' + entry.key;
+            const wordId = App.wordIdForKey('unit7', entry.key);
+            assert(/^w\d{4}$/.test(wordId), 'word-list id: ' + wordId);
             assert(App.wordIdOf(f2e) === wordId && App.wordIdOf(typing) === wordId, 'both formats map to one word');
             App.exerciseResults = [];
             App.recordResult(f2e, true);
@@ -1782,12 +1785,113 @@
           }
         },
         {
+          name: 'word list: every word in every unit has a permanent id',
+          fn: () => {
+            const App = win.App;
+            const lex = win.LEXICON;
+            assert(Array.isArray(lex) && lex.length > 500, 'lexicon.js is loaded');
+            const ids = new Set();
+            lex.forEach(e => { assert(!ids.has(e.id), 'duplicate id ' + e.id); ids.add(e.id); });
+            let n = 0;
+            Object.keys(win.LESSONS).forEach(u => App.vocabPoolOf(u).entries.forEach(e => {
+              const id = App.wordIdForKey(u, e.key);
+              assert(/^w\d{4}$/.test(id), `${u} ${e.fijian} has no word-list id`);
+              assert(App.wordEntry(id), `${id} (${e.fijian}) can't be reviewed`);
+              n++;
+            }));
+            assert(n > 500, 'checked ' + n);
+          }
+        },
+        {
+          name: 'migration: old word schedules move to word-list ids without losing any',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const ivola = App.lexIndex().byKey.get('ivola');
+            const tini = App.lexIndex().byKey.get('tinikadua');
+            assert(ivola && (ivola.aliases || []).includes('i vola'), 'ivola keeps its old spelling as an alias');
+            const bula = App.wordIdForKey('unit1', 'bula');
+            const now = Date.now();
+            const old = { xp: 5, version: 1, completedLessons: ['unit1'], wrongAnswers: [], words: {
+              // respelled since (i vola -> ivola): used to vanish from review
+              'unit15|i vola': { stage: 3, due: now - 1000, reps: 4, lapses: 1, seen: 1, updatedAt: 100 },
+              // the same word in two units, and an old spelling of it: most advanced wins
+              'unit2|tini ka dua': { stage: 2, due: now + 5e8, reps: 3, lapses: 0, seen: 1, updatedAt: 300 },
+              'unit32|tinikadua': { stage: 4, due: now + 9e8, reps: 6, lapses: 2, seen: 1, updatedAt: 200 },
+              'unit1|bula': { stage: 5, due: now + 1e9, reps: 9, lapses: 0, seen: 1, updatedAt: 50, mastered: true },
+              // nothing matches: left exactly as it was
+              'unit99|zzzz': { stage: 1, due: now, reps: 1, lapses: 0, seen: 1, updatedAt: 7 }
+            } };
+            localStorage.setItem('taukei_progress', JSON.stringify(old));
+            DM._progressCache = null;
+            const p = DM.progress;
+            assert(p.version === 2, 'version recorded: ' + p.version);
+            assert(JSON.stringify(p.words[ivola.id]) === JSON.stringify(old.words['unit15|i vola']), 'respelled word keeps its schedule exactly');
+            assert(p.words[tini.id].stage === 4 && p.words[tini.id].reps === 6, 'most advanced copy kept: ' + JSON.stringify(p.words[tini.id]));
+            assert(p.words[bula].mastered && p.words[bula].stage === 5, 'mastered word stays mastered');
+            assert(JSON.stringify(p.words['unit99|zzzz']) === JSON.stringify(old.words['unit99|zzzz']), 'unmatched schedule untouched');
+            assert(!Object.keys(p.words).some(k => /^unit(15|2|32|1)\|/.test(k)), 'old ids are gone: ' + Object.keys(p.words));
+            assert(Object.keys(p.words).length === 4, 'four schedules: ' + Object.keys(p.words));
+            assert(JSON.parse(localStorage.getItem('taukei_progress')).words[ivola.id], 'saved straight away');
+            const due = DM.getWrongAnswersForReview();
+            assert(due.some(d => d.wordId === ivola.id), 'the respelled word is due again');
+            const ex = App.wordReviewExercise(ivola.id);
+            assert(ex && /ivola/i.test(JSON.stringify(ex)), 'and can be asked: ' + JSON.stringify(ex));
+            const before = JSON.stringify(p.words);
+            assert(!DM._migrateWordIds(p) && JSON.stringify(p.words) === before, 'running it again changes nothing');
+            assert(p.xp === 5 && p.completedLessons[0] === 'unit1', 'everything else kept');
+          }
+        },
+        {
+          name: 'migration: a newer schedule already under the new id is never overwritten by an older one',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const id = App.wordIdForKey('unit1', 'bula');
+            const p = { words: {
+              [id]: { stage: 1, due: 5, reps: 2, lapses: 3, updatedAt: 900 },
+              'unit1|bula': { stage: 5, due: 5, reps: 9, lapses: 0, updatedAt: 100 }
+            } };
+            DM._migrateWordIds(p);
+            assert(p.words[id].updatedAt === 900 && !p.words['unit1|bula'], 'the newer (lapsed) schedule stays: ' + JSON.stringify(p.words));
+            const q = { words: {
+              [id]: { stage: 1, due: 5, reps: 2, lapses: 0, updatedAt: 100 },
+              'unit1|bula': { stage: 2, due: 6, reps: 3, lapses: 0, updatedAt: 900 }
+            } };
+            DM._migrateWordIds(q);
+            assert(q.words[id].updatedAt === 900 && q.words[id].stage === 2, 'a newer old-format schedule (from a not-yet-updated device) wins');
+          }
+        },
+        {
+          name: 'migration: merging with a cloud copy still on old ids keeps both devices\' words',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const bula = App.wordIdForKey('unit1', 'bula');
+            const ivola = App.lexIndex().byKey.get('ivola').id;
+            const local = { lastModified: 2, version: 2, words: { [bula]: { stage: 2, due: 1, updatedAt: 500 } } };
+            const cloud = { lastModified: 1, version: 1, words: {
+              'unit1|bula': { stage: 4, due: 1, updatedAt: 400 },
+              'unit15|i vola': { stage: 3, due: 1, updatedAt: 300 }
+            } };
+            const m = DM.mergeProgress(local, cloud);
+            assert(Object.keys(m.words).every(k => /^w\d{4}$/.test(k)), 'one format after merge: ' + Object.keys(m.words));
+            assert(m.words[bula].updatedAt === 500, 'newer local schedule kept');
+            assert(m.words[ivola] && m.words[ivola].stage === 3, 'cloud-only word kept');
+            assert(m.version === 2, 'version kept');
+          }
+        },
+        {
+          name: 'an old saved question id with a since-corrected spelling still resolves',
+          fn: () => {
+            const ex = win.ExerciseIndex.resolve('unit15-vocab-mc-f2e-i_vola');
+            assert(ex && /ivola/i.test(ex.prompt), 'resolved to the current spelling: ' + JSON.stringify(ex));
+          }
+        },
+        {
           name: 'mergeProgress keeps the newer schedule for each word',
           fn: () => {
-            const a = { lastModified: 2, words: { 'unit1|bula': { stage: 3, updatedAt: 50 }, 'unit1|io': { stage: 1, updatedAt: 10 } } };
-            const b = { lastModified: 1, words: { 'unit1|io': { stage: 4, updatedAt: 20 }, 'unit2|rua': { stage: 0, updatedAt: 5 } } };
+            const a = { lastModified: 2, words: { w9001: { stage: 3, updatedAt: 50 }, w9002: { stage: 1, updatedAt: 10 } } };
+            const b = { lastModified: 1, words: { w9002: { stage: 4, updatedAt: 20 }, w9003: { stage: 0, updatedAt: 5 } } };
             const m = win.DataManager.mergeProgress(a, b);
-            assert(m.words['unit1|bula'].stage === 3 && m.words['unit2|rua'] && m.words['unit1|io'].stage === 4, JSON.stringify(m.words));
+            assert(m.words.w9001.stage === 3 && m.words.w9003 && m.words.w9002.stage === 4, JSON.stringify(m.words));
           }
         },
         {

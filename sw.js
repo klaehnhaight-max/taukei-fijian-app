@@ -1,7 +1,7 @@
 /* iTaukei PWA Service Worker
 
 Strategy:
-index.html + data.js: NETWORK-FIRST, falling back to cache.
+index.html, data.js, lexicon.js: NETWORK-FIRST, falling back to cache.
 Users always get the newest content when online, and the app still
 works offline because both files are ALSO pre-cached at install.
 everything else (icons, manifest): cache-first.
@@ -12,7 +12,7 @@ Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v13';
+const APP_VERSION = 'v14';
 const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
@@ -23,6 +23,7 @@ const OFFLINE_URL = new URL('index.html', self.location).href;
 const CORE_ASSETS = [
 'index.html',
 'data.js',
+'lexicon.js',
 'manifest.json',
 'fonts/bricolage-latin.woff2',
 'fonts/bricolage-latin-ext.woff2',
@@ -33,7 +34,7 @@ const CORE_ASSETS = [
 
 // NOTE: compare against RESOLVED pathnames. A bare 'index.html' will never
 // equal url.pathname, which is always absolute ('/index.html').
-const DYNAMIC_PATHS = ['index.html', 'data.js']
+const DYNAMIC_PATHS = ['index.html', 'data.js', 'lexicon.js']
 .map(p => new URL(p, self.location).pathname);
 
 // Only these navigations may replace the cached app shell. Other pages in
