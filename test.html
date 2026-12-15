@@ -1604,6 +1604,73 @@
           }
         },
         {
+          name: 'typing: one letter off on 4+ letters is "almost" (right), shorter words must be exact',
+          fn: () => {
+            const g = (answer, typed, alt) => win.gradeTextAnswer({ answer, altAnswers: alt }, typed);
+            assert(g('vinaka', 'vinaka').kind === 'exact', 'exact match');
+            const a = g('vinaka', 'vinika');
+            assert(a.correct && a.kind === 'almost' && a.answer === 'vinaka', 'one substitution is almost');
+            assert(g('vinaka', 'vinak').kind === 'almost', 'one letter missing is almost');
+            assert(g('vinaka', 'vinakaa').kind === 'almost', 'one extra letter is almost');
+            assert(g('vinaka', 'vinoko').kind === 'wrong', 'two letters off is wrong');
+            assert(g('bula', 'bul').correct && g('bula', 'bulo').kind === 'almost', '4-letter answer allows one slip');
+            assert(g('io', 'iu').kind === 'wrong' && !win.App.checkTextAnswer({ answer: 'io' }, 'iu'), 'short answers need to be exact');
+            assert(g('kaba', 'kabaa', ['cabe']).correct, 'alt answers are graded too');
+            assert(win.App.checkTextAnswer({ answer: 'vinaka' }, 'vinika'), 'checkTextAnswer counts almost as right');
+          }
+        },
+        {
+          name: 'typing: manual spelling variants match both ways (la\'i/lai, Vacava/Vakacava)',
+          fn: () => {
+            const g = (answer, typed) => win.gradeTextAnswer({ answer }, typed);
+            assert(g("Au la'i taoni.", 'au lai taoni').correct, "lai for la'i");
+            assert(g('Au lai taoni', "Au la'i taoni").correct, "la'i for lai");
+            const v = g('Vacava tiko?', 'vakacava tiko');
+            assert(v.correct && v.kind === 'variant', 'Vakacava for Vacava is a variant, not a slip');
+            assert(g('Vakacava tiko?', 'Vacava tiko').kind === 'variant', 'and the other way round');
+            assert(g('Tilou', 'jilou').kind === 'variant', 'Tilou / Jilou');
+            assert(g('cava', 'vakacava').kind === 'wrong', 'variants swap whole words only');
+            assert(win.SPELLING_VARIANTS.some(p => p.includes('vacava') && p.includes('vakacava')), 'list holds the pair');
+          }
+        },
+        {
+          name: 'typing: missing macron is right with a hint naming the long vowel',
+          fn: () => {
+            const r = win.gradeTextAnswer({ answer: 'tū' }, 'tu');
+            assert(r.correct && r.kind === 'macron', 'tu accepted for tū as macron');
+            assert(win.gradeTextAnswer({ answer: 'tū' }, 'tū').kind === 'exact', 'typed with macron is exact');
+            assert(win.gradeTextAnswer({ answer: 'sā' }, 'sa').kind === 'macron', 'short words too');
+            assert(win.macronHint('sā lako') === 'Note the long ā in sā lako.', `hint text, got ${win.macronHint('sā lako')}`);
+          }
+        },
+        {
+          name: 'almost holds the word schedule: stage kept, due again in about a day',
+          fn: () => {
+            const DM = win.DataManager, DAY = 86400000;
+            const id = 'testunit|almost-hold';
+            DM.recordWord(id, true);
+            const c = DM.progress.words[id];
+            c.stage = 3; c.due = Date.now() - 1;
+            DM.recordWord(id, true, { hold: true });
+            assert(c.stage === 3, `stage kept, got ${c.stage}`);
+            assert(Math.abs(c.due - Date.now() - DAY) < 5000, 'due again in 1 day');
+            assert(!c.lapses, 'not counted as a lapse');
+            c.mastered = true;
+            DM.recordWord(id, true, { hold: true });
+            assert(!c.mastered && c.stage === 3, 'a slip on a mastered word brings it back without demoting it');
+            delete DM.progress.words[id];
+
+            const ex = { id: 'testunit-almost-ex', type: 'typing', prompt: 'x', answer: 'vinaka' };
+            DM.recordCorrectAnswer(ex, { hold: true });
+            const wa = () => DM.progress.wrongAnswers.find(w => w.exerciseId === ex.id);
+            assert(wa().intervalIndex === 0 && Math.abs(wa().nextReviewAt - Date.now() - DAY) < 5000, 'new item: due in 1 day');
+            wa().intervalIndex = 3; wa().nextReviewAt = Date.now() - 1;
+            DM.recordCorrectAnswer(ex, { hold: true });
+            assert(wa().intervalIndex === 3 && Math.abs(wa().nextReviewAt - Date.now() - DAY) < 5000, 'tracked item keeps its step, due in 1 day');
+            DM.progress.wrongAnswers = DM.progress.wrongAnswers.filter(w => w.exerciseId !== ex.id);
+          }
+        },
+        {
           name: 'review XP is 10 per question, at most 50',
           fn: () => {
             const ids = win.LESSONS.unit13.exercises.filter(e => e.type === 'multiple_choice').map(e => e.id);

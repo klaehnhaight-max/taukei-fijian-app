@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-YfxHnIY2INTE07fSVrxdyo9i8BEA5OftHAZ/xaj2ZC0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-7R2BdRJscDo9m3pQ76x9iceaFtlyFhq/1EHloftmiQc=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1921,7 +1921,9 @@
         this.saveProgress();
       },
 
-      recordCorrectAnswer(exercise) {
+      // opts.hold (a one-letter slip): keep the interval step, bring it back
+      // in 1 day, and don't count it toward mastery.
+      recordCorrectAnswer(exercise, opts = {}) {
         // Add correctly-answered items to the spaced repetition pool
         // with a longer initial delay
         const p = this.progress;
@@ -1929,7 +1931,15 @@
         const existing = p.wrongAnswers.find(wa => wa.exerciseId === exerciseId);
         const now = Date.now();
 
-        if (existing) {
+        if (opts.hold) {
+          if (existing) {
+            Object.assign(existing, { updatedAt: now, nextReviewAt: now + 1 * DAY_MS, correctStreak: 0, mastered: false });
+          } else {
+            p.wrongAnswers.push(this._buildTrackedEntry(exercise, {
+              timestamp: now, reviewCount: 0, nextReviewAt: now + 1 * DAY_MS, intervalIndex: 0
+            }));
+          }
+        } else if (existing) {
           existing.updatedAt = Date.now();
           // Already in pool — correct answer means advance the interval
           // BUT only if the item was actually due (or never had a lastCorrect)
@@ -2154,8 +2164,9 @@
       // then 3, 7, 14, 30 and 90 days while answered right; a miss sends it
       // back to the start. A right answer at the 90-day step masters it.
       // Grammar and sentence questions keep their own per-question schedule
-      // in wrongAnswers.
-      recordWord(wordId, correct) {
+      // in wrongAnswers. opts.hold (right, but one letter off): the stage
+      // stays put and the word comes back in 1 day.
+      recordWord(wordId, correct, opts = {}) {
         const p = this.progress;
         if (!p.words) p.words = {};
         const now = Date.now();
@@ -2167,6 +2178,8 @@
             stage: 0, due: now + REVIEW_INTERVALS_DAYS[0] * DAY_MS, reps: correct ? 1 : 0,
             lapses: correct ? 0 : 1, seen: now, updatedAt: now
           };
+        } else if (correct && opts.hold) {
+          Object.assign(card, { due: now + REVIEW_INTERVALS_DAYS[0] * DAY_MS, mastered: false, updatedAt: now });
         } else if (!correct) {
           Object.assign(card, { stage: 0, due: now + REVIEW_INTERVALS_DAYS[0] * DAY_MS, lapses: (card.lapses || 0) + 1, mastered: false, updatedAt: now });
         } else {
@@ -2736,6 +2749,99 @@
         .replace(/[^\w\s]/g, ''); // Strip punctuation (matching normalizeSentence behavior)
     }
     window.normalizeForCompare = normalizeForCompare;
+
+    // Words the 2026 Peace Corps iTaukei manual itself prints two ways.
+    // Either spelling is accepted wherever the other is the answer. Pairs
+    // are compared word by word after normalizeForCompare (so the
+    // apostrophe in la'i is already gone). The manual always wins: add a
+    // pair here only when the manual shows both spellings.
+    const SPELLING_VARIANTS = [
+      ["la'i", 'lai'],          // p. 3-4 "Oni la'i vei? ... Oni lai vei?"; p. 19 "Lai"
+      ['vacava', 'vakacava'],   // p. 3 "Vacava tiko?"; p. 12-13 "Vakacava tiko?"
+      ['tilou', 'jilou'],       // "Tilou (Jilou). Sorry."
+      ['ekea', 'kea'],          // "(e)kea there (distant)"
+      ['ekeri', 'keri']         // "(e)keri there (close to the speaker)"
+    ];
+    window.SPELLING_VARIANTS = SPELLING_VARIANTS;
+    const SPELLING_CANON = new Map();
+    SPELLING_VARIANTS.forEach(group => {
+      const canon = normalizeForCompare(group[0]);
+      group.forEach(w => SPELLING_CANON.set(normalizeForCompare(w), canon));
+    });
+    // normalizeForCompare, then each word swapped for its manual spelling.
+    function canonicalSpelling(s) {
+      return normalizeForCompare(s).split(' ').map(w => SPELLING_CANON.get(w) || w).join(' ');
+    }
+    window.canonicalSpelling = canonicalSpelling;
+
+    // Edit distance (insert, delete, substitute one character = 1).
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = cur;
+      }
+      return prev[b.length];
+    }
+    window.levenshtein = levenshtein;
+
+    // Like normalizeForCompare but keeps accents and macrons (ā stays ā).
+    function normalizeKeepMarks(s) {
+      return String(s).trim().toLowerCase().replace(/\s+/g, ' ')
+        .normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\s]/gu, '');
+    }
+
+    // Grade a typed answer against exercise.answer and its altAnswers.
+    // Returns { correct, kind, answer } where answer is the key it matched
+    // (as written in data.js) and kind is one of:
+    //   'exact'   - same as the answer (case, spaces and punctuation aside)
+    //   'variant' - same once manual spelling variants are allowed (lai/la'i)
+    //   'macron'  - same once long-vowel marks are ignored (tu for tū)
+    //   'almost'  - one letter off on an answer of 4+ letters; counts as
+    //               right for the lesson but the word's schedule holds
+    //   'wrong'
+    function gradeTextAnswer(exercise, typedValue) {
+      const typedRaw = String(typedValue || '');
+      const keys = [exercise.answer, ...(exercise.altAnswers || [])]
+        .filter(k => typeof k === 'string' && k.trim());
+      const typedPlain = normalizeForCompare(typedRaw);
+      const typedCanon = canonicalSpelling(typedRaw);
+      const typedMarks = normalizeKeepMarks(typedRaw);
+      for (const key of keys) {
+        if (typedPlain !== normalizeForCompare(key)) continue;
+        const kind = typedMarks === normalizeKeepMarks(key) || !/[̀-ͯ]/.test(key.normalize('NFD')) ? 'exact' : 'macron';
+        return { correct: true, kind, answer: key };
+      }
+      for (const key of keys) {
+        if (typedCanon === canonicalSpelling(key)) return { correct: true, kind: 'variant', answer: key };
+      }
+      if (typedCanon) {
+        for (const key of keys) {
+          const keyCanon = canonicalSpelling(key);
+          if (keyCanon.replace(/[^\p{L}]/gu, '').length >= 4 && levenshtein(typedCanon, keyCanon) === 1) {
+            return { correct: true, kind: 'almost', answer: key };
+          }
+        }
+      }
+      return { correct: false, kind: 'wrong', answer: exercise.answer };
+    }
+    window.gradeTextAnswer = gradeTextAnswer;
+
+    // "Note the long ā in tū." for an answer whose marks were left out.
+    function macronHint(answer) {
+      for (const ch of String(answer).normalize('NFC')) {
+        const parts = ch.normalize('NFD');
+        if (parts.length > 1 && /[̀-ͯ]/.test(parts)) {
+          return parts.includes('̄') ? `Note the long ${ch} in ${answer}.` : `Note the ${ch} in ${answer}.`;
+        }
+      }
+      return '';
+    }
+    window.macronHint = macronHint;
 
     // Like normalizeForCompare but also strips ALL whitespace and punctuation.
     // Used by renderSentenceBuilder where placed words are concatenated
@@ -4353,15 +4459,18 @@
       // builder, typing): record the outcome into exerciseResults + the
       // spaced-repetition pool. Kept in one place so a fix here applies
       // everywhere instead of needing to be repeated per exercise type.
-      recordResult(exercise, isCorrect) {
+      // opts.hold: right for the lesson but not clean (a one-letter slip),
+      // so the spaced-repetition schedule holds instead of advancing.
+      recordResult(exercise, isCorrect, opts = {}) {
         this.exerciseResults.push({ exercise, correct: isCorrect });
+        const hold = !!(isCorrect && opts.hold);
         const wordId = this.wordIdOf(exercise);
         if (wordId) {
-          DataManager.recordWord(wordId, isCorrect);
+          DataManager.recordWord(wordId, isCorrect, { hold });
           return;
         }
         if (isCorrect) {
-          DataManager.recordCorrectAnswer(exercise); // Feed into spaced repetition
+          DataManager.recordCorrectAnswer(exercise, { hold }); // Feed into spaced repetition
         } else {
           DataManager.recordWrongAnswer(exercise);
         }
@@ -6109,12 +6218,10 @@
       },
 
       // Shared text-answer comparison logic for typing and cloze exercises.
-      // Returns true if the typed value matches the answer or any altAnswer.
+      // Returns true if the typed value counts as right (see gradeTextAnswer
+      // for the full result: spelling variants, missing macrons, one letter off).
       checkTextAnswer(exercise, typedValue) {
-        const typed = normalizeForCompare(typedValue);
-        const answer = normalizeForCompare(exercise.answer);
-        const altAnswers = (exercise.altAnswers || []).map(a => normalizeForCompare(a));
-        return typed === answer || altAnswers.some(a => typed === a);
+        return gradeTextAnswer(exercise, typedValue).correct;
       },
 
       // Fisher-Yates shuffle helper - proper algorithm
@@ -6463,7 +6570,8 @@
             input.focus();
             return;
           }
-          const isCorrect = this.checkTextAnswer(exercise, input.value);
+          const grade = gradeTextAnswer(exercise, input.value);
+          const isCorrect = grade.correct;
           if (isCorrect) {
             input.classList.add('correct');
             input.classList.remove('incorrect');
@@ -6471,13 +6579,18 @@
             input.classList.add('incorrect');
             input.classList.remove('correct');
           }
-          this.recordResult(exercise, isCorrect);
+          // One letter off counts for the lesson, but the word's schedule holds.
+          this.recordResult(exercise, isCorrect, { hold: grade.kind === 'almost' });
 
           // Show feedback and restore focus
           const card = document.getElementById(`exercise-${this.currentExerciseIndex}`);
 
-          if (isCorrect) {
-            this.showFeedback(card, 'correct', `✓ Correct! <span class="pronunciation-hint">Pronunciation: ${fijianToPhonetic(exercise.answer)}</span>`);
+          if (grade.kind === 'almost') {
+            const typedShown = input.value.trim().replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+            this.showFeedback(card, 'correct', `✓ Almost! You wrote ${typedShown}, it's <span class="correct-answer">${grade.answer}</span> <span class="pronunciation-hint">Pronunciation: ${fijianToPhonetic(grade.answer)}</span>`);
+          } else if (isCorrect) {
+            const hint = grade.kind === 'macron' ? ` ${macronHint(grade.answer)}` : '';
+            this.showFeedback(card, 'correct', `✓ Correct!${hint} <span class="pronunciation-hint">Pronunciation: ${fijianToPhonetic(exercise.answer)}</span>`);
           } else {
             this.showFeedback(card, 'incorrect', `✗ Incorrect. The correct answer is: <span class="correct-answer">${exercise.answer}</span> <span class="pronunciation-hint">Pronunciation: ${fijianToPhonetic(exercise.answer)}</span>${exercise.explanation ? ' ' + exercise.explanation : ''}`);
           }
