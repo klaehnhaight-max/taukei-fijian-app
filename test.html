@@ -2266,6 +2266,71 @@
           }
         },
         {
+          name: 'welcome back: a freeze that covers the missed days, a reset, or nothing for yesterday',
+          fn: () => {
+            const DM = win.DataManager;
+            const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toDateString(); };
+            const p = DM.progress;
+            p.streak = 12; p.streakFreezes = 2; p.lastActive = ago(3);
+            p.words = { 'unit1|bula': {}, 'unit1|io': {} };
+            let info = DM.comebackInfo();
+            assert(info && info.type === 'frozen' && info.freezesUsed === 2 && info.streak === 12 && info.daysAway === 3, JSON.stringify(info));
+            assert(win.App.comebackText(info).body === '2 streak freezes kept your 12-day streak safe.', win.App.comebackText(info).body);
+            p.streakFreezes = 1;
+            info = DM.comebackInfo();
+            assert(info.type === 'reset' && info.words === 2, JSON.stringify(info));
+            assert(win.App.comebackText(info).body.includes('your 2 words are still here'), win.App.comebackText(info).body);
+            p.lastActive = ago(1);
+            assert(DM.comebackInfo() === null, 'yesterday is not away');
+            p.lastActive = ago(3);
+            DM.updateStreak();
+            assert(DM._streakEvent && DM._streakEvent.type === 'reset' && DM._streakEvent.previousStreak === 12, 'streak outcome recorded');
+          }
+        },
+        {
+          name: 'welcome back shows once a day on Learn, with a mascot slot and a warm-up of at most 8 words',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toDateString(); };
+            const realDue = DM.getWrongAnswersForReview, realStart = App.startReviewWith, realRender = App.render;
+            localStorage.removeItem('taukei_comeback_seen');
+            App._comeback = null;
+            try {
+              const p = DM.progress;
+              p.streak = 4; p.streakFreezes = 2; p.lastActive = ago(2);
+              let home = App.renderHome();
+              const card = home.querySelector('.comeback-card');
+              assert(card, 'card shown');
+              assert(card.textContent.includes('Your streak freeze kept your 4-day streak safe.'), card.textContent);
+              const slot = card.querySelector('.mascot-slot');
+              assert(slot && slot.dataset.mood === 'welcome-back' && slot.children.length === 0, 'empty welcome-back mascot slot');
+              assert(App.mascotMood() === 'welcome-back', 'mood hook');
+              assert(!card.querySelector('.btn-primary'), 'no warm-up after only 2 days');
+              assert(App.renderHome().querySelector('.comeback-card'), 'still shown on re-render the same day');
+              App._comeback = null;
+              assert(!App.renderHome().querySelector('.comeback-card'), 'not again the same day once seen');
+
+              localStorage.removeItem('taukei_comeback_seen');
+              p.lastActive = ago(5);
+              DM.getWrongAnswersForReview = () => Array.from({ length: 12 }, (_, i) => ({ exerciseId: 'x' + i, nextReviewAt: i }));
+              let started = null;
+              App.startReviewWith = list => { started = list; App.currentLesson = {}; };
+              App.render = () => {};
+              home = App.renderHome();
+              const warm = home.querySelector('.comeback-card .btn-primary');
+              assert(warm && warm.textContent === 'Warm up with 8 words', warm && warm.textContent);
+              warm.click();
+              assert(started && started.length === 8 && started[0].exerciseId === 'x0', 'starts with the 8 most overdue');
+              assert(App.mascotMood() === 'idle', 'mood back to idle once dismissed');
+              assert(!App.renderHome().querySelector('.comeback-card'), 'gone after starting');
+            } finally {
+              DM.getWrongAnswersForReview = realDue; App.startReviewWith = realStart; App.render = realRender;
+              App._comeback = null;
+              localStorage.removeItem('taukei_comeback_seen');
+            }
+          }
+        },
+        {
           name: 'storage event from another tab refreshes the header and unlocks',
           fn: () => {
             resetProgress();
