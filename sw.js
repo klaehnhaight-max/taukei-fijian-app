@@ -12,7 +12,7 @@ Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v9';
+const APP_VERSION = 'v10';
 const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
@@ -38,10 +38,23 @@ const DYNAMIC_PATHS = ['index.html', 'data.js']
 // scope (test.html, LICENSE, README.md...) must not become the offline app.
 const SHELL_PATHS = ['./', 'index.html'].map(p => new URL(p, self.location).pathname);
 
+// Pre-cache through the browser's HTTP cache (no { cache: 'reload' }): on a
+// first visit the page has just downloaded the app and data.js, so they are
+// not downloaded a second time (about 125 KB saved per new visitor). Most
+// visitors open "./", not "./index.html", so the shell is fetched as "./"
+// (same file on GitHub Pages) and stored under the index.html key.
+// GitHub Pages sends max-age=600 with an ETag, so anything older is only
+// revalidated, and index.html/data.js are network-first after install anyway.
 self.addEventListener('install', event => {
 event.waitUntil(
 caches.open(CACHE_NAME)
-.then(cache => cache.addAll(CORE_ASSETS.map(u => new Request(u, { cache: 'reload' }))))
+.then(cache => Promise.all([
+fetch(new URL('./', self.location).href).then(r => {
+if (!r.ok) throw new Error('shell ' + r.status);
+return cache.put(OFFLINE_URL, r);
+}),
+cache.addAll(CORE_ASSETS.filter(u => u !== 'index.html'))
+]))
 .then(() => self.skipWaiting())
 );
 });
