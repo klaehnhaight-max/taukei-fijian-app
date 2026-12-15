@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-ms0ZRir7nc8U7XVq1v0CT/XW1zqb3xEWVS8sLGttJOE=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-O5RR+Mu55nFifRiI77CEmldOXJ3aIwIPlSL6jRVFcIU=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1629,6 +1629,10 @@
           return o;
         };
         ['xp', 'streak', 'streakFreezes', 'dailyGoal', 'todayXP', 'version'].forEach(k => { p[k] = num(p[k], d[k]); });
+        // Keep the numbers in a sensible range (a hand-edited file could
+        // hold a negative goal or an absurd XP total).
+        p.dailyGoal = Math.min(typeof MAX_DAILY_GOAL === 'number' ? MAX_DAILY_GOAL : 500, Math.max(10, p.dailyGoal));
+        ['xp', 'todayXP', 'streak', 'streakFreezes'].forEach(k => { p[k] = Math.min(1e9, Math.max(0, p[k])); });
         if (p.lastModified !== undefined) p.lastModified = num(p.lastModified, 0);
         p.lastXPDay = str(p.lastXPDay);
         p.lastActive = str(p.lastActive);
@@ -1912,6 +1916,23 @@
           ));
         }
         this.saveProgress();
+      },
+
+      // The streak as the learner should see it today: the stored count only
+      // changes on practice, so a streak that has already broken (more
+      // missed days than freezes) reads 0 until they practise again.
+      effectiveStreak() {
+        const p = this.progress;
+        const streak = p.streak || 0;
+        if (!p.lastActive || streak <= 0) return streak;
+        const today = new Date().toDateString();
+        if (p.lastActive === today) return streak;
+        const toUTCDay = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+        const last = new Date(p.lastActive);
+        if (isNaN(last.getTime())) return streak;
+        const daysSince = Math.round((toUTCDay(new Date()) - toUTCDay(last)) / 86400000);
+        if (daysSince <= 1) return streak;
+        return (p.streakFreezes || 0) >= daysSince - 1 ? streak : 0;
       },
 
       updateStreak() {
@@ -2234,6 +2255,9 @@
         try {
           const parsed = JSON.parse(e.newValue);
           DataManager._progressCache = DataManager._sanitizeProgress({ ...DataManager._defaultProgress(), ...parsed });
+          // Another tab saved: refresh what depends on progress.
+          App.checkUnlocks();
+          App.updateHeader();
           // Re-render if needed (e.g., stats changed)
           if (App.currentScreen === 'home') {
             App.render();
@@ -3281,7 +3305,7 @@
             Theme.set(!Theme.isDark());
             if (App.currentScreen === 'settings') App.render();
           });
-          add('☁️', 'Account & Sync', () => { from('settings'); App.go('auth', 'push'); });
+          add('☁️', 'Account & Sync', () => { App.openAuth(() => from('settings')); });
           add('📚', 'Sources', () => { from('settings'); App.go('sources', 'push'); });
         }
         return items;
@@ -3421,16 +3445,20 @@
         el.appendChild(h);
         const sub = document.createElement('p');
         sub.className = 'drawer-sub';
-        sub.textContent = `🔥 ${p.streak} day streak · ⭐ ${p.xp} XP`;
+        sub.textContent = `🔥 ${DataManager.effectiveStreak()} day streak · ⭐ ${p.xp} XP`;
         el.appendChild(sub);
         const goTo = (screen) => () => {
           if (App.isPushedScreen() || (App.SCREENS[App.currentScreen] || {}).immersive) App.go('home');
           this.close();
           App.go(screen, 'push');
         };
+        const goToAuth = () => {
+          this.close();
+          App.openAuth(() => { if (App.isPushedScreen() || (App.SCREENS[App.currentScreen] || {}).immersive) App.go('home'); });
+        };
         App.makeGroup(el, null, [
           App.makeRow({ icon: '📈', title: 'Progress', chevron: true, onClick: goTo('progress') }),
-          App.makeRow({ icon: '☁️', title: 'Account & Sync', chevron: true, onClick: goTo('auth') }),
+          App.makeRow({ icon: '☁️', title: 'Account & Sync', chevron: true, onClick: goToAuth }),
           App.makeRow({ icon: '📚', title: 'Sources', chevron: true, onClick: goTo('sources') })
         ]);
         App.makeGroup(el, null, [
@@ -3443,7 +3471,8 @@
         const scrim = document.getElementById('drawer-scrim');
         const x = Math.max(0, q);
         const on = x > 0.001;
-        this.el().classList.toggle('on', on);
+        // Stay visible from the moment it opens (hidden elements can't hold focus).
+        this.el().classList.toggle('on', on || this._open);
         // Past fully open the screen resists, like a rubber band.
         const over = x > 1 ? 1 + (1 - 1 / (1 + (x - 1) * 2)) * 0.12 : x;
         stage.style.transform = on ? `translate3d(${(over * this.width()).toFixed(1)}px,0,0)` : '';
@@ -3477,6 +3506,9 @@
         if (Overlay.stack.length) return;
         if (TabBar.menuOpen) TabBar.closeMenu();
         if (!this._open) this.build();
+        // The drawer is hidden until its first paint, and a hidden element
+        // can't take focus: show it first.
+        this.el().classList.add('on');
         this._settle(true);
         const first = this.el().querySelector('button');
         if (first) first.focus({ preventScroll: true });
@@ -3535,13 +3567,14 @@
         const p = DataManager.progress;
         const streakEl = document.getElementById('streak-count');
         const xpEl = document.getElementById('xp-count');
+        const streak = DataManager.effectiveStreak();
         if (streakEl) {
-          streakEl.textContent = p.streak;
-          streakEl.className = 'stat-value' + (p.streak > 0 ? ' streak-active' : '');
+          streakEl.textContent = streak;
+          streakEl.className = 'stat-value' + (streak > 0 ? ' streak-active' : '');
         }
         if (xpEl) xpEl.textContent = p.xp;
         const statsBtn = document.getElementById('stats-btn');
-        if (statsBtn) statsBtn.setAttribute('aria-label', `${p.streak} day streak, ${p.xp} XP. Show progress`);
+        if (statsBtn) statsBtn.setAttribute('aria-label', `${streak} day streak, ${p.xp} XP. Show progress`);
         // Review tab badge
         const due = DataManager.getReviewCount();
         const badge = document.getElementById('review-badge');
@@ -3953,7 +3986,7 @@
         const goal = DataManager.getDailyGoal();
         const pct = Math.min(100, Math.round((dailyXP / goal) * 100));
         const body = document.createElement('div');
-        body.appendChild(this.makeRow({ icon: '🔥', title: 'Streak', value: `${p.streak} day${p.streak === 1 ? '' : 's'}` }));
+        body.appendChild(this.makeRow({ icon: '🔥', title: 'Streak', value: `${DataManager.effectiveStreak()} day${DataManager.effectiveStreak() === 1 ? '' : 's'}` }));
         body.appendChild(this.makeRow({ icon: '⭐', title: 'Total XP', value: String(p.xp) }));
         body.appendChild(this.makeRow({ icon: '❄️', title: 'Streak freezes', value: String(p.streakFreezes) }));
         body.insertAdjacentHTML('beforeend', `<div class="menu-sep"></div>
@@ -3970,6 +4003,29 @@
           onClick: () => { layer.close(); this.go('progress', 'push'); }
         }));
         layer = Menu.open({ anchor, body, label: 'Your progress' });
+      },
+
+      // One way into the sign-in page for every entry point (Settings row,
+      // drawer, tab shortcut). The sync SDK loads on first use; if it can't
+      // load, say so instead of opening a form that can never work.
+      openAuth(before) {
+        const open = () => { if (before) before(); this.go('auth', 'push'); };
+        const unavailable = () => Dialog.alert('Sync unavailable', 'Cloud sync needs an internet connection. Your progress is still saved on this device.');
+        if (!window.FirebaseSync || !FirebaseSync.db || !FirebaseSync.auth) {
+          if (!navigator.onLine) return unavailable();
+          loadFirebaseSDK(() => {
+            FirebaseSync.init();
+            if (!FirebaseSync.auth) return unavailable();
+            // Open sign-in once Firebase has reported the (empty)
+            // sign-in state, so onSignOut doesn't close it again.
+            const off = FirebaseSync.auth.onAuthStateChanged(() => {
+              off();
+              if (!FirebaseSync.isSignedIn()) open();
+            });
+          });
+          return;
+        }
+        open();
       },
 
       checkUnlocks() {
@@ -4112,6 +4168,16 @@
         }
 
         this.applyChrome(!transition);
+        // The old question was just removed, taking keyboard focus with it:
+        // put it on the new question (or the results heading).
+        if (document.activeElement === document.body || !document.activeElement) {
+          const target = this.currentScreen === 'lesson' ? (container.querySelector('.exercise-prompt') || container.querySelector('h1, h2, h3, .lesson-title'))
+            : this.currentScreen === 'completion' ? container.querySelector('.completion-title') : null;
+          if (target) {
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+          }
+        }
         if (snap) {
           const interactive = transition.endsWith('-interactive');
           Nav.start(transition.replace('-interactive', ''), snap, { interactive });
@@ -4399,25 +4465,7 @@
             this.makeRow({ icon: '📱', title: 'Not signed in', sub: 'Progress is saved on this device only' }),
             this.makeRow({
               title: 'Sign In / Enable Sync', tint: true, chevron: true,
-              onClick: () => {
-                const unavailable = () => Dialog.alert('Sync unavailable', 'Cloud sync needs an internet connection. Your progress is still saved on this device.');
-                if (!window.FirebaseSync || !FirebaseSync.db) {
-                  // The SDK loads on first use (see hadCloudAccount).
-                  if (!navigator.onLine) return unavailable();
-                  loadFirebaseSDK(() => {
-                    FirebaseSync.init();
-                    if (!FirebaseSync.auth) return unavailable();
-                    // Open sign-in once Firebase has reported the (empty)
-                    // sign-in state, so onSignOut doesn't close it again.
-                    const off = FirebaseSync.auth.onAuthStateChanged(() => {
-                      off();
-                      if (!FirebaseSync.isSignedIn()) this.go('auth', 'push');
-                    });
-                  });
-                  return;
-                }
-                this.go('auth', 'push');
-              }
+              onClick: () => this.openAuth()
             })
           ];
         }
@@ -5227,7 +5275,7 @@
       // After the last question of a unit's block: pass it and go on, or stop.
       placementBlockDone() {
         this.recordSkipIfUnanswered();
-        DataManager.updateStreak();
+        if (this.hasAnswered()) DataManager.updateStreak();
         const pl = this.placement;
         const lesson = this.currentLesson;
         const block = lesson.exercises.slice(pl.blockStart);
@@ -5501,6 +5549,7 @@
         nextBtn.className = 'btn btn-primary btn-block';
         nextBtn.textContent = placing ? 'Next' : isLast ? 'Finish Lesson' : 'Next';
         nextBtn.addEventListener('click', () => {
+          if (this._tapTooSoon()) return;
           if (placing && isLast) this.placementBlockDone();
           else if (isLast) this.finishLesson();
           else this.nextExercise();
@@ -5702,7 +5751,9 @@
                 const message = wrongCount > 0
                   ? `✓ All matched! (${wrongCount} incorrect attempt${wrongCount > 1 ? 's' : ''} — review recommended)${exercise.explanation ? ' ' + exercise.explanation : ''}`
                   : '✓ All matched correctly!';
-                this.showFeedback(card, 'correct', message);
+                const fb = this.showFeedback(card, 'correct', message);
+                // The focused tile just lost its tabindex: keep focus on the page.
+                if (fb && fb.focus) fb.focus();
               }
             } else {
               wrongCount++;
@@ -5930,13 +5981,15 @@
           }
 
           input.disabled = true;
-          // Focus the Check button as a convenient next step
-          checkBtn.focus();
+          // Move on to Next, so a second Enter continues
+          const nextBtn = document.querySelector('.nav-buttons .btn-primary');
+          (nextBtn || checkBtn).focus();
         };
 
         input.addEventListener('keypress', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
+            if (e.repeat) return;
             checkAnswer();
           }
         });
@@ -5973,17 +6026,41 @@
         } else {
           this.recordResult(exercise, false);
         }
+        const last = this.exerciseResults[this.exerciseResults.length - 1];
+        if (last && last.exercise === exercise) last.skipped = true;
+      },
+
+      // True once at least one question this session was really answered
+      // (a skipped one doesn't count as practice).
+      hasAnswered() {
+        return (this.exerciseResults || []).some(r => !r.skipped);
+      },
+
+      // A double tap (or a stray second click event) must not act twice:
+      // the button under the finger after a render is a different one.
+      _tapTooSoon() {
+        const now = Date.now();
+        if (this._lastNavAt && now - this._lastNavAt < 400) return true;
+        this._lastNavAt = now;
+        return false;
       },
 
       nextExercise() {
         this.recordSkipIfUnanswered();
         // Update streak when user progresses to next exercise (real practice)
-        DataManager.updateStreak();
+        if (this.hasAnswered()) DataManager.updateStreak();
         this.currentExerciseIndex++;
         this.render();
       },
 
+      // A lesson counts as passed (and opens the next unit) with at least
+      // 60% right and at least half of the questions really answered.
+      LESSON_PASS_ACCURACY: 0.6,
+
       finishLesson() {
+        // Idempotent: a second call for the same lesson does nothing.
+        if (this._finishedLesson && this._finishedLesson === this.currentLesson) return;
+        this._finishedLesson = this.currentLesson;
         this.recordSkipIfUnanswered();
         const lesson = this.currentLesson;
         let totalXP = 0;
@@ -6004,7 +6081,9 @@
 
         DataManager.addXP(totalXP);
 
-        if (lesson.id && !lesson.isReview) {
+        const answeredCount = this.exerciseResults.filter(r => !r.skipped).length;
+        const passed = accuracy >= this.LESSON_PASS_ACCURACY && answeredCount * 2 >= total;
+        if (lesson.id && !lesson.isReview && passed) {
           DataManager.completeLesson(lesson.id, Math.round(accuracy * 100));
           // Reward: completing a lesson with 80%+ accuracy earns a streak freeze
           if (accuracy >= 0.8) {
@@ -6012,8 +6091,8 @@
           }
         }
 
-        // Update streak
-        DataManager.updateStreak();
+        // Update streak (only for real practice)
+        if (this.hasAnswered()) DataManager.updateStreak();
 
         // Track daily XP for goal progress
         if (totalXP > 0) {
@@ -6027,8 +6106,10 @@
           xpEarned: totalXP,
           accuracy: Math.round(accuracy * 100),
           correct,
-          total
+          total,
+          passed
         };
+        this._completionShownAt = Date.now();
 
         this.currentScreen = 'completion';
         this.render();
@@ -6056,6 +6137,12 @@
           return `${label} ${counts.correct}/${counts.total}`;
         });
         return parts.join(' · ');
+      },
+
+      // The tap that finished the lesson can land again on the button that
+      // replaces it, so completion buttons wait a moment after appearing.
+      _completionTooSoon() {
+        return !!this._completionShownAt && Date.now() - this._completionShownAt < 400;
       },
 
       renderCompletion() {
@@ -6089,7 +6176,7 @@
         const btn = document.createElement('button');
         btn.className = 'btn btn-primary';
         btn.textContent = 'Done';
-        btn.addEventListener('click', () => this.exitLesson());
+        btn.addEventListener('click', () => { if (this._completionTooSoon()) return; this.exitLesson(); });
         actions.appendChild(btn);
 
         // Compute session mistakes first - skipped exercises affect accuracy but aren't mistakes
@@ -6103,6 +6190,7 @@
           reviewBtn.className = 'btn btn-secondary';
           reviewBtn.textContent = 'Review Mistakes';
           reviewBtn.addEventListener('click', () => {
+            if (this._completionTooSoon()) return;
             // Review this session's mistakes directly, not the scheduled
             // due-queue (those items have nextReviewAt = now + 1 day and
             // won't show up via getWrongAnswersForReview()).
@@ -6130,6 +6218,7 @@
           practiceBtn.className = 'btn btn-secondary';
           practiceBtn.textContent = 'Practice Again';
           practiceBtn.addEventListener('click', () => {
+            if (this._completionTooSoon()) return;
             this.startLesson(this.completionData.lessonId); // startLesson renders
           });
           actions.appendChild(practiceBtn);
@@ -6343,7 +6432,7 @@
         tiles.className = 'stat-tiles progress-tiles';
         const tile = (num, lbl) => `<div class="stat-tile"><div class="num">${num}</div><div class="lbl">${lbl}</div></div>`;
         tiles.innerHTML = tile(st.learned, 'Words learned') + tile(st.mastered, 'Mastered') +
-          tile(`${st.units}/${SKILL_TREE.length}`, 'Units done') + tile(p.streak, 'Day streak');
+          tile(`${st.units}/${SKILL_TREE.length}`, 'Units done') + tile(DataManager.effectiveStreak(), 'Day streak');
         div.appendChild(tiles);
 
         const goal = DataManager.getDailyGoal();
@@ -6702,6 +6791,17 @@
     }
     window.friendlyAuthError = friendlyAuthError;
 
+  // Makes sure the sync SDK is ready before a sign-in request. If it failed
+  // to load earlier and the device is online, load it again.
+  function ensureSyncSDK() {
+    if (FirebaseSync.auth) return Promise.resolve();
+    if (!navigator.onLine) return Promise.resolve();
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, 15000);
+      loadFirebaseSDK(() => { clearTimeout(timer); FirebaseSync.init(); resolve(); });
+    });
+  }
+
   // ─── Auth Screen Renderer ───────────────────────────────────
   const AuthScreen = {
       render: () => {
@@ -6747,36 +6847,39 @@
         const signInBtn = document.createElement('button');
         signInBtn.className = 'auth-btn email-btn';
         signInBtn.textContent = 'Sign In';
-        signInBtn.onclick = async () => {
-          const email = emailInput.value;
-          const password = passwordInput.value;
+        // One request at a time: buttons stay disabled until it finishes.
+        const buttons = [];
+        const run = async (fn) => {
+          if (buttons.some(b => b.disabled)) return;
+          buttons.forEach(b => { b.disabled = true; });
           const errorEl = document.getElementById('auth-error');
           try {
-            await FirebaseSync.signInWithEmail(email, password);
+            // The SDK may have failed to load at launch: try again now.
+            await ensureSyncSDK();
+            await fn();
           } catch(e) {
-            errorEl.textContent = friendlyAuthError(e);
-            errorEl.style.display = 'block';
+            if (errorEl) {
+              errorEl.textContent = friendlyAuthError(e);
+              errorEl.style.display = 'block';
+            }
+          } finally {
+            buttons.forEach(b => { b.disabled = false; });
           }
         };
+        signInBtn.onclick = () => run(() => FirebaseSync.signInWithEmail(emailInput.value, passwordInput.value));
 
         const signUpBtn = document.createElement('button');
         signUpBtn.className = 'auth-btn email-btn';
         signUpBtn.textContent = 'Sign Up';
-        signUpBtn.onclick = async () => {
-          const email = emailInput.value;
+        signUpBtn.onclick = () => {
           const password = passwordInput.value;
-          const errorEl = document.getElementById('auth-error');
           if (password.length < 6) {
+            const errorEl = document.getElementById('auth-error');
             errorEl.textContent = 'Password must be at least 6 characters';
             errorEl.style.display = 'block';
             return;
           }
-          try {
-            await FirebaseSync.signUpWithEmail(email, password);
-          } catch(e) {
-            errorEl.textContent = friendlyAuthError(e);
-            errorEl.style.display = 'block';
-          }
+          run(() => FirebaseSync.signUpWithEmail(emailInput.value, password));
         };
 
         const forgotBtn = document.createElement('button');
@@ -6808,15 +6911,12 @@
         const googleBtn = document.createElement('button');
         googleBtn.className = 'auth-btn google-btn';
         googleBtn.innerHTML = 'Sign in with Google';
-        googleBtn.onclick = async () => {
-          const errorEl = document.getElementById('auth-error');
-          try {
-            await FirebaseSync.signInWithGoogle();
-          } catch(e) {
-            errorEl.textContent = friendlyAuthError(e);
-            errorEl.style.display = 'block';
-          }
-        };
+        googleBtn.onclick = () => run(() => FirebaseSync.signInWithGoogle());
+        buttons.push(signInBtn, signUpBtn, googleBtn);
+        // Enter in either field signs in.
+        [emailInput, passwordInput].forEach(inp => inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); signInBtn.click(); }
+        }));
 
         const errorEl = document.createElement('div');
         errorEl.id = 'auth-error';
