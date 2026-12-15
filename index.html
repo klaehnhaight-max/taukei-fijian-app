@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-NgkLXXWfvxRd9oapSZbErSVJ1jrGfjprQp8L7zz5Ycw=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-08Jvi8JCv3lWmK6MpK5y58blEQSoPwoPhN3cyfM1jXA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1635,6 +1635,9 @@
           // Daily reminder: { on, time: "HH:MM" }.
           reminder: { on: false, time: '19:00' },
           totalXP: {},
+          // XP earned per device, "deviceId" -> total. Lets two devices' XP be
+          // added together on merge instead of one overwriting the other.
+          xpLedger: {},
           version: 1
         };
       },
@@ -1677,6 +1680,8 @@
         p.completedLessons = Array.isArray(p.completedLessons) ? p.completedLessons.filter(x => typeof x === 'string') : [];
         p.lessonMastery = numMap(p.lessonMastery);
         p.xpByDay = numMap(p.xpByDay);
+        p.xpLedger = numMap(p.xpLedger);
+        { const ks = Object.keys(p.xpLedger); if (ks.length > 50) ks.sort((x, y) => p.xpLedger[y] - p.xpLedger[x]).slice(50).forEach(k => delete p.xpLedger[k]); }
         p.exerciseMastery = objMap(p.exerciseMastery, v => text(v));
         p.words = objMap(p.words, v => {
           const w = text(v);
@@ -1719,9 +1724,27 @@
         }
       },
 
+      // Random id for this browser, used to keep each device's XP separate.
+      deviceId() {
+        if (this._deviceId) return this._deviceId;
+        let id = null;
+        try { id = localStorage.getItem('taukei_device_id'); } catch (e) { /* storage restricted */ }
+        if (!id || !/^[a-z0-9]{6,24}$/.test(id)) {
+          id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+          try { localStorage.setItem('taukei_device_id', id); } catch (e) { /* storage restricted */ }
+        }
+        this._deviceId = id;
+        return id;
+      },
+
       addXP(amount) {
         const p = this.progress;
         p.xp += amount;
+        if (amount > 0) {
+          if (!p.xpLedger) p.xpLedger = {};
+          const dev = this.deviceId();
+          p.xpLedger[dev] = (p.xpLedger[dev] || 0) + amount;
+        }
         this.saveProgress();
         // Trigger header update
         App.updateHeader();
@@ -2180,7 +2203,16 @@
         const day = (s) => (s ? new Date(s).getTime() || 0 : 0);
         const merged = { ...this._defaultProgress(), ...newer };
 
-        merged.xp = Math.max(a.xp || 0, b.xp || 0);
+        // XP: each device's own earnings are added together. Anything before
+        // per-device tracking (the "base") takes the larger copy as before.
+        const ledgerSum = (l) => Object.values(l || {}).reduce((t, v) => t + (typeof v === 'number' ? v : 0), 0);
+        merged.xpLedger = { ...(a.xpLedger || {}) };
+        Object.entries(b.xpLedger || {}).forEach(([k, v]) => {
+          merged.xpLedger[k] = Math.max(merged.xpLedger[k] || 0, v || 0);
+        });
+        const baseA = Math.max(0, (a.xp || 0) - ledgerSum(a.xpLedger));
+        const baseB = Math.max(0, (b.xp || 0) - ledgerSum(b.xpLedger));
+        merged.xp = Math.max(baseA, baseB) + ledgerSum(merged.xpLedger);
         merged.completedLessons = [...new Set([...(a.completedLessons || []), ...(b.completedLessons || [])])];
 
         merged.lessonMastery = { ...(a.lessonMastery || {}) };
