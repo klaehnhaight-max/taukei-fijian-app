@@ -33,7 +33,7 @@
   <div id="summary" class="pending">Loading app…</div>
   <div id="results"></div>
 
-  <iframe id="app-frame" src="index.html?cb=20260822"></iframe>
+  <iframe id="app-frame"></iframe>
 
   <script>
     const resultsEl = document.getElementById('results');
@@ -75,11 +75,19 @@
 
     async function run() {
       if (location.protocol === 'file:') return;
+      // This page is published with the app (GitHub Pages serves the whole
+      // repo). The tests overwrite progress, and the app in the frame would
+      // sync that to a signed-in learner's cloud copy, so only run locally.
+      if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+        summaryEl.textContent = 'These tests only run on a local server (localhost), so they never touch real progress.';
+        return;
+      }
 
       const frame = document.getElementById('app-frame');
       const win = await new Promise((resolve, reject) => {
         frame.addEventListener('load', () => resolve(frame.contentWindow));
         frame.addEventListener('error', () => reject(new Error('iframe failed to load index.html')));
+        frame.src = 'index.html?cb=20260822';
       });
       await waitForApp(win);
 

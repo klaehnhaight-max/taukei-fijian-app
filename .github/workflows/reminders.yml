@@ -22,11 +22,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Exact versions and integrity hashes from scripts/package-lock.json;
+      # no install scripts run. The secret is only in the next step's env.
       - name: Install web-push
-        run: npm install --no-save --no-package-lock web-push@3.6.7
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: scripts
       - name: Send due reminders
         env:
           PUSH_SECRET: ${{ secrets.PUSH_SECRET }}
