@@ -1,0 +1,8 @@
+{
+  "name": "taukei-reminder-bot",
+  "private": true,
+  "description": "Dependencies of send-reminders.js, installed by .github/workflows/reminders.yml with npm ci.",
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
+}

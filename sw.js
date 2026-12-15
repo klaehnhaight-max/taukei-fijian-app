@@ -12,7 +12,7 @@ Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v9';
+const APP_VERSION = 'v10';
 const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
@@ -24,6 +24,8 @@ const CORE_ASSETS = [
 'index.html',
 'data.js',
 'manifest.json',
+'fonts/bricolage-latin.woff2',
+'fonts/bricolage-latin-ext.woff2',
 'icons/icon-192.png',
 'icons/icon-512.png',
 'icons/apple-touch-icon.png'
@@ -34,10 +36,27 @@ const CORE_ASSETS = [
 const DYNAMIC_PATHS = ['index.html', 'data.js']
 .map(p => new URL(p, self.location).pathname);
 
+// Only these navigations may replace the cached app shell. Other pages in
+// scope (test.html, LICENSE, README.md...) must not become the offline app.
+const SHELL_PATHS = ['./', 'index.html'].map(p => new URL(p, self.location).pathname);
+
+// Pre-cache through the browser's HTTP cache (no { cache: 'reload' }): on a
+// first visit the page has just downloaded the app and data.js, so they are
+// not downloaded a second time (about 125 KB saved per new visitor). Most
+// visitors open "./", not "./index.html", so the shell is fetched as "./"
+// (same file on GitHub Pages) and stored under the index.html key.
+// GitHub Pages sends max-age=600 with an ETag, so anything older is only
+// revalidated, and index.html/data.js are network-first after install anyway.
 self.addEventListener('install', event => {
 event.waitUntil(
 caches.open(CACHE_NAME)
-.then(cache => cache.addAll(CORE_ASSETS.map(u => new Request(u, { cache: 'reload' }))))
+.then(cache => Promise.all([
+fetch(new URL('./', self.location).href).then(r => {
+if (!r.ok) throw new Error('shell ' + r.status);
+return cache.put(OFFLINE_URL, r);
+}),
+cache.addAll(CORE_ASSETS.filter(u => u !== 'index.html'))
+]))
 .then(() => self.skipWaiting())
 );
 });
@@ -45,7 +64,7 @@ caches.open(CACHE_NAME)
 self.addEventListener('activate', event => {
 event.waitUntil(
 caches.keys()
-.then(names => Promise.all(names.map(n => n !== CACHE_NAME && n !== REMINDER_CACHE ? caches.delete(n) : null)))
+.then(names => Promise.all(names.map(n => n.startsWith('taukei-fijian-app-') && n !== CACHE_NAME ? caches.delete(n) : null)))
 .then(() => self.clients.claim())
 );
 });
@@ -67,7 +86,8 @@ const network = fetch(event.request);
 // Registered now, while the event is still being handled: a response that
 // arrives after the timeout below still refreshes the cache for next time.
 event.waitUntil(network.then(response => {
-if (response && response.status === 200 && response.type === 'basic') {
+if (response && response.status === 200 && response.type === 'basic' &&
+(!isNavigation || SHELL_PATHS.includes(url.pathname))) {
 const copy = response.clone(); // clone before the page reads the body
 return caches.open(CACHE_NAME).then(cache => cache.put(key, copy));
 }

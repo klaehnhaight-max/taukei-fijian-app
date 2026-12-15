@@ -33,7 +33,7 @@
   <div id="summary" class="pending">Loading app…</div>
   <div id="results"></div>
 
-  <iframe id="app-frame" src="index.html?cb=20260822"></iframe>
+  <iframe id="app-frame"></iframe>
 
   <script>
     const resultsEl = document.getElementById('results');
@@ -75,11 +75,19 @@
 
     async function run() {
       if (location.protocol === 'file:') return;
+      // This page is published with the app (GitHub Pages serves the whole
+      // repo). The tests overwrite progress, and the app in the frame would
+      // sync that to a signed-in learner's cloud copy, so only run locally.
+      if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+        summaryEl.textContent = 'These tests only run on a local server (localhost), so they never touch real progress.';
+        return;
+      }
 
       const frame = document.getElementById('app-frame');
       const win = await new Promise((resolve, reject) => {
         frame.addEventListener('load', () => resolve(frame.contentWindow));
         frame.addEventListener('error', () => reject(new Error('iframe failed to load index.html')));
+        frame.src = 'index.html?cb=20260822';
       });
       await waitForApp(win);
 
@@ -548,6 +556,7 @@
             const doc = win.document;
             const reviewBtn = Array.from(doc.querySelectorAll('button')).find(b => b.textContent.trim() === 'Review Mistakes');
             assert(reviewBtn, 'Review Mistakes button should exist on completion screen');
+            win.App._completionShownAt = 0; // skip the double-tap guard
             reviewBtn.click();
             // After clicking, App should be in review mode with the exercise
             assert(win.App.reviewMode === true, 'should be in review mode after clicking Review Mistakes');
@@ -655,6 +664,7 @@
             const practiceBtnEl = Array.from(allBtns).find(b => b.textContent === 'Practice Again');
             assert(practiceBtnEl, 'Practice Again button should exist on completion screen');
             // Click it — should call startLesson and set screen to lesson
+            win.App._completionShownAt = 0; // skip the double-tap guard
             practiceBtnEl.click();
             assert(win.App.currentScreen === 'lesson', 'should be on lesson screen after Practice Again click');
             assert(win.App.currentExerciseIndex === 0, 'currentExerciseIndex should reset to 0');
@@ -1921,6 +1931,143 @@
             assert(sw && sw.getAttribute('aria-checked') === 'true', 'switch shows on');
             assert(/Add to Calendar/.test(c.textContent) && c.querySelector('input[type="time"]').value === '07:30', 'time and calendar rows shown');
             win.App.go('home');
+          }
+        },
+        {
+          name: 'finishLesson() with 0 correct does not complete the lesson or unlock the next unit',
+          fn: () => {
+            resetProgress();
+            win.App.currentLesson = { id: 'unit2', title: 'Numbers', xp: 100, exercises: [{}, {}, {}, {}], isReview: false };
+            win.App.exerciseResults = [{ exercise: {}, correct: false }, { exercise: {}, correct: false }, { exercise: {}, correct: false }, { exercise: {}, correct: false }];
+            win.App.finishLesson();
+            assert(!win.DataManager.progress.completedLessons.includes('unit2'), 'must not be marked complete');
+            assert(win.App.completionData.passed === false, 'completionData.passed false');
+          }
+        },
+        {
+          name: 'finishLesson() with nothing answered (all skipped) does not complete or credit a streak',
+          fn: () => {
+            resetProgress();
+            const ex = [{ id: 'x1' }, { id: 'x2' }];
+            win.App.currentLesson = { id: 'unit2', title: 'Numbers', xp: 100, exercises: ex, isReview: false };
+            win.App.exerciseResults = [{ exercise: ex[0], correct: false, skipped: true }, { exercise: ex[1], correct: false, skipped: true }];
+            win.DataManager.progress.streak = 0;
+            win.App.finishLesson();
+            assert(!win.DataManager.progress.completedLessons.includes('unit2'), 'must not be marked complete');
+            assert(win.DataManager.progress.lastActive == null && win.DataManager.progress.streak === 0, 'no streak for skipping everything');
+          }
+        },
+        {
+          name: 'finishLesson() at 75% with all answered completes the lesson; XP is still awarded below the pass mark',
+          fn: () => {
+            resetProgress();
+            win.App.currentLesson = { id: 'unit2', title: 'Numbers', xp: 100, exercises: [{}, {}, {}, {}], isReview: false };
+            win.App.exerciseResults = [true, true, true, false].map(c => ({ exercise: {}, correct: c }));
+            win.App.finishLesson();
+            assert(win.DataManager.progress.completedLessons.includes('unit2'), 'passed at 75%');
+            resetProgress();
+            win.App.currentLesson = { id: 'unit3', title: 'x', xp: 100, exercises: [{}, {}, {}, {}], isReview: false };
+            win.App.exerciseResults = [true, false, false, false].map(c => ({ exercise: {}, correct: c }));
+            win.App.finishLesson();
+            assert(!win.DataManager.progress.completedLessons.includes('unit3'), 'not passed at 25%');
+            assert(win.App.completionData.xpEarned === 25, 'partial XP kept: ' + win.App.completionData.xpEarned);
+          }
+        },
+        {
+          name: 'finishLesson() is idempotent: a second call adds no XP',
+          fn: () => {
+            resetProgress();
+            win.App.currentLesson = { id: 'unit1', title: 'x', xp: 100, exercises: [{}], isReview: false };
+            win.App.exerciseResults = [{ exercise: {}, correct: true }];
+            win.App.finishLesson();
+            win.App.finishLesson();
+            assert(win.DataManager.progress.xp === 100, 'xp counted once, got ' + win.DataManager.progress.xp);
+          }
+        },
+        {
+          name: 'a second Next tap within 400 ms is ignored',
+          fn: () => {
+            win.App._lastNavAt = 0;
+            assert(win.App._tapTooSoon() === false, 'first tap goes through');
+            assert(win.App._tapTooSoon() === true, 'immediate second tap ignored');
+            win.App._lastNavAt = 0;
+          }
+        },
+        {
+          name: 'completion buttons ignore taps right after the screen appears',
+          fn: () => {
+            win.App._completionShownAt = Date.now();
+            assert(win.App._completionTooSoon() === true, 'too soon');
+            win.App._completionShownAt = Date.now() - 1000;
+            assert(win.App._completionTooSoon() === false, 'later is fine');
+          }
+        },
+        {
+          name: 'streak is not credited when the only question was skipped',
+          fn: () => {
+            resetProgress();
+            const ex = { id: 'sk1', type: 'multiple_choice', prompt: 'p', answer: 'a', choices: ['a', 'b'] };
+            win.App.currentLesson = { id: 'unit2', title: 'x', xp: 10, exercises: [ex, ex] };
+            win.App.currentExerciseIndex = 0;
+            win.App.exerciseResults = [];
+            win.DataManager.progress.streak = 2;
+            win.DataManager.progress.streakFreezes = 2;
+            win.DataManager.progress.lastActive = new Date(Date.now() - 3 * 86400000).toDateString();
+            win.App.nextExercise();
+            assert(win.DataManager.progress.streakFreezes === 2 && win.DataManager.progress.streak === 2, 'freezes/streak untouched by a skip');
+            win.App.currentScreen = 'home';
+          }
+        },
+        {
+          name: 'effectiveStreak() shows 0 once a streak has broken, keeps it when freezes cover the gap',
+          fn: () => {
+            resetProgress();
+            const p = win.DataManager.progress;
+            p.streak = 3; p.streakFreezes = 0;
+            p.lastActive = new Date(Date.now() - 7 * 86400000).toDateString();
+            assert(win.DataManager.effectiveStreak() === 0, 'broken streak reads 0');
+            p.streakFreezes = 6;
+            assert(win.DataManager.effectiveStreak() === 3, 'covered by freezes');
+            p.lastActive = new Date(Date.now() - 86400000).toDateString(); p.streakFreezes = 0;
+            assert(win.DataManager.effectiveStreak() === 3, 'yesterday keeps it');
+          }
+        },
+        {
+          name: 'progress with null / wrong-typed fields and out-of-range numbers is repaired on import',
+          fn: () => {
+            resetProgress();
+            win.DataManager.replaceProgress({ xp: 5, completedLessons: ['unit1'], wrongAnswers: null, words: 'abc', lessonMastery: null, xpByDay: null, dailyGoal: -50 });
+            const p = win.DataManager.progress;
+            assert(Array.isArray(p.wrongAnswers) && p.words && typeof p.words === 'object' && p.lessonMastery && p.xpByDay, 'defaults restored');
+            assert(p.dailyGoal === 10, 'negative goal clamped, got ' + p.dailyGoal);
+            assert(win.DataManager.getReviewCount() === 0, 'review count works');
+          }
+        },
+        {
+          name: 'drawer stays shown (so it can take focus) from the moment it opens, even on the first paint at 0',
+          fn: () => {
+            // The test frame is hidden, so real focus can't be checked here;
+            // the cause of the lost focus was the drawer being hidden at q=0.
+            const doc = win.document;
+            win.App.go('home');
+            while (win.Overlay.stack.length) { win.Overlay.stack.pop().el.remove(); }
+            doc.getElementById('stage').inert = false;
+            win.Drawer.open();
+            win.Drawer.paint(0);
+            assert(doc.getElementById('drawer').classList.contains('on'), 'drawer visible while opening');
+            win.Drawer.close();
+            win.Drawer.paint(0);
+            assert(!doc.getElementById('drawer').classList.contains('on'), 'drawer hidden again once closed');
+          }
+        },
+        {
+          name: 'storage event from another tab refreshes the header and unlocks',
+          fn: () => {
+            resetProgress();
+            win.DataManager.progress; // load
+            const other = JSON.stringify({ ...win.DataManager._defaultProgress(), xp: 777, completedLessons: ['unit1'] });
+            win.dispatchEvent(new win.StorageEvent('storage', { key: 'taukei_progress', newValue: other }));
+            assert(win.document.getElementById('xp-count').textContent === '777', 'header XP updated');
           }
         }
       ];

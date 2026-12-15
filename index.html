@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Inline scripts are allowed only by hash: after editing one, run
+       node scripts/update-csp.js (CI checks this). Inline style attributes
+       are still used, hence style-src 'unsafe-inline'. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-O5RR+Mu55nFifRiI77CEmldOXJ3aIwIPlSL6jRVFcIU=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -31,6 +35,17 @@
        (tiles < cards < menus < alerts < sheets). Anything that floats
        dims and pushes back what is behind it (see Overlay in the JS).
        ============================================================ */
+
+    @font-face {
+      font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap;
+      src: url("fonts/bricolage-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap;
+      src: url("fonts/bricolage-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    }
 
     :root {
       color-scheme: light dark;
@@ -92,6 +107,7 @@
       --radius-l: 20px;
       --radius-xl: 28px;
 
+      --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -319,12 +335,6 @@
 
     /* Unit tiles rotate through six soft hues so the path reads as
        colourful content on a quiet background. */
-    .skill-node:nth-child(6n+1) .skill-icon { background: rgba(0, 131, 138, 0.14); }
-    .skill-node:nth-child(6n+2) .skill-icon { background: rgba(245, 166, 35, 0.20); }
-    .skill-node:nth-child(6n+3) .skill-icon { background: rgba(216, 27, 96, 0.12); }
-    .skill-node:nth-child(6n+4) .skill-icon { background: rgba(88, 86, 214, 0.14); }
-    .skill-node:nth-child(6n+5) .skill-icon { background: rgba(52, 168, 83, 0.16); }
-    .skill-node:nth-child(6n+6) .skill-icon { background: rgba(50, 140, 230, 0.15); }
     .skill-node.completed .skill-icon { filter: none; }
     .skill-node.locked .skill-icon { background: var(--fill); }
     .skill-check { width: 22px; height: 22px; flex: none; color: var(--accent); }
@@ -533,6 +543,25 @@
     }
     .review-banner:active { transform: scale(0.98); }
 
+
+    /* Display face: titles, big numbers, unit names */
+    .large-title, .section-title, .unit-intro .intro-head h1, .completion-title, .today-text h2,
+    .skill-tree .skill-node .skill-title {
+      font-family: var(--font-display); font-optical-sizing: auto;
+    }
+    .large-title { font-weight: 700; letter-spacing: -0.03em; }
+    /* Section labels in title case, like Apple's own lists */
+    .group-label, .lesson-title, .unit-notes h3, .stat-tile .lbl, .pronounce-table th { text-transform: none; letter-spacing: 0; }
+    .group-label { font-weight: 500; }
+    /* Unit icons: one stroke set, one colour rule */
+    .stat-ic-wrap { display: inline-grid; place-items: center; }
+    .stat-ic { width: 17px; height: 17px; }
+    .stat-ic-wrap.flame { color: var(--action); }
+    .stat-ic-wrap.star { color: var(--gold); }
+    .u-icon { width: 1em; height: 1em; display: block; }
+    .skill-node .skill-icon { color: var(--primary); }
+    .skill-node.locked .skill-icon { color: var(--text-secondary); }
+
     /* Learning path rows (units) */
     .skill-node {
       display: flex;
@@ -633,18 +662,15 @@
       padding: 9px 14px 10px;
       border-radius: 18px;
       color: #0B2239;
-      background: #7FD6D3;
+      background: #CFE8E5;
       box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 6px 16px rgba(0,0,0,0.12);
       will-change: transform;
       overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-    .skill-tree .skill-node:nth-child(6n+2) { background: #FFD27A; }
-    .skill-tree .skill-node:nth-child(6n+3) { background: #F7A3C0; }
-    .skill-tree .skill-node:nth-child(6n+4) { background: #B9B6F5; }
-    .skill-tree .skill-node:nth-child(6n+5) { background: #A8E0A0; }
-    .skill-tree .skill-node:nth-child(6n+6) { background: #9CCBF7; }
     .skill-tree .skill-node.locked { background: #D9DEE3; color: #46535F; }
+    html[data-theme="dark"] .skill-tree .skill-node { background: #17414A; color: #EAF6F5; }
+    html[data-theme="dark"] .skill-tree .skill-node.locked { background: #1A2A36; color: #8DA0AF; }
     .skill-tree .skill-node.is-front { box-shadow: 0 2px 6px rgba(0,0,0,0.14), 0 18px 40px rgba(0,0,0,0.28); }
     .deck-top, .deck-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 24px; }
     .skill-tree .skill-node .skill-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -655,6 +681,7 @@
       display: grid; place-items: center;
       background: none !important; border-radius: 0;
       font-size: calc(var(--deck-h, 190px) * 0.36); line-height: 1;
+      color: inherit;
       filter: none; opacity: 1;
     }
     .skill-tree .skill-node.locked .skill-icon { filter: grayscale(1); opacity: 0.45; }
@@ -1007,6 +1034,18 @@
       100% { transform: scale(1); }
     }
 
+
+    /* Quieter lesson surfaces: hairline instead of a heavy shadow, shorter motion */
+    .exercise-card { box-shadow: none; border: 0.5px solid var(--separator); animation: cardIn 0.28s var(--ease-out); }
+    @keyframes cardIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+    .exercise-prompt { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.02em; }
+    .lesson-progress-bar { height: 8px; border-radius: 4px; }
+    .lesson-progress-fill { border-radius: 4px; transition-duration: 0.35s; }
+    .choice-btn.correct { animation: pop 0.28s var(--ease-out); }
+    .feedback { animation-duration: 0.25s; }
+    .completion-icon { color: var(--primary); box-shadow: none; border: 0.5px solid var(--separator); font-size: 0; animation-duration: 0.45s; }
+    .completion-title { font-family: var(--font-display); }
+
     /* Sentence builder */
     .sentence-target {
       min-height: 64px;
@@ -1356,6 +1395,8 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* Title-case labels everywhere (last, so it wins over earlier rules) */
+    .eyebrow, .lesson-title, .unit-notes h3, .group-label, .stat-tile .lbl, .pronounce-table th { text-transform: none; letter-spacing: 0; }
   </style>
 
   <!-- Firebase SDK (for optional cloud sync) — loaded dynamically below when online -->
@@ -1390,8 +1431,8 @@
         <div class="navbar-title" id="navbar-title" aria-hidden="true"></div>
         <div class="navbar-trailing">
           <button id="stats-btn" class="stats-pill" type="button" aria-haspopup="dialog" aria-label="Your progress">
-            <span class="stat-item"><span class="emoji" aria-hidden="true">🔥</span><span class="stat-value" id="streak-count">0</span></span>
-            <span class="stat-item"><span class="emoji" aria-hidden="true">⭐</span><span class="stat-value" id="xp-count">0</span></span>
+            <span class="stat-item"><span class="stat-ic-wrap flame" aria-hidden="true"><svg class="stat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><span class="stat-value" id="streak-count">0</span></span>
+            <span class="stat-item"><span class="stat-ic-wrap star" aria-hidden="true"><svg class="stat-ic" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span class="stat-value" id="xp-count">0</span></span>
           </button>
         </div>
       </header>
@@ -1556,7 +1597,7 @@
           try {
             const parsed = JSON.parse(raw);
             // Merge parsed progress over defaults to ensure all fields exist
-            this._progressCache = { ...this._defaultProgress(), ...parsed };
+            this._progressCache = this._sanitizeProgress({ ...this._defaultProgress(), ...parsed });
             if (this._slimTrackedEntries(this._progressCache) | this._foldWordEntries(this._progressCache)) {
               try { localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache)); } catch (e) { /* keep in memory */ }
             }
@@ -1595,6 +1636,64 @@
           totalXP: {},
           version: 1
         };
+      },
+
+      // Progress can come from outside the app (an imported backup file, or
+      // the cloud copy, which an imported file may have written), and parts
+      // of it are shown with innerHTML. Coerce every field to the type the
+      // app writes, so a crafted file can't inject markup or script.
+      _sanitizeProgress(p) {
+        const d = this._defaultProgress();
+        const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+        const num = (v, dflt) => (typeof v === 'number' && Number.isFinite(v) ? v : dflt);
+        const str = (v) => (typeof v === 'string' ? v : null);
+        // Plain text only: no tag can survive without < or >.
+        const text = (v) => {
+          if (typeof v === 'string') return v.replace(/[<>]/g, '');
+          if (typeof v === 'number' || typeof v === 'boolean' || v === null) return v;
+          if (Array.isArray(v)) return v.map(text);
+          if (isObj(v)) { const o = {}; Object.keys(v).forEach(k => { if (k !== '__proto__') o[k] = text(v[k]); }); return o; }
+          return null;
+        };
+        const numMap = (m) => {
+          const o = {};
+          if (isObj(m)) Object.keys(m).forEach(k => { if (k !== '__proto__' && typeof m[k] === 'number' && Number.isFinite(m[k])) o[k] = m[k]; });
+          return o;
+        };
+        const objMap = (m, fix) => {
+          const o = {};
+          if (isObj(m)) Object.keys(m).forEach(k => { if (k !== '__proto__' && isObj(m[k])) o[k] = fix(m[k]); });
+          return o;
+        };
+        ['xp', 'streak', 'streakFreezes', 'dailyGoal', 'todayXP', 'version'].forEach(k => { p[k] = num(p[k], d[k]); });
+        // Keep the numbers in a sensible range (a hand-edited file could
+        // hold a negative goal or an absurd XP total).
+        p.dailyGoal = Math.min(typeof MAX_DAILY_GOAL === 'number' ? MAX_DAILY_GOAL : 500, Math.max(10, p.dailyGoal));
+        ['xp', 'todayXP', 'streak', 'streakFreezes'].forEach(k => { p[k] = Math.min(1e9, Math.max(0, p[k])); });
+        if (p.lastModified !== undefined) p.lastModified = num(p.lastModified, 0);
+        p.lastXPDay = str(p.lastXPDay);
+        p.lastActive = str(p.lastActive);
+        p.completedLessons = Array.isArray(p.completedLessons) ? p.completedLessons.filter(x => typeof x === 'string') : [];
+        p.lessonMastery = numMap(p.lessonMastery);
+        p.xpByDay = numMap(p.xpByDay);
+        p.exerciseMastery = objMap(p.exerciseMastery, v => text(v));
+        p.words = objMap(p.words, v => {
+          const w = text(v);
+          ['stage', 'due', 'reps', 'lapses', 'seen', 'updatedAt'].forEach(k => { if (k in w) w[k] = num(w[k], 0); });
+          if ('mastered' in w) w.mastered = !!w.mastered;
+          return w;
+        });
+        p.wrongAnswers = Array.isArray(p.wrongAnswers)
+          ? p.wrongAnswers.filter(wa => isObj(wa) && typeof wa.exerciseId === 'string').map(wa => {
+            const w = text(wa);
+            if (w.type != null && !/^[a-z_]{1,40}$/.test(String(w.type))) delete w.type;
+            return w;
+          })
+          : [];
+        const r = isObj(p.reminder) ? p.reminder : {};
+        p.reminder = { on: r.on === true, time: typeof r.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.time) ? r.time : '19:00' };
+        p.totalXP = isObj(p.totalXP) ? numMap(p.totalXP) : {};
+        return p;
       },
 
       saveProgress() {
@@ -1638,6 +1737,8 @@
         const previous = p.lessonMastery[lessonId];
         p.lessonMastery[lessonId] = previous != null ? Math.max(previous, score) : score;
         this.saveProgress();
+        // A finished lesson goes to the cloud within a few seconds.
+        if (window.FirebaseSync && window.FirebaseSync.isSignedIn()) window.FirebaseSync.syncProgress(3000);
         App.checkUnlocks();
       },
 
@@ -1852,6 +1953,23 @@
           ));
         }
         this.saveProgress();
+      },
+
+      // The streak as the learner should see it today: the stored count only
+      // changes on practice, so a streak that has already broken (more
+      // missed days than freezes) reads 0 until they practise again.
+      effectiveStreak() {
+        const p = this.progress;
+        const streak = p.streak || 0;
+        if (!p.lastActive || streak <= 0) return streak;
+        const today = new Date().toDateString();
+        if (p.lastActive === today) return streak;
+        const toUTCDay = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+        const last = new Date(p.lastActive);
+        if (isNaN(last.getTime())) return streak;
+        const daysSince = Math.round((toUTCDay(new Date()) - toUTCDay(last)) / 86400000);
+        if (daysSince <= 1) return streak;
+        return (p.streakFreezes || 0) >= daysSince - 1 ? streak : 0;
       },
 
       updateStreak() {
@@ -2121,7 +2239,7 @@
 
       // Replace this device's progress (used after a cloud merge).
       replaceProgress(newProgress) {
-        this._progressCache = { ...this._defaultProgress(), ...newProgress };
+        this._progressCache = this._sanitizeProgress({ ...this._defaultProgress(), ...newProgress });
         this._slimTrackedEntries(this._progressCache);
         this._foldWordEntries(this._progressCache);
         try {
@@ -2173,7 +2291,10 @@
       if (e.key === 'taukei_progress' && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
-          DataManager._progressCache = { ...DataManager._defaultProgress(), ...parsed };
+          DataManager._progressCache = DataManager._sanitizeProgress({ ...DataManager._defaultProgress(), ...parsed });
+          // Another tab saved: refresh what depends on progress.
+          App.checkUnlocks();
+          App.updateHeader();
           // Re-render if needed (e.g., stats changed)
           if (App.currentScreen === 'home') {
             App.render();
@@ -2187,6 +2308,17 @@
     // ─── Firebase Sync (Optional Cloud Sync) ─────────────────────
     // Sign-in is OPTIONAL. The app works fully offline with just localStorage.
     // Firebase sync is an opt-in feature for cross-device progress sync.
+    // JSON with object keys sorted, to compare progress with the cloud copy
+    // (Firestore returns map keys in its own order).
+    function stableJSON(v) {
+      if (Array.isArray(v)) return '[' + v.map(stableJSON).join(',') + ']';
+      if (v && typeof v === 'object') {
+        return '{' + Object.keys(v).sort().filter(k => v[k] !== undefined)
+          .map(k => JSON.stringify(k) + ':' + stableJSON(v[k])).join(',') + '}';
+      }
+      return JSON.stringify(v);
+    }
+
     const FirebaseSync = {
       db: null,
       auth: null,
@@ -2222,6 +2354,14 @@
       },
 
       async onSignIn(user) {
+        try { localStorage.setItem('taukei_cloud', '1'); } catch (e) { /* ignore */ }
+        // On a shared device the progress here may belong to the account
+        // that signed in last. Never merge one learner's progress into
+        // another's account: start from this account's cloud copy instead.
+        const OWNER_KEY = 'taukei_progress_owner';
+        const owner = localStorage.getItem(OWNER_KEY);
+        if (owner && owner !== user.uid) DataManager.replaceProgress({});
+        try { localStorage.setItem(OWNER_KEY, user.uid); } catch (e) { /* storage restricted */ }
         // Merge this device's progress with the cloud copy rather than
         // letting one replace the other, then save the result to both.
         await this.saveToFirestore();
@@ -2235,6 +2375,7 @@
       },
 
       onSignOut() {
+        try { localStorage.setItem('taukei_cloud', '0'); } catch (e) { /* ignore */ }
         // Local data stays in localStorage
         App.updateHeader();
         if (App.currentScreen === 'auth') {
@@ -2260,6 +2401,7 @@
         this.syncInProgress = true;
         clearTimeout(this._syncDebounceTimer);
         this._syncDebounceTimer = null;
+        this._syncCapAt = null;
         try {
           const ref = this.db.collection('users').doc(this.currentUser.uid);
           let result = null;
@@ -2270,6 +2412,9 @@
             result = options.replace || !cloud
               ? JSON.parse(JSON.stringify(local))
               : DataManager.mergeProgress(local, cloud);
+            // Nothing new on either side (e.g. the sign-in check on every
+            // launch): skip the write. The read alone keeps devices in step.
+            if (cloud && !options.replace && stableJSON(result) === stableJSON(cloud)) return;
             tx.set(ref, {
               progress: result,
               lastModified: firebase.firestore.FieldValue.serverTimestamp()
@@ -2297,10 +2442,23 @@
         }
       },
 
-      // Trailing debounce: one cloud write per burst of saves.
-      syncProgress() {
+      // Each cloud save is a transaction (1 document read + 1 write against
+      // the free Firestore quota), so saves are batched: one cloud write
+      // after SYNC_IDLE_MS without new answers, at the latest SYNC_MAX_WAIT_MS
+      // after the first unsaved change, and soon after a lesson ends
+      // (syncProgress(delay)). Closing or hiding the app sends it at once
+      // (flush), and localStorage always has everything in the meantime.
+      SYNC_IDLE_MS: 30000,
+      SYNC_MAX_WAIT_MS: 120000,
+      syncProgress(delay) {
+        const now = Date.now();
+        const soon = delay != null;
+        if (!this._syncDebounceTimer) this._syncFirstAt = now;
+        let due = Math.min(now + (soon ? delay : this.SYNC_IDLE_MS), this._syncFirstAt + this.SYNC_MAX_WAIT_MS);
+        if (this._syncCapAt) due = Math.min(due, this._syncCapAt); // a "soon" save isn't pushed back
+        if (soon) this._syncCapAt = due;
         clearTimeout(this._syncDebounceTimer);
-        this._syncDebounceTimer = setTimeout(() => this.saveToFirestore(), 2000);
+        this._syncDebounceTimer = setTimeout(() => this.saveToFirestore(), Math.max(0, due - now));
       },
 
       // Send a waiting write now (the app is being closed or hidden).
@@ -2325,7 +2483,10 @@
         return this.auth.sendPasswordResetEmail(email);
       },
 
-      signOut() {
+      async signOut() {
+        // Send a write still waiting in the debounce first, so the last few
+        // answers reach the cloud before this device stops syncing.
+        if (this._syncDebounceTimer) await this.saveToFirestore();
         return this.auth.signOut();
       }
     };
@@ -2518,6 +2679,37 @@
         this.raf = requestAnimationFrame(this.tick);
       }
     }
+
+    // Unit icons: Lucide (ISC licence), keyed by the emoji used in data.js
+    const UNIT_ICONS = {
+      "👋": "<path d='M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2' /><path d='M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2' /><path d='M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8' /><path d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15' />",
+      "🔢": "<line x1='4' x2='20' y1='9' y2='9' /><line x1='4' x2='20' y1='15' y2='15' /><line x1='10' x2='8' y1='3' y2='21' /><line x1='16' x2='14' y1='3' y2='21' />",
+      "🙋": "<circle cx='12' cy='8' r='5' /><path d='M20 21a8 8 0 0 0-16 0' />",
+      "👨‍👩‍👧": "<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' /><path d='M16 3.128a4 4 0 0 1 0 7.744' /><path d='M22 21v-2a4 4 0 0 0-3-3.87' /><circle cx='9' cy='7' r='4' />",
+      "💪": "<path d='M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z' /><path d='m2.5 21.5 1.4-1.4' /><path d='m20.1 3.9 1.4-1.4' /><path d='M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z' /><path d='m9.6 14.4 4.8-4.8' />",
+      "🎨": "<path d='M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z' /><circle cx='13.5' cy='6.5' r='.5' fill='currentColor' /><circle cx='17.5' cy='10.5' r='.5' fill='currentColor' /><circle cx='6.5' cy='12.5' r='.5' fill='currentColor' /><circle cx='8.5' cy='7.5' r='.5' fill='currentColor' />",
+      "🍽️": "<path d='M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2' /><path d='M7 2v20' /><path d='M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7' />",
+      "❓": "<circle cx='12' cy='12' r='10' /><path d='M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5' /><path d='M12 17h.01' />",
+      "🏃": "<path d='M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0' /><path d='M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0' /><path d='M16 17h4' /><path d='M4 13h4' />",
+      "📝": "<path d='M13 21h8' /><path d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z' />",
+      "🐾": "<circle cx='11' cy='4' r='2' /><circle cx='18' cy='8' r='2' /><circle cx='20' cy='16' r='2' /><path d='M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z' />",
+      "🌤️": "<path d='M12 2v2' /><path d='m4.93 4.93 1.41 1.41' /><path d='M20 12h2' /><path d='m19.07 4.93-1.41 1.41' /><path d='M15.947 12.65a4 4 0 0 0-5.925-4.128' /><path d='M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6' />",
+      "📏": "<path d='M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z' /><path d='m14.5 12.5 2-2' /><path d='m11.5 9.5 2-2' /><path d='m8.5 6.5 2-2' /><path d='m17.5 15.5 2-2' />",
+      "🏊": "<path d='M2 12q2.5 2 5 0t5 0 5 0 5 0' /><path d='M2 19q2.5 2 5 0t5 0 5 0 5 0' /><path d='M2 5q2.5 2 5 0t5 0 5 0 5 0' />",
+      "🏠": "<path d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8' /><path d='M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' />",
+      "🔑": "<path d='M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z' /><circle cx='16.5' cy='7.5' r='.5' fill='currentColor' />",
+      "⏳": "<path d='M5 22h14' /><path d='M5 2h14' /><path d='M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22' /><path d='M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2' />",
+      "🔧": "<path d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z' />",
+      "🔗": "<path d='m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13' /><path d='m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11' /><path d='m9 15 6-6' />",
+      "🧭": "<circle cx='12' cy='12' r='10' /><path d='m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z' />",
+      "⚖️": "<path d='M12 3v18' /><path d='m19 8 3 8a5 5 0 0 1-6 0zV7' /><path d='M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1' /><path d='m5 8 3 8a5 5 0 0 1-6 0zV7' /><path d='M7 21h10' />"
+    };
+    const unitIcon = (skill) => {
+      const inner = UNIT_ICONS[skill.icon];
+      return inner
+        ? `<svg class="u-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`
+        : skill.icon;
+    };
 
     const ICONS = {
       chevron: '<svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -3005,7 +3197,7 @@
             const tabs = App.TAB_ORDER, i = tabs.indexOf(App.currentScreen);
             let mode = null;
             if (App.isPushedScreen()) mode = dx > 0 ? 'back' : null;
-            else if (i !== -1) mode = dx < 0 ? (i < tabs.length - 1 ? 'next' : null) : (i > 0 ? 'prev' : 'drawer');
+            else if (i !== -1) mode = dx < 0 ? (i < tabs.length - 1 ? 'next' : null) : (i > 0 ? 'prev' : null);
             if (!mode) { g = null; return; }
             try { scroller.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
             if (mode === 'drawer') Drawer.beginDrag();
@@ -3113,25 +3305,6 @@
             App.switchTab(tab.dataset.tab);
           });
           tab.addEventListener('animationend', () => tab.classList.remove('tapped'));
-          // Press and hold (or right-click / the menu key) for shortcuts.
-          tab.addEventListener('pointerdown', (e) => {
-            if (e.button > 0) return;
-            this._skipClick = false;
-            clearTimeout(this._hold);
-            const x = e.clientX, y = e.clientY;
-            const cancel = (ev) => {
-              if (ev.type === 'pointermove' && Math.hypot(ev.clientX - x, ev.clientY - y) < 10) return;
-              clearTimeout(this._hold);
-              ['pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach(n => tab.removeEventListener(n, cancel));
-            };
-            ['pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach(n => tab.addEventListener(n, cancel));
-            this._hold = setTimeout(() => { this._skipClick = true; this.openMenu(tab.dataset.tab); }, 420);
-          });
-          tab.addEventListener('contextmenu', (e) => {
-            e.preventDefault();
-            clearTimeout(this._hold);
-            if (!this.menuOpen) this.openMenu(tab.dataset.tab);
-          });
         });
         document.getElementById('tabbar-scrim').addEventListener('click', () => this.closeMenu());
         document.addEventListener('keydown', (e) => {
@@ -3181,7 +3354,7 @@
             Theme.set(!Theme.isDark());
             if (App.currentScreen === 'settings') App.render();
           });
-          add('☁️', 'Account & Sync', () => { from('settings'); App.go('auth', 'push'); });
+          add('☁️', 'Account & Sync', () => { App.openAuth(() => from('settings')); });
           add('📚', 'Sources', () => { from('settings'); App.go('sources', 'push'); });
         }
         return items;
@@ -3321,16 +3494,20 @@
         el.appendChild(h);
         const sub = document.createElement('p');
         sub.className = 'drawer-sub';
-        sub.textContent = `🔥 ${p.streak} day streak · ⭐ ${p.xp} XP`;
+        sub.textContent = `🔥 ${DataManager.effectiveStreak()} day streak · ⭐ ${p.xp} XP`;
         el.appendChild(sub);
         const goTo = (screen) => () => {
           if (App.isPushedScreen() || (App.SCREENS[App.currentScreen] || {}).immersive) App.go('home');
           this.close();
           App.go(screen, 'push');
         };
+        const goToAuth = () => {
+          this.close();
+          App.openAuth(() => { if (App.isPushedScreen() || (App.SCREENS[App.currentScreen] || {}).immersive) App.go('home'); });
+        };
         App.makeGroup(el, null, [
           App.makeRow({ icon: '📈', title: 'Progress', chevron: true, onClick: goTo('progress') }),
-          App.makeRow({ icon: '☁️', title: 'Account & Sync', chevron: true, onClick: goTo('auth') }),
+          App.makeRow({ icon: '☁️', title: 'Account & Sync', chevron: true, onClick: goToAuth }),
           App.makeRow({ icon: '📚', title: 'Sources', chevron: true, onClick: goTo('sources') })
         ]);
         App.makeGroup(el, null, [
@@ -3343,7 +3520,8 @@
         const scrim = document.getElementById('drawer-scrim');
         const x = Math.max(0, q);
         const on = x > 0.001;
-        this.el().classList.toggle('on', on);
+        // Stay visible from the moment it opens (hidden elements can't hold focus).
+        this.el().classList.toggle('on', on || this._open);
         // Past fully open the screen resists, like a rubber band.
         const over = x > 1 ? 1 + (1 - 1 / (1 + (x - 1) * 2)) * 0.12 : x;
         stage.style.transform = on ? `translate3d(${(over * this.width()).toFixed(1)}px,0,0)` : '';
@@ -3377,6 +3555,9 @@
         if (Overlay.stack.length) return;
         if (TabBar.menuOpen) TabBar.closeMenu();
         if (!this._open) this.build();
+        // The drawer is hidden until its first paint, and a hidden element
+        // can't take focus: show it first.
+        this.el().classList.add('on');
         this._settle(true);
         const first = this.el().querySelector('button');
         if (first) first.focus({ preventScroll: true });
@@ -3435,13 +3616,14 @@
         const p = DataManager.progress;
         const streakEl = document.getElementById('streak-count');
         const xpEl = document.getElementById('xp-count');
+        const streak = DataManager.effectiveStreak();
         if (streakEl) {
-          streakEl.textContent = p.streak;
-          streakEl.className = 'stat-value' + (p.streak > 0 ? ' streak-active' : '');
+          streakEl.textContent = streak;
+          streakEl.className = 'stat-value' + (streak > 0 ? ' streak-active' : '');
         }
         if (xpEl) xpEl.textContent = p.xp;
         const statsBtn = document.getElementById('stats-btn');
-        if (statsBtn) statsBtn.setAttribute('aria-label', `${p.streak} day streak, ${p.xp} XP. Show progress`);
+        if (statsBtn) statsBtn.setAttribute('aria-label', `${streak} day streak, ${p.xp} XP. Show progress`);
         // Review tab badge
         const due = DataManager.getReviewCount();
         const badge = document.getElementById('review-badge');
@@ -3559,7 +3741,7 @@
         document.getElementById('navbar-title').textContent = meta.title || '';
         const backBtn = document.getElementById('nav-back');
         backBtn.hidden = !meta.pushed;
-        document.getElementById('nav-menu').hidden = !!meta.pushed;
+        document.getElementById('nav-menu').hidden = true;
         if (meta.pushed) {
           const parent = this.SCREENS[this.parentScreen] && this.SCREENS[this.parentScreen].tab
             ? this.SCREENS[this.parentScreen] : this.SCREENS.home;
@@ -3797,7 +3979,7 @@
         const status = !skill.unlocked ? 'Locked' : skill.completed ? 'Done' : 'New';
         body.innerHTML = `
           <div class="lesson-hero">
-            <div class="skill-icon" aria-hidden="true">${skill.icon}</div>
+            <div class="skill-icon" aria-hidden="true">${unitIcon(skill)}</div>
             <p>${skill.description}</p>
           </div>
           <div class="lesson-meta">
@@ -3853,7 +4035,7 @@
         const goal = DataManager.getDailyGoal();
         const pct = Math.min(100, Math.round((dailyXP / goal) * 100));
         const body = document.createElement('div');
-        body.appendChild(this.makeRow({ icon: '🔥', title: 'Streak', value: `${p.streak} day${p.streak === 1 ? '' : 's'}` }));
+        body.appendChild(this.makeRow({ icon: '🔥', title: 'Streak', value: `${DataManager.effectiveStreak()} day${DataManager.effectiveStreak() === 1 ? '' : 's'}` }));
         body.appendChild(this.makeRow({ icon: '⭐', title: 'Total XP', value: String(p.xp) }));
         body.appendChild(this.makeRow({ icon: '❄️', title: 'Streak freezes', value: String(p.streakFreezes) }));
         body.insertAdjacentHTML('beforeend', `<div class="menu-sep"></div>
@@ -3870,6 +4052,29 @@
           onClick: () => { layer.close(); this.go('progress', 'push'); }
         }));
         layer = Menu.open({ anchor, body, label: 'Your progress' });
+      },
+
+      // One way into the sign-in page for every entry point (Settings row,
+      // drawer, tab shortcut). The sync SDK loads on first use; if it can't
+      // load, say so instead of opening a form that can never work.
+      openAuth(before) {
+        const open = () => { if (before) before(); this.go('auth', 'push'); };
+        const unavailable = () => Dialog.alert('Sync unavailable', 'Cloud sync needs an internet connection. Your progress is still saved on this device.');
+        if (!window.FirebaseSync || !FirebaseSync.db || !FirebaseSync.auth) {
+          if (!navigator.onLine) return unavailable();
+          loadFirebaseSDK(() => {
+            FirebaseSync.init();
+            if (!FirebaseSync.auth) return unavailable();
+            // Open sign-in once Firebase has reported the (empty)
+            // sign-in state, so onSignOut doesn't close it again.
+            const off = FirebaseSync.auth.onAuthStateChanged(() => {
+              off();
+              if (!FirebaseSync.isSignedIn()) open();
+            });
+          });
+          return;
+        }
+        open();
       },
 
       checkUnlocks() {
@@ -4012,6 +4217,16 @@
         }
 
         this.applyChrome(!transition);
+        // The old question was just removed, taking keyboard focus with it:
+        // put it on the new question (or the results heading).
+        if (document.activeElement === document.body || !document.activeElement) {
+          const target = this.currentScreen === 'lesson' ? (container.querySelector('.exercise-prompt') || container.querySelector('h1, h2, h3, .lesson-title'))
+            : this.currentScreen === 'completion' ? container.querySelector('.completion-title') : null;
+          if (target) {
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+          }
+        }
         if (snap) {
           const interactive = transition.endsWith('-interactive');
           Nav.start(transition.replace('-interactive', ''), snap, { interactive });
@@ -4072,7 +4287,7 @@
           <div class="today-top">
             <div class="ring" role="img" aria-label="Daily goal: ${dailyXP} of ${dailyGoal} XP">${ICONS.ring(pct, 136, 11, 'goal-ring')}<div class="ring-label" aria-hidden="true">${pct}%</div></div>
             <div class="today-text">
-              <h2>${dailyXP >= dailyGoal ? 'Vinaka! Goal reached' : 'Bula! 🌺'}</h2>
+              <h2>${dailyXP >= dailyGoal ? 'Vinaka! Goal reached' : 'Bula!'}</h2>
               <p>${dailyXP} / ${dailyGoal} XP today</p>
             </div>
           </div>`;
@@ -4151,7 +4366,7 @@
             : mastery != null ? ICONS.ring(mastery) : '';
           node.innerHTML = `
             <div class="deck-top"><div class="skill-title">${skill.title}</div>${trailing}</div>
-            <div class="skill-icon" aria-hidden="true">${skill.icon}</div>
+            <div class="skill-icon" aria-hidden="true">${unitIcon(skill)}</div>
             <div class="deck-bottom"><div class="skill-desc">${skill.description}</div><div class="skill-status">${status}</div></div>`;
           node.setAttribute('role', 'button');
           node.setAttribute('tabindex', '0');
@@ -4285,7 +4500,7 @@
               onClick: async () => {
                 const ok = await Dialog.confirm({
                   title: 'Sign out?',
-                  message: 'You will stop syncing to the cloud. Your progress stays on this device.',
+                  message: 'You will stop syncing to the cloud. Your progress stays on this device until someone signs in here with a different account.',
                   confirmLabel: 'Sign Out',
                   destructive: true
                 });
@@ -4299,13 +4514,7 @@
             this.makeRow({ icon: '📱', title: 'Not signed in', sub: 'Progress is saved on this device only' }),
             this.makeRow({
               title: 'Sign In / Enable Sync', tint: true, chevron: true,
-              onClick: () => {
-                if (!window.FirebaseSync || !FirebaseSync.db) {
-                  Dialog.alert('Sync unavailable', 'Cloud sync needs an internet connection. Your progress is still saved on this device.');
-                  return;
-                }
-                this.go('auth', 'push');
-              }
+              onClick: () => this.openAuth()
             })
           ];
         }
@@ -4373,6 +4582,12 @@
       // looks like a progress export, confirms with the user (this
       // overwrites current progress), then hands it to DataManager.
       importProgressFile(file) {
+        // Real exports are well under 1 MB; anything far bigger can't be
+        // saved to the cloud (1 MiB per document) and may not fit in storage.
+        if (file.size > 4 * 1024 * 1024) {
+          Dialog.alert('Import cancelled', 'That file is too big to be an iTaukei progress export.');
+          return;
+        }
         const reader = new FileReader();
         reader.onload = async (evt) => {
           let parsed;
@@ -5109,7 +5324,7 @@
       // After the last question of a unit's block: pass it and go on, or stop.
       placementBlockDone() {
         this.recordSkipIfUnanswered();
-        DataManager.updateStreak();
+        if (this.hasAnswered()) DataManager.updateStreak();
         const pl = this.placement;
         const lesson = this.currentLesson;
         const block = lesson.exercises.slice(pl.blockStart);
@@ -5383,6 +5598,7 @@
         nextBtn.className = 'btn btn-primary btn-block';
         nextBtn.textContent = placing ? 'Next' : isLast ? 'Finish Lesson' : 'Next';
         nextBtn.addEventListener('click', () => {
+          if (this._tapTooSoon()) return;
           if (placing && isLast) this.placementBlockDone();
           else if (isLast) this.finishLesson();
           else this.nextExercise();
@@ -5584,7 +5800,9 @@
                 const message = wrongCount > 0
                   ? `✓ All matched! (${wrongCount} incorrect attempt${wrongCount > 1 ? 's' : ''} — review recommended)${exercise.explanation ? ' ' + exercise.explanation : ''}`
                   : '✓ All matched correctly!';
-                this.showFeedback(card, 'correct', message);
+                const fb = this.showFeedback(card, 'correct', message);
+                // The focused tile just lost its tabindex: keep focus on the page.
+                if (fb && fb.focus) fb.focus();
               }
             } else {
               wrongCount++;
@@ -5812,13 +6030,15 @@
           }
 
           input.disabled = true;
-          // Focus the Check button as a convenient next step
-          checkBtn.focus();
+          // Move on to Next, so a second Enter continues
+          const nextBtn = document.querySelector('.nav-buttons .btn-primary');
+          (nextBtn || checkBtn).focus();
         };
 
         input.addEventListener('keypress', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
+            if (e.repeat) return;
             checkAnswer();
           }
         });
@@ -5855,17 +6075,41 @@
         } else {
           this.recordResult(exercise, false);
         }
+        const last = this.exerciseResults[this.exerciseResults.length - 1];
+        if (last && last.exercise === exercise) last.skipped = true;
+      },
+
+      // True once at least one question this session was really answered
+      // (a skipped one doesn't count as practice).
+      hasAnswered() {
+        return (this.exerciseResults || []).some(r => !r.skipped);
+      },
+
+      // A double tap (or a stray second click event) must not act twice:
+      // the button under the finger after a render is a different one.
+      _tapTooSoon() {
+        const now = Date.now();
+        if (this._lastNavAt && now - this._lastNavAt < 400) return true;
+        this._lastNavAt = now;
+        return false;
       },
 
       nextExercise() {
         this.recordSkipIfUnanswered();
         // Update streak when user progresses to next exercise (real practice)
-        DataManager.updateStreak();
+        if (this.hasAnswered()) DataManager.updateStreak();
         this.currentExerciseIndex++;
         this.render();
       },
 
+      // A lesson counts as passed (and opens the next unit) with at least
+      // 60% right and at least half of the questions really answered.
+      LESSON_PASS_ACCURACY: 0.6,
+
       finishLesson() {
+        // Idempotent: a second call for the same lesson does nothing.
+        if (this._finishedLesson && this._finishedLesson === this.currentLesson) return;
+        this._finishedLesson = this.currentLesson;
         this.recordSkipIfUnanswered();
         const lesson = this.currentLesson;
         let totalXP = 0;
@@ -5886,7 +6130,9 @@
 
         DataManager.addXP(totalXP);
 
-        if (lesson.id && !lesson.isReview) {
+        const answeredCount = this.exerciseResults.filter(r => !r.skipped).length;
+        const passed = accuracy >= this.LESSON_PASS_ACCURACY && answeredCount * 2 >= total;
+        if (lesson.id && !lesson.isReview && passed) {
           DataManager.completeLesson(lesson.id, Math.round(accuracy * 100));
           // Reward: completing a lesson with 80%+ accuracy earns a streak freeze
           if (accuracy >= 0.8) {
@@ -5894,8 +6140,8 @@
           }
         }
 
-        // Update streak
-        DataManager.updateStreak();
+        // Update streak (only for real practice)
+        if (this.hasAnswered()) DataManager.updateStreak();
 
         // Track daily XP for goal progress
         if (totalXP > 0) {
@@ -5909,8 +6155,10 @@
           xpEarned: totalXP,
           accuracy: Math.round(accuracy * 100),
           correct,
-          total
+          total,
+          passed
         };
+        this._completionShownAt = Date.now();
 
         this.currentScreen = 'completion';
         this.render();
@@ -5940,13 +6188,21 @@
         return parts.join(' · ');
       },
 
+      // The tap that finished the lesson can land again on the button that
+      // replaces it, so completion buttons wait a moment after appearing.
+      _completionTooSoon() {
+        return !!this._completionShownAt && Date.now() - this._completionShownAt < 400;
+      },
+
       renderCompletion() {
         if (this.completionData && this.completionData.placement) return this.renderPlacementResult();
         const data = this.completionData;
         const div = document.createElement('div');
         div.className = 'completion-screen';
 
-        const icon = data.accuracy === 100 ? '🏆' : data.accuracy >= 80 ? '🎉' : '🌱';
+        const BADGE = { trophy: "<path d='M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2' /><path d='M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2' /><path d='M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3' /><path d='M4 22h16' /><path d='M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z' /><path d='M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3' />", star: "<path d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z' /><path d='M20 2v4' /><path d='M22 4h-4' /><circle cx='4' cy='20' r='2' />", sprout: "<path d='M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3' /><path d='M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4' /><path d='M5 21h14' />" };
+        const badgeKey = data.accuracy === 100 ? 'trophy' : data.accuracy >= 80 ? 'star' : 'sprout';
+        const icon = `<svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BADGE[badgeKey]}</svg>`;
         const breakdown = this.renderExerciseTypeBreakdown();
         div.innerHTML = `
           <div class="completion-icon" aria-hidden="true">${icon}</div>
@@ -5971,7 +6227,7 @@
         const btn = document.createElement('button');
         btn.className = 'btn btn-primary';
         btn.textContent = 'Done';
-        btn.addEventListener('click', () => this.exitLesson());
+        btn.addEventListener('click', () => { if (this._completionTooSoon()) return; this.exitLesson(); });
         actions.appendChild(btn);
 
         // Compute session mistakes first - skipped exercises affect accuracy but aren't mistakes
@@ -5985,6 +6241,7 @@
           reviewBtn.className = 'btn btn-secondary';
           reviewBtn.textContent = 'Review Mistakes';
           reviewBtn.addEventListener('click', () => {
+            if (this._completionTooSoon()) return;
             // Review this session's mistakes directly, not the scheduled
             // due-queue (those items have nextReviewAt = now + 1 day and
             // won't show up via getWrongAnswersForReview()).
@@ -6012,6 +6269,7 @@
           practiceBtn.className = 'btn btn-secondary';
           practiceBtn.textContent = 'Practice Again';
           practiceBtn.addEventListener('click', () => {
+            if (this._completionTooSoon()) return;
             this.startLesson(this.completionData.lessonId); // startLesson renders
           });
           actions.appendChild(practiceBtn);
@@ -6225,7 +6483,7 @@
         tiles.className = 'stat-tiles progress-tiles';
         const tile = (num, lbl) => `<div class="stat-tile"><div class="num">${num}</div><div class="lbl">${lbl}</div></div>`;
         tiles.innerHTML = tile(st.learned, 'Words learned') + tile(st.mastered, 'Mastered') +
-          tile(`${st.units}/${SKILL_TREE.length}`, 'Units done') + tile(p.streak, 'Day streak');
+          tile(`${st.units}/${SKILL_TREE.length}`, 'Units done') + tile(DataManager.effectiveStreak(), 'Day streak');
         div.appendChild(tiles);
 
         const goal = DataManager.getDailyGoal();
@@ -6354,8 +6612,22 @@
           tz: { stringValue: tz },
           on: { booleanValue: !!st.on },
           practisedDay: { stringValue: this.practisedToday() ? DataManager.dayKey() : '' },
+          nextDue: { stringValue: this.nextDue() },
           updatedAt: { stringValue: new Date().toISOString() }
         };
+      },
+
+      // When the reminder job should next look at this device (ISO time; the
+      // job reads only documents with nextDue <= now). Today's reminder time,
+      // or tomorrow's once practised today; 'never' when turned off.
+      nextDue(now = new Date()) {
+        const st = this.settings();
+        if (!st.on) return 'never';
+        const [h, m] = st.time.split(':').map(Number);
+        const t = new Date(now);
+        t.setHours(h, m, 0, 0);
+        if (this.practisedToday()) t.setDate(t.getDate() + 1);
+        return t.toISOString();
       },
 
       // Bring this device's push subscription in line with the setting.
@@ -6373,11 +6645,17 @@
           }
           if (!sub) return;
           const fields = this.pushDoc(sub);
-          const signature = JSON.stringify([fields.endpoint, fields.time, fields.tz, fields.on, fields.practisedDay]);
+          const signature = JSON.stringify([fields.endpoint, fields.time, fields.tz, fields.on, fields.practisedDay, fields.nextDue]);
           if (localStorage.getItem(this.PUSH_SENT_KEY) === signature) return;
-          const mask = Object.keys(fields).map(f => 'updateMask.fieldPaths=' + f).join('&');
-          const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/pushSubscriptions/${this.pushId()}?key=${firebaseConfig.apiKey}&${mask}`;
-          const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+          const send = () => {
+            const mask = Object.keys(fields).map(f => 'updateMask.fieldPaths=' + f).join('&');
+            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/pushSubscriptions/${this.pushId()}?key=${firebaseConfig.apiKey}&${mask}`;
+            return fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+          };
+          let res = await send();
+          // Security rules from before nextDue existed refuse the field: save
+          // without it (the job's daily scan fills it in).
+          if (res.status === 403) { delete fields.nextDue; res = await send(); }
           if (res.ok) localStorage.setItem(this.PUSH_SENT_KEY, signature);
         } catch (e) { /* offline or push unavailable: the next save tries again */ }
       },
@@ -6550,7 +6828,7 @@
         'auth/missing-email': 'Enter your email address first.',
         'auth/invalid-credential': 'Wrong email or password.',
         'auth/wrong-password': 'Wrong email or password.',
-        'auth/user-not-found': 'No account uses that email. Tap Sign Up to make one.',
+        'auth/user-not-found': 'Wrong email or password.',
         'auth/email-already-in-use': 'An account already uses that email. Tap Sign In instead.',
         'auth/weak-password': 'Password must be at least 6 characters.',
         'auth/missing-password': 'Enter your password.',
@@ -6563,6 +6841,17 @@
       return (e && messages[e.code]) || 'Sign-in didn\u2019t work. Please try again.';
     }
     window.friendlyAuthError = friendlyAuthError;
+
+  // Makes sure the sync SDK is ready before a sign-in request. If it failed
+  // to load earlier and the device is online, load it again.
+  function ensureSyncSDK() {
+    if (FirebaseSync.auth) return Promise.resolve();
+    if (!navigator.onLine) return Promise.resolve();
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, 15000);
+      loadFirebaseSDK(() => { clearTimeout(timer); FirebaseSync.init(); resolve(); });
+    });
+  }
 
   // ─── Auth Screen Renderer ───────────────────────────────────
   const AuthScreen = {
@@ -6609,36 +6898,39 @@
         const signInBtn = document.createElement('button');
         signInBtn.className = 'auth-btn email-btn';
         signInBtn.textContent = 'Sign In';
-        signInBtn.onclick = async () => {
-          const email = emailInput.value;
-          const password = passwordInput.value;
+        // One request at a time: buttons stay disabled until it finishes.
+        const buttons = [];
+        const run = async (fn) => {
+          if (buttons.some(b => b.disabled)) return;
+          buttons.forEach(b => { b.disabled = true; });
           const errorEl = document.getElementById('auth-error');
           try {
-            await FirebaseSync.signInWithEmail(email, password);
+            // The SDK may have failed to load at launch: try again now.
+            await ensureSyncSDK();
+            await fn();
           } catch(e) {
-            errorEl.textContent = friendlyAuthError(e);
-            errorEl.style.display = 'block';
+            if (errorEl) {
+              errorEl.textContent = friendlyAuthError(e);
+              errorEl.style.display = 'block';
+            }
+          } finally {
+            buttons.forEach(b => { b.disabled = false; });
           }
         };
+        signInBtn.onclick = () => run(() => FirebaseSync.signInWithEmail(emailInput.value, passwordInput.value));
 
         const signUpBtn = document.createElement('button');
         signUpBtn.className = 'auth-btn email-btn';
         signUpBtn.textContent = 'Sign Up';
-        signUpBtn.onclick = async () => {
-          const email = emailInput.value;
+        signUpBtn.onclick = () => {
           const password = passwordInput.value;
-          const errorEl = document.getElementById('auth-error');
           if (password.length < 6) {
+            const errorEl = document.getElementById('auth-error');
             errorEl.textContent = 'Password must be at least 6 characters';
             errorEl.style.display = 'block';
             return;
           }
-          try {
-            await FirebaseSync.signUpWithEmail(email, password);
-          } catch(e) {
-            errorEl.textContent = friendlyAuthError(e);
-            errorEl.style.display = 'block';
-          }
+          run(() => FirebaseSync.signUpWithEmail(emailInput.value, password));
         };
 
         const forgotBtn = document.createElement('button');
@@ -6670,15 +6962,12 @@
         const googleBtn = document.createElement('button');
         googleBtn.className = 'auth-btn google-btn';
         googleBtn.innerHTML = 'Sign in with Google';
-        googleBtn.onclick = async () => {
-          const errorEl = document.getElementById('auth-error');
-          try {
-            await FirebaseSync.signInWithGoogle();
-          } catch(e) {
-            errorEl.textContent = friendlyAuthError(e);
-            errorEl.style.display = 'block';
-          }
-        };
+        googleBtn.onclick = () => run(() => FirebaseSync.signInWithGoogle());
+        buttons.push(signInBtn, signUpBtn, googleBtn);
+        // Enter in either field signs in.
+        [emailInput, passwordInput].forEach(inp => inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); signInBtn.click(); }
+        }));
 
         const errorEl = document.createElement('div');
         errorEl.id = 'auth-error';
@@ -6752,6 +7041,21 @@
     }
     window.loadFirebaseSDK = loadFirebaseSDK;
 
+    // Has this device signed in to cloud sync before? taukei_cloud is set on
+    // sign-in ('1') and sign-out ('0'). Devices signed in before that flag
+    // existed are recognised by Firebase's own sign-in database; when the
+    // browser can't tell, assume yes (the old behaviour).
+    async function hadCloudAccount() {
+      const flag = localStorage.getItem('taukei_cloud');
+      if (flag) return flag === '1';
+      try {
+        if (!indexedDB.databases) return true;
+        const dbs = await indexedDB.databases();
+        return dbs.some(d => d.name === 'firebaseLocalStorageDb');
+      } catch (e) { return true; }
+    }
+    window.hadCloudAccount = hadCloudAccount;
+
     // Installed on an iPhone home screen, the layout can stop short of the
     // bottom of the screen (the tab bar floats above an empty strip). If
     // the app is shorter than the screen there, size it to the screen.
@@ -6776,8 +7080,11 @@
     App.init();
     Reminders.writeState();
     Reminders.schedule();
-    loadFirebaseSDK(() => {
-      FirebaseSync.init();
+    // The Firebase SDK (~150 KB gzipped, plus Google sign-in frames on
+    // phones) is loaded at launch only on devices that have used cloud sync;
+    // everyone else loads it when they tap Sign In.
+    hadCloudAccount().then(had => {
+      if (had) loadFirebaseSDK(() => FirebaseSync.init());
     });
 
     // ─── PWA Service Worker Registration ─────────────────────────

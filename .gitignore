@@ -16,6 +16,9 @@ verify_temp.js
 node_modules/
 package.json
 package-lock.json
+# ...except the reminder bot's pinned dependencies (npm ci in reminders.yml)
+!scripts/package.json
+!scripts/package-lock.json
 *.bak
 *.bak[0-9]
 fix_*.py
