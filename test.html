@@ -1391,6 +1391,31 @@
           }
         },
         {
+          name: 'mergeProgress adds XP earned on different devices, once',
+          fn: () => {
+            const a = { xp: 250, xpLedger: { devA: 50 }, lastModified: 2 };      // base 200 + 50 on A
+            const b = { xp: 100, xpLedger: { devB: 100 }, lastModified: 1 };     // new device earned 100
+            const m = win.DataManager.mergeProgress(a, b);
+            assert(m.xp === 350, `xp should be 200 + 50 + 100, got ${m.xp}`);
+            const again = win.DataManager.mergeProgress(m, b);
+            assert(again.xp === 350, 'merging the same data again must not add XP twice');
+            const again2 = win.DataManager.mergeProgress(a, m);
+            assert(again2.xp === 350, 'order does not matter');
+            const old = win.DataManager.mergeProgress({ xp: 100, lastModified: 2 }, { xp: 60, lastModified: 1 });
+            assert(old.xp === 100, 'progress without ledgers still takes the larger xp');
+          }
+        },
+        {
+          name: 'addXP records the amount under this device',
+          fn: () => {
+            const before = win.DataManager.progress.xp;
+            win.DataManager.addXP(7);
+            const p = win.DataManager.progress;
+            assert(p.xp === before + 7, 'xp total goes up');
+            assert(p.xpLedger[win.DataManager.deviceId()] >= 7, 'ledger counts it for this device');
+          }
+        },
+        {
           name: 'mergeProgress keeps work from both devices',
           fn: () => {
             const a = { xp: 100, completedLessons: ['unit1'], lessonMastery: { unit1: 80 }, lastModified: 2,
