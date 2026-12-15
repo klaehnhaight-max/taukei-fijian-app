@@ -6,7 +6,8 @@ name: Daily reminders
 # late, so a reminder can arrive up to ~15-20 minutes after its time.
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Off the top of the hour, where GitHub drops the most scheduled runs.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
