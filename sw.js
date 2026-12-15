@@ -12,7 +12,7 @@ Because index.html and data.js are network-first, a content-only change
 reaches users without bumping APP_VERSION. Bump it anyway when you change
 THIS file or the asset list, so the old cache is cleared.
 */
-const APP_VERSION = 'v8';
+const APP_VERSION = 'v9';
 const NETWORK_TIMEOUT_MS = 4000;
 const CACHE_NAME = 'taukei-fijian-app-' + APP_VERSION;
 
@@ -24,6 +24,8 @@ const CORE_ASSETS = [
 'index.html',
 'data.js',
 'manifest.json',
+'fonts/bricolage-latin.woff2',
+'fonts/bricolage-latin-ext.woff2',
 'icons/icon-192.png',
 'icons/icon-512.png',
 'icons/apple-touch-icon.png'
