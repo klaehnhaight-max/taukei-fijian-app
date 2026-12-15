@@ -1,0 +1,42 @@
+name: Delete merged branches
+
+# Runs when this file lands on main. Deletes the listed branches, but only
+# ones that have no commits missing from main and no open pull request.
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/delete-merged-branches.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete stale branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCHES: >-
+            chore/docs-ci
+            fix/cloud-sync
+            fix/import-security
+            fix/lesson-unlock-mastery
+            fix/pronunciation
+            grammar-from-lessons-in-fijian
+        run: |
+          for b in $BRANCHES; do
+            if ! gh api "repos/$REPO/branches/$b" --silent 2>/dev/null; then
+              echo "$b: already gone"; continue
+            fi
+            ahead=$(gh api "repos/$REPO/compare/main...$b" --jq .ahead_by)
+            open=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$b" --jq length)
+            if [ "$ahead" = "0" ] && [ "$open" = "0" ]; then
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$b" && echo "$b: deleted"
+            else
+              echo "$b: kept (ahead=$ahead, open PRs=$open)"
+            fi
+          done
