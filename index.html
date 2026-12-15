@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-cL1vUJrqO4eXlGCAnqeEZrDn7L7jX2jHK4o8D8N55gA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-ms0ZRir7nc8U7XVq1v0CT/XW1zqb3xEWVS8sLGttJOE=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1719,6 +1719,8 @@
         const previous = p.lessonMastery[lessonId];
         p.lessonMastery[lessonId] = previous != null ? Math.max(previous, score) : score;
         this.saveProgress();
+        // A finished lesson goes to the cloud within a few seconds.
+        if (window.FirebaseSync && window.FirebaseSync.isSignedIn()) window.FirebaseSync.syncProgress(3000);
         App.checkUnlocks();
       },
 
@@ -2268,6 +2270,17 @@
     // ─── Firebase Sync (Optional Cloud Sync) ─────────────────────
     // Sign-in is OPTIONAL. The app works fully offline with just localStorage.
     // Firebase sync is an opt-in feature for cross-device progress sync.
+    // JSON with object keys sorted, to compare progress with the cloud copy
+    // (Firestore returns map keys in its own order).
+    function stableJSON(v) {
+      if (Array.isArray(v)) return '[' + v.map(stableJSON).join(',') + ']';
+      if (v && typeof v === 'object') {
+        return '{' + Object.keys(v).sort().filter(k => v[k] !== undefined)
+          .map(k => JSON.stringify(k) + ':' + stableJSON(v[k])).join(',') + '}';
+      }
+      return JSON.stringify(v);
+    }
+
     const FirebaseSync = {
       db: null,
       auth: null,
@@ -2303,6 +2316,7 @@
       },
 
       async onSignIn(user) {
+        try { localStorage.setItem('taukei_cloud', '1'); } catch (e) { /* ignore */ }
         // On a shared device the progress here may belong to the account
         // that signed in last. Never merge one learner's progress into
         // another's account: start from this account's cloud copy instead.
@@ -2323,6 +2337,7 @@
       },
 
       onSignOut() {
+        try { localStorage.setItem('taukei_cloud', '0'); } catch (e) { /* ignore */ }
         // Local data stays in localStorage
         App.updateHeader();
         if (App.currentScreen === 'auth') {
@@ -2348,6 +2363,7 @@
         this.syncInProgress = true;
         clearTimeout(this._syncDebounceTimer);
         this._syncDebounceTimer = null;
+        this._syncCapAt = null;
         try {
           const ref = this.db.collection('users').doc(this.currentUser.uid);
           let result = null;
@@ -2358,6 +2374,9 @@
             result = options.replace || !cloud
               ? JSON.parse(JSON.stringify(local))
               : DataManager.mergeProgress(local, cloud);
+            // Nothing new on either side (e.g. the sign-in check on every
+            // launch): skip the write. The read alone keeps devices in step.
+            if (cloud && !options.replace && stableJSON(result) === stableJSON(cloud)) return;
             tx.set(ref, {
               progress: result,
               lastModified: firebase.firestore.FieldValue.serverTimestamp()
@@ -2385,10 +2404,23 @@
         }
       },
 
-      // Trailing debounce: one cloud write per burst of saves.
-      syncProgress() {
+      // Each cloud save is a transaction (1 document read + 1 write against
+      // the free Firestore quota), so saves are batched: one cloud write
+      // after SYNC_IDLE_MS without new answers, at the latest SYNC_MAX_WAIT_MS
+      // after the first unsaved change, and soon after a lesson ends
+      // (syncProgress(delay)). Closing or hiding the app sends it at once
+      // (flush), and localStorage always has everything in the meantime.
+      SYNC_IDLE_MS: 30000,
+      SYNC_MAX_WAIT_MS: 120000,
+      syncProgress(delay) {
+        const now = Date.now();
+        const soon = delay != null;
+        if (!this._syncDebounceTimer) this._syncFirstAt = now;
+        let due = Math.min(now + (soon ? delay : this.SYNC_IDLE_MS), this._syncFirstAt + this.SYNC_MAX_WAIT_MS);
+        if (this._syncCapAt) due = Math.min(due, this._syncCapAt); // a "soon" save isn't pushed back
+        if (soon) this._syncCapAt = due;
         clearTimeout(this._syncDebounceTimer);
-        this._syncDebounceTimer = setTimeout(() => this.saveToFirestore(), 2000);
+        this._syncDebounceTimer = setTimeout(() => this.saveToFirestore(), Math.max(0, due - now));
       },
 
       // Send a waiting write now (the app is being closed or hidden).
@@ -4403,8 +4435,20 @@
             this.makeRow({
               title: 'Sign In / Enable Sync', tint: true, chevron: true,
               onClick: () => {
+                const unavailable = () => Dialog.alert('Sync unavailable', 'Cloud sync needs an internet connection. Your progress is still saved on this device.');
                 if (!window.FirebaseSync || !FirebaseSync.db) {
-                  Dialog.alert('Sync unavailable', 'Cloud sync needs an internet connection. Your progress is still saved on this device.');
+                  // The SDK loads on first use (see hadCloudAccount).
+                  if (!navigator.onLine) return unavailable();
+                  loadFirebaseSDK(() => {
+                    FirebaseSync.init();
+                    if (!FirebaseSync.auth) return unavailable();
+                    // Open sign-in once Firebase has reported the (empty)
+                    // sign-in state, so onSignOut doesn't close it again.
+                    const off = FirebaseSync.auth.onAuthStateChanged(() => {
+                      off();
+                      if (!FirebaseSync.isSignedIn()) this.go('auth', 'push');
+                    });
+                  });
                   return;
                 }
                 this.go('auth', 'push');
@@ -6463,8 +6507,22 @@
           tz: { stringValue: tz },
           on: { booleanValue: !!st.on },
           practisedDay: { stringValue: this.practisedToday() ? DataManager.dayKey() : '' },
+          nextDue: { stringValue: this.nextDue() },
           updatedAt: { stringValue: new Date().toISOString() }
         };
+      },
+
+      // When the reminder job should next look at this device (ISO time; the
+      // job reads only documents with nextDue <= now). Today's reminder time,
+      // or tomorrow's once practised today; 'never' when turned off.
+      nextDue(now = new Date()) {
+        const st = this.settings();
+        if (!st.on) return 'never';
+        const [h, m] = st.time.split(':').map(Number);
+        const t = new Date(now);
+        t.setHours(h, m, 0, 0);
+        if (this.practisedToday()) t.setDate(t.getDate() + 1);
+        return t.toISOString();
       },
 
       // Bring this device's push subscription in line with the setting.
@@ -6482,11 +6540,17 @@
           }
           if (!sub) return;
           const fields = this.pushDoc(sub);
-          const signature = JSON.stringify([fields.endpoint, fields.time, fields.tz, fields.on, fields.practisedDay]);
+          const signature = JSON.stringify([fields.endpoint, fields.time, fields.tz, fields.on, fields.practisedDay, fields.nextDue]);
           if (localStorage.getItem(this.PUSH_SENT_KEY) === signature) return;
-          const mask = Object.keys(fields).map(f => 'updateMask.fieldPaths=' + f).join('&');
-          const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/pushSubscriptions/${this.pushId()}?key=${firebaseConfig.apiKey}&${mask}`;
-          const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+          const send = () => {
+            const mask = Object.keys(fields).map(f => 'updateMask.fieldPaths=' + f).join('&');
+            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/pushSubscriptions/${this.pushId()}?key=${firebaseConfig.apiKey}&${mask}`;
+            return fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+          };
+          let res = await send();
+          // Security rules from before nextDue existed refuse the field: save
+          // without it (the job's daily scan fills it in).
+          if (res.status === 403) { delete fields.nextDue; res = await send(); }
           if (res.ok) localStorage.setItem(this.PUSH_SENT_KEY, signature);
         } catch (e) { /* offline or push unavailable: the next save tries again */ }
       },
@@ -6861,6 +6925,21 @@
     }
     window.loadFirebaseSDK = loadFirebaseSDK;
 
+    // Has this device signed in to cloud sync before? taukei_cloud is set on
+    // sign-in ('1') and sign-out ('0'). Devices signed in before that flag
+    // existed are recognised by Firebase's own sign-in database; when the
+    // browser can't tell, assume yes (the old behaviour).
+    async function hadCloudAccount() {
+      const flag = localStorage.getItem('taukei_cloud');
+      if (flag) return flag === '1';
+      try {
+        if (!indexedDB.databases) return true;
+        const dbs = await indexedDB.databases();
+        return dbs.some(d => d.name === 'firebaseLocalStorageDb');
+      } catch (e) { return true; }
+    }
+    window.hadCloudAccount = hadCloudAccount;
+
     // Installed on an iPhone home screen, the layout can stop short of the
     // bottom of the screen (the tab bar floats above an empty strip). If
     // the app is shorter than the screen there, size it to the screen.
@@ -6885,8 +6964,11 @@
     App.init();
     Reminders.writeState();
     Reminders.schedule();
-    loadFirebaseSDK(() => {
-      FirebaseSync.init();
+    // The Firebase SDK (~150 KB gzipped, plus Google sign-in frames on
+    // phones) is loaded at launch only on devices that have used cloud sync;
+    // everyone else loads it when they tap Sign In.
+    hadCloudAccount().then(had => {
+      if (had) loadFirebaseSDK(() => FirebaseSync.init());
     });
 
     // ─── PWA Service Worker Registration ─────────────────────────
