@@ -196,6 +196,7 @@ const LESSONS = {
         choices: ["Drau bula", "Dou bula", "Ni sa bula", "Sa bula, saka"],
         answer: 0,
         explanation: "Drau bula greets two people, Dou bula greets three or a few, and Ni sa bula greets a crowd. The greeting changes with the number of people, like the pronouns (Lessons in Fijian, Ch. 1).",
+        choiceNotes: { "Dou bula": "Dou bula greets three or a few people, not two.", "Ni sa bula": "Ni sa bula greets a crowd, or one person politely." },
         sources: ["[1]"],
       },
       {
@@ -822,6 +823,7 @@ const LESSONS = {
         choices: ["dou", "drau", "iko", "onī"],
         answer: 0,
         explanation: "Fijian has separate forms for one, two, a few and many. Dou is 'you few' (Dou bula 'Hello, you three'); drau is 'you two'; iko is 'you' for one (Lessons in Fijian, Ch. 1).",
+        choiceNotes: { "drau": "Drau is 'you two', for exactly two people.", "iko": "Iko is 'you' for one person.", "onī": "Onī is 'you' for many, or polite 'you' for one." },
         sources: ["[1]"],
       },
       {
@@ -876,6 +878,7 @@ const LESSONS = {
         choices: ["datou", "keitou", "daru", "dou"],
         answer: 0,
         explanation: "Datou is 'we few' INCLUDING the listener; keitou is 'we few' WITHOUT the listener; daru is only two people (you and I) (Lessons in Fijian, Ch. 7, 15).",
+        choiceNotes: { "keitou": "Keitou is 'we few' WITHOUT the listener, but here the listener is going too.", "daru": "Daru is only two people: you and I.", "dou": "Dou is 'you few': it leaves out the speaker." },
         sources: ["[14]", "[1]"],
       },
       {
@@ -4786,6 +4789,7 @@ const LESSONS = {
         choices: ["Sa gunuva na bia o koya", "Sa gunu na bia o koya", "Sa gunuvi na bia o koya", "Sa bia gunu o koya"],
         answer: 0,
         explanation: "With an object, gunu 'drink' takes its transitive ending: gunuva. Without an object it stays gunu: Sa gunu tiko na tamamu (Lessons in Fijian, Ch. 6).",
+        choiceNotes: { "Sa gunu na bia o koya": "Gunu without an ending is for no object: Sa gunu tiko na tamamu." },
         sources: ["[1]"],
       },
       {
@@ -4795,6 +4799,7 @@ const LESSONS = {
         choices: ["Names and pronouns take -i instead of -a", "Raici is the past tense", "Raici means \"see again\"", "Jone is plural"],
         answer: 0,
         explanation: "Transitive verbs end in -i before proper nouns and pronouns: Au raici Jone, Au raici koya, Au raici tamaqu — but Au raica na vale (Lessons in Fijian, Ch. 6).",
+        choiceNotes: { "Raici is the past tense": "Raici is not a tense: au raici iko means 'I see you' or 'I saw you'." },
         sources: ["[1]"],
       },
       {
@@ -6133,6 +6138,7 @@ const LESSONS = {
         choices: ["a", "na", "tiko", "sega"],
         answer: 0,
         explanation: "Last week is past, so a: E a lesu mai e na mācawa sā oti (Lessons in Fijian, Ch. 4).",
+        choiceNotes: { "na": "Na marks the future; last week needs the past marker a." },
         sources: ["[1]"],
       },
       {
@@ -6285,6 +6291,7 @@ const LESSONS = {
         choices: ["eat it (the object is understood)", "eat (no object at all)", "was eaten", "make someone eat"],
         answer: 0,
         explanation: "When the transitive form appears without an object, the object is understood: kania 'eat it', kilā 'know it' (Lessons in Fijian, Ch. 6).",
+        choiceNotes: { "eat (no object at all)": "That is plain kana; kania without an object still means 'eat it'." },
         sources: ["[1]"],
       },
       {
@@ -6960,6 +6967,7 @@ const LESSONS = {
         ],
         "answer": 1,
         "explanation": "na is the future tense marker.",
+        "choiceNotes": { "a": "a marks the past tense.", "se": "se means the event is continuing or 'still'.", "sa": "sa means the event is a new development." },
         "sources": [
           "[14]"
         ]
@@ -6976,6 +6984,7 @@ const LESSONS = {
         ],
         "answer": 0,
         "explanation": "a is the past tense marker.",
+        "choiceNotes": { "na": "na marks the future tense.", "se": "se means the event is continuing or 'still'.", "qai": "qai means 'then, next'." },
         "sources": [
           "[14]"
         ]
@@ -6992,6 +7001,7 @@ const LESSONS = {
         ],
         "answer": 3,
         "explanation": "sa marks a new development.",
+        "choiceNotes": { "se": "se means the event is continuing or 'still'.", "na": "na marks the future tense.", "a": "a marks the past tense." },
         "sources": [
           "[14]"
         ]
@@ -7008,6 +7018,7 @@ const LESSONS = {
         ],
         "answer": 2,
         "explanation": "se means continuing or 'still'.",
+        "choiceNotes": { "sa": "sa means the event is a new development.", "na": "na marks the future tense.", "qai": "qai means 'then, next'." },
         "sources": [
           "[14]"
         ]
@@ -7328,6 +7339,7 @@ const LESSONS = {
         ],
         "answer": 2,
         "explanation": "Simple (intransitive) verbs never take a direct object and do not change form.",
+        "choiceNotes": { "Active transitive verbs": "Active transitive verbs add a suffix when they have a direct object.", "Passive transitive verbs": "Passive transitive verbs add a suffix when they have a direct object.", "Stative verbs": "Stative verbs describe the object's state, much like English adjectives." },
         "sources": [
           "[14]"
         ]
@@ -7344,6 +7356,7 @@ const LESSONS = {
         ],
         "answer": 1,
         "explanation": "Stative verbs would often be considered adjectives in English.",
+        "choiceNotes": { "Simple verbs": "Simple verbs are never used with a direct object and do not change form.", "Active transitive verbs": "Active transitive verbs add a suffix when they have a direct object." },
         "sources": [
           "[14]"
         ]
@@ -7988,6 +8001,7 @@ const LESSONS = {
         ],
         "answer": 1,
         "explanation": "keirau is 1st person dual.",
+        "choiceNotes": { "keitou": "keitou is 'we (group)', more than two.", "daru": "daru is 'you and I', so it includes the listener.", "drau": "drau is 'you two'." },
         "sources": [
           "[14]"
         ]
@@ -8004,6 +8018,7 @@ const LESSONS = {
         ],
         "answer": 0,
         "explanation": "keimami is 1st person plural.",
+        "choiceNotes": { "keirau": "keirau is 'we (two)'.", "da": "da is 'you and I and many others', so it includes the listener.", "ra": "ra is 'they (many)'." },
         "sources": [
           "[14]"
         ]
@@ -8020,6 +8035,7 @@ const LESSONS = {
         ],
         "answer": 3,
         "explanation": "daru is 1st inclusive dual.",
+        "choiceNotes": { "keirau": "keirau is 'we (two)' without the listener.", "drau": "drau is 'you two'.", "rau": "rau is 'they (two)'." },
         "sources": [
           "[14]"
         ]
@@ -8036,6 +8052,7 @@ const LESSONS = {
         ],
         "answer": 2,
         "explanation": "e is the 3rd person singular and is not gender-specific.",
+        "choiceNotes": { "o": "o is 'you' for one person, as in o kila, 'do you know'.", "au": "au is 'I': au kila 'I know'.", "ra": "ra is 'they (many)'." },
         "sources": [
           "[14]"
         ]
@@ -8132,6 +8149,7 @@ const LESSONS = {
         ],
         "answer": 0,
         "explanation": "ni mai kana! means 'come and eat (you many or respectful to one)'.",
+        "choiceNotes": { "dou": "dou is 'you (group)', a few people.", "drau": "drau is 'you two'.", "o": "o is 'you' for one person; ni is the respectful form." },
         "sources": [
           "[14]"
         ]
@@ -8180,6 +8198,7 @@ const LESSONS = {
         ],
         "answer": 1,
         "explanation": "raica ('see') changes to raici because it is followed by a pronoun.",
+        "choiceNotes": { "When it is in the past tense": "Au raici iko means 'I see you' or 'I saw you', so tense is not the reason." },
         "sources": [
           "[14]"
         ]
@@ -8228,6 +8247,7 @@ const LESSONS = {
         ],
         "answer": 2,
         "explanation": "The long pronoun is used on its own after o.",
+        "choiceNotes": { "O yau.": "O yau means 'I am'.", "O iko.": "iko is 'you' (one person).", "O koya.": "koya is 'he/she'." },
         "sources": [
           "[14]"
         ]
@@ -16648,6 +16668,7 @@ const LESSONS = {
         ],
         "answer": 2,
         "explanation": "The manual: a = past tense marker.",
+        "choiceNotes": { "na": "na marks the future tense." },
         "sources": [
           "[14]"
         ]
@@ -21677,6 +21698,7 @@ const LESSONS = {
         ],
         "answer": 3,
         "explanation": "Au - 1st Person.",
+        "choiceNotes": { "O": "O is 2nd person: 'you'.", "E": "E is 3rd person: 'he/she'.", "Dau": "Dau is not a pronoun; it goes between the pronoun and the verb." },
         "sources": [
           "[14]"
         ]
@@ -21693,6 +21715,7 @@ const LESSONS = {
         ],
         "answer": 2,
         "explanation": "O - 2nd Person.",
+        "choiceNotes": { "Au": "Au is 1st person: 'I'.", "E": "E is 3rd person: 'he/she'." },
         "sources": [
           "[14]"
         ]
@@ -21709,6 +21732,7 @@ const LESSONS = {
         ],
         "answer": 1,
         "explanation": "E - 3rd Person.",
+        "choiceNotes": { "Au": "Au is 1st person: 'I'.", "O": "O is 2nd person: 'you'.", "Dau": "Dau is not a pronoun; it goes between the pronoun and the verb." },
         "sources": [
           "[14]"
         ]

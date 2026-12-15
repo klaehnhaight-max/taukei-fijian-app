@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-aH54FDUCWT/djNIR4FISuxXrwewzwhjG1XvDn6u/wa4=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-Xbv8ZU9TPahkWwdoi+di9U4p6toHlmTflrfkZtPqvO0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1863,7 +1863,7 @@
       // rebuilds them from the current data.js, so a correction to a word
       // reaches review right away and saved progress stays small.
       CONTENT_FIELDS: ['prompt', 'answer', 'choices', 'pairs', 'words', 'translation',
-        'altAnswers', 'explanation', 'note', 'sources'],
+        'altAnswers', 'explanation', 'note', 'sources', 'choiceNotes'],
 
       // Shared by the record* functions to build a new tracked entry.
       _buildTrackedEntry(exercise, extraFields) {
@@ -6348,6 +6348,66 @@
         return result;
       },
 
+      // ---- Why a wrong choice is wrong -------------------------------------
+      // Sentences in a short explanation. "Ch. 4" and "p. 12" don't end one.
+      sentenceCount(text) {
+        const t = String(text || '').replace(/\b(Ch|p|pp|e\.g|i\.e)\.\s/g, '$1 ').trim();
+        if (!t) return 0;
+        return (t.match(/[.!?]+['’"”)]*(?=\s|$)/g) || []).length || 1;
+      },
+
+      // A short note about the wrong choice the learner picked: a hand-written
+      // choiceNotes entry from data.js, or, for a word question, what the
+      // picked word means according to the unit's own vocabulary.
+      wrongChoiceNote(exercise, picked) {
+        if (!exercise || picked == null) return null;
+        const notes = exercise.choiceNotes;
+        if (notes && typeof notes === 'object' && notes[picked]) return notes[picked];
+        const slot = this.vocabSlotOf(exercise);
+        if (!slot || (slot.format !== 'mc-f2e' && slot.format !== 'mc-e2f')) return null;
+        const own = this.lessonIdOf(exercise.id);
+        const lessonIds = [own, ...Object.keys(LESSONS).filter(id => id !== own)].filter(Boolean);
+        const f2e = slot.format === 'mc-f2e';
+        const pickedKey = this.vocabKey(picked);
+        if (!pickedKey) return null;
+        const quote = (s) => `'${String(s).trim()}'`;
+        const end = (s) => (/[.?!]['’]?$/.test(s) ? s : s + '.');
+        for (const lessonId of lessonIds) {
+          const pool = this.vocabPoolOf(lessonId);
+          if (!pool) continue;
+          if (f2e) {
+            // Choices are English: name the Fijian word for the picked meaning.
+            // An exact gloss first, else one part of a gloss like "Hello / Life".
+            const other = pool.entries.filter(e => e.key !== this.vocabKey(slot.fijian));
+            const entry = other.find(e => this.vocabKey(e.english) === pickedKey) ||
+              other.find(e => String(e.english).split(/[\/;,]/).some(x => this.vocabKey(x) === pickedKey));
+            if (entry) return end(`${quote(picked)} is ${entry.fijian.trim()}`);
+          } else {
+            // Choices are Fijian: say what the picked word means.
+            const entry = pool.entries.find(e => e.key === pickedKey);
+            // A word that shares a meaning with the answer gets no note.
+            if (entry) {
+              return this.glossesOverlap(entry.english, slot.english) ? null
+                : end(`${String(picked).trim()} means ${quote(entry.english)}`);
+            }
+          }
+        }
+        return null;
+      },
+
+      // The explanation shown after a wrong choice: the note on that choice
+      // first, then the question's explanation only if the two together stay
+      // within two sentences. Never a paragraph.
+      wrongChoiceExplanation(exercise, picked) {
+        const explanation = exercise.explanation || '';
+        const note = this.wrongChoiceNote(exercise, picked);
+        if (!note) return explanation;
+        if (explanation && this.sentenceCount(note) + this.sentenceCount(explanation) <= 2) {
+          return `${note} ${explanation}`;
+        }
+        return note;
+      },
+
       renderMultipleChoice(exercise) {
         const div = document.createElement('div');
         div.className = 'choice-list';
@@ -6375,7 +6435,7 @@
             this.recordResult(exercise, isCorrect);
             
             const card = document.getElementById(`exercise-${this.currentExerciseIndex}`);
-            let message = isCorrect ? '✓ Correct!' : `✗ Incorrect. ${exercise.explanation || ''}`;
+            let message = isCorrect ? '✓ Correct!' : `✗ Incorrect. ${this.wrongChoiceExplanation(exercise, choice)}`;
             if (!isCorrect) {
               message += ` <br><strong>Correct answer:</strong> ${exercise.choices[exercise.answer]}`;
             }
