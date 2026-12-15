@@ -658,18 +658,15 @@
       padding: 9px 14px 10px;
       border-radius: 18px;
       color: #0B2239;
-      background: #7FD6D3;
+      background: #CFE8E5;
       box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 6px 16px rgba(0,0,0,0.12);
       will-change: transform;
       overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-    .skill-tree .skill-node:nth-child(6n+2) { background: #FFD27A; }
-    .skill-tree .skill-node:nth-child(6n+3) { background: #F7A3C0; }
-    .skill-tree .skill-node:nth-child(6n+4) { background: #B9B6F5; }
-    .skill-tree .skill-node:nth-child(6n+5) { background: #A8E0A0; }
-    .skill-tree .skill-node:nth-child(6n+6) { background: #9CCBF7; }
     .skill-tree .skill-node.locked { background: #D9DEE3; color: #46535F; }
+    html[data-theme="dark"] .skill-tree .skill-node { background: #17414A; color: #EAF6F5; }
+    html[data-theme="dark"] .skill-tree .skill-node.locked { background: #1A2A36; color: #8DA0AF; }
     .skill-tree .skill-node.is-front { box-shadow: 0 2px 6px rgba(0,0,0,0.14), 0 18px 40px rgba(0,0,0,0.28); }
     .deck-top, .deck-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 24px; }
     .skill-tree .skill-node .skill-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3062,7 +3059,7 @@
             const tabs = App.TAB_ORDER, i = tabs.indexOf(App.currentScreen);
             let mode = null;
             if (App.isPushedScreen()) mode = dx > 0 ? 'back' : null;
-            else if (i !== -1) mode = dx < 0 ? (i < tabs.length - 1 ? 'next' : null) : (i > 0 ? 'prev' : 'drawer');
+            else if (i !== -1) mode = dx < 0 ? (i < tabs.length - 1 ? 'next' : null) : (i > 0 ? 'prev' : null);
             if (!mode) { g = null; return; }
             try { scroller.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
             if (mode === 'drawer') Drawer.beginDrag();
@@ -3170,25 +3167,6 @@
             App.switchTab(tab.dataset.tab);
           });
           tab.addEventListener('animationend', () => tab.classList.remove('tapped'));
-          // Press and hold (or right-click / the menu key) for shortcuts.
-          tab.addEventListener('pointerdown', (e) => {
-            if (e.button > 0) return;
-            this._skipClick = false;
-            clearTimeout(this._hold);
-            const x = e.clientX, y = e.clientY;
-            const cancel = (ev) => {
-              if (ev.type === 'pointermove' && Math.hypot(ev.clientX - x, ev.clientY - y) < 10) return;
-              clearTimeout(this._hold);
-              ['pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach(n => tab.removeEventListener(n, cancel));
-            };
-            ['pointermove', 'pointerup', 'pointercancel', 'pointerleave'].forEach(n => tab.addEventListener(n, cancel));
-            this._hold = setTimeout(() => { this._skipClick = true; this.openMenu(tab.dataset.tab); }, 420);
-          });
-          tab.addEventListener('contextmenu', (e) => {
-            e.preventDefault();
-            clearTimeout(this._hold);
-            if (!this.menuOpen) this.openMenu(tab.dataset.tab);
-          });
         });
         document.getElementById('tabbar-scrim').addEventListener('click', () => this.closeMenu());
         document.addEventListener('keydown', (e) => {
@@ -3616,7 +3594,7 @@
         document.getElementById('navbar-title').textContent = meta.title || '';
         const backBtn = document.getElementById('nav-back');
         backBtn.hidden = !meta.pushed;
-        document.getElementById('nav-menu').hidden = !!meta.pushed;
+        document.getElementById('nav-menu').hidden = true;
         if (meta.pushed) {
           const parent = this.SCREENS[this.parentScreen] && this.SCREENS[this.parentScreen].tab
             ? this.SCREENS[this.parentScreen] : this.SCREENS.home;
