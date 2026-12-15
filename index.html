@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-wXxivRNEH6ujW1rF0PQc/CNdtopcvf2UtJ+l55ZMnpk=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-w+hRJKg0VVgo2XX98GxqIS6T1YwHlqgNixUcNtEvmPM=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1469,6 +1469,7 @@
   <div id="overlay-root"></div>
 
   <script src="data.js"></script>
+  <script src="lexicon.js"></script>
   <script>
     // ============================================================
     // iTaukei Language Learning App — Main JavaScript
@@ -1525,6 +1526,8 @@
     const DAY_MS = 24 * 60 * 60 * 1000;
     // Spaced repetition intervals in days (Leitner-inspired)
     const REVIEW_INTERVALS_DAYS = [1, 3, 7, 14, 30, 90];
+    // Saved-progress format. 2: word schedules keyed by lexicon.js ids.
+    const PROGRESS_VERSION = 2;
     // Most questions in one review session; the rest wait for the next one.
     const REVIEW_SESSION_MAX = 20;
     // XP for finishing a review: per question, up to a cap per session.
@@ -1587,7 +1590,13 @@
         if (m && LESSONS[m[1]] && typeof App !== 'undefined') {
           if (this._generated.has(id)) return this._generated.get(id);
           const pool = App.buildVocabPool(LESSONS[m[1]].exercises);
-          const entry = pool.entries.find(e => e.key.replace(/\s+/g, '_') === m[3]);
+          let entry = pool.entries.find(e => e.key.replace(/\s+/g, '_') === m[3]);
+          if (!entry) {
+            // The word was respelled since this id was stored: find its
+            // current spelling through the word list's old spellings.
+            const lex = App.lexEntry(App.lexIdOfLegacy(`${m[1]}|${m[3].replace(/_/g, ' ')}`));
+            if (lex) entry = pool.entries.find(e => e.key === App.vocabKey(lex.fijian));
+          }
           const made = entry
             ? App.makeVocabExercise(m[1], { format: m[2], lead: 'Which word means' }, entry, pool)
             : null;
@@ -1643,7 +1652,7 @@
             const parsed = JSON.parse(raw);
             // Merge parsed progress over defaults to ensure all fields exist
             this._progressCache = this._sanitizeProgress({ ...this._defaultProgress(), ...parsed });
-            if (this._slimTrackedEntries(this._progressCache) | this._foldWordEntries(this._progressCache)) {
+            if (this._runMigrations(this._progressCache)) {
               try { localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache)); } catch (e) { /* keep in memory */ }
             }
             return this._progressCache;
@@ -1671,8 +1680,9 @@
           lessonMastery: {},
           exerciseMastery: {},  // Per-exercise mastery: matching needs 5 reps
           wrongAnswers: [],
-          // Word schedule: "unit1|bula" -> { stage, due, reps, lapses, seen,
-          // updatedAt, mastered }. See recordWord.
+          // Word schedule: word id from lexicon.js ("w0001") -> { stage,
+          // due, reps, lapses, seen, updatedAt, mastered }. See recordWord.
+          // Before version 2 the key was "unit1|bula" (see _migrateWordIds).
           words: {},
           // XP earned per local day ("2026-12-10": 120), for the weekly chart.
           xpByDay: {},
@@ -1682,7 +1692,7 @@
           // XP earned per device, "deviceId" -> total. Lets two devices' XP be
           // added together on merge instead of one overwriting the other.
           xpLedger: {},
-          version: 1
+          version: PROGRESS_VERSION
         };
       },
 
@@ -2160,6 +2170,55 @@
         return changed;
       },
 
+      // ---- Format changes to saved progress ------------------------------
+      // Every step is safe to run again on data it has already changed, so
+      // all of them run on every load and after every cloud merge (another
+      // device may still be on an older app). `version` records the newest
+      // format this progress has been through.
+      _runMigrations(p) {
+        let changed = !!(this._slimTrackedEntries(p) | this._migrateWordIds(p) | this._foldWordEntries(p));
+        if ((p.version || 1) < PROGRESS_VERSION && typeof LEXICON !== 'undefined') {
+          p.version = PROGRESS_VERSION;
+          changed = true;
+        }
+        return changed;
+      },
+
+      // Version 2: word schedules move from "unit7|dalo" (unit plus exact
+      // spelling) to the word's permanent id in lexicon.js ("w0123"). A
+      // spelling fix used to strand a schedule under the old spelling, and
+      // the same word in two units had two schedules. Old ids are found
+      // through the word list's old spellings. When several old schedules
+      // belong to one word, the most advanced is kept. A schedule already
+      // under the new id is replaced only by a more recently updated one.
+      // An old id that can't be matched to a word is left exactly as it is.
+      _migrateWordIds(p) {
+        if (typeof App === 'undefined' || !p || !p.words) return false;
+        const groups = new Map();
+        Object.keys(p.words).forEach(oldId => {
+          if (!oldId.includes('|')) return;
+          const id = App.lexIdOfLegacy(oldId);
+          if (!id) return;
+          if (!groups.has(id)) groups.set(id, []);
+          groups.get(id).push(oldId);
+        });
+        groups.forEach((oldIds, id) => {
+          const best = oldIds.map(k => p.words[k]).reduce((x, y) => (this._moreAdvanced(y, x) ? y : x));
+          const cur = p.words[id];
+          if (!cur || (best.updatedAt || 0) > (cur.updatedAt || 0)) p.words[id] = { ...best };
+          oldIds.forEach(k => { delete p.words[k]; });
+        });
+        return groups.size > 0;
+      },
+
+      // True when word card a is further along than b.
+      _moreAdvanced(a, b) {
+        const rank = (c) => [c.mastered ? 1 : 0, c.stage || 0, c.reps || 0, c.updatedAt || 0];
+        const ra = rank(a), rb = rank(b);
+        for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] > rb[i];
+        return false;
+      },
+
       // Word schedules due now, as review entries.
       getDueWords(now = Date.now()) {
         const words = this.progress.words || {};
@@ -2310,6 +2369,10 @@
         });
 
         merged.lastModified = Math.max(a.lastModified || 0, b.lastModified || 0);
+        // A device still on the old app can send old word ids: move them
+        // to word-list ids so the cloud copy settles on one format.
+        this._migrateWordIds(merged);
+        merged.version = Math.max(a.version || 1, b.version || 1);
         // Firestore rejects undefined values; a JSON round trip drops them.
         return JSON.parse(JSON.stringify(merged));
       },
@@ -2317,8 +2380,7 @@
       // Replace this device's progress (used after a cloud merge).
       replaceProgress(newProgress) {
         this._progressCache = this._sanitizeProgress({ ...this._defaultProgress(), ...newProgress });
-        this._slimTrackedEntries(this._progressCache);
-        this._foldWordEntries(this._progressCache);
+        this._runMigrations(this._progressCache);
         try {
           localStorage.setItem('taukei_progress', JSON.stringify(this._progressCache));
         } catch (e) { /* storage full: keep in memory */ }
@@ -2361,6 +2423,7 @@
     window.DataManager = DataManager;
     window.SKILL_TREE = SKILL_TREE;
     window.LESSONS = LESSONS;
+    window.LEXICON = typeof LEXICON !== 'undefined' ? LEXICON : [];
     window.SOURCES = SOURCES;
 
     // Listen for storage events from other tabs (multi-tab sync)
@@ -5247,10 +5310,79 @@
       },
 
       // ---- Words on the review schedule ------------------------------------
-      // A word is identified by its unit and its normalised Fijian form:
-      // "unit7|dalo". The unit's vocabulary pool supplies its meaning and
-      // sources when it comes back for review.
+      // A word is identified by its permanent id in lexicon.js ("w0123"),
+      // the master word list built from data.js by scripts/build-lexicon.js.
+      // A word in several units has one id, and a respelled word keeps its
+      // id (the old spelling is listed in its aliases). A unit's vocabulary
+      // pool supplies its meaning and sources when it comes back for review.
+      // Older progress used "unit7|dalo"; those ids still work here and are
+      // moved to word-list ids by DataManager._migrateWordIds.
       _vocabPools: new Map(),
+      _lex: null,
+
+      lexIndex() {
+        if (this._lex) return this._lex;
+        const byId = new Map(), byKey = new Map(), retiredByKey = new Map(), byAlias = new Map();
+        (typeof LEXICON !== 'undefined' && Array.isArray(LEXICON) ? LEXICON : []).forEach(e => {
+          byId.set(e.id, e);
+          const key = this.vocabKey(e.fijian);
+          (e.retired ? retiredByKey : byKey).set(key, e);
+          (e.aliases || []).forEach(a => {
+            if (!byAlias.has(a)) byAlias.set(a, []);
+            byAlias.get(a).push(e);
+          });
+        });
+        this._lex = { byId, byKey, retiredByKey, byAlias };
+        return this._lex;
+      },
+
+      lexEntry(id) {
+        const e = id ? this.lexIndex().byId.get(id) : null;
+        return e && !e.retired ? e : null;
+      },
+
+      // The word-list id of a word in a unit, or the old-style id when the
+      // word list doesn't have it (only if lexicon.js is out of date).
+      wordIdForKey(lessonId, key) {
+        const e = this.lexIndex().byKey.get(key);
+        return e ? e.id : `${lessonId}|${key}`;
+      },
+
+      // The word-list id for an old "unit7|dalo" id, or null if no word
+      // matches: the current spelling first, then old spellings (the one
+      // taught in that unit first), then a retired spelling's successor.
+      lexIdOfLegacy(oldId) {
+        const i = String(oldId).indexOf('|');
+        if (i < 0) return null;
+        const unit = String(oldId).slice(0, i), key = String(oldId).slice(i + 1);
+        const lex = this.lexIndex();
+        if (lex.byKey.has(key)) return lex.byKey.get(key).id;
+        const aliased = (lex.byAlias.get(key) || []).filter(e => !e.retired);
+        if (aliased.length) return (aliased.find(e => (e.units || []).includes(unit)) || aliased[0]).id;
+        let e = lex.retiredByKey.get(key);
+        for (let hops = 0; e && e.retired && e.mergedInto && hops < 10; hops++) e = lex.byId.get(e.mergedInto);
+        return e && !e.retired ? e.id : null;
+      },
+
+      // The unit a word is reviewed in: one the learner has finished if
+      // possible, preferring the training manual's wording [14].
+      wordUnitOf(wordId) {
+        const s = String(wordId);
+        if (s.includes('|')) return s.split('|')[0];
+        const e = this.lexEntry(s);
+        if (!e) return null;
+        const key = this.vocabKey(e.fijian);
+        const done = new Set(DataManager.progress.completedLessons || []);
+        let best = null, bestScore = -1;
+        (e.units || []).forEach(u => {
+          const pool = this.vocabPoolOf(u);
+          const entry = pool && pool.entries.find(x => x.key === key);
+          if (!entry) return;
+          const score = (done.has(u) ? 2 : 0) + ((entry.sources || []).includes('[14]') ? 1 : 0);
+          if (score > bestScore) { best = u; bestScore = score; }
+        });
+        return best;
+      },
 
       vocabPoolOf(lessonId) {
         if (!LESSONS[lessonId]) return null;
@@ -5269,18 +5401,21 @@
         const slot = lessonId && this.vocabSlotOf(exercise);
         if (!slot) return null;
         const key = this.vocabKey(slot.fijian);
-        return this.vocabPoolOf(lessonId).entries.some(e => e.key === key) ? `${lessonId}|${key}` : null;
+        return this.vocabPoolOf(lessonId).entries.some(e => e.key === key) ? this.wordIdForKey(lessonId, key) : null;
       },
 
       wordIdOfPair(exercise, pair) {
         const lessonId = exercise && this.lessonIdOf(exercise.id);
         if (!lessonId || !pair || !pair.fijian) return null;
         const key = this.vocabKey(pair.fijian);
-        return this.vocabPoolOf(lessonId).entries.some(e => e.key === key) ? `${lessonId}|${key}` : null;
+        return this.vocabPoolOf(lessonId).entries.some(e => e.key === key) ? this.wordIdForKey(lessonId, key) : null;
       },
 
       wordEntry(wordId) {
-        const [lessonId, key] = String(wordId).split('|');
+        const lessonId = this.wordUnitOf(wordId);
+        if (!lessonId) return null;
+        const s = String(wordId);
+        const key = s.includes('|') ? s.slice(s.indexOf('|') + 1) : this.vocabKey(this.lexEntry(s).fijian);
         const pool = this.vocabPoolOf(lessonId);
         return (pool && pool.entries.find(e => e.key === key)) || null;
       },
@@ -5289,7 +5424,7 @@
       // recognise it (Fijian to English), then recall it (English to
       // Fijian), then type it.
       wordReviewExercise(wordId) {
-        const [lessonId] = String(wordId).split('|');
+        const lessonId = this.wordUnitOf(wordId);
         const entry = this.wordEntry(wordId);
         if (!entry) return null;
         const pool = this.vocabPoolOf(lessonId);

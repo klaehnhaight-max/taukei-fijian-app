@@ -17,6 +17,8 @@
  *   9. Every exercise has an id, and no two exercises share one (progress is keyed by id).
  *  10. Every exercise cites at least one source.
  *  11. Every unit's grammar note names its chapter; culture notes cite known sources.
+ *  12. lexicon.js (the master word list) is up to date with data.js, so every
+ *      word question has a permanent word id (run node scripts/build-lexicon.js).
  *
  * Exits non-zero and prints offending ids if any check fails.
  */
@@ -297,6 +299,16 @@ for (const unitId of Object.keys(LESSONS)) {
     if (!Array.isArray(c.sources) || !c.sources.length) failures.push(`${unitId}: culture note ${i + 1} cites no sources`);
     else c.sources.forEach(k => { if (!SOURCES[k]) failures.push(`${unitId}: culture note ${i + 1} cites unknown source ${k}`); });
   });
+}
+
+// ─── Check 12: the master word list ────────────────────────────────
+// Learners' review schedules are stored under lexicon.js word ids, so every
+// word in data.js must be in it. Rebuilding keeps every id and records a
+// respelled word's old spelling, so schedules carry over.
+{
+  checked++;
+  const lex = require('./scripts/build-lexicon.js').check();
+  if (!lex.ok) failures.push(lex.message);
 }
 
 // ─── Report ────────────────────────────────────────────────────────
