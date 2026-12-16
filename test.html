@@ -3056,8 +3056,8 @@
                 app.currentScreen = s;
                 assert(!win.AppUpdates.canRefresh(), 'must not reload ' + s);
               }
-              const notes = app.renderSettings().querySelectorAll('[data-release="15"]');
-              assert(notes.length === 1 && notes[0].textContent.includes('Beta 15'), 'one release note');
+              const notes = app.renderSettings().querySelectorAll('[data-release="16"]');
+              assert(notes.length === 1 && notes[0].textContent.includes('Beta 16'), 'one release note');
             } finally { app.currentScreen = screen; }
           }
         },

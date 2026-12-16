@@ -9,7 +9,7 @@ window.BetaInbox = {
         fields:{
           kind:{stringValue:kind}, message:{stringValue:message},
           rating:{integerValue:String(rating)}, context:{stringValue:context},
-          version:{stringValue:'15'}
+          version:{stringValue:'16'}
         }
       },
       currentDocument:{exists:false},

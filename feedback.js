@@ -144,6 +144,64 @@
     dialog.showModal();
   }
 
+  const usageDetails = 'Share visit dates, active time, app or browser use and lesson counts with the owner. Random IDs link visits on this browser. No names or answers.';
+
+  function usageRow() {
+    const usage = window.BetaUsage;
+    if (!usage) return;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'switch';
+    toggle.setAttribute('role', 'switch');
+    toggle.setAttribute('aria-label', 'Share beta usage');
+    toggle.setAttribute('aria-describedby', 'usage-explanation');
+    const row = App.makeRow({title:'Share beta usage', sub:usageDetails, trailing:toggle});
+    const note = row.querySelector('.row-sub');
+    note.id = 'usage-explanation';
+    note.setAttribute('aria-live','polite');
+    const update = () => {
+      toggle.setAttribute('aria-checked', String(usage.isEnabled()));
+      toggle.disabled = !window.Insights.enabled();
+      note.textContent = toggle.disabled
+        ? (window.Insights.browserOptOut() ? 'Off by browser preference.' : 'Resume local counting in Progress to enable sharing.')
+        : usageDetails + ' Turning this off stops future sharing and clears unsent counts.';
+    };
+    update();
+    toggle.onclick = () => {
+      const saved = usage.isEnabled() ? usage.disable() : usage.enable();
+      update();
+      if (!saved) note.textContent = 'Could not save this choice. Check your browser storage.';
+    };
+    return row;
+  }
+
+  // Keep the lesson and tour usable without a decision. Only an explicit
+  // opt-in can create the first visit. Declining never disables feedback.
+  function offerUsage(host) {
+    const usage = window.BetaUsage;
+    if (!usage || usage.choice() !== null || !window.Insights.enabled()) return;
+    if (host.querySelector('.usage-invite, .beta-invitation')) return;
+    const card = document.createElement('section');
+    card.className = 'sources-note usage-invite';
+    card.setAttribute('aria-labelledby','usage-title');
+    card.innerHTML = '<strong id="usage-title">Share usage to improve the beta?</strong><p></p><div></div>';
+    const detail = card.querySelector('p');
+    detail.textContent = usageDetails + ' Change this in Settings.';
+    const choose = on => {
+      const saved = on ? usage.enable() : usage.disable();
+      if (!saved) {
+        detail.setAttribute('role','status');
+        detail.textContent = 'Could not save this choice. Sharing stays off.';
+        card.querySelector('div').remove();
+        return;
+      }
+      card.remove();
+      host.querySelector('.beta-links button')?.focus({preventScroll:true});
+    };
+    card.querySelector('div').append(action('No thanks', () => choose(false)), action('Share usage', () => choose(true)));
+    host.querySelector('.beta-links').before(card);
+  }
+
   function refresh(now = new Date()) {
     const screen = window.App.currentScreen;
     const page = root.firstElementChild;
@@ -160,7 +218,8 @@
       else host.append(links);
     }
     if (!home || document.hidden || host.querySelector('.beta-invitation')) return;
-    if (!schedule(now, undefined, true)) return;
+    if (!schedule(now, undefined, true)) return offerUsage(host);
+    host.querySelector('.usage-invite')?.remove();
     const invite = document.createElement('section');
     invite.className = 'beta-invitation';
     invite.setAttribute('aria-label','Optional first-week survey');
@@ -171,7 +230,7 @@
     }));
     host.querySelector('.beta-links').before(invite);
   }
-  window.BetaFeedback = {schedule, refresh, open};
+  window.BetaFeedback = {schedule, refresh, open, usageRow};
   // No re-rendering or wrapping App methods. Observe only page replacements.
   new MutationObserver(() => refresh()).observe(root,{childList:true});
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

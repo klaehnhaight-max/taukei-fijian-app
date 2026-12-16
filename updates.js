@@ -4,7 +4,7 @@
   'use strict';
   if (!window.App || window.AppUpdates) return;
 
-  const note = 'Take the quick tour, find installation help and send feedback from the app.';
+  const note = 'You can now choose to share visit and lesson counts to help improve the beta. Sharing starts off.';
   const workers = navigator.serviceWorker;
   let ready = false;
   let timer;
@@ -27,10 +27,10 @@
     canRefresh,
     settingsRow() {
       const row = App.makeRow({
-        title: 'What’s new · Beta 15',
+        title: 'What’s new · Beta 16',
         sub: note + (ready ? ' Update ready. Return to Learn or reopen the app to finish.' : '')
       });
-      row.dataset.release = '15';
+      row.dataset.release = '16';
       return row;
     }
   };

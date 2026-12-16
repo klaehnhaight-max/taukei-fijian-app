@@ -22,8 +22,30 @@ jobs:
         run: node scripts/test-report.cjs
       - name: Check reminder timing
         run: node scripts/send-reminders.test.js
+      - name: Check usage consent, sessions and dashboard totals
+        run: |
+          node scripts/test-usage.cjs
+          node scripts/test-usage-dashboard.cjs
       - name: Check CSP hashes match the inline scripts
         run: node scripts/update-csp.js --check
+
+  beta-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check submissions against an isolated Firestore emulator
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsS --retry 3 https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.22.0.jar -o firestore.jar
+          echo "9b6498b7f62714d67f48f59b3818883cd682dbcd46b9f59511de81c97bb5166c  firestore.jar" | sha256sum -c -
+          node "$GITHUB_WORKSPACE/scripts/test-beta-rules.cjs" "$RUNNER_TEMP/firestore.jar"
 
   browser-tests:
     runs-on: ubuntu-latest

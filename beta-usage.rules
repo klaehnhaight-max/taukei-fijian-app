@@ -1,0 +1,36 @@
+// Add inside match /databases/{database}/documents alongside beta-feedback.rules.
+// One immutable increment per random document ID. All fields are required.
+// device and session are random IDs, never account IDs. day and firstDay
+// are Fiji calendar days, independent of upload time for offline sessions.
+match /betaUsage/{id} {
+  function usageId(s) {
+    return s is string && s.size() == 32 && s.matches('[0-9a-f]{32}');
+  }
+  function usageDay(s) {
+    let parts = s.split('-');
+    return timestamp.date(int(parts[0]), int(parts[1]), int(parts[2]));
+  }
+  function validUsageDay(s) {
+    return s is string && s.size() == 10
+      && s.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])')
+      && usageDay(s).day() == int(s.split('-')[2]);
+  }
+  function validUsage() {
+    let d = request.resource.data;
+    let fields = ['device', 'session', 'day', 'firstDay', 'seconds',
+                  'starts', 'finishes', 'mode', 'createdAt'];
+    return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+      && usageId(id) && usageId(d.device) && usageId(d.session)
+      && validUsageDay(d.day) && validUsageDay(d.firstDay)
+      && usageDay(d.firstDay) <= usageDay(d.day)
+      && d.seconds is int && d.seconds >= 0 && d.seconds <= 3600
+      && d.starts is int && d.starts >= 0 && d.starts <= 100
+      && d.finishes is int && d.finishes >= 0 && d.finishes <= 100
+      && d.mode is string && d.mode.size() <= 7 && d.mode in ['app', 'browser']
+      && d.createdAt == request.time;
+  }
+  // Guests can submit only. No updates, deletes, or access to admin roles.
+  allow create: if validUsage();
+  allow read: if request.auth != null && request.auth.token.email_verified == true
+    && get(/databases/$(database)/documents/betaAdmins/$(request.auth.uid)).data.active == true;
+}

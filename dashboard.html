@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Beta inbox · iTaukei</title>
+  <title>Beta dashboard · iTaukei</title>
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="install.css">
   <style>
@@ -38,16 +38,18 @@
     footer a {color:var(--primary)}
     @media(max-width:640px){#stats{grid-template-columns:repeat(2,1fr)}.filters select{width:100%} time{margin-left:0}}
   </style>
+  <link rel="stylesheet" href="usage-dashboard.css">
   <script defer src="firebase-config.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script defer src="usage-dashboard.js"></script>
   <script defer src="dashboard.js"></script>
 </head>
 <body class="beta-page">
   <header class="beta-brand"><img width="42" height="42" src="icons/icon-192.png" alt=""><strong>iTaukei</strong><span>Owner</span></header>
   <main>
-    <h1>Beta inbox</h1>
+    <h1>Beta dashboard</h1>
     <p id="status" role="status">Connecting to the dashboard…</p>
     <form id="credentials" hidden>
       <label>App email<input id="email" type="email" required autocomplete="username" inputmode="email"></label>
@@ -59,8 +61,52 @@
       <button id="verify" hidden>Send verification email</button>
       <button id="refresh" hidden>Refresh</button>
       <button id="logout" hidden>Sign out</button>
+      <a id="jump" href="#inbox" hidden>Go to feedback ↓</a>
     </div>
+    <section id="usage" aria-labelledby="activity-title" hidden>
+      <div class="activity-heading">
+        <h2 id="activity-title">App activity</h2>
+        <div id="usage-period" role="group" aria-label="Activity period">
+          <button type="button" data-days="1" aria-pressed="false">Today</button>
+          <button type="button" data-days="7" aria-pressed="true">7 days</button>
+          <button type="button" data-days="30" aria-pressed="false">30 days</button>
+          <button type="button" data-days="0" aria-pressed="false">All time</button>
+        </div>
+      </div>
+      <p class="activity-note">Only browsers that opted in are counted. One person can use several browsers or devices, and people can share a device.</p>
+      <p id="usage-status" role="status"></p>
+      <div id="usage-results" hidden>
+        <div id="usage-overview" class="activity-cards"></div>
+        <div id="usage-detail">
+          <div class="activity-panels">
+            <div class="activity-panel">
+              <h3 id="usage-title">Daily active browsers</h3>
+              <p id="usage-recent"></p>
+              <div id="usage-chart" aria-hidden="true"></div>
+              <div id="usage-axis" aria-hidden="true"></div>
+            </div>
+            <dl id="usage-stats" class="activity-panel"></dl>
+          </div>
+          <details>
+            <summary>Daily breakdown</summary>
+            <table>
+              <caption id="usage-caption"></caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Browsers</th><th scope="col">Visits</th><th scope="col">Active time</th></tr></thead>
+              <tbody id="usage-days"></tbody>
+            </table>
+          </details>
+        </div>
+        <details>
+          <summary>How these numbers work</summary>
+          <p>New browsers first shared activity in this period. Returning browsers came back on a later Fiji date. A browser can be both new and returning. Clearing app data can make a browser look new.</p>
+          <p>A visit is a session. After 30 minutes away, the next session counts as another visit. Active time excludes time in the background and pauses after a minute of inactivity. Only time and activity inside the selected dates count.</p>
+          <p>Lesson starts and finishes are separate counts. A lesson can start on one date and finish on another. App visits include time in standalone mode. All other visits count as browser visits. Neither count measures installations.</p>
+          <p>Activity reflects reports received so far. Offline or blocked submissions can leave gaps. Days before reporting began have no recorded activity.</p>
+        </details>
+      </div>
+    </section>
     <section id="inbox" aria-label="Tester responses" hidden>
+      <h2>Beta inbox</h2>
       <div id="stats">
         <div>Responses<b id="total"></b></div>
         <div>Bugs<b id="bugs"></b></div>
