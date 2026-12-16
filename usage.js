@@ -15,6 +15,7 @@
   const day = ms => new Date(ms + 12 * 3600000).toISOString().slice(0,10);
   const mode = navigator.standalone || window.matchMedia?.('(display-mode: standalone)').matches ? 'app' : 'browser';
   let visit, pending, tick, timer, sending, retryAt = 0, delay = 15000;
+  let mayResume = false;
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
   }
@@ -36,6 +37,7 @@
   }
   function isEnabled() { return choice() === 'yes' && allowed(); }
   function forget() {
+    mayResume = false;
     clearInterval(timer);
     sending?.abort();
     timer = sending = visit = pending = null;
@@ -146,7 +148,10 @@
     tick = now;
   }
   function activity(counter) {
-    if (!timer || !visit || document.hidden) return;
+    if (document.hidden) return;
+    // Some webviews deliver input before (or instead of) a window focus event.
+    if (!timer && mayResume) sync(true);
+    if (!timer || !visit) return;
     const now = Date.now();
     if (now - visit.last >= idle || counter) {
       if (!isEnabled()) return forget();
@@ -177,19 +182,21 @@
       timer = null;
     }
   }
-  function sync() {
+  function sync(interaction = false) {
     if (!isEnabled()) {
       if (choice() === 'yes') disable();
       else forget();
       return;
     }
+    mayResume = true;
     if (!production || document.hidden || timer || !window.crypto?.randomUUID) return;
+    if (!interaction && !document.hasFocus()) return;
     begin(Date.now());
     if (visit) timer = setInterval(checkpoint, 15000);
   }
   function enable() {
     if (!allowed() || !save(pref, 'yes')) return false;
-    sync();
+    sync(true);
     return isEnabled();
   }
   window.BetaUsage = {
@@ -198,14 +205,23 @@
   };
   if (!production) return;
   for (const type of ['pointerdown','keydown','wheel','touchstart']) {
-    window.addEventListener(type, () => activity(), {passive:true,capture:true});
+    window.addEventListener(type, () => {
+      // Scrolling over an unfocused window needn't move focus to it.
+      if (timer || type !== 'wheel') activity();
+    }, {passive:true,capture:true});
   }
   document.addEventListener('visibilitychange', () => document.hidden ? checkpoint(true) : sync());
+  window.addEventListener('blur', () => checkpoint(true));
+  window.addEventListener('focus', () => sync());
   window.addEventListener('pagehide', () => checkpoint(true));
-  window.addEventListener('pageshow', sync);
+  window.addEventListener('pageshow', () => sync());
   window.addEventListener('online', () => { retryAt = 0; drain(); });
   window.addEventListener('storage', e => {
-    if (!e.key || e.key === pref || e.key === window.Insights?.offKey) sync();
+    if (e.key && e.key !== pref && e.key !== window.Insights?.offKey) return;
+    // A peer can see the opt-in before its new browser ID. Never start a
+    // visit from a storage event, but apply opt-outs immediately in every tab.
+    if (isEnabled()) mayResume = true;
+    else sync();
   });
   sync();
 })();

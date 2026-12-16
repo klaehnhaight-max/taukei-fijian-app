@@ -1,16 +1,17 @@
 // node scripts/test-usage.cjs. The clock, storage, browser lifecycle and REST endpoint are local fakes.
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
+const {summarize} = require('../usage-dashboard.js');
 const source = require('node:fs').readFileSync(require.resolve('../usage.js'), 'utf8');
 const settle = () => new Promise(resolve => setImmediate(resolve));
 const base = Date.parse('2026-12-17T10:00:00+12:00');
 let seq = 0;
-function app({now = base, store = new Map(), frame = false, browser = {}, path = '/taukei-fijian-app/',
+function app({now = base, store = new Map(), frame = false, focused = true, browser = {}, path = '/taukei-fijian-app/',
               origin = 'https://klaehnhaight-max.github.io', offline = false, blocked = false} = {}) {
   const events = {}, writes = [], replies = [];
   const on = (name, fn) => { events[name] = fn; };
   const emit = (name, data) => events[name]?.(data);
-  const document = {hidden:false, addEventListener:on};
+  const document = {hidden:false, hasFocus:() => focused, addEventListener:on};
   const navigator = {onLine:!offline, ...browser};
   let timer, counting = true;
   const ctx = {
@@ -43,12 +44,73 @@ function app({now = base, store = new Map(), frame = false, browser = {}, path =
     usage:ctx.BetaUsage, store, emit, replies, writes, navigator,
     advance(seconds) { now += seconds * 1000; timer?.(); },
     show(visible) { document.hidden = !visible; emit('visibilitychange'); },
+    focus(on) { focused = on; emit(on ? 'focus' : 'blur'); },
     count(on) { counting = on; ctx.BetaUsage.sync(); },
     get data() { return writes.map(w => w.fields); }
   };
 }
 
 (async() => {
+  // Consent can reach other visible tabs before the initiating tab saves its ID.
+  const key = 'taukei_beta_usage_v1_choice';
+  const learner = app(), peers = [app(),app()];
+  const store = learner.store;
+  const tabs = [learner,...peers];
+  const advanceAll = seconds => tabs.forEach(tab => tab.advance(seconds));
+  const totals = () => {
+    // A packet retried across tabs still creates only one Firestore document.
+    const packets = new Map(tabs.flatMap(tab => tab.writes.map(w => [w.write.update.name,w.fields])));
+    const t = summarize([...packets.values()],'2026-12-17',1);
+    return [t.browsers,t.visits,t.seconds,t.starts,t.finishes];
+  };
+  learner.usage.enable();
+  for (const tab of peers) {
+    tab.store.set(key,store.get(key));
+    tab.emit('storage',{key});
+  }
+  await settle();
+  assert.deepEqual(totals(),[1,1,0,0,0]);
+  learner.usage.startLesson();
+  advanceAll(60);
+  await settle();
+  assert.deepEqual(totals(),[1,1,60,1,0]);
+  assert.ok(peers.every(tab => tab.writes.length === 0));
+  learner.emit('pointerdown');
+  advanceAll(15);
+  learner.usage.finishLesson();
+  learner.focus(false);
+  await settle();
+  assert.deepEqual(totals(),[1,1,75,1,1]);
+  const background = app({store,now:base+75000,focused:false});
+  tabs.push(background);
+  background.emit('pageshow');
+  background.emit('wheel');
+  advanceAll(60);
+  await settle();
+  assert.deepEqual(totals(),[1,1,75,1,1]);
+  assert.equal(background.writes.length,0);
+  background.focus(true);
+  advanceAll(15);
+  background.focus(false);
+  await settle();
+  assert.deepEqual(totals(),[1,1,90,1,1]);
+  background.emit('pointerdown');
+  advanceAll(10);
+  background.show(false);
+  await settle();
+  assert.deepEqual(totals(),[1,1,100,1,1]);
+  background.show(true);
+  background.focus(true);
+  advanceAll(15);
+  learner.usage.disable();
+  background.emit('storage',{key});
+  advanceAll(60);
+  background.emit('pointerdown');
+  background.usage.startLesson();
+  background.show(false);
+  assert.equal(store.size,1);
+  assert.deepEqual(totals(),[1,1,100,1,1]);
+
   const a = app();
   assert.equal(a.usage.choice(),null);
   a.usage.startLesson();

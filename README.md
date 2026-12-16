@@ -139,7 +139,7 @@ Use Refresh to fetch the newest entries. **App activity** covers Today, 7 days, 
 
 Each opted-in browser profile counts once in the selected period. One person can use multiple devices, clear site data or opt in again after withdrawing. People may also share a device. Treat these counts as estimates of participation. They cannot measure sign-ups, installations or visits before opt-in.
 
-A new visit follows 30 minutes of inactivity. The active clock pauses when the page is hidden and after one minute without interaction. Returning means activity on a later Fiji date than the first recorded day. A browser can be new and return during the same week. Regular lesson starts include retries. Finishes count reaching results with at least one answer, regardless of score. Both exclude placement and review. Starts and finishes may fall on different days.
+A new visit follows 30 minutes of inactivity. Opting in starts counting in the current tab. Other open tabs wait for focus or interaction. The active clock pauses when the page loses focus, is hidden or has gone one minute without interaction. Returning means activity on a later Fiji date than the first recorded day. A browser can be new and return during the same week. Regular lesson starts include retries. Finishes count reaching results with at least one answer, regardless of score. Both exclude placement and review. Starts and finishes may fall on different days.
 
 The dashboard reads up to 5,000 increments plus one to detect a partial result. It flags partial or unavailable data. Offline delivery may lag. Guest submissions are unauthenticated and self-reported. Monitor Firebase usage during testing.
 
