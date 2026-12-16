@@ -2244,6 +2244,48 @@
           }
         },
         {
+          name: 'Mistake notebook uses current corrections, filters items and protects early practice',
+          fn: () => {
+            const A = win.App, D = win.DataManager, doc = win.document;
+            const open = () => {
+              A.go('review');
+              doc.querySelector('#app-container .notebook-row').click();
+              return win.Overlay.stack.at(-1).panel.querySelector('.notebook');
+            };
+            try {
+              const empty = open();
+              assert(empty.textContent.includes('A fresh page'), 'empty notebook');
+              win.Overlay.closeAll();
+              D.recordWord('w0001',true);
+              D.recordWord('w0679',false); // no longer a translation
+              D.recordWord('w0007',false);
+              D.recordWrongAnswer(win.ExerciseIndex.resolve('unit1-4'));
+              D.recordCorrectAnswer(win.ExerciseIndex.resolve('unit1-6b'));
+              const saved = JSON.stringify(D.progress);
+              const body = open();
+              const cards = () => body.querySelectorAll('.notebook-item');
+              assert(cards().length === 2, 'only active misses');
+              const filter = text => Array.from(body.querySelectorAll('.notebook-filters button')).find(b=>b.textContent===text).click();
+              filter('Words');
+              assert(cards().length === 1 && /vinaka/i.test(cards()[0].textContent), 'word filter');
+              filter('Questions');
+              const card = cards()[0], key = card.querySelector('.notebook-answer');
+              assert(cards().length === 1 && key.hidden, 'question filter hides solution initially');
+              card.querySelector('.notebook-toggle').click();
+              assert(!key.hidden && key.textContent.includes('Ni sa yadra'), 'current model sentence revealed');
+              key.querySelector('button').click();
+              const lesson = A.currentLesson;
+              assert(lesson.isNotebook && lesson.isReview && lesson.xp === 0, 'notebook review earns no extra XP');
+              assert(lesson.exercises.length === 1 && lesson.exercises[0].id === 'unit1-4', 'practise the selected item');
+              A.recordResult(lesson.exercises[0],true);
+              assert(JSON.stringify(D.progress) === saved, 'early retry does not move review dates');
+            } finally {
+              win.Overlay.closeAll();
+              A.reviewMode = false; A.currentLesson = null; A.exerciseResults = []; A.go('home');
+            }
+          }
+        },
+        {
           name: 'Review tab shows what is coming up',
           fn: () => {
             win.DataManager.recordWord('unit1|bula', true);

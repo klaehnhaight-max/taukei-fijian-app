@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-fP7C5t7CxIO/gKl+mwrcfaefk+JTCUZAet7/w3c078g=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-UN7CWbP6iH4HXzo5IA9zwrr0/LxqjmfoRxyzoEv0lc0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1465,6 +1465,7 @@
 
   <link rel="stylesheet" href="install.css">
   <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="notebook.css">
   <script src="firebase-config.js"></script>
 </head>
 <body>
@@ -4754,6 +4755,14 @@
         this.exerciseResults.push({ exercise, correct: isCorrect });
         const hold = !!(isCorrect && opts.hold);
         const wordId = this.wordIdOf(exercise);
+        // Notebook retries count as practice. Only scheduled reviews due now
+        // may change a card, including for grammar and sentence questions.
+        if (this.currentLesson?.isNotebook) {
+          const due = wordId ? DataManager.isWordDue(wordId)
+            : DataManager.progress.wrongAnswers.some(wa => wa.exerciseId === exercise.id &&
+              !wa.mastered && wa.nextReviewAt && wa.nextReviewAt <= Date.now());
+          if (!due) return;
+        }
         if (!this._schedulable(wordId)) return;
         if (wordId) {
           DataManager.recordWord(wordId, isCorrect, { hold });
@@ -7600,6 +7609,7 @@
         div.className = 'home-screen review-screen';
         div.appendChild(this.pageHead('Review', 'Words return after 1, 3, 7, 14, 30 and 90 days.'));
 
+        window.MistakeNotebook?.addCard(div);
         const due = DataManager.getWrongAnswersForReview();
         const later = this.upcomingReviews().total;
         if (due.length === 0) {
@@ -8656,6 +8666,7 @@
     });
   </script>
   <script src="install.js"></script>
+  <script src="notebook.js"></script>
   <script src="onboarding.js"></script>
   <script src="inbox.js"></script>
   <script src="usage.js"></script>
