@@ -24,14 +24,39 @@ const BetaUsageDashboard = (() => {
       && ['browser','app'].includes(row.mode);
   }
 
+  // Only observed opt-ins belong in a cohort. A late first packet would
+  // otherwise put returning browsers in the denominator more often than others.
+  function retention(profiles, today, from) {
+    const checkpoints = [1,3,7].map(day => ({day, eligible:0, active:0, available:null}));
+    let excluded = 0;
+    for (const {firstDay, dates} of profiles.values()) {
+      if (firstDay && from && firstDay < from) continue;
+      if (!firstDay || !dates.has(firstDay)) {
+        excluded++;
+        continue;
+      }
+      for (const item of checkpoints) {
+        const target = earlier(firstDay,-item.day);
+        // Today's incomplete observation could unfairly count as a miss.
+        if (target >= today) {
+          const next = earlier(target,-1);
+          if (!item.available || next < item.available) item.available = next;
+          continue;
+        }
+        item.eligible++;
+        if (dates.has(target)) item.active++;
+      }
+    }
+    return {checkpoints, excluded};
+  }
+
   function summarize(rows, today, days) {
     const daily = new Map();
     // Zero selects all history. Keep the chart bounded even then.
     for (let i = (days || 30)-1; i >= 0; i--) {
       daily.set(earlier(today,i), {browsers:new Set(), visits:new Set(), seconds:0});
     }
-    const browserDays = new Set();
-    const devices = new Set(), fresh = new Set(), returning = new Set();
+    const profiles = new Map(), fresh = new Set(), returning = new Set();
     const visits = new Map(), appVisits = new Set();
     let starts = 0, finishes = 0, seconds = 0;
     for (const r of rows) {
@@ -43,8 +68,15 @@ const BetaUsageDashboard = (() => {
         day.visits.add(visit);
         day.seconds += r.seconds;
       }
-      browserDays.add(r.device + r.day);
-      devices.add(r.device);
+      let profile = profiles.get(r.device);
+      if (!profile) {
+        profile = {firstDay:r.firstDay, dates:new Set(), started:false, finished:new Set()};
+        profiles.set(r.device,profile);
+      }
+      if (profile.firstDay !== r.firstDay) profile.firstDay = null;
+      profile.dates.add(r.day);
+      if (r.starts) profile.started = true;
+      if (r.finishes) profile.finished.add(r.day);
       if (!days || daily.has(r.firstDay)) fresh.add(r.device);
       if (r.firstDay < r.day) returning.add(r.device);
       visits.set(visit,(visits.get(visit) || 0) + r.seconds);
@@ -60,12 +92,21 @@ const BetaUsageDashboard = (() => {
     const middle = Math.floor(durations.length / 2);
     const median = !durations.length ? null : durations.length % 2 ? durations[middle]
       : (durations[middle-1] + durations[middle]) / 2;
+    const lessons = {started:0, finished:0, repeat:0};
+    let browserDays = 0;
+    for (const profile of profiles.values()) {
+      browserDays += profile.dates.size;
+      if (profile.started) lessons.started++;
+      if (profile.finished.size) lessons.finished++;
+      if (profile.finished.size >= 2) lessons.repeat++;
+    }
     return {
-      browsers:devices.size, newBrowsers:fresh.size, returning:returning.size,
+      browsers:profiles.size, newBrowsers:fresh.size, returning:returning.size,
       visits:visits.size, appVisits:appVisits.size, starts, finishes, seconds, median,
       average:visits.size ? seconds/visits.size : null,
-      frequency:devices.size ? visits.size/devices.size : null,
-      activeDays:devices.size ? browserDays.size/devices.size : null,
+      frequency:profiles.size ? visits.size/profiles.size : null,
+      activeDays:profiles.size ? browserDays/profiles.size : null,
+      lessons, retention:retention(profiles,today,days ? trend[0].day : null),
       trend
     };
   }
@@ -111,6 +152,78 @@ const BetaUsageDashboard = (() => {
     n.textContent = text;
     return n;
   };
+  function measure(title, count, total, empty) {
+    const row = node('div','');
+    row.className = 'activity-measure';
+    row.append(node('span',title));
+    if (!total) {
+      const pending = node('span',empty);
+      pending.className = 'measure-pending';
+      row.append(pending);
+      return row;
+    }
+    const pct = 100 * count / total;
+    const rate = pct > 0 && pct < 1 ? '<1%' : pct > 99 && pct < 100 ? '>99%' : Math.round(pct) + '%';
+    row.append(node('span',count + ' of ' + total),node('b',rate));
+    const track = node('div','');
+    track.setAttribute('aria-hidden','true');
+    const fill = node('div','');
+    fill.style.width = pct + '%';
+    track.append(fill);
+    row.append(track);
+    return row;
+  }
+  function drawInsights(data,days) {
+    const host = el('usage-insights');
+    host.replaceChildren();
+    if (data.partial) {
+      host.append(node('p','Lesson activity and retention are hidden because the report is incomplete.'));
+      return;
+    }
+    const s = data[days];
+    // Reuse the chart's seven-day query on Today. Expanding the window is opt-in.
+    const cohort = data[days === 1 ? 7 : days];
+    if (!cohort.browsers) return;
+    function panel(title, caption) {
+      const p = node('section','');
+      p.className = 'activity-panel';
+      p.append(node('h3',title),node('p',caption));
+      host.append(p);
+      return p;
+    }
+    const practice = panel('Lesson activity','Share of active browsers in the selected period.');
+    if (s.browsers) {
+      practice.append(measure('Started a lesson',s.lessons.started,s.browsers),
+        measure('Finished a lesson',s.lessons.finished,s.browsers));
+      if (days !== 1) practice.append(measure('Finished on 2+ days',s.lessons.repeat,s.browsers));
+    } else {
+      practice.append(node('p','No activity reported today.'));
+    }
+    const range = days ? label(cohort.trend[0].day) + ' – ' + label(data.today) : 'All time';
+    const returns = panel('Browser retention','First shared · ' + range + '. Only completed Fiji days count.');
+    for (const item of cohort.retention.checkpoints) {
+      if (item.day === 7 && days && days <= 7) {
+        const longer = node('button','View 30 days');
+        longer.type = 'button';
+        longer.onclick = () => {
+          const target = el('usage-period').querySelector('[data-days="30"]');
+          target.focus();
+          target.click();
+        };
+        const more = node('div','');
+        more.className = 'retention-more';
+        more.append(node('span','Day 7 needs a longer window.'),longer);
+        returns.append(more);
+        continue;
+      }
+      returns.append(measure('Active on Day ' + item.day,item.active,item.eligible,
+        item.available ? 'From ' + label(item.available) : 'None eligible'));
+    }
+    if (cohort.retention.excluded) {
+      returns.append(node('p','Excluded from retention due to missing or conflicting first-day reports · ' +
+        cohort.retention.excluded));
+    }
+  }
   function draw(data, days) {
     const s = data[days];
     const dates = !days ? 'Since reporting began' : days === 1 ? label(data.today)
@@ -164,6 +277,7 @@ const BetaUsageDashboard = (() => {
       return tr;
     }));
     el('usage-detail').hidden = !s.browsers && !data[7].browsers;
+    drawInsights(data,days);
     el('usage-results').hidden = data.partial && !s.browsers;
   }
 
@@ -178,7 +292,7 @@ const BetaUsageDashboard = (() => {
       generation++;
       cache = db = null;
       el('usage').hidden = el('usage-results').hidden = true;
-      for (const id of ['usage-status','usage-overview','usage-stats','usage-title','usage-caption','usage-recent','usage-chart','usage-axis','usage-days']) {
+      for (const id of ['usage-status','usage-overview','usage-stats','usage-title','usage-caption','usage-recent','usage-chart','usage-axis','usage-days','usage-insights']) {
         el(id).replaceChildren();
       }
       for (const d of el('usage').querySelectorAll('details')) d.open = false;

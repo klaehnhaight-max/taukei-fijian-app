@@ -139,6 +139,12 @@ Use Refresh to fetch the newest entries. **App activity** covers Today, 7 days, 
 
 Each opted-in browser profile counts once in the selected period. One person can use multiple devices, clear site data or opt in again after withdrawing. People may also share a device. Treat these counts as estimates of participation. They cannot measure sign-ups, installations or visits before opt-in.
 
+**Lesson activity** shows how many active browsers started a lesson, finished one or finished on at least two distinct Fiji dates in the selected period. A replay can count. Starts and finishes may refer to different lessons. Without lesson IDs or answers, these totals cannot measure abandonment, mastery or which lessons are difficult.
+
+**Browser retention** measures activity on Day 1, 3 and 7 after a browser first shared activity (Day 0). Each row counts browsers with a recorded Day 0 in the displayed window whose target Fiji date has fully ended, including those that never came back. The numerator counts those active on that exact date, even in a visit spanning midnight. For example, a first share on 17 December becomes eligible for Day 7 on 25 December, based on activity on 24 December. Missing or inconsistent first-day reports are excluded and flagged.
+
+Today uses the same seven-day window as the chart for retention. Choose **View 30 days** or **All time** to include Day 7. These summaries reuse the selected activity query. No additional tracking is enabled. A partial query hides both panels to avoid misleading percentages.
+
 A new visit follows 30 minutes of inactivity. Opting in starts counting in the current tab. Other open tabs wait for focus or interaction. The active clock pauses when the page loses focus, is hidden or has gone one minute without interaction. Returning means activity on a later Fiji date than the first recorded day. A browser can be new and return during the same week. Regular lesson starts include retries. Finishes count reaching results with at least one answer, regardless of score. Both exclude placement and review. Starts and finishes may fall on different days.
 
 The dashboard reads up to 5,000 increments plus one to detect a partial result. It flags partial or unavailable data. Offline delivery may lag. Guest submissions are unauthenticated and self-reported. Monitor Firebase usage during testing.
