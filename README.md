@@ -336,6 +336,8 @@ limits.
 
 ## Source Verification
 
+The [curriculum review](references/curriculum-audit.md) covers every unit, generated Review cards and replay variety. Run `node scripts/audit-curriculum.cjs --check` to compare the local course with the [recorded measurements](references/curriculum-metrics.md).
+
 ### Grammar and vocabulary
 
 Lesson notes cite *Lessons in Fijian* [1], the *iTaukei Language Training
