@@ -38,6 +38,8 @@ assert(byId('w0117').meanings.find(m => m.text === 'water tap').units.includes('
 assert.equal(first('hurts','en'),'w0983');
 assert(byId('w0984').e.english.includes('is broken'));
 assert(!byId('w0679')?.e.english.some(text => /Au kana mai/i.test(text))); // Fijian replies.
+assert.equal(first('O sa mamau?', 'fj'), 'w0683');
+assert.deepEqual(byId('w0683').e.english,['Are you full (satisfied)?']);
 assert(!byId('w0175').e.english.includes('gunu-va'));
 assert(!byId('w0124').e.english.includes('Lako mai, kana!'));
 assert(!byId('w0038')); // A retired number with a replacement entry.

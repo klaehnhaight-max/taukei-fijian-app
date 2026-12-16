@@ -32,7 +32,7 @@ const Dictionary = (() => {
       for (const ex of lessons[unit].exercises) {
         // Some matching tasks store a Fijian reply or a verb form in the
         // "english" field. Only bilingual pairs can support a definition.
-        if (ex.type === 'matching' && /with (?:its|the) answers?\b|with its (?:in)?transitive form\b/i.test(ex.prompt)) continue;
+        if (ex.type === 'matching' && ex.pairType) continue;
         if (ex.type === 'dialogue') {
           for (const turn of ex.turns) example(turn.fijian,turn.english,ex,unit);
         } else if (ex.type === 'sentence_builder') {

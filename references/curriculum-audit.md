@@ -1,10 +1,10 @@
 # iTaukei curriculum review
 
-**Fix generated translations first.** The 40-unit path is connected and all 1,971 authored exercises carry recognized source IDs. A question can still be wrong at play time. The sampler reuses Fijian replies as English meanings in two units. The same problem reaches Review, where a learner may rehearse a wrong answer repeatedly.
+**Preview results.** The 40-unit path is connected and all 1,971 authored exercises carry recognized source IDs. The preview separates same-language exercises from translations. Repeating the baseline simulation yielded zero incorrect reply or verb-form targets across 120 sampled rounds in the three affected units. Native-speaker review is still important for meaning and context.
 
 [All 40 units, 34 repeated question pairs, and sample Review cards](curriculum-metrics.md) · [Course data](../data.js) · [Manual transcript](peace-corps-itaukei-manual-2026.md)
 
-## Fix before expanding practice
+## Translation issues found in Beta 16.1 and corrected in this preview
 
 | Priority | Evidence in the beta | Change and acceptance test |
 |---|---|---|
@@ -14,7 +14,7 @@
 
 Across the nine matching drills, **35 pairs** use the English field for other purposes. A generated target used one of these responses in **32 of 40** simulated Food preferences rounds and **19 of 40** Where are you going? rounds. None of the 40 Verbs in context rounds showed that fault. These are reproducible examples, not estimates of how many testers were affected.
 
-The two extraction paths are [the lexicon builder](../scripts/build-lexicon.js) and `App.buildVocabPool` / `App.vocabSlotOf` in [the app](../index.html). Changing Words alone leaves the lesson sampler and `App.wordReviewExercise` exposed. Test `recordPairResult` as well, since it schedules matching results as words. Rebuild the lexicon following the [existing checks](../README.md#checks).
+The [lexicon builder](../scripts/build-lexicon.js), [lesson sampler and Review](../index.html), and [dictionary](../dictionary.js) now use the same drill metadata. The original matching activities remain available. Existing progress keeps its word IDs. Unsupported entries have been retired, and the corrected question and clinic entries have English meanings from the course.
 
 ## Improve the first attempt and replay
 
@@ -32,7 +32,7 @@ The two extraction paths are [the lexicon builder](../scripts/build-lexicon.js) 
 
 ## How to reproduce
 
-This is a review of the Beta 16.1 baseline at commit `5316363`. Run from the repository root with Node.js 20 or newer. No installation or credentials are needed.
+The [original audit](https://github.com/klaehnhaight-max/taukei-fijian-app/blob/ffcf02a13ee9528f33ebaaab9650b0e75aaa476f/references/curriculum-metrics.md) used the Beta 16.1 baseline at commit `5316363`. The local table reflects the repaired preview. To reproduce it, run from the repository root with Node.js 20 or newer. No installation or credentials are needed.
 
 ```sh
 node validate-data.js

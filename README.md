@@ -1,5 +1,17 @@
 # iTaukei Language Learning App
 
+## Try the combined preview
+
+This branch combines the four beta projects and the translation correction.
+The GitHub Pages and installation links below still open the public beta.
+
+1. [Download the preview ZIP](https://github.com/klaehnhaight-max/taukei-fijian-app/archive/refs/heads/preview/beta-next.zip) and extract it. From the extracted folder, run `python3 -m http.server 8080 --bind 127.0.0.1`, then open [the local app](http://127.0.0.1:8080/). Stay signed out to keep preview progress separate.
+2. Open **Review → Conversation practice → At the market**. Ask for a price, then buy mangoes or leave. Replay to try the other ending.
+3. Open **Words**. Look up **thank you** in English and **O sa mamau?** in Fijian. Open a result to see its sources.
+4. Read the [curriculum findings](references/curriculum-audit.md) and [updated checks](references/curriculum-metrics.md).
+
+Local app visits do not send beta usage. The owner dashboard still requires its approved account and, when signed in, reads the real inbox. Use `node scripts/test-usage-dashboard.cjs` for sample data checks without signing in.
+
 A local, browser-based language-learning app modeled on Duolingo, for the iTaukei
 (Na Vosa Vaka-Viti / Fijian) language — the indigenous language of Fiji.
 
