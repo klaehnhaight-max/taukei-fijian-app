@@ -1311,6 +1311,36 @@
           }
         },
         {
+          name: 'replay prompts have stable Review IDs and familiar recognition cues can reverse direction',
+          fn: () => {
+            const app = win.App, progress = win.DataManager.progress;
+            const original = progress.completedLessons, hard = win.HardMode.isOn();
+            const saved = localStorage.getItem(app.VOCAB_RECENT_KEY);
+            try {
+              win.HardMode.set(false);
+              for (const id of ['unit16','unit17','unit18']) {
+                const bank = win.LESSONS[id].exercises;
+                const extras = bank.filter(q => q.replayOnly);
+                assert(extras.length && extras.every(q => win.ExerciseIndex.resolve(q.id) === q), id + ' Review IDs');
+                assert(!app.placementQuestions(id).some(q => q.replayOnly), id + ' placement');
+              }
+              const all = win.LESSONS.unit17.exercises;
+              const slot = all.find(q => app.vocabSlotOf(q)?.format === 'mc-f2e');
+              const seen = new Set(app.buildVocabPool(all).entries.map(e => e.key));
+              const draw = () => app.vocabSlotOf(app.varyLessonVocab('unit17',all,[slot],true,seen)[0]);
+              progress.completedLessons = [];
+              assert(draw().format === 'mc-f2e', 'first attempt keeps recognition');
+              progress.completedLessons = ['unit17'];
+              assert(draw().format === 'mc-e2f', 'replay asks for the Fijian');
+            } finally {
+              progress.completedLessons = original;
+              win.HardMode.set(hard);
+              if (saved == null) localStorage.removeItem(app.VOCAB_RECENT_KEY);
+              else localStorage.setItem(app.VOCAB_RECENT_KEY,saved);
+            }
+          }
+        },
+        {
           name: 'generated vocab questions are consistent with the unit vocabulary',
           fn: () => {
             const pool = win.App.buildVocabPool(win.LESSONS.unit7.exercises);
