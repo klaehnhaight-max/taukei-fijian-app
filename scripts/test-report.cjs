@@ -1,0 +1,37 @@
+// Run with node scripts/test-report.cjs. Simulates the share and clipboard APIs.
+const assert = require('node:assert/strict');
+const html = require('fs').readFileSync('index.html','utf8');
+const {LESSONS} = require('../data.js');
+const source = html.slice(html.indexOf('      reportQuestion(card, exercise) {'),html.indexOf('      // Shared text-answer'));
+const nodes = {};
+const find = selector => nodes[selector] ||= {value:''};
+const sheet = {setAttribute(){},querySelector:find, close(){this.onclose()}, remove(){this.removed=true},showModal(){}};
+const document = {createElement:()=>sheet,body:{appendChild(){}}};
+const nav = {};
+const app = Function('document','navigator','LESSONS','return ({'+source+'})')(document,nav,LESSONS);
+const exercise = LESSONS.unit1.exercises.find(e=>e.type==='multiple_choice');
+const card = {querySelector:()=>({textContent:exercise.prompt}),querySelectorAll:()=>exercise.choices.map(textContent=>({textContent}))};
+(async()=>{
+  app.reportQuestion(card,exercise);
+  assert.equal(find('.send').hidden,true);
+  await find('.copy').onclick();
+  assert(find('details').open);
+  let sent, copied;
+  nav.clipboard={writeText:text=>copied=text};
+  nav.share=async()=>{throw Object.assign(Error(),{name:'AbortError'})};
+  app.reportQuestion(card,exercise);
+  assert.equal(find('.send').hidden,false);
+  find('textarea').value='Check this spelling';
+  find('select').value='Unnatural wording';
+  sheet.oninput();
+  await find('.send').onclick();
+  assert(!sheet.removed);
+  assert.equal(find('[role=status]').textContent,'Sharing cancelled.');
+  await find('.copy').onclick();
+  nav.share=async ({text})=>sent=text;
+  await find('.send').onclick();
+  assert(sheet.removed);
+  assert.equal(sent,copied);
+  for(const part of [exercise.id,exercise.prompt,'unit1',...exercise.choices,'Unnatural wording','Check this spelling']) assert(sent.includes(part));
+  console.log('Report preview, cancellation, sharing and copy fallback passed');
+})();
