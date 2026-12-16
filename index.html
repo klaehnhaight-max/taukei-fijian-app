@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-R+JHETyIzlSSPXyMYCBhGO3Ien+SoAhYxpZPYzBWCfk=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-qxKH63doVg4xHnX46/iq6ZBTE/thjvLuAvUYAonttXI=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1745,6 +1745,8 @@
         let m = id.match(/^(.+)::pair::(\d+)$/);
         if (m) {
           const parent = this._map().get(m[1]);
+          // Older versions could save a Fijian reply or form as an English cue.
+          if (parent?.pairType) return null;
           const pair = parent && parent.pairs && parent.pairs[+m[2]];
           return pair ? DataManager._pairExercise(m[1], +m[2], pair) : null;
         }
@@ -2683,7 +2685,7 @@
         return (p.wrongAnswers || []).filter(wa => wa.mastered && !(this.wordIdOfEntry(wa) && words[this.wordIdOfEntry(wa)])).map(wa => {
           const current = ExerciseIndex.resolve(wa.exerciseId);
           return current ? { ...wa, prompt: current.prompt, answer: current.answer } : wa;
-        }).filter(wa => wa.prompt != null).concat(fromWords);
+        }).filter(wa => wa.prompt != null && !ExerciseIndex.isRetired(wa.exerciseId)).concat(fromWords);
       }
     };
 
@@ -4722,6 +4724,9 @@
 
       // Record a pair result from a matching exercise for spaced repetition
       recordPairResult(exercise, pairIndex, isCorrect) {
+        // The whole drill still counts toward lesson results. Its individual
+        // reply/form pairs are not translations to schedule as words.
+        if (exercise.pairType) return;
         const pair = exercise.pairs[pairIndex];
         // Each pair is one word on the word schedule.
         const wordId = this.wordIdOfPair(exercise, pair);
@@ -5436,11 +5441,16 @@
         if (!ex || !ex.prompt) return null;
         let m;
         if (ex.type === 'multiple_choice' && Array.isArray(ex.choices)) {
+          // Some authored prompts include context outside the word or gloss.
+          // Keep these overrides aligned with scripts/build-lexicon.js.
+          if (ex.vocabFijian) {
+            return { format: 'mc-f2e', fijian: ex.vocabFijian, english: ex.choices[ex.answer] };
+          }
           if ((m = ex.prompt.match(/^What does '(.+)' mean\?$/))) {
             return { format: 'mc-f2e', fijian: m[1], english: ex.choices[ex.answer] };
           }
           if ((m = ex.prompt.match(/^(Which word means|How do you say) '(.+)'\??$/))) {
-            return { format: 'mc-e2f', lead: m[1], fijian: ex.choices[ex.answer], english: m[2] };
+            return { format: 'mc-e2f', lead: m[1], fijian: ex.choices[ex.answer], english: ex.vocabGloss || m[2] };
           }
         }
         if (ex.type === 'typing' && (m = ex.prompt.match(/^Type the Fijian word for '(.+)'$/))) {
@@ -5477,6 +5487,7 @@
         };
         (exercises || []).forEach(ex => {
           if (ex.type === 'matching' && Array.isArray(ex.pairs)) {
+            if (ex.pairType) return;
             ex.pairs.forEach(p => add(p.fijian, p.english, ex, null));
             return;
           }
@@ -5811,7 +5822,7 @@
         const used = new Set();
         const picked = [];
         const result = selected.map(ex => {
-          if (ex.type !== 'matching' || groupSize[this.baseId(ex.id)] !== 1) return ex;
+          if (ex.type !== 'matching' || ex.pairType || groupSize[this.baseId(ex.id)] !== 1) return ex;
           const n = (ex.pairs || []).length;
           const candidates = this.shuffleArray(usable.filter(e => !used.has(e.key)));
           candidates.sort((a, b) => rank(a.key) - rank(b.key));
@@ -5998,6 +6009,7 @@
       },
 
       wordIdOfPair(exercise, pair) {
+        if (exercise?.pairType) return null;
         const lessonId = exercise && this.lessonIdOf(exercise.id);
         if (!lessonId || !pair || !pair.fijian) return null;
         const key = this.vocabKey(pair.fijian);
@@ -6444,7 +6456,7 @@
           // copy only for questions data.js never had (e.g. test fixtures).
           const current = ExerciseIndex.resolve(wa.exerciseId);
           if (current) return { ...current, id: wa.exerciseId };
-          if (wa.prompt == null) return null;
+          if (wa.prompt == null || ExerciseIndex.isRetired(wa.exerciseId)) return null;
           const exercise = { type: wa.type, prompt: wa.prompt, answer: wa.answer, id: wa.exerciseId };
           DataManager.CONTENT_FIELDS.forEach(f => {
             if (f !== 'prompt' && f !== 'answer' && wa[f] != null) exercise[f] = wa[f];
@@ -6851,7 +6863,8 @@
         // Track which pairs are matched (to disable their tiles)
         const matchedPairs = new Set();
 
-        // Render English column (right side / answers)
+        const answerLabel = exercise.pairType === 'reply' ? 'Fijian reply'
+          : exercise.pairType === 'form' ? 'Fijian verb form' : 'English meaning';
         englishWords.forEach((word, i) => {
           const item = document.createElement('div');
           item.className = 'match-item';
@@ -6860,7 +6873,7 @@
           item.dataset.column = 'right';
           item.setAttribute('role', 'button');
           item.setAttribute('tabindex', '0');
-          item.setAttribute('aria-label', `English meaning: ${word}. Click or press Enter to match.`);
+          item.setAttribute('aria-label', `${answerLabel}: ${word}. Click or press Enter to match.`);
           rightColumn.appendChild(item);
 
           const handleMatch = () => {
@@ -7611,7 +7624,7 @@
           if (wa.mastered || !wa.nextReviewAt || wa.nextReviewAt <= now) return;
           const wordId = DataManager.wordIdOfEntry(wa);
           if (wordId && words[wordId]) return;
-          if (ExerciseIndex.resolve(wa.exerciseId) || wa.prompt != null) dues.push(wa.nextReviewAt);
+          if (ExerciseIndex.resolve(wa.exerciseId) || (wa.prompt != null && !ExerciseIndex.isRetired(wa.exerciseId))) dues.push(wa.nextReviewAt);
         });
         const endOfDay = (d) => { const x = new Date(now); x.setHours(24 * d, 0, 0, 0); return x.getTime(); };
         const out = { tomorrow: 0, week: 0, later: 0, total: dues.length };
