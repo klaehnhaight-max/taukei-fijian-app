@@ -1,0 +1,19 @@
+// Add inside match /databases/{database}/documents alongside existing rules.
+// Only the project owner provisions betaAdmins documents from the console.
+// No client read or write grants for betaAdmins.
+match /betaFeedback/{id} {
+  function validFeedback() {
+    let d = request.resource.data;
+    return id.matches('[a-f0-9]{32}')
+      && d.keys().hasOnly(['kind', 'message', 'rating', 'context', 'version', 'createdAt'])
+      && d.message is string && d.message.size() > 0 && d.message.size() <= 1500
+      && d.version is string && d.version.matches('[0-9]{1,5}')
+      && d.createdAt == request.time && d.rating is int
+      && ((d.kind == 'survey' && d.rating >= 1 && d.rating <= 5 && d.context == '')
+        || (d.kind in ['feedback', 'bug', 'idea'] && d.rating == 0
+          && d.context in ['', 'Learn', 'Review', 'Results', 'Settings']));
+  }
+  allow create: if validFeedback();
+  allow read: if request.auth != null && request.auth.token.email_verified == true
+    && get(/databases/$(database)/documents/betaAdmins/$(request.auth.uid)).data.active == true;
+}

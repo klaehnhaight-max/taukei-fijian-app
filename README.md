@@ -15,11 +15,23 @@ and start learning. You can also install it as a PWA (see below).
 
 ### Install as an App (PWA)
 
-The app is a Progressive Web App. On mobile, tap the **Share** button and select
-"Add to Home Screen." On desktop (Chrome/Edge), look for the **Install** button in
-the address bar or the "App available" banner at the bottom of the screen. Once
-installed, the app opens in a standalone window (no browser chrome) and works offline
-for all exercises and progress tracking.
+Share the [permanent beta link](https://klaehnhaight-max.github.io/taukei-fijian-app/beta.html)
+or [print the QR code](beta-qr.png). Both open the same page. Choose **Open
+iTaukei** to start immediately, or use the installation steps for iPhone, iPad,
+Android or computer. In the app, **Settings → Install iTaukei** shows the
+same instructions when running in a browser. Open the installed app once
+online to prepare for offline lessons. Export a backup in Settings before
+changing browsers or installing if you've started learning.
+
+The first visit offers a three-step, 30-second tour. Skip at any step and
+replay it in Settings. No sign-in is required to learn or give feedback.
+
+The app checks for releases on launch and periodically while active. A new
+worker downloads the offline files together before activation. Once an update
+is ready, the app can refresh after 12 idle seconds at the top of Learn, away
+from lessons, dialogs, active forms and pending sync. Reopening also picks up
+changes. Bump the worker version for each release and keep its asset list
+current. A tab opened before Beta 15 needs to be reopened once.
 
 ## Running Locally (for development)
 
@@ -30,8 +42,8 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000` in your browser.
 
-> **Note:** Firebase cloud sync is optional. The app works fully offline with just
-> localStorage. Sign-in is only needed if you want to sync progress across devices.
+> **Note:** Lessons and saved progress work offline. Cloud sync, feedback delivery
+> and the dashboard require a connection.
 
 ## Checks
 
@@ -50,7 +62,7 @@ goes live on GitHub Pages) only after both checks pass.
 
 ## Structure
 
-- `index.html` — Single self-contained HTML app (all HTML, CSS, JS in one file)
+- `index.html` — Learning app with local scripts for installation, onboarding, feedback and updates
 - `data.js` — All lesson content, skill tree, sources, pronunciation guide
 - `manifest.json` — PWA installability metadata
 - `sw.js` — Service worker for offline caching
@@ -89,6 +101,16 @@ completed parts. The learning path button scrolls to the recommended card.
 
 ## Beta testing
 
+- **Beta feedback** on Learn, Review, Results or Settings sends a private
+  comment, bug report or idea. Only the message, topic, optional screen name,
+  app version, rating and server timestamp go into the inbox. No exercise
+  answers, learner profile or local insights are attached. Do not include
+  personal information. Keep the form open until delivery is confirmed.
+- After seven local calendar days from first use of this beta, Learn offers a
+  survey once per browser profile. It asks for a usefulness rating and an
+  optional comment. Skip it or open **Settings → First-week survey** at any
+  time. Clearing site data resets the invitation. No email or push is sent.
+
 - First attempts start with recognition when available. The sampler prioritizes
   typed recall or fill-in questions, with sentence building for grammar topics.
   Each lesson budgets about five minutes, including notes and feedback. These
@@ -104,6 +126,28 @@ completed parts. The learning path button scrolls to the recommended card.
   required. Insights are local to that browser, excluded from cloud sync and
   progress backups, and never sent to a central dashboard. External telemetry
   is disabled in this release.
+
+### Owner dashboard
+
+Open the [beta inbox](https://klaehnhaight-max.github.io/taukei-fijian-app/dashboard.html)
+with the approved Google account. Use Refresh to fetch the newest entries.
+Load older responses in batches of 100. Counts and the mean survey rating
+cover the loaded entries. Filter by topic or search the text. The dashboard
+uses a separate in-memory sign-in and requires an internet connection.
+
+For deployment, compare the existing Firestore rules for the default database
+with the repository before publishing. Merge [the beta rules](beta-feedback.rules)
+inside the documents block and retain the current progress and reminder rules.
+Ensure no broader match grants access to the inbox or admin records. Feedback
+submissions use create-only writes without a learner account. Only verified
+accounts with an active administrator record can read the inbox. Monitor
+write volume during the pilot. This form has no server-side rate limiter.
+
+For the owner, sign in to the dashboard once to obtain the Firebase user ID.
+In the Firebase console, create `betaAdmins/{uid}` for that verified account
+with the boolean field `active` set to true. Revoke by setting it to false.
+Keep administrator data out of the repository. Before inviting testers,
+confirm delivery and visibility with a sample note and a survey response.
 
 ### Reading the numbers
 
@@ -171,9 +215,12 @@ If you want to enable cloud sync, create a free Firebase project:
 2. Create a project and add a web app
 3. Enable Authentication (Email/Password + Google)
 4. Create a Firestore database (production mode)
-5. Paste the config values into the `firebaseConfig` object in `index.html`
+5. Paste the config values into the `firebaseConfig` object in `firebase-config.js`
 
 ### Firestore security rules
+
+The following example covers progress only. Preserve installed reminder and beta rules.
+
 ```javascript
 rules_version = '2';
 service cloud.firestore {
@@ -224,7 +271,7 @@ limits.
   GitHub Actions job (`.github/workflows/reminders.yml`) runs every 15 minutes,
   and `scripts/send-reminders.js` sends the push to anyone whose time has come
   and who hasn't practised today. It needs no paid Firebase plan. One-time
-  setup: publish `push/firestore.rules` (with the reminder bot's uid) in the
+  setup requires merging `push/firestore.rules` (with the reminder bot's uid) in the
   Firebase console, and add the repo secret `PUSH_SECRET` as JSON
   `{"email","password","vapidPrivateKey"}`. Until the secret exists the job
   does nothing. GitHub may run scheduled jobs a few minutes late

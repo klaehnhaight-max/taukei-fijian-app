@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Beta inbox · iTaukei</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="install.css">
+  <style>
+    [hidden] {display:none!important}
+    body.beta-page {max-width:960px;margin:auto}
+    body .beta-brand {max-width:none;margin-bottom:44px}
+    .beta-page h1 {font-size:clamp(36px,7vw,58px);margin-bottom:10px}
+    #status, #count, time, #stats, .meta {color:var(--text-secondary)}
+    #status {line-height:1.6;overflow-wrap:anywhere;margin-bottom:18px}
+    button, input, select {font:inherit;border:1px solid var(--separator);border-radius:13px;min-height:46px;padding:10px 14px;background:var(--surface);color:inherit;min-width:0}
+    button {font-weight:650;color:var(--primary);cursor:pointer}
+    button:disabled {opacity:.6;cursor:wait}
+    #login {background:var(--primary);color:var(--bg);padding-inline:22px}
+    #actions,.filters,.meta {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    #stats {display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;gap:10px}
+    #stats div,article {background:var(--surface);border-radius:20px;padding:20px}
+    #stats b {display:block;color:var(--primary);font-size:32px;letter-spacing:-.04em}
+    .filters input {flex:2 1 225px}
+    #count {margin:20px 0 12px}
+    article {margin-bottom:12px;overflow-wrap:anywhere}
+    article p {white-space:pre-wrap;line-height:1.6}
+    .meta {font-size:14px;margin-bottom:10px}
+    .meta b {background:var(--primary-soft);color:var(--primary);border-radius:10px;padding:4px 8px}
+    time {margin-left:auto}
+    footer {margin-top:34px;border-top:1px solid var(--separator);padding-top:16px}
+    footer a {color:var(--primary)}
+    @media(max-width:640px){#stats{grid-template-columns:repeat(2,1fr)}.filters select{width:100%} time{margin-left:0}}
+  </style>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body class="beta-page">
+  <header class="beta-brand"><img width="42" height="42" src="icons/icon-192.png" alt=""><strong>iTaukei</strong><span>Owner</span></header>
+  <main>
+    <h1>Beta inbox</h1>
+    <p id="status" role="status">Connecting to the dashboard…</p>
+    <div id="actions">
+      <button id="login" hidden>Sign in with Google</button>
+      <button id="refresh" hidden>Refresh</button>
+      <button id="logout" hidden>Sign out</button>
+    </div>
+    <section id="inbox" aria-label="Tester responses" hidden>
+      <div id="stats">
+        <div>Responses<b id="total"></b></div>
+        <div>Bugs<b id="bugs"></b></div>
+        <div>Surveys<b id="surveys"></b></div>
+        <div>Avg. rating<b id="average"></b></div>
+      </div>
+      <div class="filters">
+        <input type="search" id="search" aria-label="Search feedback" placeholder="Search messages or screens">
+        <select id="topic" aria-label="Filter by topic">
+          <option value="">All topics</option><option value="feedback">General</option>
+          <option value="bug">Bugs</option><option value="idea">Ideas</option><option value="survey">First-week surveys</option>
+        </select>
+      </div>
+      <p id="count" role="status"></p>
+      <div id="messages"></div>
+      <button id="older" hidden>Load older responses</button>
+    </section>
+  </main>
+  <footer><a href="beta.html">Open the tester installation page →</a></footer>
+</body>
+</html>
