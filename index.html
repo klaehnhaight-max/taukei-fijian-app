@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-vuGQBIp1MtR3+QUXe0ULPCTjsw12HPeBXtCUnEykJM0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-lglaW8VlBXGuKUwtyR9rSpS2MZ+G4DNTi+lgf4EN8R4=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1459,6 +1459,7 @@
     .topic-caption { color:var(--text-secondary); font-size:14px; line-height:1.45; text-align:center; margin:8px 0 }
   </style>
 
+  <link rel="stylesheet" href="dictionary.css">
   <link rel="stylesheet" href="install.css">
   <link rel="stylesheet" href="feedback.css">
   <link rel="stylesheet" href="conversations.css">
@@ -1525,6 +1526,7 @@
 
   <script src="data.js"></script>
   <script src="lexicon.js"></script>
+  <script src="dictionary.js"></script>
   <script>
     // ============================================================
     // iTaukei Language Learning App — Main JavaScript
@@ -7638,7 +7640,7 @@
         ], ids.length ? `${ids.length} word${ids.length === 1 ? '' : 's'} on your schedule, ${mastered} mastered.` : null);
       },
 
-      // ---- Words tab: a searchable phrasebook ------------------------------
+      // ---- Words tab: Fijian–English dictionary ---------------------------
       // Built from the master word list (lexicon.js), so every entry already
       // has its glosses (training manual [14] first), units and sources.
       WORD_TOPICS: [
@@ -7653,151 +7655,21 @@
       ],
       wordsQuery: '',
       wordsTopic: null,
+      wordsLanguage: 'both',
       WORDS_LIMIT: 80,
+      wordsVisible: 80,
 
-      wordsKey(s) {
-        return String(s == null ? '' : s).toLowerCase().normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+      dictionaryIndex() {
+        return this._dictionary ||= Dictionary.build(window.LEXICON, LESSONS, SKILL_TREE, this.vocabSlotOf);
       },
 
-      wordsAll() {
-        if (this._wordsAll) return this._wordsAll;
-        const list = (typeof LEXICON !== 'undefined' && Array.isArray(LEXICON) ? LEXICON : [])
-          .filter(e => !e.retired && (e.units || []).some(u => LESSONS[u]))
-          .map(e => ({
-            e,
-            f: this.wordsKey(e.fijian),
-            alias: (e.aliases || []).map(a => this.wordsKey(a)),
-            en: (e.english || []).map(g => this.wordsKey(g))
-          }));
-        list.sort((a, b) => a.f.localeCompare(b.f));
-        this._wordsAll = list;
-        return list;
-      },
-
-      // 0 = exact, 1 = starts with, 2 = a word starts with, 3 = contains.
-      wordsScore(text, q) {
-        if (!text) return 9;
-        if (text === q) return 0;
-        if (text.startsWith(q)) return 1;
-        if ((' ' + text).includes(' ' + q)) return 2;
-        return text.includes(q) ? 3 : 9;
-      },
-
-      searchWords(query, topicId) {
-        const q = this.wordsKey(query);
-        let list = this.wordsAll();
+      searchWords(query, topicId, language = 'both') {
         const topic = this.WORD_TOPICS.find(t => t.id === topicId);
-        if (topic) {
-          list = list.filter(w => w.e.units.some(u => topic.units.includes(u))
-            && (!topic.phrasesOnly || /\s/.test(w.e.fijian.trim())));
-        }
-        if (!q) return list;
-        const scored = [];
-        list.forEach(w => {
-          const fs = Math.min(this.wordsScore(w.f, q), ...w.alias.map(a => this.wordsScore(a, q)));
-          // Each gloss is also split on / , ; so "leg / foot" matches "foot".
-          const parts = w.en.concat(...(w.e.english || []).map(g => g.split(/[\/,;]/).map(x => this.wordsKey(x))));
-          const es = Math.min(9, ...parts.map(x => this.wordsScore(x, q)));
-          const score = Math.min(fs, es);
-          if (score < 9) scored.push({ w, score });
-        });
-        scored.sort((a, b) => a.score - b.score || a.w.f.length - b.w.f.length || a.w.f.localeCompare(b.w.f));
-        return scored.map(x => x.w);
-      },
-
-      // Where a word is taught: the training manual's unit first.
-      wordsUnitLabel(e) {
-        const units = (e.units || []).filter(u => LESSONS[u]);
-        // Units 22 and up are the training manual's own units.
-        const manual = units.find(u => Number(u.replace(/^unit/, '')) >= 22);
-        const u = manual || units[0];
-        if (!u) return '';
-        return `Unit ${SKILL_TREE.findIndex(skill => skill.id === u) + 1}: ${LESSONS[u].title}`;
-      },
-
-      renderWordsResults(box) {
-        box.innerHTML = '';
-        const results = this.searchWords(this.wordsQuery, this.wordsTopic);
-        const shown = results.slice(0, this.WORDS_LIMIT);
-        if (!shown.length) {
-          const p = document.createElement('p');
-          p.className = 'group-footer words-empty';
-          p.textContent = 'No words found. Try English or Fijian, or a shorter word.';
-          box.appendChild(p);
-          return;
-        }
-        const rows = shown.map(({ e }) => {
-          const row = this.makeRow({ title: e.fijian, sub: (e.english || []).join('; ') });
-          row.classList.add('word-row');
-          row.lang = 'fj';
-          row.querySelector('.row-sub').lang = 'en';
-          const meta = document.createElement('span');
-          meta.className = 'row-meta';
-          meta.textContent = [this.wordsUnitLabel(e), (e.sources || []).join('')].filter(Boolean).join(' · ');
-          row.querySelector('.row-main').appendChild(meta);
-          return row;
-        });
-        const extra = results.length - shown.length;
-        this.makeGroup(box, null, rows, extra > 0
-          ? `Showing ${shown.length} of ${results.length}. Type more to narrow it down.`
-          : `${results.length} ${results.length === 1 ? 'word' : 'words'}. Sources are listed under Settings › Sources.`);
+        return Dictionary.search(this.dictionaryIndex().words, query, topic, language);
       },
 
       renderWords() {
-        const div = document.createElement('div');
-        div.className = 'home-screen words-screen';
-        div.appendChild(this.pageHead('Words', 'Search in English or Fijian.'));
-
-        const bar = document.createElement('div');
-        bar.className = 'words-search';
-        const input = document.createElement('input');
-        input.type = 'search';
-        input.id = 'words-input';
-        input.className = 'typing-input';
-        input.placeholder = 'e.g. thank you, vinaka';
-        input.autocomplete = 'off';
-        input.spellcheck = false;
-        input.setAttribute('autocapitalize', 'off');
-        input.setAttribute('aria-label', 'Search words');
-        input.value = this.wordsQuery;
-        bar.appendChild(input);
-        div.appendChild(bar);
-
-        const topics = document.createElement('div');
-        topics.className = 'words-topics';
-        topics.setAttribute('role', 'group');
-        topics.setAttribute('aria-label', 'Topics');
-        const results = document.createElement('div');
-        results.className = 'words-results';
-        results.setAttribute('aria-live', 'polite');
-        const topicBtn = (id, label) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'words-topic';
-          b.dataset.topic = id || '';
-          b.textContent = label;
-          b.setAttribute('aria-pressed', String((this.wordsTopic || null) === (id || null)));
-          b.addEventListener('click', () => {
-            this.wordsTopic = id || null;
-            topics.querySelectorAll('.words-topic').forEach(x =>
-              x.setAttribute('aria-pressed', String(x.dataset.topic === (id || ''))));
-            this.renderWordsResults(results);
-          });
-          return b;
-        };
-        topics.appendChild(topicBtn(null, 'All'));
-        this.WORD_TOPICS.forEach(t => topics.appendChild(topicBtn(t.id, t.label)));
-        div.appendChild(topics);
-
-        input.addEventListener('input', () => {
-          this.wordsQuery = input.value;
-          this.renderWordsResults(results);
-        });
-        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
-        div.appendChild(results);
-        this.renderWordsResults(results);
-        return div;
+        return Dictionary.render(this, Sheet, SOURCES, DataManager.progress);
       },
 
       renderPronunciation() {
