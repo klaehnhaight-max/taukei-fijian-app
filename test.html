@@ -3042,7 +3042,9 @@
             assert(tree.map(x => x.id).join() === ids.join(), 'topic order');
             const deck = A.renderHome().querySelectorAll('.skill-node .skill-title');
             assert(deck.length === ids.length && ids.every((id,i) => deck[i].textContent === win.LESSONS[id].title), 'scrolling cards');
-            assert(A.wordsUnitLabel({units:['unit24']}).startsWith('Unit 2:'), 'word labels follow path');
+            const labels = A.dictionaryIndex().unitLabels;
+            assert(ids.every((id,i) => labels.get(id) === 'Unit ' + (i+1) + ' · ' + win.LESSONS[id].title),
+              'dictionary labels follow all learning path positions');
             for (let i = 0; i <= ids.length; i++) {
               D.progress.completedLessons = Array.from({length:i}, (_,k) => 'unit' + (k+1));
               A.checkUnlocks();
