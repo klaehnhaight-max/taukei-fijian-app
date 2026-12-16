@@ -4,7 +4,7 @@
   'use strict';
   if (!window.App || window.AppUpdates) return;
 
-  const note = 'You can now choose to share visit and lesson counts to help improve the beta. Sharing starts off.';
+  const note = 'Usage sharing is off by default. You can now share visit and lesson counts to help improve the beta.';
   const workers = navigator.serviceWorker;
   let ready = false;
   let timer;

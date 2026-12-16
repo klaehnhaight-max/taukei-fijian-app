@@ -47,18 +47,20 @@ Then open `http://localhost:8000` in your browser.
 
 ## Checks
 
-Every pull request and push to `main` runs two checks on GitHub Actions
+Every pull request and push to `main` runs checks on GitHub Actions
 (`.github/workflows/checks.yml`):
 
 - `node validate-data.js`: checks the 40 checkpoint IDs, prerequisites, titles, note citations and exercise data.
 - `node scripts/test-report.cjs` and `node scripts/update-csp.js --check` check reporting and inline scripts.
+- `node scripts/test-usage.cjs` and `node scripts/test-usage-dashboard.cjs` check opt-in, timing, delivery and aggregation with synthetic data.
+- `node scripts/test-beta-rules.cjs /path/to/firestore.jar` checks both beta collections in a local Firestore emulator with Java 21. The workflow pins the emulator and its checksum.
 - After editing course material run `node scripts/build-lexicon.js` and verify with `node scripts/build-lexicon.js --check`. Keep existing IDs so review schedules survive.
 - `node scripts/run-browser-tests.js`: opens `test.html` in headless Chromium and
   fails if any test fails. To run it locally, install Playwright first
   (`npm install --no-save playwright && npx playwright install chromium`).
 
 Changes land through pull requests. A pull request merges into `main` (and so
-goes live on GitHub Pages) only after both checks pass.
+goes live on GitHub Pages) only after all checks pass.
 
 ## Structure
 
@@ -124,25 +126,33 @@ completed parts. The learning path button scrolls to the recommended card.
 - In **Settings → Progress → Learning insights**, a tester can pause local counts,
   clear them independently of their scores or copy a summary. No account is
   required. Insights are local to that browser, excluded from cloud sync and
-  progress backups, and never sent to a central dashboard. External telemetry
-  is disabled in this release.
+  progress backups, and never sent to a central dashboard.
+- **Share usage** on Learn is optional and off by default. Declining keeps every lesson, the tour, feedback and the survey available. Change the choice under **Settings → Beta → Share beta usage**. A browser privacy signal or pausing local counting turns sharing off. Resuming local counting does not opt you back in.
+- Only after opt-in, the app sends random browser and visit IDs, Fiji activity and first-use dates since consent, standalone or browser mode, active seconds and counts of lesson starts and finishes. Firestore adds the submission time. The app sends no account details, answers, screen contents, lesson identifiers or prior activity with these counts. Only the published app sends usage. Up to 32 pending updates are retried for up to a week. Turning sharing off clears pending updates and the local IDs. It does not erase counts already received.
 
 ### Owner dashboard
 
-Open the [beta inbox](https://klaehnhaight-max.github.io/taukei-fijian-app/dashboard.html)
+Open the [beta dashboard](https://klaehnhaight-max.github.io/taukei-fijian-app/dashboard.html)
 with the approved iTaukei email and password. If prompted, send a verification
 link to your email, confirm it, then sign out and sign back in.
-Use Refresh to fetch the newest entries.
+Use Refresh to fetch the newest entries. **App activity** covers Today, 7 days, 30 days or All time in Fiji. The chart and daily table show a week for Today and the latest 30 days for All time. Use **Go to feedback** to jump to the inbox.
+
+Each opted-in browser profile counts once in the selected period. One person can use multiple devices, clear site data or opt in again after withdrawing. People may also share a device. Treat these counts as estimates of participation. They cannot measure sign-ups, installations or visits before opt-in.
+
+A new visit follows 30 minutes of inactivity. The active clock pauses when the page is hidden and after one minute without interaction. Returning means activity on a later Fiji date than the first recorded day. A browser can be new and return during the same week. Regular lesson starts include retries. Finishes count reaching results with at least one answer, regardless of score. Both exclude placement and review. Starts and finishes may fall on different days.
+
+The dashboard reads up to 5,000 increments plus one to detect a partial result. It flags partial or unavailable data. Offline delivery may lag. Guest submissions are unauthenticated and self-reported. Monitor Firebase usage during testing.
+
 Load older responses in batches of 100. Counts and the mean survey rating
 cover the loaded entries. Filter by topic or search the text. The dashboard
 uses a separate in-memory sign-in and requires an internet connection.
 
 For deployment, compare the existing Firestore rules for the default database
-with the repository before publishing. Merge [the beta rules](beta-feedback.rules)
+with the repository before publishing. Merge [the feedback rules](beta-feedback.rules) and [the usage rules](beta-usage.rules)
 inside the documents block and retain the current progress and reminder rules.
 Ensure no broader match grants access to the inbox or admin records. Feedback
-submissions use create-only writes without a learner account. Only verified
-accounts with an active administrator record can read the inbox. Monitor
+and opt-in usage submissions use separate create-only writes without a learner account. Only verified
+accounts with an active administrator record can read either collection. Monitor
 write volume during the pilot. This form has no server-side rate limiter.
 
 For the owner, sign in to the dashboard once to obtain the Firebase user ID.
@@ -151,7 +161,7 @@ with the boolean field `active` set to true. Revoke by setting it to false.
 Keep administrator data out of the repository. Before inviting testers,
 confirm delivery and visibility with a sample note and a survey response.
 
-### Reading the numbers
+### Reading the on-device learning insights
 
 | Metric | Numerator | Denominator |
 | --- | --- | --- |
