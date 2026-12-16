@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-0VQZxn4xYYe6f7v4k0hnKYB5ToDYdVxVU1xLTbUfW3k=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-RWomA5JQ4jrY0qDtQT1bt/EYWGSDlM4YILsiWSm+WSA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1445,6 +1445,17 @@
     .question-report select,.question-report textarea { display:block;width:100%;margin-top:6px;border:1px solid var(--primary);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:16px;padding:10px }
     .question-report pre { white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;font:inherit;margin-top:10px }
     .question-report .send { width:100%;background:var(--primary);color:var(--surface);border-radius:12px }
+    .topics details { border-bottom:1px solid var(--separator) }
+    .topics summary { padding:15px 0; font-weight:650; cursor:pointer }
+    .topics span { float:right; color:var(--primary); font-size:14px; font-weight:600 }
+    .topics button { width:100%; background:var(--bg); color:var(--text); font:inherit; font-weight:600; padding:14px; text-align:left; border:none; border-radius:14px; margin-bottom:8px; cursor:pointer }
+    .topics small,.next-round p { display:block; margin-top:5px; font-weight:400; color:var(--text-secondary); font-size:15px }
+    .next-round { padding:15px; background:var(--surface); border:1px solid var(--separator); border-radius:18px; text-align:left }
+    .next-round small { color:var(--primary); font-weight:650; font-size:14px }
+    .next-round strong { display:block; font-size:21px; margin-top:4px }
+    .completion-screen:has(.next-round) { padding-top:calc(var(--safe-top) + 16px) }
+    .completion-screen:has(.next-round) .completion-icon { width:64px; height:64px }
+    .topic-caption { color:var(--text-secondary); font-size:14px; line-height:1.45; text-align:center; margin:8px 0 }
   </style>
 
   <!-- Firebase SDK (for optional cloud sync) — loaded dynamically below when online -->
@@ -1592,8 +1603,7 @@
     const MAX_STREAK_FREEZES = 2;
     // Highest daily XP goal the Settings buttons allow.
     const MAX_DAILY_GOAL = 500;
-    // Lesson length: at most this many questions per attempt (or the
-    // lesson's sessionSize, if larger), and multi-part sets longer than
+    // Up to ten questions per round. Multi-part sets longer than
     // MAX_GROUP_PARTS are drawn two parts at a time.
     const MAX_LESSON_QUESTIONS = 10;
     const MAX_GROUP_PARTS = 3;
@@ -4394,6 +4404,77 @@
         return open.slice().sort((a, b) => (m[a.id] || 0) - (m[b.id] || 0))[0] || null;
       },
 
+      // A thematic view over stable IDs. Placement, saved scores and the
+      // sequential route continue to use the original prerequisites.
+      topics: [
+        ['Meeting people', 1,24,25], ['Counting', 2,32],
+        ['Who and whose', 3,16,23], ['Family', 4,29],
+        ['Body and health', 5,36,37], ['Describing things', 6,13,21],
+        ['Food and preferences', 7,27], ['Asking questions', 8],
+        ['Building sentences', 9,10], ['Animals', 11],
+        ['Nature and weather', 12,31], ['Verb forms', 14,18,40],
+        ['Objects and borrowing', 15,26,35], ['Time and dates', 17,33],
+        ['Connecting ideas', 19,22], ['Getting around', 20,28,30],
+        ['Recreation and gestures', 34], ['Stories and feelings', 38],
+        ['Shopping', 39]
+      ],
+
+      topicLabel(id) {
+        const topic = this.topics.find(t => t.includes(Number(id.slice(4))));
+        if (!topic) return '';
+        const part = topic.indexOf(Number(id.slice(4)));
+        return topic[0] + (topic.length > 2 ? ' · Part ' + part + ' of ' + (topic.length - 1) : '');
+      },
+
+      topicBrowser() {
+        const body = document.createElement('div');
+        body.className = 'topics';
+        const next = this.nextSkill();
+        for (const [title, ...ids] of this.topics) {
+          const parts = ids.map(n => SKILL_TREE.find(s => s.id === 'unit' + n));
+          const group = document.createElement('details');
+          group.open = parts.includes(next);
+          const count = parts.filter(s => s.completed).length;
+          const heading = document.createElement('summary');
+          heading.innerHTML = title + '<span>' + count + '/' + parts.length + '</span>';
+          group.appendChild(heading);
+          parts.forEach((skill,i) => {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.dataset.unit = skill.id;
+            const state = skill.completed ? 'Practice' : skill.unlocked ? 'Start' : 'Locked';
+            row.innerHTML = '<span>' + state + '</span>' + (i+1) + '. ' + skill.title +
+              '<small>' + skill.description + '</small>';
+            row.onclick = () => this.showLessonSheet(skill);
+            group.appendChild(row);
+          });
+          body.appendChild(group);
+        }
+        return body;
+      },
+
+      // Pilot estimates in seconds, including checking feedback. No timer.
+      effort(ex) {
+        return ({multiple_choice:25, matching:50, dialogue:50,
+          sentence_builder:45, typing:40, cloze:35})[ex.type] || 30;
+      },
+
+      nextLessonCard(data) {
+        if (!data.passed || this.reviewMode || data.placement || !LESSONS[data.lessonId]) return null;
+        this.checkUnlocks();
+        const next = this.nextSkill();
+        if (!next || next.completed || next.id === data.lessonId) return null;
+        const card = document.createElement('div');
+        card.className = 'next-round';
+        card.innerHTML = `<small>Up next · About 5 min</small><strong>${next.title}</strong>
+          <p>${next.description}</p><button type="button" class="btn btn-primary">Continue</button>`;
+        card.querySelector('button').onclick = () => {
+          if (this._completionTooSoon() || this.currentScreen !== 'completion' || this.completionData !== data) return;
+          this.openLesson(next.id);
+        };
+        return card;
+      },
+
       showLessonSheet(skill) {
         const p = DataManager.progress;
         const mastery = p.lessonMastery[skill.id];
@@ -4402,7 +4483,7 @@
         body.innerHTML = `
           <div class="lesson-hero">
             <div class="skill-icon" aria-hidden="true">${unitIcon(skill)}</div>
-            <p>${skill.description}</p>
+            <div><p>${skill.description}</p><p class="topic-caption">${this.topicLabel(skill.id)} · About 5 min</p></div>
           </div>
           <div class="lesson-meta">
             <div><b>${mastery != null ? mastery + '%' : '–'}</b><span>Best score</span></div>
@@ -4831,6 +4912,18 @@
             : (p.completedLessons.length ? `Continue: ${next.title}` : `Start: ${next.title}`);
           go.addEventListener('click', () => this.openLesson(next.id));
           today.appendChild(go);
+          const topics = document.createElement('button');
+          topics.type = 'button';
+          topics.className = 'link-btn btn-block';
+          topics.style.minHeight = '44px';
+          topics.textContent = 'Browse ' + this.topics.length + ' topics';
+          topics.onclick = () => Sheet.open({title:'Topics · About 5 min per part', body:this.topicBrowser()});
+          const chapter = document.createElement('p');
+          chapter.className = 'topic-caption';
+          chapter.textContent = this.topicLabel(next.id) + ' · About 5 min';
+          const panel = document.createElement('div');
+          panel.append(chapter, topics);
+          today.appendChild(panel);
         }
         center.appendChild(today);
 
@@ -5840,14 +5933,7 @@
         // Select and shuffle exercises once per lesson start (not on render).
         // Keep Part 1/2/3 groups together: same base ID (before -a/-b/-c) stays ordered.
         //
-        // Each lesson's data.js `exercises` array is a POOL that is larger than
-        // what's shown in a single attempt (see data.js `sessionSize`). Every
-        // call here draws a random subset of that pool sized `sessionSize`
-        // (falling back to the full pool if sessionSize is absent or the pool
-        // is smaller), then shuffles the chosen groups' order. This is what
-        // makes "Practice Again" present genuinely different questions, not
-        // just the same full set reordered. varyLessonVocab() then swaps the
-        // word in each vocab-style question for a fresh word from the unit.
+        // Draw a fresh round from the whole pool and budget for its exercise mix.
         const rawLesson = LESSONS[lessonId];
         if (rawLesson && rawLesson.exercises && rawLesson.exercises.length > 1) {
           const getBaseId = (id) => {
@@ -5867,12 +5953,10 @@
             for (let i = 0; i < list.length; i += 2) groups[`${baseId}#${i / 2}`] = list.slice(i, i + 2);
           });
           const allGroupKeys = Object.keys(groups);
-          const sessionSize = Math.min(
-            rawLesson.sessionSize || allGroupKeys.length,
-            allGroupKeys.length
-          );
-          // Keep every attempt to a similar length.
-          const maxQuestions = Math.max(MAX_LESSON_QUESTIONS, sessionSize);
+          const sessionSize = Math.min(MAX_LESSON_QUESTIONS, allGroupKeys.length);
+          const maxQuestions = MAX_LESSON_QUESTIONS;
+          const budget = 300 - (!DataManager.progress.completedLessons.includes(lessonId) &&
+            this.hasUnitNotes(lessonId) ? 40 : 15);
 
           const shuffleKeys = (arr) => {
             const keys = [...arr];
@@ -5888,10 +5972,13 @@
           // maxQuestions questions in total; the draw order is the play order.
           const drawSelection = () => {
             const picked = [];
-            let count = 0;
+            let count = 0, seconds = 0;
             for (const k of shuffleKeys(allGroupKeys)) {
               if (picked.length >= sessionSize) break;
               if (count + groups[k].length > maxQuestions) continue;
+              const cost = groups[k].reduce((n, ex) => n + this.effort(ex), 0);
+              if (seconds + cost > budget) continue;
+              seconds += cost;
               picked.push(k);
               count += groups[k].length;
             }
@@ -5910,7 +5997,7 @@
           let keys = drawSelection();
           const toSetKey = (arr) => [...arr].sort().join('|');
           const previousSelection = this.lastPracticeOrder[lessonId];
-          if (previousSelection && sessionSize < allGroupKeys.length) {
+          if (previousSelection && keys.length < allGroupKeys.length) {
             let attempts = 0;
             while (toSetKey(keys) === previousSelection.setKey && attempts < 20) {
               keys = drawSelection();
@@ -6381,7 +6468,7 @@
         const unit = Object.keys(LESSONS).find(id => LESSONS[id].exercises.some(q => q === exercise || (q.id && q.id === exercise.id)));
         const choices = [...card.querySelectorAll('.choice-btn,.match-item,.drag-word')].map(el => el.textContent.trim());
         const context = [
-          'iTaukei • beta 3ec401f-r1',
+          'iTaukei • beta topics-r2',
           'Unit: ' + (unit || lesson.id || 'Practice') + ' • ' + (lesson.title || ''),
           'Question: ' + (exercise.id || 'generated') + ' • ' + exercise.type,
           card.querySelector('.exercise-prompt').textContent,
@@ -7145,6 +7232,7 @@
           ${breakdown ? `<p class="sources-note">${breakdown}</p>` : ''}
           <div class="sources-note">
             ${data.accuracy === 100 ? 'Perfect! All answers correct.' :
+              data.passed && !this.reviewMode ? 'Vinaka! You passed. Your progress is saved.' :
               data.accuracy >= 80 ? 'Great job! Review the mistakes to improve.' :
               'Keep practicing! Try this lesson again.'}
           </div>
@@ -7153,8 +7241,10 @@
         const actions = document.createElement('div');
         actions.className = 'completion-actions';
 
+        const upcoming = this.nextLessonCard(data);
+        if (upcoming) actions.appendChild(upcoming);
         const btn = document.createElement('button');
-        btn.className = 'btn btn-primary';
+        btn.className = upcoming ? 'btn btn-secondary' : 'btn btn-primary';
         btn.textContent = 'Done';
         btn.addEventListener('click', () => { if (this._completionTooSoon()) return; this.exitLesson(); });
         actions.appendChild(btn);
