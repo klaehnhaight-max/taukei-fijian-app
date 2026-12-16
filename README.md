@@ -121,6 +121,14 @@ completed parts. The learning path button scrolls to the recommended card.
   Focused practice selects up to six unmastered words, prioritizing due dates,
   early learning stages and repeated misses. Early practice leaves the review
   date unchanged. The regular review XP cap applies.
+- **Review → Mistake notebook** gathers active words with previous misses
+  or skips and questions still awaiting a clean repetition. The existing
+  schedule can include a one-letter slip. Tap an item for its current
+  correction and lesson explanation when available. Practise one item or
+  up to five from the selected filter, due items first. These retries earn
+  no XP. Only items already due change their review schedule. The notebook
+  reads existing progress and stores no separate history or typed answers.
+  Run `node scripts/test-notebook.cjs` for the schedule and offline checks.
 - Use **Report a question** to preview a correction. Choose a recipient in the
   device share sheet or copy the report. No report is sent automatically.
 - In **Settings → Progress → Learning insights**, a tester can pause local counts,
