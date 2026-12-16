@@ -48,6 +48,11 @@
   async function load(older = false) {
     const user = auth.currentUser;
     if (!user) return;
+    if (!user.emailVerified) {
+      el('verify').hidden = false;
+      status('Verify your app email first. Open the verification link, then sign out and sign back in here.');
+      return;
+    }
     const request = ++generation;
     el('refresh').disabled = el('older').disabled = true;
     status('Fetching feedback…');
@@ -78,15 +83,36 @@
     auth = app.auth();
     db = app.firestore();
     await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
-    el('login').onclick = async () => {
+    el('credentials').onsubmit = async event => {
+      event.preventDefault();
+      if (el('login').disabled) return;
       el('login').disabled = true;
+      status('Signing in…');
       try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({prompt:'select_account'});
-        await auth.signInWithPopup(provider);
+        await auth.signInWithEmailAndPassword(el('email').value.trim(), el('password').value);
+        el('credentials').reset();
+      } catch (err) {
+        status(err.code === 'auth/network-request-failed'
+          ? 'Check your connection and try again.'
+          : 'Could not sign in. Use the email and password for your existing iTaukei account.');
+      } finally {
+        el('password').value = '';
+        el('login').disabled = false;
+      }
+    };
+    el('verify').onclick = async () => {
+      const user = auth.currentUser;
+      if (!user || user.emailVerified) return;
+      el('verify').disabled = true;
+      try {
+        await user.sendEmailVerification();
+        if (user === auth.currentUser) status('Check your email for a verification link. After verifying, sign out and sign back in here.');
       } catch {
-        status('Sign-in did not finish. Allow the Google pop-up and try again.');
-      } finally { el('login').disabled = false; }
+        if (user === auth.currentUser) {
+          status('Could not send the verification link. Try again later.');
+          el('verify').disabled = false;
+        }
+      }
     };
     el('logout').onclick = async () => {
       clear();
@@ -98,10 +124,13 @@
     el('search').oninput = el('topic').onchange = render;
     auth.onAuthStateChanged(user => {
       clear();
-      el('login').hidden = !!user;
-      el('refresh').hidden = el('logout').hidden = !user;
+      el('credentials').hidden = !!user;
+      el('verify').hidden = true;
+      el('verify').disabled = false;
+      el('refresh').hidden = !user?.emailVerified;
+      el('logout').hidden = !user;
       if (user) load();
-      else status('Sign in with the approved Google account to read comments, bug reports and first-week surveys.');
+      else status('Use your approved iTaukei account to read comments, bug reports and first-week surveys.');
     });
   }
   window.addEventListener('pagehide',clear);

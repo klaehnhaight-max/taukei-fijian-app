@@ -10,7 +10,7 @@ required.**
 
 👉 **https://klaehnhaight-max.github.io/taukei-fijian-app/**
 
-Open the link above, sign in (optional) with email/password or Google for cloud sync,
+Open the link above, sign in (optional) with email and password for cloud sync,
 and start learning. You can also install it as a PWA (see below).
 
 ### Install as an App (PWA)
@@ -130,7 +130,9 @@ completed parts. The learning path button scrolls to the recommended card.
 ### Owner dashboard
 
 Open the [beta inbox](https://klaehnhaight-max.github.io/taukei-fijian-app/dashboard.html)
-with the approved Google account. Use Refresh to fetch the newest entries.
+with the approved iTaukei email and password. If prompted, send a verification
+link to your email, confirm it, then sign out and sign back in.
+Use Refresh to fetch the newest entries.
 Load older responses in batches of 100. Counts and the mean survey rating
 cover the loaded entries. Filter by topic or search the text. The dashboard
 uses a separate in-memory sign-in and requires an internet connection.
@@ -185,12 +187,12 @@ words or sentence came from, and multi-part question sets stay as written.
 - Spaced-repetition review of every word learned
 
 All progress is saved in browser localStorage — no accounts or external services
-required. Optionally sign in with a Google or email/password Firebase account for
+required. Optionally sign in with an email/password Firebase account for
 cloud sync across devices.
 
 ## Syncing Across Devices (Optional)
 
-Sign in with Email/Password or Google to sync your progress across devices.
+Sign in with email and password to sync your progress across devices. Google sign-in requires separately enabling that provider.
 This is entirely optional — the app works fully offline without any account.
 
 ### How it works
@@ -213,7 +215,7 @@ This is entirely optional — the app works fully offline without any account.
 If you want to enable cloud sync, create a free Firebase project:
 1. Go to [console.firebase.google.com](https://console.firebase.google.com/)
 2. Create a project and add a web app
-3. Enable Authentication (Email/Password + Google)
+3. Enable Email/Password Authentication for the dashboard. Google is optional for learner sync.
 4. Create a Firestore database (production mode)
 5. Paste the config values into the `firebaseConfig` object in `firebase-config.js`
 
