@@ -1551,6 +1551,27 @@
           }
         },
         {
+          name: 'starting a lesson from Topics dismisses both sheets and makes the stage interactive',
+          fn: () => {
+            resetProgress();
+            const app = win.App;
+            app.checkUnlocks();
+            try {
+              const browse = [...app.renderHome().querySelectorAll('button')].find(b => b.textContent === 'Browse 19 topics');
+              browse.click();
+              win.Overlay.stack.at(-1).panel.querySelector('[data-unit="unit1"]').click();
+              win.Overlay.stack.at(-1).panel.querySelector('button[data-autofocus]').click();
+              assert(app.currentScreen === 'lesson' && app.currentLesson.id === 'unit1', 'opens first lesson');
+              assert(!win.document.getElementById('stage').inert, 'lesson accepts taps');
+              assert(win.Overlay.stack.every(layer => layer.closing), 'no topic sheet left open');
+            } finally {
+              win.Overlay.closeAll();
+              app.currentScreen = 'home';
+              app.introFor = null;
+            }
+          }
+        },
+        {
           name: 'up next respects progress, failure, review and the end of the path',
           fn: () => {
             resetProgress();
