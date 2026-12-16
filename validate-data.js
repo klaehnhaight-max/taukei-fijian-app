@@ -33,7 +33,7 @@ const path = require('path');
 const dataPath = path.join(__dirname, 'data.js');
 const raw = fs.readFileSync(dataPath, 'utf8');
 
-const wrapper = `(function() { ${raw}; return { LESSONS: typeof LESSONS !== 'undefined' ? LESSONS : {}, SOURCES: typeof SOURCES !== 'undefined' ? SOURCES : {} }; })()`;
+const wrapper = `(function() { ${raw}; return { SKILL_TREE, LESSONS: typeof LESSONS !== 'undefined' ? LESSONS : {}, SOURCES: typeof SOURCES !== 'undefined' ? SOURCES : {} }; })()`;
 
 // eslint-disable-next-line no-eval
 let namespace;
@@ -46,6 +46,15 @@ try {
 
 const LESSONS = namespace.LESSONS;
 const SOURCES = namespace.SOURCES;
+
+// During the beta, preserve the learning path while allowing content fixes.
+const betaUnits = Array.from({length: 40}, (_, i) => 'unit' + (i + 1));
+if (Object.keys(LESSONS).length !== betaUnits.length ||
+    namespace.SKILL_TREE.length !== betaUnits.length ||
+    betaUnits.some((id, i) => !LESSONS[id]?.exercises?.length || namespace.SKILL_TREE[i]?.id !== id)) {
+  console.error('Beta curriculum must keep units 1–40 in order with exercises in every unit.');
+  process.exit(1);
+}
 
 // ─── normalizeForCompare — must match index.html exactly ───────────
 function normalizeForCompare(s) {

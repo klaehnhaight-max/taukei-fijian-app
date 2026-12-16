@@ -18,6 +18,8 @@ jobs:
           node-version: 20
       - name: Validate lesson data
         run: node validate-data.js
+      - name: Check exercise reports
+        run: node scripts/test-report.cjs
       - name: Check reminder timing
         run: node scripts/send-reminders.test.js
       - name: Check CSP hashes match the inline scripts

@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-LdISYI5EGhD/rIYQyvDxLZZQ7LcbMHQmzoI7/BUTvMQ=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-0VQZxn4xYYe6f7v4k0hnKYB5ToDYdVxVU1xLTbUfW3k=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1437,6 +1437,14 @@
     }
     /* Title-case labels everywhere (last, so it wins over earlier rules) */
     .eyebrow, .lesson-title, .unit-notes h3, .group-label, .stat-tile .lbl, .pronounce-table th { text-transform: none; letter-spacing: 0; }
+  
+    .report-trigger,.question-report button { background:transparent;color:var(--primary);font:inherit;font-weight:600;border:0;min-height:44px;cursor:pointer;padding:8px 12px }
+    .question-report { margin:auto;width:min(92vw,420px);max-height:85dvh;background:var(--surface);color:var(--text);border:none;border-radius:20px;padding:20px;overflow:auto }
+    .question-report::backdrop { background:#001d2877 }
+    .question-report label,.question-report p,.question-report details { display:block;margin:14px 0;font-size:15px }
+    .question-report select,.question-report textarea { display:block;width:100%;margin-top:6px;border:1px solid var(--primary);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:16px;padding:10px }
+    .question-report pre { white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;font:inherit;margin-top:10px }
+    .question-report .send { width:100%;background:var(--primary);color:var(--surface);border-radius:12px }
   </style>
 
   <!-- Firebase SDK (for optional cloud sync) — loaded dynamically below when online -->
@@ -6340,7 +6348,79 @@
           card.appendChild(src);
         }
 
+        const flag = document.createElement('button');
+        flag.className = 'report-trigger';
+        flag.type = 'button';
+        flag.textContent = '⚐  Report a question';
+        flag.onclick = () => this.reportQuestion(card, exercise);
+        card.appendChild(flag);
         return card;
+      },
+
+      reportQuestion(card, exercise) {
+        const sheet = document.createElement('dialog');
+        sheet.className = 'question-report';
+        sheet.setAttribute('aria-labelledby', 'report-title');
+        sheet.innerHTML = `
+          <h2 id="report-title">Report a question</h2>
+          <label>What went wrong?
+            <select><option>Incorrect translation</option><option>Unnatural wording</option>
+              <option>Another correct answer</option><option>Incorrect pronunciation</option>
+              <option>Confusing instructions</option><option>Technical problem</option><option>Other</option>
+            </select>
+          </label>
+          <label>Notes (optional)<textarea rows="2" maxlength="800" placeholder="What would you change?"></textarea></label>
+          <details><summary>Preview report</summary><pre></pre></details>
+          <p>Choose a private conversation in your share menu. Nothing is sent automatically.</p>
+          <div role="status"></div>
+          <button class="send">Share report</button>
+          <button class="copy">Copy report</button>
+          <button class="cancel">Cancel</button>`;
+        const find = selector => sheet.querySelector(selector);
+        const lesson = this.currentLesson || {};
+        const unit = Object.keys(LESSONS).find(id => LESSONS[id].exercises.some(q => q === exercise || (q.id && q.id === exercise.id)));
+        const choices = [...card.querySelectorAll('.choice-btn,.match-item,.drag-word')].map(el => el.textContent.trim());
+        const context = [
+          'iTaukei • beta 3ec401f-r1',
+          'Unit: ' + (unit || lesson.id || 'Practice') + ' • ' + (lesson.title || ''),
+          'Question: ' + (exercise.id || 'generated') + ' • ' + exercise.type,
+          card.querySelector('.exercise-prompt').textContent,
+          ...(exercise.turns || []).filter(turn => !turn.choices).map(turn => turn.speaker + ' — ' + turn.fijian),
+          choices.length && 'Options: ' + choices.join(' | ')
+        ].filter(Boolean);
+        const preview = find('pre');
+        const status = find('[role=status]');
+        const refresh = () => {
+          status.textContent = '';
+          preview.textContent = [...context, find('select').value, find('textarea').value.trim()].filter(Boolean).join('\n');
+        };
+        sheet.oninput = refresh;
+        sheet.onkeydown = e => e.stopPropagation();
+        sheet.onclose = () => sheet.remove();
+        find('.cancel').onclick = () => sheet.close();
+        const share = find('.send');
+        share.hidden = !navigator.share;
+        if (share.hidden) find('p').textContent = 'Copy the report and paste it into a private message.';
+        share.onclick = async () => {
+          try {
+            await navigator.share({text: preview.textContent});
+            sheet.close();
+          } catch (e) {
+            status.textContent = e.name === 'AbortError' ? 'Sharing cancelled.' : 'Sharing unavailable. Try copying instead.';
+          }
+        };
+        find('.copy').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(preview.textContent);
+            status.textContent = 'Copied. Paste into a private message.';
+          } catch {
+            find('details').open = true;
+            status.textContent = 'Select and copy the preview manually.';
+          }
+        };
+        refresh();
+        document.body.appendChild(sheet);
+        sheet.showModal();
       },
 
       // Shared text-answer comparison logic for typing and cloze exercises.
