@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "Beta Bricolage";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("fonts/bricolage-latin.woff2") format("woff2");
+}
+.beta-page {
+  --bg:#F7F4EE; --surface:white; --text:#0B2239; --primary:#00777D; --action:#D81B60;
+  --primary-soft:rgba(0,131,138,.11); --text-secondary:#51606F; --separator:rgba(11,34,57,.12);
+  background:var(--bg); color:var(--text); margin:0;
+  font: 16px/1.45 "Beta Bricolage",system-ui,sans-serif;
+  padding: max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+}
+[data-theme="dark"] .beta-page {
+  --bg:#06121C; --surface:#112432; --text:#F7F4EE; --primary:#45D0D6;
+  --text-secondary:#BDCAD4; --separator:rgba(255,255,255,.18); --primary-soft:rgba(69,208,214,.11);
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .beta-page {
+    --bg:#06121C; --surface:#112432; --text:#F7F4EE; --primary:#45D0D6;
+    --text-secondary:#BDCAD4; --separator:rgba(255,255,255,.18); --primary-soft:rgba(69,208,214,.11);
+  }
+}
+.beta-page *, .bi-guide * { box-sizing:border-box }
+.beta-page :is(h1,h2,p), .bi-guide p { margin:0 }
+.beta-brand, .beta-layout { max-width:540px; margin-inline:auto }
+.beta-brand { display:flex; align-items:center; gap:10px; font-size:24px; letter-spacing:-.03em }
+.beta-brand img { border-radius:12px }
+.beta-brand span, .beta-label {
+  font-size:13px; font-weight:750; text-transform:uppercase; letter-spacing:.1em; color:var(--primary)
+}
+.beta-brand span { background:var(--primary-soft); padding:4px 10px; border-radius:30px; margin-left:auto }
+.beta-layout { display:grid; align-items:center; gap:26px; margin-top:36px; grid-template-columns:minmax(0,1fr) }
+.beta-page h1 { font-size:clamp(38px,9vw,62px); line-height:1.02; letter-spacing:-.05em; margin:10px 0 16px; text-wrap:balance }
+.beta-page h1 span { color:var(--primary) }
+.beta-lead { font-size:18px; color:var(--text-secondary); max-width:38ch }
+.beta-launch {
+  display:flex; align-items:center; justify-content:center; gap:12px; background:var(--action); color:white;
+  font-size:19px; font-weight:700; text-decoration:none; border-radius:17px; min-height:56px; margin:22px 0 10px
+}
+.beta-launch span { font-size:24px; line-height:1 }
+.beta-launch:hover { background:#BC1453 }
+.beta-note, .beta-foot p, .beta-qr p { font-size:15px; color:var(--text-secondary) }
+.beta-note { text-align:center }
+.beta-qr { display:none }
+.beta-card { padding:clamp(16px,4vw,30px); border-radius:24px; background:var(--surface); border:1px solid var(--separator); box-shadow:0 12px 36px rgba(11,34,57,.06) }
+.beta-card h2 { font-size:25px; line-height:1.15; letter-spacing:-.03em; margin-bottom:8px }
+.beta-foot { grid-column:1/-1; padding:18px 0; border-top:1px solid var(--separator) }
+.beta-foot p { margin-top:5px; max-width:74ch }
+@media(min-width:850px) {
+  .beta-layout, .beta-brand { max-width:1040px }
+  .beta-layout { grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr); gap:42px clamp(44px,7vw,100px) }
+  .beta-qr { display:flex; align-items:center; gap:18px; margin-top:32px }
+  .beta-qr img { border-radius:12px; background:white; padding:5px }
+  .beta-brand span { margin-left:6px }
+  .beta-page h1 { font-size:clamp(48px,5.9vw,72px) }
+}
+.bi-guide { color:var(--text); font:inherit; line-height:1.45; text-align:left; overflow-wrap:anywhere }
+.bi-guide button, .bi-guide summary { background:none; color:var(--primary); border:none; font:inherit; font-weight:650; min-height:44px; cursor:pointer }
+.bi-guide button { padding:7px 10px; border-radius:12px }
+.bi-guide summary { padding:11px 0 }
+.bi-guide svg { vertical-align:text-bottom; color:var(--primary) }
+.bi-guide .bi-summary, .bi-copy p { font-size:15px; color:var(--text-secondary) }
+.bi-copy input { font:inherit; font-size:16px; color:var(--text); background:var(--bg); border:1px solid var(--separator); padding:10px; width:100%; border-radius:10px; margin-top:8px; user-select:text; -webkit-user-select:text }
+.bi-guide .bi-install { margin-top:14px; padding:10px 18px; width:100%; background:var(--primary); color:var(--surface) }
+.bi-settings[hidden], .bi-guide [hidden] { display:none!important }
+.bi-devices { display:flex; flex-wrap:wrap; background:var(--bg); padding:4px; border-radius:16px; gap:2px }
+.bi-devices button { flex:1 1 auto; font-size:14px; padding:7px; color:var(--text-secondary) }
+.bi-devices button[aria-pressed="true"] { background:var(--surface); color:var(--primary); box-shadow:0 2px 6px rgba(11,34,57,.1) }
+.bi-guide ol { padding:0; list-style:none; counter-reset:step; margin:20px 0 }
+.bi-guide li { position:relative; padding-left:39px; min-height:29px; margin:14px 0; font-size:16px; counter-increment:step }
+.bi-guide li:before { content:counter(step); display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--primary-soft); color:var(--primary); font-weight:700; position:absolute; left:0; top:0 }
+.bi-offline { background:var(--primary-soft); padding:14px; border-radius:14px; font-size:15px; margin-bottom:14px }
+.bi-offline strong { display:block; color:var(--primary); margin-bottom:2px }
+.bi-guide .bi-status:not(:empty) { font-weight:650; color:var(--primary); margin-top:10px }
+.beta-page :focus-visible, .bi-guide :focus-visible { outline:3px solid var(--primary); outline-offset:3px }

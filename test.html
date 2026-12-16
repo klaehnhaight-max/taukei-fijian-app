@@ -2991,6 +2991,205 @@
           }
         },
         {
+          name: '30-second tour is optional at every step and does not launch a lesson',
+          fn: () => {
+            const key = 'taukei_intro_dismissed', saved = win.localStorage.getItem(key);
+            const app = win.App, screen = app.currentScreen, lesson = app.currentLesson;
+            try {
+              for (const target of [1, 2, 3, 'finish']) {
+                resetProgress();
+                win.localStorage.removeItem(key);
+                const page = app.renderHome();
+                const card = page.querySelector('[data-tour-step]');
+                assert(card && card.dataset.tourStep === '1', 'new learner sees the tour once');
+                assert(!card.closest('[role="dialog"]') && page.querySelector('.today-card'), 'Learn stays available');
+                const last = target === 'finish' ? 3 : target;
+                for (let i = 1; i < last; i++) card.querySelector('[data-tour-next]').click();
+                assert(Number(card.dataset.tourStep) === last, 'step indicator follows Next');
+                if (target === 'finish') {
+                  const done = card.querySelector('[data-tour-next]');
+                  assert(done.textContent === 'Done', 'final action is Done');
+                  done.click();
+                } else card.querySelector('[data-tour-skip]').click();
+                assert(!page.contains(card) && !app.renderHome().querySelector('[data-tour-step]'), 'dismissal persists');
+                assert(win.localStorage.getItem(key) === 'true', 'uses existing dismissal key');
+                assert(app.currentScreen === screen && app.currentLesson === lesson, 'no automatic lesson or navigation');
+              }
+            } finally {
+              if (saved === null) win.localStorage.removeItem(key);
+              else win.localStorage.setItem(key, saved);
+            }
+          }
+        },
+        {
+          name: 'returning learners can replay the tour in Settings without changing progress',
+          fn: () => {
+            const key = 'taukei_intro_dismissed', saved = win.localStorage.getItem(key);
+            try {
+              win.localStorage.removeItem(key);
+              win.DataManager.completeLesson('unit1', 90);
+              const before = win.localStorage.getItem('taukei_progress');
+              assert(!win.App.renderHome().querySelector('[data-tour-step]'), 'no tour when progress exists');
+              const settings = win.App.renderSettings();
+              const replay = settings.querySelector('[data-tour-replay]');
+              assert(replay && settings.querySelectorAll('[data-tour-replay]').length === 1, 'Settings offers one replay row');
+              replay.click();
+              assert(settings.querySelector('[data-tour-step="1"]'), 'replay starts at step one');
+              settings.querySelector('[data-tour-skip]').click();
+              assert(settings.contains(replay) && !settings.querySelector('[data-tour-step]'), 'replay remains available');
+              assert(win.localStorage.getItem(key) === null, 'replay leaves first-run preference alone');
+              assert(win.localStorage.getItem('taukei_progress') === before, 'replay preserves progress');
+            } finally {
+              if (saved === null) win.localStorage.removeItem(key);
+              else win.localStorage.setItem(key, saved);
+              resetProgress();
+              win.App.checkUnlocks();
+            }
+          }
+        },
+        {
+          name: 'automatic updates are deferred outside Learn and the release note appears once',
+          fn: () => {
+            const app = win.App, screen = app.currentScreen;
+            try {
+              for (const s of ['lesson', 'completion', 'auth', 'settings', 'words', 'review']) {
+                app.currentScreen = s;
+                assert(!win.AppUpdates.canRefresh(), 'must not reload ' + s);
+              }
+              const notes = app.renderSettings().querySelectorAll('[data-release="15"]');
+              assert(notes.length === 1 && notes[0].textContent.includes('Beta 15'), 'one release note');
+            } finally { app.currentScreen = screen; }
+          }
+        },
+        {
+          name: 'Install guide opens only on request, supports all devices and keeps a copyable app link',
+          fn: () => {
+            const doc = win.document;
+            const settings = win.App.renderSettings();
+            const row = settings.querySelector('.bi-settings button');
+            assert(win.BetaInstall && typeof win.BetaInstall.open === 'function', 'install API available');
+            if (win.matchMedia('(display-mode: standalone)').matches || win.navigator.standalone) {
+              assert(!row, 'no prompt in installed app');
+              return;
+            }
+            assert(row && !settings.querySelector('.bi-guide'), 'one settings action without automatic prompt');
+            try {
+              row.click();
+              const guide = doc.querySelector('.sheet .bi-guide');
+              assert(guide, 'settings opens install sheet');
+              for (const [device, phrase] of [['apple','Add to Home Screen'], ['android','Chrome'], ['desktop','Add to Dock']]) {
+                const button = guide.querySelector('[data-device="' + device + '"]');
+                button.click();
+                assert(button.getAttribute('aria-pressed') === 'true', 'selected device');
+                assert(guide.querySelectorAll('[aria-pressed="true"]').length === 1, 'only one selection');
+                assert(guide.querySelector('ol').textContent.includes(phrase), device + ' instructions');
+              }
+              assert(guide.querySelector('.bi-copy input').value === new URL('./', win.location.href).href, 'portable link without query or hash');
+              assert(guide.querySelector('.bi-offline').textContent.includes('online'), 'offline preparation');
+            } finally { win.Overlay.closeAll(); }
+          }
+        },
+        {
+          name: 'Beta survey waits seven local calendar days and is offered only once',
+          fn: () => {
+            const schedule = win.BetaFeedback.schedule;
+            let state = null;
+            const storage = { getItem: () => state, setItem: (_, v) => { state = v; } };
+            const day = (n,h=0) => new win.Date(2026,11,28+n,h);
+            assert(!schedule(day(0,23),storage), 'first use');
+            assert(!schedule(day(6,23),storage), 'day six');
+            assert(schedule(day(7),storage), 'due across year boundary');
+            assert(schedule(day(10),storage,true), 'also offered after missed days');
+            assert(!schedule(day(11),storage,true), 'offer consumed');
+            assert(!schedule(day(7),{getItem(){throw new Error('unavailable')}}), 'no recurring prompt with blocked storage');
+          }
+        },
+        {
+          name: 'Beta feedback requires explicit send, keeps failed drafts, and prevents duplicate sends',
+          fn: async () => {
+            const doc = win.document, beta = win.BetaFeedback;
+            const old = win.BetaInbox, oldPage = win.App.currentScreen;
+            const key = 'taukei_beta_survey_v1', previous = localStorage.getItem(key);
+            const sent = [];
+            let done;
+            const settle = () => new Promise(resolve => win.setTimeout(resolve,0));
+            try {
+              win.BetaInbox = {submit(payload){
+                sent.push(payload);
+                if (sent.length === 1) return Promise.reject(new Error('offline'));
+                return new Promise(resolve => { done = resolve; });
+              }};
+              win.App.currentScreen = 'settings';
+              win.App.render();
+              beta.refresh(); beta.refresh();
+              const links = doc.querySelectorAll('#app-container .beta-links button');
+              assert(links.length === 2, 'feedback and survey appear once each');
+              links[0].click();
+              const form = doc.querySelector('.beta-dialog form');
+              const send = form.querySelector('[type=submit]');
+              send.click();
+              assert(sent.length === 0, 'blank drafts blocked');
+              form.elements.namedItem('message').value = '  Example  ';
+              form.elements.namedItem('kind').value = 'idea';
+              send.click(); await settle();
+              assert(form.elements.namedItem('message').value.trim() === 'Example' && !send.disabled, 'retry keeps message');
+              assert(sent[0].context === '' && sent[0].rating === 0, 'context is opt-in');
+              form.elements.namedItem('context').checked = true;
+              send.click(); send.click();
+              assert(sent.length === 2 && !send.hidden && send.disabled, 'no duplicate or premature success');
+              assert(sent[1].context === 'Settings' && sent[1].kind === 'idea' && sent[1].message === 'Example', 'safe screen name and trimmed content');
+              assert(Object.keys(sent[1]).sort().join() === 'context,kind,message,rating', 'only agreed fields');
+              done(true); await settle();
+              assert(send.hidden, 'success after confirmation');
+              form.closest('dialog').close();
+              await settle();
+              links[1].click();
+              const survey = doc.querySelector('.beta-dialog[open] form');
+              survey.querySelector('[type=submit]').click();
+              assert(sent.length === 2, 'survey requires rating');
+              survey.elements.namedItem('rating').value = '4';
+              survey.querySelector('[type=submit]').click();
+              assert(sent[2].kind === 'survey' && sent[2].rating === 4 && sent[2].context === '' && sent[2].message.length > 0, 'rating-only response');
+              done(true); await settle();
+            } finally {
+              const dialog = doc.querySelector('.beta-dialog[open]');
+              if (dialog) {
+                const closed = new Promise(resolve => dialog.addEventListener('close',resolve,{once:true}));
+                dialog.close(); await closed;
+              }
+              if (previous === null) localStorage.removeItem(key); else localStorage.setItem(key,previous);
+              win.BetaInbox = old;
+              win.App.currentScreen = oldPage;
+            }
+          }
+        },
+        {
+          name: 'Beta inbox sends only form fields and waits for a confirmed write',
+          fn: async () => {
+            const original = win.fetch;
+            let opts, mode = 'ok';
+            try {
+              win.fetch = async (_, options) => {
+                opts = options;
+                return {ok:mode !== 'error',json:async () => mode === 'ok' ?
+                  {commitTime:'now',writeResults:[{updateTime:'now'}]} : {}};
+              };
+              const note = {kind:'feedback',rating:0,message:'Bula',context:'',extra:'excluded'};
+              assert(await win.BetaInbox.submit(note), 'confirmed');
+              assert(opts.credentials === 'omit' && opts.referrerPolicy === 'no-referrer', 'private form');
+              const write = JSON.parse(opts.body).writes[0];
+              assert(write.update.name.includes('/betaFeedback/'), 'separate collection');
+              assert(Object.keys(write.update.fields).sort().join(',') === 'context,kind,message,rating,version', 'limited fields');
+              assert(write.updateTransforms[0].setToServerValue === 'REQUEST_TIME', 'server timestamp');
+              for (mode of ['empty','error']) {
+                let rejected = false;
+                try { await win.BetaInbox.submit(note); } catch { rejected = true; }
+                assert(rejected, 'reject ' + mode);
+              }
+            } finally { win.fetch = original; }
+          }
+        },
+        {
           name: 'storage event from another tab refreshes the header and unlocks',
           fn: () => {
             resetProgress();

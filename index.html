@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-/iSO51iLx668GDqVnF8hBAKUnu80uAAt1nRYiqA2sq4=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-H2kRMDmB8ywv4jbIX32l0XmMa8AUaea1IQGCOuplWag=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1458,18 +1458,9 @@
     .topic-caption { color:var(--text-secondary); font-size:14px; line-height:1.45; text-align:center; margin:8px 0 }
   </style>
 
-  <!-- Firebase SDK (for optional cloud sync) — loaded dynamically below when online -->
-  <script>
-    // Firebase config — replace with your own from console.firebase.google.com
-    const firebaseConfig = {
-      apiKey: "AIzaSyC41DGvskOwRMasJwpvzpLKIhMpUWa1N-U",
-      authDomain: "fijian-langue-app.firebaseapp.com",
-      projectId: "fijian-langue-app",
-      storageBucket: "fijian-langue-app.firebasestorage.app",
-      messagingSenderId: "933223655421",
-      appId: "1:933223655421:web:0409789e00cb17b16fdb94"
-    };
-  </script>
+  <link rel="stylesheet" href="install.css">
+  <link rel="stylesheet" href="feedback.css">
+  <script src="firebase-config.js"></script>
 </head>
 <body>
   <!-- Permanent aria-live region for screen reader announcements -->
@@ -5174,6 +5165,9 @@
         const signedIn = !!(window.FirebaseSync && FirebaseSync.isSignedIn());
 
         div.appendChild(this.pageHead('Settings'));
+        window.BetaInstall?.addSettingsRow(this, div);
+        const betaRows = [window.Onboarding?.settingsRow(), window.AppUpdates?.settingsRow()].filter(Boolean);
+        if (betaRows.length) this.makeGroup(div, 'Beta', betaRows);
 
         // Daily Goal
         const stepper = document.createElement('div');
@@ -8592,13 +8586,11 @@
     hadCloudAccount().then(had => {
       if (had) loadFirebaseSDK(() => FirebaseSync.init());
     });
-
-    // ─── PWA Service Worker Registration ─────────────────────────
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js')
-        .then(reg => console.log('SW registered:', reg.scope))
-        .catch(err => console.error('SW registration failed:', err));
-    }
   </script>
+  <script src="install.js"></script>
+  <script src="onboarding.js"></script>
+  <script src="inbox.js"></script>
+  <script src="feedback.js"></script>
+  <script src="updates.js"></script>
 </body>
 </html>
