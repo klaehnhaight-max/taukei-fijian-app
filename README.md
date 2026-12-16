@@ -1,5 +1,39 @@
 # iTaukei Language Learning App
 
+## Learning round preview
+
+The public beta links below still serve the released build. This branch combines
+guided first lessons, the mistake notebook and more varied replays. The earlier
+dictionary and conversation prototypes remain separate.
+
+To try this preview, [download the branch](https://github.com/klaehnhaight-max/taukei-fijian-app/archive/refs/heads/preview/learning-round.zip),
+extract it and run `python3 -m http.server 8081 --bind 127.0.0.1` from that folder.
+Open [the local app](http://127.0.0.1:8081/) and stay signed out to keep test progress separate.
+
+1. Open **Greetings** and look for **For this round**. Choose **Start** and try recalling the phrases.
+2. Miss one answer. In **Review → Mistake notebook**, reveal the correction and try it again. An early retry leaves the scheduled review date unchanged.
+3. Complete a lesson, then choose **Practice Again**. The app favors different questions while keeping each activity together.
+
+### How much changed in the simulations?
+
+The same 20 seeded learners per unit across 40 units produced the following
+immediate replay results. Reordered choices count as the same question.
+
+| Sample | Released build | Preview |
+| --- | ---: | ---: |
+| All 40 units | 974 of 6,660 (14.6%) | 262 of 6,686 (3.9%) |
+| Time and tense | 62.8% | 11.1% |
+| Verb endings | 51.1% | 11.1% |
+| Saying “my” | 50.6% | 10.9% |
+
+In 800 simulated first lessons, 809 of 1,446 typing and fill-in targets had no
+earlier text cue in the unit notes or that round. All 809 appeared in the
+preview. These checks measure exposure and question variety. They cannot tell
+us whether learners remember the material. A useful next test is to ask a
+beginner to recall the same expressions the next day.
+
+## About the app
+
 A local, browser-based language-learning app modeled on Duolingo, for the iTaukei
 (Na Vosa Vaka-Viti / Fijian) language — the indigenous language of Fiji.
 
