@@ -3190,6 +3190,121 @@
           }
         },
         {
+          name: 'Vertical scroll, diagonal drift, canceled swipes and Words controls never switch tabs',
+          fn: () => {
+            const app = win.App, doc = win.document;
+            const scroller = doc.getElementById('scroller');
+            const prevStyle = frame.style.cssText;
+            const pointer = (type,x,y,target=scroller) => target.dispatchEvent(new win.PointerEvent(type,{
+              bubbles:true, cancelable:true, isPrimary:true, pointerId:7, pointerType:'touch', clientX:x,clientY:y
+            }));
+            try {
+              frame.style.cssText = 'display:block;position:fixed;inset:0;width:375px;height:700px;opacity:0;pointer-events:none';
+              win.Overlay.closeAll();
+              app.go('words');
+              const page = doc.querySelector('.words-screen');
+              const unchanged = () => assert(app.currentScreen === 'words' && page.isConnected, 'original page kept during gesture');
+              for (const [x,y] of [[188,210],[196,225],[190,203]]) {
+                pointer('pointerdown',200,200);
+                pointer('pointermove',x,y);
+                unchanged();
+                pointer('pointerup',x,y);
+                unchanged();
+              }
+              for (const event of ['pointercancel','lostpointercapture']) {
+                pointer('pointerdown',200,200);
+                pointer('pointermove',75,198);
+                unchanged();
+                pointer(event,75,198);
+                pointer('pointerup',75,198);
+                unchanged();
+              }
+              for (const target of [page.querySelector('.words-topic'), page.querySelector('input')]) {
+                pointer('pointerdown',220,200,target);
+                pointer('pointermove',100,202,target);
+                pointer('pointerup',100,202,target);
+                unchanged();
+              }
+              pointer('pointerdown',220,200);
+              pointer('pointermove',210,225);
+              pointer('pointermove',100,245);
+              pointer('pointerup',100,245);
+              unchanged();
+              pointer('pointerdown',220,200);
+              pointer('pointermove',100,202);
+              unchanged();
+              pointer('pointerup',100,202);
+              assert(app.currentScreen === 'pronunciation', 'purposeful flick switches to Sounds on release');
+            } finally {
+              app.go('home');
+              frame.style.cssText = prevStyle;
+            }
+          }
+        },
+        {
+          name: 'Tab positions survive switching and Back, and reduced motion still supports swipes',
+          fn: () => {
+            const app = win.App, doc = win.document, scroller = doc.getElementById('scroller');
+            const prevStyle = frame.style.cssText, media = win.Motion._rm;
+            const originalQuery = app.wordsQuery, originalTopic = app.wordsTopic;
+            try {
+              frame.style.cssText = 'display:block;position:fixed;inset:0;width:375px;height:610px;opacity:0;pointer-events:none';
+              win.Motion._rm = {matches:true};
+              app.wordsQuery = ''; app.wordsTopic = null;
+              app.go('words');
+              scroller.scrollTop = 280;
+              doc.querySelector('.words-topics').scrollLeft = 85;
+              assert(scroller.scrollTop === 280, 'test has real scrollable content');
+              app.switchTab('settings');
+              scroller.scrollTop = 95;
+              app.go('sources','push');
+              app.back();
+              assert(app.currentScreen === 'settings' && scroller.scrollTop === 95,'Back restores Settings');
+              app.switchTab('words');
+              assert(scroller.scrollTop === 280 && doc.querySelector('.words-topics').scrollLeft === 85,'Words restores both axes');
+              app.switchTab('words');
+              assert(scroller.scrollTop === 0, 'active tab taps still return to top');
+              for (const [type,x] of [['pointerdown',50],['pointermove',165],['pointerup',166]]) {
+                scroller.dispatchEvent(new win.PointerEvent(type,{isPrimary:true,pointerId:9,clientX:x,clientY:80}));
+              }
+              assert(app.currentScreen === 'review' && !scroller.style.transform,'right swipe without animation');
+            } finally {
+              win.Motion._rm = media;
+              app.wordsQuery = originalQuery; app.wordsTopic = originalTopic;
+              app.go('home');
+              app._tabPositions.clear();
+              frame.style.cssText = prevStyle;
+            }
+          }
+        },
+        {
+          name: 'Short scrolls on Learn stay where released, even after a pause and a reversal',
+          fn: async () => {
+            const app = win.App, prevStyle = frame.style.cssText;
+            try {
+              frame.style.cssText = 'display:block;position:fixed;inset:0;width:375px;height:700px;opacity:0;pointer-events:none';
+              app.go('home');
+              await new Promise(resolve => setTimeout(resolve,35));
+              const {scroller,start} = app.deckParts();
+              for (const step of [3.25, 2.75]) {
+                const top = Math.round(start + step * app.DECK_STEP);
+                scroller.scrollTop = top;
+                scroller.dispatchEvent(new win.Event('scroll'));
+                scroller.dispatchEvent(new win.Event('touchend'));
+                await new Promise(resolve => setTimeout(resolve,310));
+                assert(Math.abs(scroller.scrollTop - top) <= 1, 'no timed snap after release at step ' + step);
+              }
+              const top = scroller.scrollTop;
+              app.switchTab('review'); app.switchTab('home');
+              assert(Math.abs(scroller.scrollTop - top) <= 1, 'return to same point on the path');
+            } finally {
+              win.document.getElementById('scroller').scrollTop = 0;
+              app._tabPositions.clear();
+              frame.style.cssText = prevStyle;
+            }
+          }
+        },
+        {
           name: 'storage event from another tab refreshes the header and unlocks',
           fn: () => {
             resetProgress();
