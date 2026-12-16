@@ -27,6 +27,18 @@
 #usage-stats { display:grid; align-content:center; gap:8px }
 #usage-stats div { display:flex; justify-content:space-between; gap:6px }
 #usage-stats dd { margin:0; text-align:right; font-weight:650; color:var(--text) }
+#usage-insights:empty { display:none }
+#usage-insights p, .retention-more, .measure-pending { color:var(--text-secondary); font-size:14px }
+#usage-insights > p { grid-column:1/-1 }
+#usage-insights p { margin-top:6px }
+.activity-measure { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(3.3em,auto); gap:6px 10px; align-items:baseline; margin-top:15px; font-size:15px }
+.activity-measure > span:nth-child(2) { color:var(--text-secondary); font-size:14px }
+.activity-measure b { text-align:right; color:var(--primary) }
+.activity-measure > div { grid-column:1/-1; height:5px; background:var(--primary-soft); border-radius:5px }
+.activity-measure > div > div { height:100%; background:var(--primary); border-radius:inherit }
+.measure-pending { grid-column:2/-1; text-align:right }
+.retention-more { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-top:16px; padding-top:10px; border-top:1px solid var(--separator) }
+.retention-more button { min-height:42px; padding:6px 12px; border:0; background:var(--primary-soft) }
 #usage summary { cursor:pointer; color:var(--primary); padding:11px 0; font-weight:650 }
 #usage details p { margin-bottom:10px; max-width:76ch }
 #usage table { width:100%; border-collapse:collapse; text-align:right }
