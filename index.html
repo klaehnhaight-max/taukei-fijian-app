@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-H2kRMDmB8ywv4jbIX32l0XmMa8AUaea1IQGCOuplWag=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-BsYUYUNTn/0Z7c0IyMWfw/El1I4DON3rjW8Zfoxwy6I=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -220,7 +220,7 @@
       overscroll-behavior-y: contain;
       background: var(--bg);
       z-index: 1;
-      touch-action: pan-y;
+      touch-action: pan-y pinch-zoom;
     }
 
     #scroller.is-moving { box-shadow: -10px 0 30px rgba(0,0,0,0.12); }
@@ -837,7 +837,7 @@
       max-height: 14px; margin-top: 3px; line-height: 14px;
       transition: max-height 0.3s var(--ease-out), margin 0.3s var(--ease-out), opacity 0.2s;
     }
-    .tabbar.compact .tab { height: 42px; }
+    .tabbar.compact .tab { height: 44px; }
     .tabbar.compact .tab > span:not(.tab-badge) { max-height: 0; margin-top: 0; opacity: 0; }
     .tab svg { width: 26px; height: 26px; flex: none; transition: transform 0.3s var(--ease-out); }
     .tab:active svg { transform: scale(0.86); transition-duration: 0.08s; }
@@ -909,6 +909,7 @@
     .words-topics {
       display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px;
       scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
     }
     .words-topics::-webkit-scrollbar { display: none; }
     .words-topic {
@@ -1327,11 +1328,11 @@
     }
     .sheet-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
     .sheet-body {
+      min-height: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 4px 20px calc(var(--safe-bottom) + 20px);
     }
-    .sheet.fits { touch-action: none; }
 
     .lesson-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
     .lesson-hero .skill-icon {
@@ -3406,8 +3407,6 @@
           },
           mounted: (l) => {
             l.height = panel.offsetHeight;
-            const b = panel.querySelector('.sheet-body');
-            if (b.scrollHeight <= b.clientHeight + 1) panel.classList.add('fits');
           }
         });
         panel.querySelector('.sheet-close').addEventListener('click', () => layer.close());
@@ -3424,8 +3423,11 @@
         panel.addEventListener('pointerdown', (e) => {
           if (layer.closing || e.button > 0) return;
           const handle = e.target.closest('.sheet-grabber, .sheet-head');
-          if (!handle && !panel.classList.contains('fits')) return;
-          start = { y: e.clientY, p: layer.spring.value, id: e.pointerId, h: panel.offsetHeight };
+          // The body can grow after opening (for example, install instructions).
+          // Preserve native scrolling there, even when it initially fits.
+          if (!handle || e.target.closest('button')) return;
+          layer.height = panel.offsetHeight;
+          start = { y: e.clientY, p: layer.spring.value, id: e.pointerId, h: layer.height };
           samples = [{ t: e.timeStamp, y: e.clientY }];
           dragging = false;
         });
@@ -3604,7 +3606,7 @@
       reverseOf: { push: 'pop', pop: 'push', cover: 'uncover', uncover: 'cover', next: 'prev', prev: 'next' },
 
       // Called by App.render() with the snapshot of the old page.
-      start(kind, snap, { interactive = false } = {}) {
+      start(kind, snap) {
         let startQ = 0, startV = 0;
         if (this.active) {
           // Interrupted: if this is the reverse move, pick up from where the
@@ -3630,7 +3632,7 @@
           (above ? snap.wrap : scroller).style.boxShadow = '-10px 0 30px rgba(0,0,0,0.14)';
         }
 
-        const t = { kind, snap, scrim, interactive };
+        const t = { kind, snap, scrim };
         const stage = document.getElementById('stage');
         t.paint = (q) => {
           const W = stage.clientWidth, H = stage.clientHeight;
@@ -3663,15 +3665,14 @@
         t.spring = new Spring(startQ, (q) => t.paint(q));
         t.paint(startQ);
         this.active = t;
-        if (!interactive) {
-          const cover = kind === 'cover' || kind === 'uncover';
-          t.spring.to(1, {
-            velocity: startV,
-            response: cover ? 0.5 : 0.44,
-            damping: 1,
-            onRest: () => { if (this.active === t) this.finish(); }
-          });
-        }
+        const cover = kind === 'cover' || kind === 'uncover';
+        const tab = kind === 'next' || kind === 'prev';
+        t.spring.to(1, {
+          velocity: startV,
+          response: tab ? 0.24 : cover ? 0.5 : 0.44,
+          damping: 1,
+          onRest: () => { if (this.active === t) this.finish(); }
+        });
         return t;
       },
 
@@ -3690,79 +3691,67 @@
         if (host) host.classList.remove('above');
       },
 
-      // Sideways swipes anywhere on the page:
-      //  - on a drill-down page, swipe right to go back;
-      //  - on a tab, swipe left or right for the neighbouring tab;
-      //  - on the first tab, swipe right to pull the side drawer open.
-      // All of them follow the finger and finish (or spring back) using the
-      // speed of the release, so a quick flick is enough.
+      // A scroll must never mount a neighbouring page. Wait for a deliberate
+      // sideways release before changing the DOM or the active tab.
       enableSwipes() {
         const scroller = document.getElementById('scroller');
-        const stage = document.getElementById('stage');
-        let g = null;
-        scroller.addEventListener('pointerdown', (e) => {
-          g = null;
-          if (e.button > 0 || !Nav.canAnimate()) return;
-          const meta = App.SCREENS[App.currentScreen] || {};
-          if (meta.immersive || Overlay.stack.length || TabBar.menuOpen || Drawer.isOpen()) return;
-          if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable], .no-swipe')) return;
-          g = { x: e.clientX, y: e.clientY, id: e.pointerId, samples: [{ t: e.timeStamp, x: e.clientX }],
-                mode: null, t: null, from: App.currentScreen, top: scroller.scrollTop };
-        });
-        scroller.addEventListener('pointermove', (e) => {
-          if (!g || e.pointerId !== g.id) return;
-          const dx = e.clientX - g.x, dy = e.clientY - g.y;
-          const W = stage.clientWidth;
-          if (!g.mode) {
-            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-            if (Math.abs(dy) * 1.2 > Math.abs(dx)) { g = null; return; }
-            const tabs = App.TAB_ORDER, i = tabs.indexOf(App.currentScreen);
-            let mode = null;
-            if (App.isPushedScreen()) mode = dx > 0 ? 'back' : null;
-            else if (i !== -1) mode = dx < 0 ? (i < tabs.length - 1 ? 'next' : null) : (i > 0 ? 'prev' : null);
-            if (!mode) { g = null; return; }
-            try { scroller.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-            if (mode === 'drawer') Drawer.beginDrag();
-            else {
-              g.t = mode === 'back' ? App.back({ interactive: true })
-                : App.swipeTab(tabs[i + (mode === 'next' ? 1 : -1)], mode);
-              if (!g.t) { g = null; return; }
-            }
-            g.mode = mode;
+        let drag = null;
+        const blocked = () => App.SCREENS[App.currentScreen]?.immersive ||
+          Overlay.stack.length || TabBar.menuOpen || Drawer.isOpen();
+        const cancel = () => { drag = null; };
+        scroller.addEventListener('pointerdown', e => {
+          cancel();
+          if (!e.isPrimary || e.button !== 0 || blocked()) return;
+          if (e.target.closest('input, textarea, select, [contenteditable], .switch, .stepper, .words-topics, .no-swipe')) return;
+          drag = { id:e.pointerId, from:App.currentScreen, top:scroller.scrollTop,
+            x:e.clientX, y:e.clientY, t:e.timeStamp, horizontal:false };
+        }, { passive:true });
+
+        function track(e) {
+          if (!drag || drag.id !== e.pointerId) return false;
+          const dx = Math.abs(e.clientX - drag.x);
+          const dy = Math.abs(e.clientY - drag.y);
+          // Once the user scrolls vertically, stay on that axis until lift.
+          if (drag.from !== App.currentScreen || Math.abs(scroller.scrollTop - drag.top) > 2 ||
+              (dy >= 9 && dx < dy * 1.6)) {
+            cancel();
+            return false;
           }
-          const sign = g.mode === 'next' ? -1 : 1;
-          if (g.mode === 'drawer') Drawer.dragTo(dx / Drawer.width());
-          else g.t.spring.set(Math.max(0, sign * dx) / W);
-          g.samples.push({ t: e.timeStamp, x: e.clientX });
-          if (g.samples.length > 12) g.samples.shift();
+          return true;
+        }
+        scroller.addEventListener('pointermove', e => {
+          if (!track(e) || drag.horizontal) return;
+          const distance = Math.abs(e.clientX - drag.x);
+          if (distance < 18 || distance < 1.6 * Math.abs(e.clientY - drag.y)) return;
+          drag.horizontal = true;
+          try { scroller.setPointerCapture(e.pointerId); } catch { /* pointer already ended */ }
+        }, { passive:true });
+        scroller.addEventListener('pointerup', e => {
+          if (!track(e)) return;
+          const g = drag;
+          cancel();
+          if (!g.horizontal || blocked()) return;
+          const dx = e.clientX - g.x;
+          const distance = Math.abs(dx);
+          const threshold = Math.min(84, scroller.clientWidth * 0.18);
+          const flick = distance >= 32 && distance >= 0.5 * (e.timeStamp - g.t);
+          if (distance < threshold && !flick) return;
+          if (App.isPushedScreen()) {
+            if (dx > 0) App.back();
+            return;
+          }
+          const i = App.TAB_ORDER.indexOf(g.from);
+          const next = App.TAB_ORDER[i + (dx < 0 ? 1 : -1)];
+          if (i >= 0 && next) App.go(next, dx < 0 ? 'next' : 'prev');
+        }, { passive:true });
+        scroller.addEventListener('pointercancel', e => {
+          if (drag?.id === e.pointerId) cancel();
         });
-        const end = (e) => {
-          if (!g || e.pointerId !== g.id) return;
-          const cur = g; g = null;
-          if (!cur.mode) return;
-          const vx = Motion.velocity(cur.samples, 'x');
-          if (cur.mode === 'drawer') { Drawer.endDrag(vx, e.type === 'pointercancel'); return; }
-          const W = stage.clientWidth;
-          const sign = cur.mode === 'next' ? -1 : 1;
-          const q = cur.t.spring.value;
-          const projected = q + sign * Motion.project(vx) / W;
-          const commit = e.type !== 'pointercancel' && projected > 0.5;
-          cur.t.spring.to(commit ? 1 : 0, {
-            velocity: sign * vx / W,
-            response: 0.4,
-            damping: 1,
-            onRest: () => {
-              if (Nav.active !== cur.t) return;
-              if (!commit) { // page swiped back into place, where it was
-                App.restoreScreen(cur.from);
-                scroller.scrollTop = cur.top;
-              }
-              Nav.finish();
-            }
-          });
-        };
-        scroller.addEventListener('pointerup', end);
-        scroller.addEventListener('pointercancel', end);
+        scroller.addEventListener('lostpointercapture', e => {
+          // Implicit capture can transfer from a child to the scroller.
+          if (drag?.id === e.pointerId && e.target === scroller) cancel();
+        });
+        window.addEventListener('blur', cancel);
       }
     };
 
@@ -3869,15 +3858,22 @@
         else { inner.setAttribute('data-active', tab); inner.style.setProperty('--i', String(i)); }
       },
 
-      // Shrink to icons while the page scrolls down; grow back on the way up.
+      // Ignore small direction changes so tab targets stay put during a drag.
       onScroll(top) {
-        const d = top - this._lastTop;
-        if (Math.abs(d) < 6 && top > 24) return;
-        this._lastTop = top;
         if (this.menuOpen) return;
-        this.el().classList.toggle('compact', top > 24 && d > 0);
+        const bar = this.el();
+        const compact = bar.classList.contains('compact');
+        if (top <= 24 || (compact && top < this._lastTop - 32)) {
+          bar.classList.remove('compact');
+          this._lastTop = top;
+        } else if (!compact && top > this._lastTop + 40) {
+          bar.classList.add('compact');
+          this._lastTop = top;
+        } else {
+          this._lastTop = compact ? Math.max(this._lastTop, top) : Math.min(this._lastTop, top);
+        }
       },
-      expand() { this._lastTop = 0; this.el().classList.remove('compact'); },
+      expand(top = 0) { this._lastTop = top; this.el().classList.remove('compact'); },
 
       shortcuts(tab) {
         const items = [];
@@ -4203,6 +4199,7 @@
       parentScreen: 'settings',
       _transition: null,
       _renderedKey: null,
+      _tabPositions: new Map(),
 
       isPushedScreen() {
         const m = this.SCREENS[this.currentScreen];
@@ -4217,28 +4214,10 @@
         this.render();
       },
 
-      back({ interactive = false } = {}) {
-        if (!this.isPushedScreen()) return null;
-        const parent = this.SCREENS[this.parentScreen] && this.SCREENS[this.parentScreen].tab
-          ? this.parentScreen : 'home';
-        this._transition = interactive ? 'pop-interactive' : 'pop';
-        this.currentScreen = parent;
-        this.render();
-        return interactive ? Nav.active : null;
-      },
-
-      // Finger-driven slide to the neighbouring tab ('next' or 'prev').
-      swipeTab(tab, kind) {
-        this._transition = kind + '-interactive';
-        this.currentScreen = tab;
-        this.render();
-        return Nav.active;
-      },
-
-      // Used when a swipe-back is abandoned: put the page back as it was.
-      restoreScreen(screen) {
-        this.currentScreen = screen;
-        this.render();
+      back() {
+        if (!this.isPushedScreen()) return;
+        const parent = this.SCREENS[this.parentScreen]?.tab ? this.parentScreen : 'home';
+        this.go(parent, 'pop');
       },
 
       switchTab(tab) {
@@ -4307,8 +4286,15 @@
         TabBar.sync(tab);
         const key = this.currentScreen + ':' + (immersive ? this.currentExerciseIndex : '');
         if (key !== this._renderedKey) {
-          scroller.scrollTop = 0;
-          TabBar.expand();
+          const from = this._renderedKey?.split(':')[0];
+          const saved = this.TAB_ORDER.includes(from) || this.SCREENS[from]?.pushed
+            ? this._tabPositions.get(this.currentScreen) : null;
+          // Size the sticky deck before restoring a deep position in Learn.
+          if (saved?.top && this.currentScreen === 'home') this.updateHomeScroll();
+          scroller.scrollTop = saved?.top || 0;
+          const strip = scroller.querySelector('.words-topics');
+          if (strip && saved) strip.scrollLeft = saved.topics;
+          TabBar.expand(scroller.scrollTop);
           const page = document.getElementById('app-container').firstElementChild;
           if (fadeIn && this._renderedKey && !immersive && page) page.classList.add('screen-enter');
           this._renderedKey = key;
@@ -4339,8 +4325,7 @@
       },
 
       // Which card is in front, as a fraction (2.5 = halfway from 3rd to 4th).
-      deckFocus() {
-        const d = this.deckParts();
+      deckFocus(d = this.deckParts()) {
         if (!d) return 0;
         return Math.max(0, Math.min(d.n - 1, (d.scroller.scrollTop - d.start) / this.DECK_STEP));
       },
@@ -4349,17 +4334,6 @@
         const d = this.deckParts();
         if (!d) return;
         d.scroller.scrollTo({ top: d.start + i * this.DECK_STEP, behavior: Motion.reduced ? 'auto' : 'smooth' });
-      },
-
-      // When a scroll comes to rest between two cards, settle on the nearer one.
-      deckSettle() {
-        if (this.currentScreen !== 'home' || this._deckTouching) return;
-        const d = this.deckParts();
-        if (!d) return;
-        const raw = (d.scroller.scrollTop - d.start) / this.DECK_STEP;
-        if (raw <= -0.5 || raw >= d.n - 1) return; // still on the opening screen, or past the deck
-        const target = Math.max(0, Math.round(raw));
-        if (Math.abs(raw - target) > 0.02) this.deckScrollTo(target);
       },
 
       updateHomeScroll() {
@@ -4398,7 +4372,7 @@
         }
         const reach = Math.max(40, (availH - H) / 2 - 6); // how far the fan spreads
 
-        const f = this.deckFocus();
+        const f = this.deckFocus(d);
         const front = Math.round(f);
         const count = stage.querySelector('.deck-count');
         if (count && count._i !== front) { count._i = front; count.textContent = `${front + 1} of ${n}`; }
@@ -4406,10 +4380,17 @@
           const node = tree.children[i];
           const dist = i - f;
           const a = Math.abs(dist);
+          if (a > 5.5) {
+            if (node._k !== null) {
+              node._k = null;
+              node.style.visibility = 'hidden';
+              node.classList.remove('is-front');
+            }
+            continue;
+          }
           const key = Math.round(dist * 500) + ':' + H + ':' + reach;
           if (node._k === key) continue;
           node._k = key;
-          if (a > 5.5) { node.style.visibility = 'hidden'; continue; }
           const y = Math.sign(dist) * reach * (1 - Math.pow(0.66, a));
           const scale = 1 - 0.05 * a;
           node.style.visibility = '';
@@ -4818,9 +4799,20 @@
         let transition = this._transition;
         this._transition = null;
         const container = document.getElementById('app-container');
+        const previous = this._renderedKey?.split(':')[0];
+        if (previous !== this.currentScreen && this.TAB_ORDER.includes(previous)) {
+          const scroller = document.getElementById('scroller');
+          this._tabPositions.set(previous, {
+            top: Math.max(0, scroller.scrollTop),
+            topics: container.querySelector('.words-topics')?.scrollLeft || 0
+          });
+        }
         let snap = null;
         if (transition && Nav.canAnimate()) snap = Nav.snapshot(transition === 'cover');
-        else transition = null;
+        else {
+          transition = null;
+          Nav.finish();
+        }
         container.innerHTML = '';
 
         if (this.currentScreen === 'home') {
@@ -4857,10 +4849,7 @@
             target.focus({ preventScroll: true });
           }
         }
-        if (snap) {
-          const interactive = transition.endsWith('-interactive');
-          Nav.start(transition.replace('-interactive', ''), snap, { interactive });
-        }
+        if (snap) Nav.start(transition, snap);
       },
 
       renderIntroCard() {
@@ -8270,12 +8259,18 @@
     document.getElementById('stats-btn').addEventListener('click', () => App.showStatsMenu());
     (() => {
       const scroller = document.getElementById('scroller');
-      let settleTimer = 0;
-      const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(() => App.deckSettle(), 140); };
-      scroller.addEventListener('scroll', () => { App.updateNavbarScroll(); TabBar.onScroll(scroller.scrollTop); settleSoon(); }, { passive: true });
-      scroller.addEventListener('touchstart', () => { App._deckTouching = true; clearTimeout(settleTimer); }, { passive: true });
-      ['touchend', 'touchcancel'].forEach(ev => scroller.addEventListener(ev, () => { App._deckTouching = false; settleSoon(); }, { passive: true }));
-      window.addEventListener('resize', () => App.updateHomeScroll());
+      let frame = 0;
+      function schedulePaint() {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          App.updateNavbarScroll();
+          TabBar.onScroll(scroller.scrollTop);
+        });
+      }
+      // Keep touch and wheel momentum native. Only explicit controls scroll to a card.
+      scroller.addEventListener('scroll', schedulePaint, { passive: true });
+      window.addEventListener('resize', schedulePaint);
     })();
     Nav.enableSwipes();
     // Escape leaves a lesson (asking first) or a drill-down page. Open
