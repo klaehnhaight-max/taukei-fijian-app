@@ -2361,7 +2361,7 @@
             DM.progress.reminder = { on: true, time: '07:30' };
             win.App.go('settings');
             const c = win.document.getElementById('app-container');
-            const sw = c.querySelector('[role="switch"]');
+            const sw = c.querySelector('[role="switch"][aria-label="Daily reminder"]');
             assert(sw && sw.getAttribute('aria-checked') === 'true', 'switch shows on');
             assert(/Add to Calendar/.test(c.textContent) && c.querySelector('input[type="time"]').value === '07:30', 'time and calendar rows shown');
             win.App.go('home');
@@ -3056,8 +3056,8 @@
                 app.currentScreen = s;
                 assert(!win.AppUpdates.canRefresh(), 'must not reload ' + s);
               }
-              const notes = app.renderSettings().querySelectorAll('[data-release="15"]');
-              assert(notes.length === 1 && notes[0].textContent.includes('Beta 15'), 'one release note');
+              const notes = app.renderSettings().querySelectorAll('[data-release="16"]');
+              assert(notes.length === 1 && notes[0].textContent.includes('Beta 16'), 'one release note');
             } finally { app.currentScreen = screen; }
           }
         },
@@ -3160,6 +3160,50 @@
               if (previous === null) localStorage.removeItem(key); else localStorage.setItem(key,previous);
               win.BetaInbox = old;
               win.App.currentScreen = oldPage;
+            }
+          }
+        },
+        {
+          name: 'Beta usage stays off until consent, remembers refusal and can be withdrawn without losing progress',
+          fn: () => {
+            const usage = win.BetaUsage, app = win.App, insights = win.Insights;
+            const saved = ['taukei_beta_usage_v1_choice','taukei_beta_usage_v1_identity','taukei_beta_usage_v1_queue',
+              'taukei_beta_survey_v1', insights.offKey].map(k => [k,localStorage.getItem(k)]);
+            const prior = app.currentScreen, find = s => win.document.querySelector('#app-container ' + s);
+            try {
+              usage.clear();
+              localStorage.removeItem(insights.offKey);
+              localStorage.setItem('taukei_beta_survey_v1','{"offered":true}');
+              app.go('home');
+              win.BetaFeedback.refresh();
+              assert(!usage.isEnabled() && find('.today-card button'), 'lesson can start without sharing');
+              if (insights.browserOptOut()) {
+                assert(!find('.usage-invite') && !usage.enable(), 'browser preference takes priority');
+                return;
+              }
+              const xp = win.DataManager.progress.xp;
+              find('.usage-invite button').click();
+              win.BetaFeedback.refresh();
+              assert(usage.choice()==='no' && !find('.usage-invite') && find('.beta-links button'), 'decline persists, feedback available');
+              const control = () => find('[role="switch"][aria-label="Share beta usage"]');
+              app.go('settings');
+              control().click();
+              assert(usage.isEnabled() && control().getAttribute('aria-checked')==='true','enable in Settings');
+              control().click();
+              assert(!usage.isEnabled() && usage.choice()==='no', 'withdraw in Settings');
+              usage.clear();
+              app.go('home');
+              win.BetaFeedback.refresh();
+              find('.usage-invite button:last-child').click();
+              assert(usage.isEnabled() && !find('.usage-invite'),'explicit consent on Learn');
+              app.go('progress');
+              find('.insights-switch').click();
+              find('.insights-switch').click();
+              assert(!usage.isEnabled() && insights.enabled(), 'resuming device-only counts does not opt in');
+              assert(xp===win.DataManager.progress.xp, 'XP unchanged');
+            } finally {
+              for (const [k,v] of saved) if (v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);
+              app.go(prior);
             }
           }
         },

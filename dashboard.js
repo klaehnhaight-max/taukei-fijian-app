@@ -4,6 +4,7 @@
   const status = text => { el('status').textContent = text; };
   const labels = {feedback:'General', bug:'Bug', idea:'Idea', survey:'First-week survey'};
   const batch = 100;
+  const usage = typeof BetaUsageDashboard !== 'undefined' && el('usage') ? BetaUsageDashboard.create() : null;
   let auth, db, last, rows = [], generation = 0;
   const node = (tag, value) => {
     const n = document.createElement(tag);
@@ -38,6 +39,8 @@
   }
   function clear() {
     generation++;
+    usage?.reset();
+    if (el('jump')) el('jump').hidden = true;
     rows = [];
     last = null;
     el('inbox').hidden = true;
@@ -66,7 +69,11 @@
       el('older').hidden = result.size < batch;
       render();
       el('inbox').hidden = false;
-      status('Updated ' + new Date().toLocaleTimeString() + ' · Totals cover all loaded responses.');
+      if (!older && usage) {
+        el('jump').hidden = false;
+        usage.refresh(db);
+      }
+      status('Feedback updated ' + new Date().toLocaleTimeString() + ' · Inbox totals cover loaded responses.');
     } catch (err) {
       if (request !== generation) return;
       clear();
@@ -130,7 +137,7 @@
       el('refresh').hidden = !user?.emailVerified;
       el('logout').hidden = !user;
       if (user) load();
-      else status('Use your approved iTaukei account to read comments, bug reports and first-week surveys.');
+      else status('Use your approved iTaukei account to view opt-in activity, feedback and first-week surveys.');
     });
   }
   window.addEventListener('pagehide',clear);

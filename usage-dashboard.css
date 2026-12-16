@@ -1,0 +1,45 @@
+.beta-page h2 { font-size:clamp(25px,4vw,32px); line-height:1.15; letter-spacing:-.03em }
+.beta-page h3 { margin:0; font-size:19px; letter-spacing:-.015em }
+#actions { margin-bottom:28px }
+#actions a { margin-left:auto; color:var(--primary); font-weight:600 }
+#usage { padding-bottom:24px; margin-bottom:30px; border-bottom:1px solid var(--separator); font-variant-numeric:tabular-nums }
+.activity-heading { display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; align-items:center }
+#usage-period { display:flex; gap:3px; background:var(--primary-soft); border-radius:16px; padding:4px }
+#usage-period button { flex:1 0 auto; border:0; background:none; color:var(--text-secondary); padding:6px 12px; font-size:15px; min-height:40px }
+#usage-period [aria-pressed="true"] { background:var(--primary); color:var(--surface) }
+.activity-note, #usage-status, #usage details, #usage-axis, #usage-stats, .activity-cards { color:var(--text-secondary); font-size:15px }
+#usage .activity-note { margin:12px 0 8px; max-width:75ch }
+#usage-status { color:var(--primary); font-weight:600 }
+#usage-status.warning { border-left:3px solid var(--action); padding-left:10px; color:var(--text) }
+.activity-cards, .activity-panels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:16px 0 10px }
+.activity-panels { grid-template-columns:repeat(2,minmax(0,1fr)); margin:10px 0 }
+.activity-cards div, .activity-panel { background:var(--surface); border-radius:20px; margin:0; padding:clamp(14px,2.5vw,20px) }
+.activity-cards b { display:block; color:var(--primary); font-size:32px; letter-spacing:-.04em }
+.activity-cards div:first-child { color:var(--surface); background:var(--primary) }
+.activity-cards div:first-child b { color:inherit }
+#usage-recent { color:var(--text-secondary); margin:4px 0 16px }
+#usage-chart { height:130px; display:flex; justify-content:space-around; align-items:flex-end; gap:clamp(2px,1vw,7px); border-bottom:1px solid var(--separator); background:linear-gradient(transparent calc(50% - 1px),var(--separator) 50%, transparent 50%) }
+#usage-chart span { flex:1; max-width:40px; border-radius:6px 6px 0 0; background:var(--primary); min-height:1px; position:relative }
+#usage-chart.week { margin-top:26px }
+#usage-chart.week span::before { content:attr(data-count); position:absolute; bottom:100%; left:50%; transform:translateX(-50%); font-size:13px; font-weight:650; color:var(--text) }
+#usage-chart span:last-child { background:var(--action) }
+#usage-axis { display:flex; justify-content:space-between; gap:8px; margin-top:7px; font-size:14px }
+#usage-stats { display:grid; align-content:center; gap:8px }
+#usage-stats div { display:flex; justify-content:space-between; gap:6px }
+#usage-stats dd { margin:0; text-align:right; font-weight:650; color:var(--text) }
+#usage summary { cursor:pointer; color:var(--primary); padding:11px 0; font-weight:650 }
+#usage details p { margin-bottom:10px; max-width:76ch }
+#usage table { width:100%; border-collapse:collapse; text-align:right }
+#usage caption { text-align:left; padding-bottom:8px }
+#usage :is(td, th) { border-bottom:1px solid var(--separator); padding:8px 0 8px 6px }
+#usage tr :first-child { text-align:left; padding-left:0 }
+@media(max-width:640px) {
+  body .beta-brand { margin-bottom:28px }
+  .activity-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .activity-panels { grid-template-columns:minmax(0,1fr) }
+  #usage-period { width:100%; flex-wrap:wrap }
+  #usage-period button { padding:6px; font-size:14px }
+  #usage-chart { height:94px }
+  #stats div { padding:14px }
+  #usage table { font-size:14px }
+}

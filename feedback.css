@@ -12,6 +12,11 @@
   font-weight: 600;
 }
 .page-head + .beta-links { margin: -10px 0 10px; }
+.usage-invite { background: var(--surface); box-shadow: var(--shadow-1); padding-bottom: 2px; }
+.usage-invite p { margin-top: 4px; }
+.usage-invite > div { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.usage-invite .beta-link { padding-inline: 0; }
+#usage-explanation { white-space: normal; line-height: 1.4; }
 .beta-invitation {
   background: var(--surface);
   box-shadow: var(--shadow-1);

@@ -1,14 +1,14 @@
 /* iTaukei PWA. Bump APP_VERSION on release, including changes to offline
    assets. Install the complete set before taking control. Existing lessons
    stay in memory and the page decides when it can safely refresh. */
-const APP_VERSION = 'v15.1';
+const APP_VERSION = 'v16';
 const CACHE_PREFIX = 'taukei-fijian-app-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const NETWORK_TIMEOUT_MS = 4000;
 const CORE_ASSETS = [
   'index.html', 'firebase-config.js', 'data.js', 'lexicon.js', 'manifest.json',
   'beta.html', 'beta-qr.png', 'install.js', 'install.css',
-  'feedback.js', 'feedback.css', 'onboarding.js', 'updates.js', 'inbox.js',
+  'feedback.js', 'feedback.css', 'onboarding.js', 'updates.js', 'inbox.js', 'usage.js',
   'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
