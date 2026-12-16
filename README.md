@@ -212,6 +212,15 @@ sentence-building and fill-in questions use other sentences from the same
 unit. Generated questions keep the numbered sources of the question their
 words or sentence came from, and multi-part question sets stay as written.
 
+The app remembers the last round’s question groups and recognition targets
+on this device. A replay favors other groups within each exercise format.
+When a small pool needs a familiar word, practice can ask for the Fijian
+from an English cue. Saying “my”, Time and tense and Verb endings also have
+16 extra grammar questions drawn from their existing lesson examples.
+These are available after passing the unit and excluded from placement.
+Run `node scripts/test-replay.cjs` to compare first attempts and two replays
+across all 40 units, including a simulated reload and time-budget checks.
+
 ## Progress Tracking
 
 - XP per lesson, scaled by accuracy (full XP at 100%, 90% of it at 80%+)
