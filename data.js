@@ -6063,7 +6063,7 @@ const LESSONS = {
         type: "cloze",
         id: "unit16-13",
         prompt: "Oya na ___ yanuyanu.",
-        translation: "That's their island.",
+        translation: "That's their island (many owners).",
         answer: "nodra",
         explanation: "Nodra = 'their' (many people) for ordinary things (Lessons in Fijian, Ch. 5).",
         sources: ["[1]"],
