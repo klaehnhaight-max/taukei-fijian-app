@@ -24,11 +24,11 @@ for all exercises and progress tracking.
 ## Running Locally (for development)
 
 ```bash
-cd /Users/calebklaehnhaight/.local/share/dev/fijian-app
-python3 -m http.server PORT
+cd taukei-fijian-app
+python3 -m http.server 8000
 ```
 
-Then open `http://localhost:PORT` in your browser.
+Then open `http://localhost:8000` in your browser.
 
 > **Note:** Firebase cloud sync is optional. The app works fully offline with just
 > localStorage. Sign-in is only needed if you want to sync progress across devices.
@@ -38,7 +38,9 @@ Then open `http://localhost:PORT` in your browser.
 Every pull request and push to `main` runs two checks on GitHub Actions
 (`.github/workflows/checks.yml`):
 
-- `node validate-data.js`: checks every exercise in `data.js`.
+- `node validate-data.js`: checks the 40 checkpoint IDs, prerequisites, titles, note citations and exercise data.
+- `node scripts/test-report.cjs` and `node scripts/update-csp.js --check` check reporting and inline scripts.
+- After editing course material run `node scripts/build-lexicon.js` and verify with `node scripts/build-lexicon.js --check`. Keep existing IDs so review schedules survive.
 - `node scripts/run-browser-tests.js`: opens `test.html` in headless Chromium and
   fails if any test fails. To run it locally, install Playwright first
   (`npm install --no-save playwright && npx playwright install chromium`).
@@ -54,31 +56,67 @@ goes live on GitHub Pages) only after both checks pass.
 - `sw.js` — Service worker for offline caching
 - `icons/` — PWA icons (192x192, 512x512, Apple touch icon)
 - `README.md` — This file
-- `sources.md` — Full bibliography of verified sources used for vocabulary
+- `lexicon.js` — Generated vocabulary index with persistent word IDs
 
 ## Units
 
-1. Greetings & Basic Phrases
-2. Numbers 1-20
-3. Personal Pronouns & Basic Grammar
-4. Family Terms
-5. Body Parts
-6. Colors
-7. Food & Drink
-8. Question Words & Simple Questions
-9. Basic Verbs
-10. Simple Sentence Construction
-11. Animals
-12. Nature & Weather
-13. Descriptive Adjectives
-14. Expanded Verbs
-15. Everyday Objects
-16. Possession
-17. Time & Tense
-18. Verb Endings
-19. Joining Ideas
-20. Directions
-21. Comparing
+The scrolling path and topic browser follow the same sequence. Each part is a
+short lesson. Internal IDs stay fixed, so someone who passed an earlier version
+keeps their scores and resumes at the first unfinished part. Placement skips
+completed parts. The learning path button scrolls to the recommended card.
+
+| Topic | Lesson order |
+| --- | --- |
+| Meeting people | 1. Greetings → 2. Polite greetings → 3. Introductions |
+| Counting | 4. Numbers 1–20 → 5. Counting and quantities |
+| Who and whose | 6. Personal pronouns → 7. Saying “my” → 8. Pronouns and ownership |
+| Family | 9. Family words → 10. My family |
+| Body and health | 11. Body parts → 12. My body, your body → 13. At the clinic |
+| Describing things | 14. Colors → 15. Describing things → 16. Making comparisons |
+| Food and preferences | 17. Food and drink → 18. Food preferences |
+| Asking questions | 19. Question words |
+| Building sentences | 20. Everyday verbs → 21. First sentences |
+| Animals | 22. Animals |
+| Nature and weather | 23. Nature and weather → 24. Weather conversations |
+| Verb forms | 25. Action verbs → 26. Verb endings → 27. Verbs in context |
+| Objects and borrowing | 28. Everyday objects → 29. What is this? → 30. Borrowing and lending |
+| Time and dates | 31. Time and tense → 32. Time and dates |
+| Connecting ideas | 33. Joining ideas → 34. Grammar review |
+| Getting around | 35. Places and directions → 36. Where are you going? → 37. Catching a bus |
+| Recreation and gestures | 38. Free time and gestures |
+| Stories and feelings | 39. Health and feelings |
+| Shopping | 40. Shopping |
+
+## Beta testing
+
+- First attempts start with recognition when available. The sampler prioritizes
+  typed recall or fill-in questions, with sentence building for grammar topics.
+  Each lesson budgets about five minutes, including notes and feedback. These
+  are estimates based on question format. There is no countdown.
+- In **Review**, **Recommended for you** appears after a missed vocabulary word.
+  Focused practice selects up to six unmastered words, prioritizing due dates,
+  early learning stages and repeated misses. Early practice leaves the review
+  date unchanged. The regular review XP cap applies.
+- Use **Report a question** to preview a correction. Choose a recipient in the
+  device share sheet or copy the report. No report is sent automatically.
+- In **Settings → Progress → Learning insights**, a tester can pause local counts,
+  clear them independently of their scores or copy a summary. No account is
+  required. Insights are local to that browser, excluded from cloud sync and
+  progress backups, and never sent to a central dashboard. External telemetry
+  is disabled in this release.
+
+### Reading the numbers
+
+| Metric | Numerator | Denominator |
+| --- | --- | --- |
+| Chose Continue | Accepted Up next offers | Up next offers shown |
+| Finished the next lesson | Continued rounds finished with at least one answer | Accepted offers |
+| Practised the next day | Practice days with practice on the following local day | Practice days for which the following day has ended |
+
+A practice day needs an answer in a lesson or review. Placement and skipped
+questions do not qualify. Today and yesterday are excluded from the return
+calculation. For a pilot, collect one voluntary summary per browser at the end.
+Sum counts before dividing. These are activity rates, not a measure of recall.
 
 ## Exercise Types
 
@@ -87,6 +125,7 @@ goes live on GitHub Pages) only after both checks pass.
 - Translation Typing
 - Matching Pairs
 - Cloze (fill in the blank)
+- Dialogue in context
 
 Each practice attempt draws fresh content from the unit: vocab questions ask
 about different words, matching questions use a new set of word pairs, and
@@ -159,11 +198,11 @@ limits.
 
 ## Features
 
-- **21 skill-tree units** (see Units above), unlocked one at a time: finishing a
+- **40 checkpoints across 19 topics** (see Units above), unlocked one at a time: finishing a
   unit opens the next. Each attempt draws up to 10 questions from the unit's
   larger pool
-- **5 exercise types**: Multiple Choice, Matching, Sentence Builder (tap or drag;
-  tap a placed word to take it back), Typing (translation input), Cloze
+- **6 exercise types**: Multiple Choice, Matching, Sentence Builder (tap or drag;
+  tap a placed word to take it back), Typing (translation input), Cloze and Dialogue
 - **Placement test**: on the Learn tab (and on a locked unit's sheet), learners
   who know some Fijian can skip ahead. Starting at the first unit not done, it asks
   4 questions per unit (multiple choice, typing, fill-in); 3 right marks the unit
@@ -220,7 +259,7 @@ limits.
 - **Source attributions**: Every vocabulary exercise lists its source(s)
 - **Dark mode**: Follows the device until you flip the Dark Mode switch in Settings; the choice is saved on the device
 - **Mobile-responsive**: Works on phones and tablets, with accessible touch targets
-- **Native-feeling interface**: Four tabs (Learn, Review, Sounds, Settings);
+- **Native-feeling interface**: Five tabs (Learn, Review, Words, Sounds, Settings);
   units open in a bottom sheet; lessons cover the full screen. Sheets, menus,
   alerts and page changes run on springs that can be interrupted at any time
   (closing something that is still opening reverses it at once), drags carry
@@ -238,16 +277,13 @@ limits.
 
 ## Source Verification
 
-### Grammar source
-Every grammar and pronunciation rule in the app — lesson notes, explanations,
-the Pronunciation Guide and the grammar units (16–21) — comes from a single
-source: Schütz, Albert J. & Komaitai, Ratu Rusiate T., *Lessons in Fijian*
-(Peace Corps, Honolulu, May 1968; ERIC ED131693), cited as [1]. Vocabulary from
-that course that has no matching unit yet is kept in
-`references/lessons-in-fijian-vocab-reserve.md`.
+### Grammar and vocabulary
 
-All vocabulary is verified from multiple independent sources. See `data.js` for
-the full source list and `index.html` → Sources screen for attribution.
+Lesson notes cite *Lessons in Fijian* [1], the *iTaukei Language Training
+Manual* [14], or both. The numbers in the table above are display positions,
+not the original IDs used in `data.js`. The in-app Sources page lists the
+references. Automated checks catch structural errors and some conflicting
+answers. Native speakers should still check natural phrasing and context.
 
 ### Sources:
 1. Peace Corps Fiji Language Course (Schutz & Komaitai, 1968)
@@ -264,6 +300,7 @@ the full source list and `index.html` → Sources screen for attribution.
 12. Twinkl Fijian Colour Display Posters
 13. Gatty, Ronald. *Fijian-English Dictionary: with notes on Fijian culture and
     natural history*. Suva, Fiji: R. Gatty, 2009.
+14. U.S. Peace Corps / Fiji, *iTaukei Language Training Manual*, Group 101 (March 2026).
 
 ### Known Discrepancy — Colors:
 PolyglotClub [4] lists color words (drau=white, iro=black, etc.) that conflict
@@ -275,23 +312,21 @@ set: vulavula=white, loaloa=black, damudamu=red, drokadroka=green, etc.
 101 Languages [7] lists "sharp (as a knife) = gata", but Glosbe [10] confirms
 "gata = snake". This appears to be a row error on 101 Languages' page. This app
 uses "gata" = snake (per Glosbe [10] and the Fijian Wikipedia article on animals),
-and "sharp" is excluded from Unit 13 (Descriptive Adjectives) until independently
+and "sharp" is excluded from Describing things until independently
 verified from a third source.
 
 ### Known Quirk — "siga" double duty:
 The word "siga" means both "sun" and "day" in Fijian — this is confirmed by
 Glosbe [10] and is common across Austronesian languages. This is noted explicitly
-in Unit 12's exercises rather than treated as an error.
+in the Nature and weather exercises rather than treated as an error.
 
-### Cross-verification for units 11-14:
-All vocabulary in Units 11-14 is sourced from 101 Languages [7] and cross-checked
-against Glosbe [10]. Specific checks:
+### Cross-verification for original IDs unit11–unit14:
+Examples compared with 101 Languages [7] and Glosbe [10] include
 - "kolī" = dog (confirmed [10])
 - "gata" = snake (confirmed [10], contradicts [7]'s "sharp" listing)
 - "siga" = sun/day (confirmed [10])
 - "lako mai" = come (confirmed [10])
 - "qalo-va" = to swim (confirmed [10])
-- All other Unit 11-14 vocabulary matches [7] entries exactly.
 
 ## Pronunciation Notes
 

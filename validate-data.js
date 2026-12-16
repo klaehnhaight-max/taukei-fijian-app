@@ -47,12 +47,17 @@ try {
 const LESSONS = namespace.LESSONS;
 const SOURCES = namespace.SOURCES;
 
-// During the beta, preserve the learning path while allowing content fixes.
-const betaUnits = Array.from({length: 40}, (_, i) => 'unit' + (i + 1));
-if (Object.keys(LESSONS).length !== betaUnits.length ||
-    namespace.SKILL_TREE.length !== betaUnits.length ||
-    betaUnits.some((id, i) => !LESSONS[id]?.exercises?.length || namespace.SKILL_TREE[i]?.id !== id)) {
-  console.error('Beta curriculum must keep units 1–40 in order with exercises in every unit.');
+// Checkpoint IDs protect saved progress. Their display order follows the
+// topics, verified in test.html, rather than the original numeric sequence.
+const pathIds = namespace.SKILL_TREE.map(s => s.id);
+const expected = Array.from({length: 40}, (_, i) => 'unit' + (i + 1));
+if (Object.keys(LESSONS).length !== expected.length || pathIds.length !== expected.length ||
+    expected.some(id => !LESSONS[id]?.exercises?.length || !pathIds.includes(id)) ||
+    namespace.SKILL_TREE.some((s, i) =>
+      JSON.stringify(s.prerequisites) !== JSON.stringify(i ? [pathIds[i-1]] : []) ||
+      s.title !== LESSONS[s.id].title || s.description !== LESSONS[s.id].description ||
+      !LESSONS[s.id].noteSources?.length || LESSONS[s.id].noteSources.some(k => !SOURCES[k]))) {
+  console.error('Keep all 40 unique checkpoint IDs, sequential prerequisites, matching titles and goals, and valid note citations.');
   process.exit(1);
 }
 

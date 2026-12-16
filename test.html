@@ -90,6 +90,8 @@
         frame.src = 'index.html?cb=20260822';
       });
       await waitForApp(win);
+      const originalInsightsKey = win.Insights.key;
+      win.Insights.key = 'taukei_browser_suite_insights';
 
       const ORIGINAL_PROGRESS = localStorage.getItem('taukei_progress');
 
@@ -585,7 +587,7 @@
             // A unit finished under the old order stays open.
             win.DataManager.completeLesson('unit15', 80);
             win.App.checkUnlocks();
-            assert(tree[14].unlocked, 'a unit already finished stays open');
+            assert(tree.find(s => s.id === 'unit15').unlocked, 'a unit already finished stays open');
             resetProgress();
             win.App.checkUnlocks();
           }
@@ -1581,14 +1583,14 @@
             try {
               app.reviewMode = false;
               progress.completedLessons = ['unit1'];
-              assert(app.nextLessonCard(data).textContent.includes('Numbers'), 'fresh unlock');
+              assert(app.nextLessonCard(data).textContent.includes('Polite greetings'), 'fresh unlock');
               assert(!app.nextLessonCard({...data,passed:false}), 'no advance after failure');
               assert(!app.nextLessonCard({...data,placement:true}), 'no placement advance');
               app.reviewMode = true;
               assert(!app.nextLessonCard(data), 'no review advance');
               app.reviewMode = false;
               progress.completedLessons = Object.keys(win.LESSONS);
-              assert(!app.nextLessonCard({...data,lessonId:'unit40'}), 'no automatic replay');
+              assert(!app.nextLessonCard({...data,lessonId:'unit39'}), 'no automatic replay');
             } finally { app.reviewMode = previous; resetProgress(); app.checkUnlocks(); }
           }
         },
@@ -2222,6 +2224,10 @@
             win.DataManager.completeLesson('unit1', 90);
             App.startLesson('unit1');
             assert(doc.querySelector('.exercise-card') && doc.querySelector('.lesson-screen > .sources-note'), 'practice skips the intro');
+            const typing = win.LESSONS.unit1.exercises.find(e => e.type === 'typing' || e.type === 'cloze');
+            App.currentLesson = {...App.currentLesson, exercises:[typing]};
+            const reminder = App.renderLesson().querySelector('.lesson-screen > details.sources-note');
+            assert(reminder && !reminder.open && reminder.textContent.includes(win.LESSONS.unit1.note), 'a recall hint stays available but collapsed');
             App.currentScreen = 'home';
             App.render();
           }
@@ -2272,10 +2278,10 @@
             assert(DM.progress.completedLessons.includes('unit1'), 'unit1 passed');
             assert(App.currentScreen === 'lesson' && App.placement.unitIndex === 1, 'goes on to unit 2');
             answerBlock(3);
-            assert(DM.progress.completedLessons.includes('unit2'), 'three of four passes');
+            assert(DM.progress.completedLessons.includes('unit24'), 'three of four passes');
             answerBlock(2);
-            assert(!DM.progress.completedLessons.includes('unit3'), 'two of four does not pass');
-            assert(App.currentScreen === 'completion' && App.completionData.nextUnit === 'unit3', 'starts at unit 3');
+            assert(!DM.progress.completedLessons.includes('unit25'), 'two of four does not pass');
+            assert(App.currentScreen === 'completion' && App.completionData.nextUnit === 'unit25', 'starts at unit 3');
             App.checkUnlocks();
             assert(win.SKILL_TREE[2].unlocked && !win.SKILL_TREE[3].unlocked, 'unit 3 is open, unit 4 is not');
             assert(DM.progress.xp === 0, 'the test gives no XP');
@@ -2750,6 +2756,241 @@
           }
         },
         {
+          name: 'Focused practice prioritizes due, missed words and ignores stale or mastered cards',
+          fn: () => {
+            resetProgress();
+            const App = win.App, DM = win.DataManager;
+            assert(!App.renderReview().querySelector('.focus-practice'), 'no suggestion without misses');
+            const ids = App.vocabPoolOf('unit1').entries.map(e => App.wordIdForKey('unit1', e.key));
+            const words = DM.progress.words = {};
+            const now = Date.now();
+            ids.slice(0, 10).forEach((id, i) => {
+              words[id] = { lapses: i + 1, due: now + 86400000, stage: 0, reps: 1 };
+            });
+            words[ids[0]].due = now - 1;
+            words[ids[9]].mastered = true;
+            words[ids[8]].stage = 3;
+            words.unknown = { lapses: 100, due: now - 1, stage: 0 };
+            const before = JSON.stringify(words);
+            const choices = DM.focusEntries(now).map(e => e.wordId);
+            assert(choices.length === 6 && new Set(choices).size === 6, 'six distinct words');
+            assert(choices[0] === ids[0] && choices[1] === ids[7], 'due before early stage, then misses');
+            assert(!choices.includes(ids[9]) && !choices.includes('unknown'), 'skip stale and mastered');
+            const card = App.renderReview().querySelector('.focus-practice');
+            assert(card && card.querySelector('button[aria-describedby]'), 'accessible action');
+            assert(JSON.stringify(words) === before, 'preview leaves history alone');
+          }
+        },
+        {
+          name: 'Focused practice protects early reviews and uses regular review XP',
+          fn: () => {
+            resetProgress();
+            const App = win.App, DM = win.DataManager;
+            const [a,b] = App.vocabPoolOf('unit1').entries.map(e => App.wordIdForKey('unit1', e.key));
+            DM.recordWord(a, false); DM.recordWord(b, false);
+            DM.progress.words[b].due = Date.now() - 1;
+            const before = JSON.stringify(DM.progress.words[a]);
+            App.startFocusPractice();
+            try {
+              assert(App.currentLesson.isReview && App.currentLesson.xp === 20, 'two normal review items');
+              const find = id => App.currentLesson.exercises.find(ex => App.wordIdOf(ex) === id);
+              App.recordResult(find(a), false);
+              App.recordResult(find(b), true);
+              assert(JSON.stringify(DM.progress.words[a]) === before, 'early miss does not reset schedule');
+              assert(DM.progress.words[b].stage === 1, 'due item advances normally');
+            } finally {
+              App.reviewMode = false; App.currentLesson = null; App.currentScreen = 'home';
+            }
+          }
+        },
+        {
+          name: 'Final exercise costs include hard mode and replay typing conversions',
+          fn: () => {
+            resetProgress();
+            const App = win.App, hard = win.HardMode.isOn();
+            const render = App.render;
+            try {
+              App.render = () => {};
+              for (const isHard of [true, false]) {
+                win.HardMode.set(isHard);
+                win.DataManager.progress.completedLessons = isHard ? [] : Object.keys(win.LESSONS);
+                for (const id of Object.keys(win.LESSONS)) {
+                  App.startLesson(id);
+                  const effort = App.currentLesson.exercises.reduce((sum, ex) => sum + App.effort(ex), 0);
+                  assert(effort > 0 && effort + (App.introFor ? 40 : 15) <= 300, id + ' fits five minutes');
+                }
+              }
+            } finally {
+              App.render = render;
+              win.HardMode.set(hard);
+              App.currentScreen = 'home';
+              App.currentLesson = null;
+              App.introFor = null;
+              resetProgress();
+            }
+          }
+        },
+        {
+          name: 'lesson draws front-load sourced recall and keep grouped exercises intact',
+          fn: () => {
+            const app = win.App;
+            const groups = {
+              choice: [{type: 'multiple_choice'}],
+              text: [{type: 'typing', answer: 'bula', altAnswers: ['ni sa bula'], sources: ['[1]']}],
+              bank: [{type: 'sentence_builder'}, {type: 'sentence_builder'}],
+              gap: [{type: 'cloze'}]
+            };
+            const keys = Object.keys(groups);
+            const order = app.variedGroupOrder(groups, keys);
+            assert(app.variedGroupOrder(groups, keys, true)[0] === 'choice', 'first round warm-up');
+            assert(order.join() === 'text,gap,bank,choice', 'recall should precede choices');
+            assert(keys.join() === 'choice,text,bank,gap', 'original draw must remain intact');
+            const ex = groups[order[0]][0];
+            assert(!ex.choices && ex.sources.length && app.checkTextAnswer(ex, 'ni sa bula'), 'preserve variants and sources');
+            assert(!app.checkTextAnswer(ex, 'completely different'), 'wrong answer should fail');
+            assert(app.variedGroupOrder(groups, ['choice','bank']).join() === 'bank,choice', 'use grammar fallback');
+            assert(app.variedGroupOrder(groups, ['choice']).join() === 'choice', 'retain choice-only material');
+          }
+        },
+        {
+          name: 'typing guards whole words and accepted alternatives without blocking substrings',
+          fn: () => {
+            const ex = { type: 'typing', prompt: "Type the Fijian word for 'gas burner flame'", answer: 'gas' };
+            assert(win.App.revealsTypedAnswer(ex), 'a visible target is a leak');
+            assert(win.App.revealsTypedAnswer({...ex, answer:'x', altAnswers:['GAS']}), 'also check alternatives');
+            assert(!win.App.revealsTypedAnswer({...ex, prompt:'gasket'}), 'substrings are not answer words');
+            assert(!win.App.revealsTypedAnswer({...ex, type:'multiple_choice'}), 'recognition left intact');
+          }
+        },
+        {
+          name: 'Insights count each real Up next offer, voluntary start and finished follow-on once',
+          fn: () => {
+            const A = win.App, I = win.Insights;
+            const before = {...I};
+            const saved = Object.fromEntries(['currentLesson','currentScreen','currentExerciseIndex','exerciseResults','completionData','reviewMode','_completionShownAt','_finishedLesson','introFor','introShown','_transition'].map(k=>[k,A[k]]));
+            try {
+              I.key = 'test_insights'; I.offKey = 'test_insights_off';
+              I.browserOptOut = () => false;
+              I.clear(); I.setEnabled(true);
+              win.DataManager.progress.completedLessons = ['unit1'];
+              A.reviewMode = false; A.currentScreen = 'completion';
+              A.completionData = {lessonId:'unit1', lessonTitle:'Greetings', passed:true, accuracy:100};
+              A.exerciseResults = [];
+              A.render(); A.render();
+              const button = win.document.querySelector('#app-container .next-round button');
+              assert(button && I.read().offers === 1, 'one offer across two renders');
+              A._completionShownAt = Date.now(); button.click();
+              assert(I.read().starts === 0, 'ignored tap does not count');
+              A._completionShownAt = 0; button.click(); button.click();
+              assert(I.read().starts === 1 && A.currentLesson.id === 'unit24', 'one voluntary start');
+              A.exerciseResults = A.currentLesson.exercises.map(exercise=>({exercise,correct:true}));
+              A.finishLesson(); A.finishLesson();
+              assert(I.read().finishes === 1, 'one follow-on completion');
+              assert(A.renderProgress().textContent.includes('1/1 · 100%'), 'visible denominator');
+              const offer = {}, abandoned = {};
+              I.offered(offer); I.continued(offer,abandoned); I.finished({},true);
+              assert(I.read().finishes === 1 && I.read().starts === 2, 'unrelated finish is excluded');
+              const data = {}, skipped = {};
+              I.offered(data); I.continued(data,skipped); I.finished(skipped,false);
+              assert(I.read().finishes === 1, 'all-skipped follow-on excluded');
+              assert(!/unit|Greetings|prompt|answer|email|uid/.test(localStorage.getItem(I.key)), 'no identifiers or answers');
+            } finally {
+              localStorage.removeItem(I.key); localStorage.removeItem(I.offKey);
+              Object.assign(I,before); Object.assign(A,saved); resetProgress(); A.checkUnlocks();
+            }
+          }
+        },
+        {
+          name: 'Insights measure closed next-calendar-day windows, respect privacy and clear separately',
+          fn: () => {
+            const I = win.Insights, before = {...I};
+            try {
+              I.key = 'test_insights'; I.offKey = 'test_insights_off';
+              I.browserOptOut = () => false; I.clear(); I.setEnabled(true);
+              const date = (offset,h=12) => new Date(2025,11,31+offset,h);
+              const stats = offset => I.read(I.day(date(offset)));
+              I.practice(date(0)); I.practice(date(0,23)); I.practice(date(1,0));
+              assert(stats(1).eligible === 0, 'no open day in denominator');
+              assert(stats(2).eligible === 1 && stats(2).returns === 1, 'year boundary and same-day deduplication');
+              I.practice(date(3));
+              assert(stats(3).eligible === 2 && stats(3).returns === 1, 'gap counts as a missed next day');
+              I.setEnabled(false);
+              const stored = localStorage.getItem(I.key);
+              I.offered({}); I.practice();
+              assert(localStorage.getItem(I.key) === stored, 'no writes while paused');
+              I.clear();
+              assert(!I.enabled() && localStorage.getItem(I.key) === null, 'clear retains opt-out');
+              I.setEnabled(true); I.browserOptOut = () => true;
+              I.practice(); I.offered({});
+              assert(!I.enabled() && localStorage.getItem(I.key) === null, 'browser privacy preference respected');
+            } finally {
+              localStorage.removeItem(I.key); localStorage.removeItem(I.offKey);
+              Object.assign(I,before);
+            }
+          }
+        },
+
+        {
+          name: 'Scrolling path, topics and next actions agree for every historical stopping point',
+          fn: () => {
+            const A = win.App, D = win.DataManager, tree = win.SKILL_TREE;
+            const ids = A.topics.flatMap(([, ...parts]) => parts.map(n => 'unit' + n));
+            assert(tree.map(x => x.id).join() === ids.join(), 'topic order');
+            const deck = A.renderHome().querySelectorAll('.skill-node .skill-title');
+            assert(deck.length === ids.length && ids.every((id,i) => deck[i].textContent === win.LESSONS[id].title), 'scrolling cards');
+            assert(A.wordsUnitLabel({units:['unit24']}).startsWith('Unit 2:'), 'word labels follow path');
+            for (let i = 0; i <= ids.length; i++) {
+              D.progress.completedLessons = Array.from({length:i}, (_,k) => 'unit' + (k+1));
+              A.checkUnlocks();
+              const done = D.progress.completedLessons, gaps = ids.filter(id => !done.includes(id));
+              assert(tree.every(s => s.unlocked === (done.includes(s.id) || s.id === gaps[0])), 'unlocks after ' + i);
+              assert(A.canPlace() === (gaps.length > 1), 'placement eligibility after ' + i);
+              if (gaps.length) assert(A.nextSkill().id === gaps[0], 'continue after ' + i);
+            }
+            resetProgress(); A.checkUnlocks();
+          }
+        },
+        {
+          name: 'Placement skips completed checkpoints carried from the old order',
+          fn: () => {
+            const A = win.App, D = win.DataManager;
+            D.progress.completedLessons = ['unit1','unit2','unit24'];
+            D.progress.lessonMastery.unit2 = 89;
+            A.checkUnlocks();
+            A.startPlacement();
+            try {
+              const pl = A.placement, lesson = A.currentLesson;
+              assert(win.SKILL_TREE[pl.unitIndex].id === 'unit25', 'begins at introductions');
+              A.exerciseResults = lesson.exercises.map(exercise => ({exercise,correct:true}));
+              A.currentExerciseIndex = lesson.exercises.length - 1;
+              A.placementBlockDone();
+              assert(win.SKILL_TREE[pl.unitIndex].id === 'unit32', 'skips completed Numbers 1–20');
+              assert(D.progress.lessonMastery.unit2 === 89, 'old score is kept');
+            } finally {
+              A.exitLesson(); resetProgress(); A.checkUnlocks();
+            }
+          }
+        },
+        {
+          name: 'Numbers 1–20 stays in scope and moving advanced cards preserves earlier schedules',
+          fn: () => {
+            const A = win.App, I = win.ExerciseIndex;
+            const pool = win.LESSONS.unit2.exercises;
+            const pairs = pool.flatMap(x => x.pairs || []).map(p => parseInt(p.english,10));
+            for (let n=1; n<=20; n++) assert(pairs.includes(n), 'missing ' + n);
+            assert(!/tolusagavulu|limasagavulu|duanadrau|udolu|veimāmā|thousand|half/i.test(JSON.stringify(pool)), 'larger numbers belong in Counting and quantities');
+            const old = 'unit2-pc1-a::pair::3';
+            for (const id of [old, 'unit2-pc1-b::pair::4', 'unit2-pc1-mc4', 'unit2-vocab-typing-tolusagavulu']) {
+              const card = I.resolve(id);
+              assert(card && A.lessonIdOf(id) === 'unit32' && A.wordIdOf({...card,id}) === 'w0807', 'preserve 30 for ' + id);
+            }
+            assert(!A.revealsTypedAnswer(I.resolve('unit39-m-75')), 'shop not given in the question');
+            win.DataManager.progress.words.w0923 = {stage:1};
+            const gas = A.wordReviewExercise('w0923');
+            assert(gas && !A.revealsTypedAnswer(gas), 'avoid answers visible in the gloss');
+          }
+        },
+        {
           name: 'storage event from another tab refreshes the header and unlocks',
           fn: () => {
             resetProgress();
@@ -2780,6 +3021,8 @@
         localStorage.setItem('taukei_progress', ORIGINAL_PROGRESS);
       }
 
+      localStorage.removeItem(win.Insights.key);
+      win.Insights.key = originalInsightsKey;
       const allPass = passCount === cases.length;
       summaryEl.textContent = `${passCount}/${cases.length} passed`;
       summaryEl.style.color = allPass ? '#14532d' : '#7f1d1d';
