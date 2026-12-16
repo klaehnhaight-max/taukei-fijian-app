@@ -12659,6 +12659,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit27-m-4",
+        "pairType": "reply",
         "prompt": "Match each question with its answer (dialogue).",
         "pairs": [
           {
@@ -12682,6 +12683,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit27-m-5",
+        "pairType": "reply",
         "prompt": "Match each question with its answer (dialogue 2).",
         "pairs": [
           {
@@ -12709,6 +12711,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit27-m-6",
+        "pairType": "reply",
         "prompt": "Match the drill prompt (T) with the answer (S).",
         "pairs": [
           {
@@ -12903,6 +12906,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit27-m-17",
+        "vocabFijian": "O sa mamau?",
         "prompt": "What does 'O sa mamau?' ask?",
         "choices": [
           "Are you full (satisfied)?",
@@ -13780,6 +13784,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit28-m-6",
+        "pairType": "reply",
         "prompt": "Match the questions with the answers (Dialogue).",
         "pairs": [
           {
@@ -25827,6 +25832,7 @@ const LESSONS = {
         "answer": 2,
         "explanation": "E mosi na ____ = My ____ hurts.",
         "id": "unit37-m-23",
+        "vocabGloss": "hurts",
         "sources": [
           "[14]"
         ]
@@ -25843,6 +25849,7 @@ const LESSONS = {
         "answer": 0,
         "explanation": "E ramusu na ____ = My ____ is broken.",
         "id": "unit37-m-24",
+        "vocabGloss": "is broken",
         "sources": [
           "[14]"
         ]
@@ -29654,6 +29661,7 @@ const LESSONS = {
         ],
         "explanation": "Transitive forms are printed in the Transitive column of Appendix 2.",
         "id": "unit40-m-47",
+        "pairType": "form",
         "sources": [
           "[14]"
         ]
@@ -29681,6 +29689,7 @@ const LESSONS = {
         ],
         "explanation": "Transitive forms are printed in the Transitive column of Appendix 2.",
         "id": "unit40-m-48",
+        "pairType": "form",
         "sources": [
           "[14]"
         ]
@@ -29708,6 +29717,7 @@ const LESSONS = {
         ],
         "explanation": "Transitive forms are printed in the Transitive column of Appendix 2.",
         "id": "unit40-m-49",
+        "pairType": "form",
         "sources": [
           "[14]"
         ]
@@ -29927,6 +29937,7 @@ const LESSONS = {
         ],
         "explanation": "Intransitive forms are printed in the Intransitive column of Appendix 2.",
         "id": "unit40-m-62",
+        "pairType": "form",
         "sources": [
           "[14]"
         ]
@@ -29954,6 +29965,7 @@ const LESSONS = {
         ],
         "explanation": "Intransitive forms are printed in the Intransitive column of Appendix 2.",
         "id": "unit40-m-63",
+        "pairType": "form",
         "sources": [
           "[14]"
         ]
