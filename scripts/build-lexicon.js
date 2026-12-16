@@ -55,8 +55,9 @@ function vocabSlotOf(ex) {
   if (!ex || !ex.prompt) return null;
   let m;
   if (ex.type === 'multiple_choice' && Array.isArray(ex.choices)) {
+    if (ex.vocabFijian) return { fijian: ex.vocabFijian, english: ex.choices[ex.answer] };
     if ((m = ex.prompt.match(/^What does '(.+)' mean\?$/))) return { fijian: m[1], english: ex.choices[ex.answer] };
-    if ((m = ex.prompt.match(/^(Which word means|How do you say) '(.+)'\??$/))) return { fijian: ex.choices[ex.answer], english: m[2] };
+    if ((m = ex.prompt.match(/^(Which word means|How do you say) '(.+)'\??$/))) return { fijian: ex.choices[ex.answer], english: ex.vocabGloss || m[2] };
   }
   if (ex.type === 'typing' && (m = ex.prompt.match(/^Type the Fijian word for '(.+)'$/))) return { fijian: ex.answer, english: m[1] };
   return null;
@@ -77,6 +78,8 @@ function extractUnits(lessons) {
     };
     (lessons[unit].exercises || []).forEach(ex => {
       if (ex.type === 'matching' && Array.isArray(ex.pairs)) {
+        // Reply and verb-form drills store Fijian on both sides.
+        if (ex.pairType) return;
         ex.pairs.forEach(p => add(p.fijian, p.english, ex));
         return;
       }

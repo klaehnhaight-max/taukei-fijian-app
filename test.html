@@ -1942,6 +1942,54 @@
           }
         },
         {
+          name: 'reply and verb-form drills stay intact and never become English definitions',
+          fn: () => {
+            const A = win.App, I = win.ExerciseIndex, progress = win.DataManager.progress;
+            const drills = { unit27: [4, 5, 6], unit28: [6], unit40: [47, 48, 49, 62, 63] };
+            const previousLesson = A.currentLesson;
+            try {
+              A.currentLesson = null; // ordinary lesson scheduling, even after a mixed-practice test
+              for (const [unit, numbers] of Object.entries(drills)) {
+                const all = win.LESSONS[unit].exercises;
+                const selected = numbers.map(n => I.resolve(unit + '-m-' + n));
+                const varied = A.varyLessonMatching(unit, all, selected);
+                assert(!A.buildVocabPool(selected).entries.length, unit + ' drills are not translations');
+                selected.forEach((ex, i) => {
+                  assert(ex && varied[i] === ex, unit + ' keeps the authored exercise');
+                  ex.pairs.forEach((pair, j) => {
+                    assert(!A.wordIdOfPair(ex, pair), ex.id + ' cannot schedule a word');
+                    assert(!I.resolve(ex.id + '::pair::' + j), ex.id + ' skips old typing cards');
+                    A.recordPairResult(ex, j, j % 2 === 0);
+                    const entry = A.lexIndex().byKey.get(A.vocabKey(pair.fijian));
+                    assert(!entry || !entry.english.includes(pair.english), ex.id + ' leaked into the word list');
+                  });
+                });
+              }
+              assert(!Object.keys(progress.words || {}).length && !progress.wrongAnswers.length,
+                'neither correct nor missed drill pairs create translation reviews');
+            } finally {
+              A.currentLesson = previousLesson;
+            }
+          }
+        },
+        {
+          name: 'review uses the authored meaning and strips clinic contexts from word glosses',
+          fn: () => {
+            const A = win.App;
+            const expected = { w0683: 'Are you full (satisfied)?', w0983: 'hurts', w0984: 'is broken' };
+            for (const [id, meaning] of Object.entries(expected)) {
+              assert(A.lexEntry(id).english.includes(meaning), id + ' has the correct dictionary meaning');
+              assert(A.wordEntry(id).english === meaning, id + ' has the correct pool meaning');
+              const slot = A.vocabSlotOf(A.wordReviewExercise(id));
+              assert(slot && slot.english === meaning, id + ' has the correct review meaning');
+            }
+            const stale = { exerciseId: 'unit27-m-5::pair::3', prompt: 'old reply', type: 'typing', answer: 'O sa mamau?' };
+            assert(!A.buildReviewExercises([stale]).length, 'skip retired pair even when old progress saved its text');
+            assert(!A.wordReviewExercise('w0679'), 'skip the old question that only had replies');
+            assert(A.wordReviewExercise('w0175'), 'gunu still has a legitimate word review');
+          }
+        },
+        {
           name: 'generated matching puts each word on its word schedule',
           fn: () => {
             const App = win.App;
