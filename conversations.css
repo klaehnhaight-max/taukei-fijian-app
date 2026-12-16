@@ -1,0 +1,122 @@
+/* Keep the launch row and scene picker consistent with the native Review rows. */
+.conversation-row {
+  border-radius: var(--radius-m);
+  padding: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  margin: 0 0 10px;
+}
+.conversation-row + .conversation-row::before { display: none; }
+.conversation-row .row-title { font-weight: 650; }
+.conversation-row .row-sub { margin-top: 3px; }
+.conversation-row .row-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+}
+.scene-chat { margin-top: 14px; }
+.scene-hello .row-icon { background: rgba(245,166,35,.14); color: var(--secondary); }
+.scene-book .row-icon { background: var(--action-soft); color: var(--hibiscus); }
+.scene-market .row-icon { background: var(--correct-soft); color: var(--correct); }
+.conversation-row:focus-visible, .conversation :focus-visible { outline-offset: -2px; }
+.conversation {
+  overflow-wrap: anywhere;
+  padding-bottom: 2px;
+}
+.conversation-intro, .conversation-credit, .conversation-score {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 4px 0 16px;
+}
+.conversation-credit { font-size: 13px; text-align: center; margin: 16px 5px 2px; }
+.conversation-tools {
+  position: sticky;
+  top: -4px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 4px;
+  box-shadow: 0 1px var(--separator);
+  background: var(--surface-raised);
+}
+.conversation-back, .conversation-toggle {
+  min-height: 44px;
+  padding: 6px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--primary);
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.conversation-toggle { display: flex; gap: 8px; align-items: center; }
+.conversation-toggle::after {
+  content: '';
+  width: 28px;
+  height: 18px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 9px 50%, white 6px, transparent 7px), var(--text-secondary);
+}
+.conversation-toggle[aria-pressed=true]::after {
+  background: radial-gradient(circle at 19px 50%, white 6px, transparent 7px), var(--primary-fill);
+}
+.conversation .dialogue-log { gap: 10px; }
+.conversation .dialogue-log:empty { display: none; }
+.conversation .dialogue-line {
+  border-bottom-left-radius: 4px;
+  padding: 10px 14px;
+  background: var(--bg);
+}
+.conversation .dialogue-line.mine {
+  background: var(--primary-soft);
+  border-bottom-left-radius: var(--radius-m);
+  border-bottom-right-radius: 4px;
+}
+.conversation .dialogue-speaker { margin-bottom: 3px; }
+.conversation .dialogue-fijian { font-weight: 550; }
+.conversation .fj-only .dialogue-english { display: none; }
+.conversation-goal { font-size: 18px; font-weight: 650; margin-bottom: 6px; outline: 0; }
+.conversation-hint:not(:empty) {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  font-size: 15px;
+  border-radius: var(--radius-s);
+  border-left: 3px solid var(--gold);
+  background: rgba(245,166,35,.1);
+}
+.conversation-choice {
+  width: 100%;
+  min-height: 50px;
+  border-radius: var(--radius-m);
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+}
+.conversation-choice:enabled:not([aria-disabled]):active { background: var(--primary-soft); }
+.conversation-choice[aria-disabled] {
+  border-style: dashed;
+  color: var(--text-secondary);
+  cursor: default;
+}
+.conversation-controls .btn { padding-block: 10px; }
+.conversation-score { margin-bottom: 4px; }
+@media (hover:hover) {
+  .conversation-choice:not([aria-disabled]):hover, button.conversation-row:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .conversation .dialogue-line { animation: screenFade .18s var(--ease-out); }
+}
