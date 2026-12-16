@@ -1538,13 +1538,49 @@
           }
         },
         {
-          name: 'every lesson attempt has at most 10 questions (or sessionSize)',
+          name: 'topic browser covers each checkpoint once, with locked lessons still gated',
+          fn: () => {
+            resetProgress();
+            const app = win.App;
+            app.checkUnlocks();
+            const browser = app.topicBrowser();
+            const ids = [...browser.querySelectorAll('button')].map(b => b.dataset.unit);
+            assert(browser.querySelectorAll('details').length === 19, '19 topics');
+            assert(ids.length === 40 && new Set(ids).size === 40 && ids.every(id => win.LESSONS[id]), 'all 40 parts');
+            assert(browser.querySelector('[data-unit="unit24"]').textContent.includes('Locked'), 'locked follow-up');
+          }
+        },
+        {
+          name: 'up next respects progress, failure, review and the end of the path',
+          fn: () => {
+            resetProgress();
+            const app = win.App, progress = win.DataManager.progress;
+            const data = {lessonId:'unit1',passed:true};
+            const previous = app.reviewMode;
+            try {
+              app.reviewMode = false;
+              progress.completedLessons = ['unit1'];
+              assert(app.nextLessonCard(data).textContent.includes('Numbers'), 'fresh unlock');
+              assert(!app.nextLessonCard({...data,passed:false}), 'no advance after failure');
+              assert(!app.nextLessonCard({...data,placement:true}), 'no placement advance');
+              app.reviewMode = true;
+              assert(!app.nextLessonCard(data), 'no review advance');
+              app.reviewMode = false;
+              progress.completedLessons = Object.keys(win.LESSONS);
+              assert(!app.nextLessonCard({...data,lessonId:'unit40'}), 'no automatic replay');
+            } finally { app.reviewMode = previous; resetProgress(); app.checkUnlocks(); }
+          }
+        },
+        {
+          name: 'lesson rounds respect the effort budget and ten-question cap',
           fn: () => {
             for (const lessonId of Object.keys(win.LESSONS)) {
-              const cap = Math.max(10, win.LESSONS[lessonId].sessionSize || 0);
+              const cap = 10;
               for (let i = 0; i < 25; i++) {
                 win.App.startLesson(lessonId);
                 const n = win.App.currentLesson.exercises.length;
+                const effort = win.App.currentLesson.exercises.reduce((a,q) => a + win.App.effort(q),0);
+                assert(effort <= (win.App.introFor ? 260 : 285), lessonId + ' exceeds round budget');
                 assert(n <= cap && n > 0, `${lessonId}: attempt had ${n} questions`);
               }
             }
