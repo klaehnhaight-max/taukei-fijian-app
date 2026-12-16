@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-qxKH63doVg4xHnX46/iq6ZBTE/thjvLuAvUYAonttXI=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-pZXDRGcVojPTOqyj0tONDW7peoXKOHSBvYv84eTx/Ec=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -5596,7 +5596,10 @@
       },
 
       loadRecentVocab() {
-        try { return JSON.parse(localStorage.getItem(this.VOCAB_RECENT_KEY)) || {}; }
+        try {
+          const recent = JSON.parse(localStorage.getItem(this.VOCAB_RECENT_KEY));
+          return recent && typeof recent === 'object' && !Array.isArray(recent) ? recent : {};
+        }
         catch (e) { return {}; }
       },
 
@@ -5609,7 +5612,7 @@
       // from the lesson's full exercise list. Words asked about recently
       // (persisted per lesson across reloads) are used last; no word is the
       // target of two slots in one attempt.
-      varyLessonVocab(lessonId, allExercises, selected, unaided = false) {
+      varyLessonVocab(lessonId, allExercises, selected, unaided = false, recognized = new Set()) {
         const pool = this.buildVocabPool(allExercises);
         if (pool.entries.length < 4) return selected;
 
@@ -5648,7 +5651,12 @@
           candidates.sort((a, b) =>
             (inMatching.has(a.key) - inMatching.has(b.key)) || (rank(a.key) - rank(b.key)));
           for (const entry of candidates) {
-            const made = this.makeVocabExercise(lessonId, slot, entry, pool);
+            // On a small bank we may need the same word twice in a row.
+            // Move from recognizing the Fijian to choosing it from an English cue.
+            const reverse = replay && slot.format === 'mc-f2e' && recognized.has(entry.key);
+            const made = (reverse && this.makeVocabExercise(lessonId,
+              { format:'mc-e2f', lead:'How do you say' }, entry, pool)) ||
+              this.makeVocabExercise(lessonId, slot, entry, pool);
             if (!made || (unaided && this.revealsTypedAnswer(made))) continue;
             used.add(entry.key);
             targets.push(entry.key);
@@ -6116,7 +6124,9 @@
             return m ? m[1] : id;
           };
           const byBase = {};
-          rawLesson.exercises.forEach(ex => {
+          const completed = DataManager.progress.completedLessons.includes(lessonId);
+          const bank = completed ? rawLesson.exercises : rawLesson.exercises.filter(ex => !ex.replayOnly);
+          bank.forEach(ex => {
             const baseId = getBaseId(ex.id);
             (byBase[baseId] = byBase[baseId] || []).push(ex);
           });
@@ -6130,8 +6140,16 @@
           const allGroupKeys = Object.keys(groups);
           const sessionSize = Math.min(MAX_LESSON_QUESTIONS, allGroupKeys.length);
           const maxQuestions = MAX_LESSON_QUESTIONS;
-          const budget = 300 - (!DataManager.progress.completedLessons.includes(lessonId) &&
-            this.hasUnitNotes(lessonId) ? 40 : 15);
+          const budget = 300 - (!completed && this.hasUnitNotes(lessonId) ? 40 : 15);
+
+          // Keep a single draw per unit on this device, including across reloads.
+          // Group keys cover fixed grammar prompts that vocabulary rotation misses.
+          const roundKey = lessonId + ':round';
+          const previousSelection = this.loadRecentVocab()[roundKey] || this.lastPracticeOrder[lessonId];
+          const previous = new Set(typeof previousSelection?.orderKey === 'string'
+            ? previousSelection.orderKey.split('|') : []);
+          const recognized = new Set(Array.isArray(previousSelection?.recognized)
+            ? previousSelection.recognized : []);
 
           const shuffleKeys = (arr) => {
             const keys = [...arr];
@@ -6148,8 +6166,11 @@
           const drawSelection = () => {
             const picked = [];
             let count = 0, seconds = 0;
-            for (const k of this.variedGroupOrder(groups, shuffleKeys(allGroupKeys),
-              !HardMode.isOn() && !DataManager.progress.completedLessons.includes(lessonId))) {
+            // Draw unseen groups first within each format. Multi-part activities
+            // still move together and the usual recognition/recall mix wins.
+            const shuffled = shuffleKeys(allGroupKeys);
+            if (previous.size) shuffled.sort((a,b) => previous.has(a) - previous.has(b));
+            for (const k of this.variedGroupOrder(groups, shuffled, !HardMode.isOn() && !completed)) {
               if (picked.length >= sessionSize) break;
               if (count + groups[k].length > maxQuestions) continue;
               const cost = groups[k].reduce((n, ex) => n + this.effort(ex), 0);
@@ -6172,7 +6193,6 @@
           // varying only the order, which is the best available in that case.
           let keys = drawSelection();
           const toSetKey = (arr) => [...arr].sort().join('|');
-          const previousSelection = this.lastPracticeOrder[lessonId];
           if (previousSelection && keys.length < allGroupKeys.length) {
             let attempts = 0;
             while (toSetKey(keys) === previousSelection.setKey && attempts < 20) {
@@ -6191,9 +6211,9 @@
           this.currentLesson = {
             ...rawLesson,
             id: lessonId,
-            exercises: this.varyLessonSentences(lessonId, rawLesson.exercises,
-              this.varyLessonVocab(lessonId, rawLesson.exercises,
-                this.varyLessonMatching(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k])), true))
+            exercises: this.varyLessonSentences(lessonId, bank,
+              this.varyLessonVocab(lessonId, bank,
+                this.varyLessonMatching(lessonId, bank, keys.flatMap(k => groups[k])), true, recognized))
           };
           // Replays and hard mode can turn a quick choice into a longer
           // typed response. Recheck actual costs after all replacements.
@@ -6204,7 +6224,15 @@
             const removed = round.splice(-groups[keys.pop()].length);
             total -= removed.reduce((n, ex) => n + this.effort(ex), 0);
           }
-          this.lastPracticeOrder[lessonId] = { setKey: toSetKey(keys), orderKey: keys.join('|') };
+          const snapshot = {
+            setKey: toSetKey(keys), orderKey: keys.join('|'),
+            recognized: round.map(ex => this.vocabSlotOf(ex)).filter(s => s?.format === 'mc-f2e')
+              .map(s => this.vocabKey(s.fijian))
+          };
+          this.lastPracticeOrder[lessonId] = snapshot;
+          const recent = this.loadRecentVocab();
+          recent[roundKey] = snapshot;
+          this.saveRecentVocab(recent);
         } else {
           this.currentLesson = rawLesson;
           if (rawLesson) this.currentLesson.id = lessonId;
@@ -6240,7 +6268,7 @@
       },
 
       placementQuestions(unitId) {
-        const all = LESSONS[unitId].exercises;
+        const all = LESSONS[unitId].exercises.filter(ex => !ex.replayOnly);
         const sizes = this.groupSizes(all);
         const usable = this.shuffleArray(all.filter(ex => sizes[this.baseId(ex.id)] === 1 &&
           ['multiple_choice', 'typing', 'cloze'].includes(ex.type)));
