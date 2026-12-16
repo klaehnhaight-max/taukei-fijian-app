@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-RWomA5JQ4jrY0qDtQT1bt/EYWGSDlM4YILsiWSm+WSA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-PuwP/a9Yge0kv/kg913//hREZ0/WCTmv5P+zmidrz8o=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -4490,7 +4490,7 @@
             <div><b>${skill.xp}</b><span>XP</span></div>
             <div><b>${status}</b><span>Status</span></div>
           </div>`;
-        let layer;
+        // A topic picker can sit below this sheet. Dismiss both on navigation.
         if (skill.unlocked) {
           const start = document.createElement('button');
           start.type = 'button';
@@ -4499,7 +4499,7 @@
           start.textContent = skill.completed ? 'Practice' : 'Start Lesson';
           start.dataset.autofocus = '';
           start.addEventListener('click', () => {
-            layer.close();
+            Overlay.closeAll();
             this.openLesson(skill.id);
           });
           body.appendChild(start);
@@ -4525,10 +4525,10 @@
           place.type = 'button';
           place.className = 'btn btn-secondary btn-block sheet-notes-btn';
           place.textContent = 'Skip Ahead with the Placement Test';
-          place.addEventListener('click', () => { layer.close(); this.startPlacement(); });
+          place.addEventListener('click', () => { Overlay.closeAll(); this.startPlacement(); });
           body.appendChild(place);
         }
-        layer = Sheet.open({ title: skill.title, body });
+        Sheet.open({ title: skill.title, body });
       },
 
       showStatsMenu() {
