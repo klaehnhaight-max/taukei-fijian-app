@@ -2255,6 +2255,48 @@
           }
         },
         {
+          name: 'first-round cues teach the selected forms and disappear before recall',
+          fn: () => {
+            const A = win.App, hard = win.HardMode.isOn(), doc = win.document;
+            const saved = Object.fromEntries(['currentLesson','currentScreen','currentExerciseIndex','exerciseResults',
+              'reviewMode','introFor','introShown','_transition'].map(k => [k,A[k]]));
+            try {
+              win.HardMode.set(false);
+              const island = win.LESSONS.unit16.exercises.find(q => q.id === 'unit16-13');
+              const reverse = win.LESSONS.unit7.exercises.find(q => q.id === 'unit7-7');
+              const sample = {id:'unit16',exercises:[island, island, reverse]};
+              const cards = A.firstRecallPreview(sample);
+              assert(cards.length === 2 && cards[0].fijian === 'Oya na nodra yanuyanu.' &&
+                cards[0].english.includes('many owners'), 'complete the island sentence once with its ownership cue');
+              assert(cards[1].fijian === 'dalo' && cards[1].english === 'taro', 'English typing retains language order');
+              for (const mode of ['isPlacement','isReview']) {
+                assert(!A.firstRecallPreview({...sample,[mode]:true}).length, mode + ' has no preview');
+              }
+              win.HardMode.set(true);
+              assert(!A.firstRecallPreview(sample).length, 'hard mode has no preview');
+              win.HardMode.set(false);
+              A.startLesson('unit1');
+              const lesson = A.currentLesson;
+              const preview = doc.querySelector('#app-container .recall-preview');
+              const chosen = A.firstRecallPreview(lesson);
+              assert(preview && chosen.length && chosen.every(c => preview.textContent.includes(c.fijian) &&
+                preview.textContent.includes(c.english)), 'intro uses the final draw');
+              const original = JSON.stringify(lesson.exercises);
+              doc.querySelector('#app-container .unit-intro .nav-buttons button').click();
+              assert(doc.querySelector('#app-container .exercise-card') && !doc.querySelector('#app-container .recall-preview'),
+                'no answers left on the recall screen');
+              assert(original === JSON.stringify(lesson.exercises) && A.exerciseResults.length === 0,
+                'no added questions or graded practice');
+              win.DataManager.completeLesson('unit1',90);
+              assert(!A.firstRecallPreview(lesson).length, 'completed units skip the preview');
+            } finally {
+              win.HardMode.set(hard);
+              Object.assign(A,saved);
+              A.render();
+            }
+          }
+        },
+        {
           name: 'a new unit opens with its grammar and culture notes, each with its source',
           fn: () => {
             const App = win.App, doc = win.document;

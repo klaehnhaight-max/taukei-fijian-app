@@ -72,6 +72,15 @@ goes live on GitHub Pages) only after all checks pass.
 - `README.md` — This file
 - `lexicon.js` — Generated vocabulary index with persistent word IDs
 
+## First lesson in a unit
+
+Before the first round, **For this round** shows the Fijian and English for
+the selected typing and fill-in questions. Fill-ins appear as completed
+sentences. **Start** hides the examples. This adds no graded questions or
+extra screens. Completed units, Hard Mode, Review and placement skip these
+examples. Run `node scripts/test-first-pacing.cjs` to check 800 seeded draws
+for cues across all 40 units. Text exposure does not establish comprehension.
+
 ## Units
 
 The scrolling path and topic browser follow the same sequence. Each part is a
