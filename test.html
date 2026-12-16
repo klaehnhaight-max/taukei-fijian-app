@@ -2224,6 +2224,10 @@
             win.DataManager.completeLesson('unit1', 90);
             App.startLesson('unit1');
             assert(doc.querySelector('.exercise-card') && doc.querySelector('.lesson-screen > .sources-note'), 'practice skips the intro');
+            const typing = win.LESSONS.unit1.exercises.find(e => e.type === 'typing' || e.type === 'cloze');
+            App.currentLesson = {...App.currentLesson, exercises:[typing]};
+            const reminder = App.renderLesson().querySelector('.lesson-screen > details.sources-note');
+            assert(reminder && !reminder.open && reminder.textContent.includes(win.LESSONS.unit1.note), 'a recall hint stays available but collapsed');
             App.currentScreen = 'home';
             App.render();
           }

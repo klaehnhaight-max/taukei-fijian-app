@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-psiDo6zemN2mFizWHKrtnMKu3nx8pT8sglsaCOgT6/E=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-/iSO51iLx668GDqVnF8hBAKUnu80uAAt1nRYiqA2sq4=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -6558,13 +6558,11 @@
         header.innerHTML = `<div class="lesson-title">${placing ? `Placement Test · ${SKILL_TREE[this.placement.unitIndex].title}` : lesson.title}</div>`;
         div.appendChild(header);
 
-        // Lesson-level intro note (grammar-heavy units only, first exercise)
-        if (lesson.note && this.currentExerciseIndex === 0 && !(this.introShown && LESSONS[lesson.id]) &&
-            (this.reviewMode || placing || !['typing','cloze'].includes(exercise.type))) {
-          const note = document.createElement('div');
-          note.className = 'sources-note';
-          note.innerHTML = `<strong>Note:</strong> ${lesson.note}`;
-          div.appendChild(note);
+        // Replays still offer the note, but a recall prompt should not
+        // give away its answer before the learner chooses to see a hint.
+        if (lesson.note && this.currentExerciseIndex === 0 && !(this.introShown && LESSONS[lesson.id])) {
+          const recall = ['typing','cloze'].includes(exercise.type);
+          div.appendChild(this.practiceNote(lesson.note, recall));
         }
 
         div.appendChild(this.renderExercise(exercise));
@@ -6585,6 +6583,15 @@
         div.appendChild(nav);
 
         return div;
+      },
+
+      practiceNote(text, collapsed) {
+        const note = document.createElement(collapsed ? 'details' : 'div');
+        note.className = 'sources-note';
+        const heading = document.createElement(collapsed ? 'summary' : 'strong');
+        heading.textContent = collapsed ? 'Show hint' : 'Note: ';
+        note.append(heading, document.createTextNode(text));
+        return note;
       },
 
       renderExercise(exercise) {
@@ -7264,12 +7271,7 @@
         checkBtn.addEventListener('click', checkAnswer);
         div.appendChild(checkBtn);
 
-        if (exercise.note) {
-          const note = document.createElement('div');
-          note.className = 'sources-note';
-          note.innerHTML = `<strong>Note:</strong> ${exercise.note}`;
-          div.appendChild(note);
-        }
+        if (exercise.note) div.appendChild(this.practiceNote(exercise.note, true));
 
         return div;
       },
