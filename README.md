@@ -309,6 +309,16 @@ limits.
   step masters it. Review asks harder as a word settles: recognise it, then
   recall it, then type it. Grammar and sentence questions keep a schedule per
   question on the same intervals. The Review tab shows what is coming up
+- **Review → Conversation practice** opens four short, offline scenes. Greet
+  a neighbour, ask for help with a word, catch a bus or shop for mangoes.
+  Try different replies to change the outcome. Toggle English to hide the
+  transcript translations. A miss gives a hint and another try. Replay or
+  close at any time. These scenes award no XP, add no lesson events, and
+  leave saved progress and review dates untouched.
+  The branches reuse course dialogue from the iTaukei Language Training
+  Manual [14], pages 12, 15, 20, 39–40 and 108. Native-speaker review of
+  the new combinations is still recommended. Run `node scripts/test-conversations.cjs`
+  to check the nine routes against the course data.
 - **Review queue**: Items due for review are surfaced based on elapsed time,
   not a fixed replay count. Correctly answered items get longer intervals;
   wrong or skipped answers reset to the shortest interval. One session shows up

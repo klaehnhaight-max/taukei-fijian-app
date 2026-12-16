@@ -2756,6 +2756,53 @@
           }
         },
         {
+          name: 'Conversation practice branches, coaches, replays and leaves progress alone',
+          fn: () => {
+            resetProgress();
+            const before = JSON.stringify(win.DataManager.progress);
+            const launch = win.App.renderReview().querySelector('.scene-chat');
+            assert(launch?.getAttribute('aria-haspopup') === 'dialog', 'Review has a practice entry');
+            launch.click();
+            const layer = win.Overlay.stack.at(-1);
+            const find = q => layer.panel.querySelector(q);
+            const choose = phrase => {
+              const button = Array.from(layer.panel.querySelectorAll('.conversation-choice'))
+                .find(el => el.textContent === phrase);
+              assert(button?.lang === 'fj', 'Fijian option available: ' + phrase);
+              button.click();
+            };
+            try {
+              assert(layer.panel.querySelectorAll('.conversation-row').length === 4, 'four scenes');
+              find('.scene-market').click();
+              find('.conversation-toggle').click();
+              assert(find('.dialogue-log.fj-only'), 'translations can be hidden');
+              choose('Vinaka.');
+              assert(find('.conversation-hint').textContent.includes('Try again'), 'coaching');
+              assert(!find('.dialogue-line'), 'miss leaves the conversation in place');
+              choose('Yadra');
+              choose('E vica na isau ni dua na ibinibini maqo?');
+              assert(find('.dialogue-log').textContent.includes('E rua na dola.'), 'price quoted');
+              choose('Vinaka.');
+              assert(find('.conversation-score').textContent.includes('2 of 3'), 'can leave after checking the price');
+              find('.conversation-controls .btn-primary').click();
+              assert(!find('.dialogue-line'), 'replay starts clean');
+              choose('Yadra');
+              choose('E vica na isau ni dua na ibinibini maqo?');
+              choose('Au kerea e dua na ibinibini.');
+              assert(find('.dialogue-log').textContent.includes('Qori.'), 'vendor replies to order');
+              choose('Vinaka.');
+              assert(find('.conversation-score').textContent.includes('4 of 4'), 'can also finish purchase');
+              find('.conversation-back').click();
+              find('.scene-book').click();
+              choose('Na ivola cava beka qo?');
+              choose('Vosa mada vakamalua.');
+              assert(find('.dialogue-log').textContent.includes('Na i-vola-ni-vuli.'), 'slower response');
+              assert(win.BackButton.handle() && layer.closing, 'phone back closes practice');
+              assert(JSON.stringify(win.DataManager.progress) === before, 'no change to progress');
+            } finally { layer.close(); }
+          }
+        },
+        {
           name: 'Focused practice prioritizes due, missed words and ignores stale or mastered cards',
           fn: () => {
             resetProgress();
