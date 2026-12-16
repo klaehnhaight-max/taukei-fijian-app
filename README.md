@@ -72,6 +72,23 @@ goes live on GitHub Pages) only after all checks pass.
 - `README.md` — This file
 - `lexicon.js` — Generated vocabulary index with persistent word IDs
 
+## Offline dictionary
+
+In **Words**, choose **Both**, **Fijian** or **English** and optionally select
+a topic. English mode lists English first. Search accepts plain vowels in place
+of macrons, handles punctuation and recognizes older spellings linked to the
+current entry. Tap a result for its meanings by unit, source references and
+any matching examples. **Show more** continues beyond the first 80 entries.
+
+The dictionary uses the course vocabulary. It excludes retired IDs, Fijian
+reply pairs and verb-form drills from English definitions. Examples require a
+whole Fijian term and a matching English meaning in a sourced bilingual pair.
+This automatic link can miss idioms or alternate wording. The dictionary
+keeps queries in page memory and never adds entries to a review schedule.
+
+Run `node scripts/test-dictionary.cjs` to check lookup, data filtering,
+unit links and example coverage against the current lessons.
+
 ## Units
 
 The scrolling path and topic browser follow the same sequence. Each part is a

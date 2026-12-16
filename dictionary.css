@@ -1,0 +1,66 @@
+/* Keep the input just below the fixed navigation bar as the list scrolls. */
+.words-search { top: calc(48px + var(--safe-top)); }
+.words-languages {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  margin: 0 0 10px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-m);
+}
+.words-language {
+  min-height: 38px;
+  flex: 1;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: calc(var(--radius-m) - 3px);
+}
+.words-language[aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.words-topic { min-height: 38px; }
+.words-count, .dictionary-cite, .dictionary-sources p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.words-count { margin: 0 4px 8px; font-variant-numeric: tabular-nums; }
+.word-row { scroll-margin-top: calc(118px + var(--safe-top)); }
+.word-row .row-sub { font-size: 15px; overflow-wrap: anywhere; }
+.word-row .row-main .row-meta { color: var(--text-secondary); margin-top: 4px; }
+.dictionary-count {
+  display: inline-block;
+  padding: 1px 6px;
+  vertical-align: 1px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.words-more, .words-reset { margin-top: 14px; }
+.words-more[hidden] { display: none; }
+.words-empty {
+  padding: 22px 18px;
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  text-align: center;
+  line-height: 1.5;
+}
+.dictionary-detail { line-height: 1.45; overflow-wrap: anywhere; }
+.dictionary-term { font-size: 26px; line-height: 1.18; letter-spacing: -0.02em; }
+.dictionary-progress { font-weight: 600; font-size: 14px; color: var(--primary); margin-top: 4px; }
+.dictionary-detail h4 { margin-top: 20px; }
+.dictionary-meaning { padding: 8px 0; }
+.dictionary-meaning + .dictionary-meaning { border-top: 1px solid var(--separator); }
+.dictionary-example { margin: 8px 0; padding: 14px; background: var(--surface-alt); border-radius: var(--radius-m); }
+.dictionary-example strong { color: var(--primary); }
+.dictionary-cite { margin-top: 4px; }
+.dictionary-sources { margin-top: 16px; }
+.dictionary-sources summary { padding: 10px 0; cursor: pointer; font-weight: 600; }
+.dictionary-sources p { margin-bottom: 8px; }

@@ -100,6 +100,26 @@
         win.DataManager._progressCache = null;
       }
 
+      function withDictionary(check) {
+        const app = win.App;
+        const { wordsLanguage, wordsTopic, wordsQuery, wordsVisible, currentScreen } = app;
+        try {
+          Object.assign(app, { wordsLanguage: 'both', wordsTopic: null, wordsQuery: '', wordsVisible: app.WORDS_LIMIT });
+          app.go('words');
+          const page = win.document.querySelector('#app-container .words-screen');
+          const search = text => {
+            const input = page.querySelector('#words-input');
+            input.value = text;
+            input.dispatchEvent(new win.Event('input', { bubbles: true }));
+          };
+          check(page, search);
+        } finally {
+          win.Overlay.closeAll();
+          Object.assign(app, { wordsLanguage, wordsTopic, wordsQuery, wordsVisible });
+          app.go(currentScreen);
+        }
+      }
+
       const cases = [
         {
           name: 'getDailyGoal() default is 50 XP',
@@ -751,6 +771,43 @@
             App.wordsTopic = null; App.wordsQuery = '';
             App.go('home');
           }
+        },
+        {
+          name: 'Dictionary filters by language and recovers when a search has no matches',
+          fn: () => withDictionary((page, search) => {
+            const language = id => page.querySelector('[data-language="' + id + '"]');
+            search('thank you');
+            language('en').click();
+            assert(language('en').getAttribute('aria-pressed') === 'true', 'English search is active');
+            assert(/vinaka/i.test(page.querySelector('.word-row').textContent), 'English finds a Fijian translation');
+            language('fj').click();
+            assert(!page.querySelector('.word-row'), 'Fijian-only search excludes English meanings');
+            page.querySelector('.words-reset').click();
+            assert(language('both').getAttribute('aria-pressed') === 'true' && page.querySelector('.word-row'), 'reset restores results');
+            language('fj').click();
+            search('VINAKA');
+            assert(/vinaka/i.test(page.querySelector('.word-row').textContent), 'Fijian search finds the headword');
+          })
+        },
+        {
+          name: 'Dictionary pages through entries and shows sourced examples without changing review schedules',
+          fn: () => withDictionary((page, search) => {
+            const schedule = () => JSON.stringify(win.DataManager.progress.words);
+            const before = schedule();
+            const titles = () => Array.from(page.querySelectorAll('.word-row .row-title'), t => t.textContent);
+            const initial = titles();
+            page.querySelector('.words-more').click();
+            const more = titles();
+            assert(more.length > initial.length && initial.every((t, i) => more[i] === t), 'next page extends the original list');
+            search('vinaka');
+            const row = page.querySelector('.word-row');
+            assert(row.matches('button:enabled') && row.tabIndex >= 0, 'dictionary entry is keyboard accessible');
+            row.click();
+            const detail = win.document.querySelector('.sheet .dictionary-detail');
+            assert(detail?.querySelector('.dictionary-example')?.textContent.trim(), 'example is present');
+            assert(detail.querySelector('.dictionary-sources')?.textContent.trim(), 'sources are present');
+            assert(schedule() === before, 'looking up a word leaves the review schedule intact');
+          })
         },
         {
           name: 'pronunciation hint does not leak answer before typing exercise is answered',
@@ -2938,7 +2995,9 @@
             assert(tree.map(x => x.id).join() === ids.join(), 'topic order');
             const deck = A.renderHome().querySelectorAll('.skill-node .skill-title');
             assert(deck.length === ids.length && ids.every((id,i) => deck[i].textContent === win.LESSONS[id].title), 'scrolling cards');
-            assert(A.wordsUnitLabel({units:['unit24']}).startsWith('Unit 2:'), 'word labels follow path');
+            const labels = A.dictionaryIndex().unitLabels;
+            assert(ids.every((id,i) => labels.get(id) === 'Unit ' + (i+1) + ' · ' + win.LESSONS[id].title),
+              'dictionary labels follow all learning path positions');
             for (let i = 0; i <= ids.length; i++) {
               D.progress.completedLessons = Array.from({length:i}, (_,k) => 'unit' + (k+1));
               A.checkUnlocks();
