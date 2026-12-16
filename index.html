@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-PuwP/a9Yge0kv/kg913//hREZ0/WCTmv5P+zmidrz8o=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-n2sy1lwSMSlpgGClzO+4WkCoukPhNtmfZUI/oUJjv+0=' 'sha256-psiDo6zemN2mFizWHKrtnMKu3nx8pT8sglsaCOgT6/E=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1539,6 +1539,93 @@
     // Self-contained, uses localStorage for persistence
     // ============================================================
 
+    // Device-only totals. Never merged into progress, backups, telemetry or sync.
+    // Only the two most recent practice days can still have an open return window.
+    const Insights = {
+      key: 'taukei_insights_v1',
+      offKey: 'taukei_insights_off',
+      browserOptOut() { return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'; },
+      enabled() {
+        try { return !this.browserOptOut() && localStorage.getItem(this.offKey) !== '1'; }
+        catch { return false; }
+      },
+      day(now = new Date()) {
+        // Use local calendar components so DST and month boundaries work.
+        return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+      },
+      read(day = this.day()) {
+        const s = {offers:0, starts:0, finishes:0, eligible:0, returns:0, pending:[]};
+        try {
+          const stored = JSON.parse(localStorage.getItem(this.key) || '{}');
+          for (const k of ['offers','starts','finishes','eligible','returns']) {
+            if (Number.isSafeInteger(stored[k]) && stored[k] >= 0) s[k] = stored[k];
+          }
+          if (Array.isArray(stored.pending)) for (const d of stored.pending.slice(-2)) {
+            if (!Number.isInteger(d?.day)) continue;
+            if (d.day < day - 1) {
+              s.eligible++;
+              if (d.returned === true) s.returns++;
+            } else s.pending.push({day:d.day, returned:d.returned === true});
+          }
+        } catch { /* malformed or unavailable storage cannot block lessons */ }
+        return s;
+      },
+      save(s) {
+        try { localStorage.setItem(this.key, JSON.stringify(s)); return true; }
+        catch { return false; }
+      },
+      setEnabled(on) {
+        this.offer = this.followOn = null;
+        try {
+          if (on) localStorage.removeItem(this.offKey);
+          else {
+            localStorage.setItem(this.offKey, '1');
+            // A paused observation window must not be classified as a missed return.
+            const s = this.read();
+            s.pending = [];
+            this.save(s);
+          }
+          return this.enabled() === on;
+        } catch { return false; }
+      },
+      clear() {
+        this.offer = this.followOn = null;
+        try { localStorage.removeItem(this.key); return true; } catch { return false; }
+      },
+      practice(now = new Date()) {
+        if (!this.enabled()) return;
+        const day = this.day(now), s = this.read(day);
+        if (s.pending.some(d => d.day >= day)) return;
+        for (const d of s.pending) if (d.day === day - 1) d.returned = true;
+        s.pending.push({day, returned:false});
+        this.save(s);
+      },
+      offered(data) {
+        if (!this.enabled() || this.offer === data) return;
+        const s = this.read();
+        s.offers++;
+        if (this.save(s)) this.offer = data;
+      },
+      continued(data, lesson) {
+        if (!this.enabled() || this.offer !== data) return;
+        const s = this.read();
+        if (s.starts >= s.offers) return;
+        s.starts++;
+        if (this.save(s)) {
+          this.offer = null;
+          this.followOn = lesson; // exact attempt, never an ID or a later replay
+        }
+      },
+      finished(lesson, answered) {
+        const match = this.followOn === lesson;
+        this.followOn = null;
+        if (!match || !answered || !this.enabled()) return;
+        const s = this.read();
+        if (s.finishes < s.starts) { s.finishes++; this.save(s); }
+      }
+    };
+    window.Insights = Insights;
+
     // ─── Usage and crash counter (GoatCounter) ─────────────────
     // Cookie-free counts: page views, finished lessons per unit, and short
     // error messages so crashes get seen. It never sends progress, email,
@@ -1550,7 +1637,7 @@
       _errors: 0,
       enabled() {
         const h = location.hostname;
-        return !!this.CODE && /^https?:$/.test(location.protocol) &&
+        return !!this.CODE && Insights.enabled() && /^https?:$/.test(location.protocol) &&
           h !== 'localhost' && h !== '127.0.0.1' && h !== '';
       },
       url(path, isEvent) {
@@ -1635,8 +1722,27 @@
         return this._byId;
       },
 
+      // Saved cards use immutable IDs, even when their checkpoint changes.
+      // Look up the actual parent first. Generated vocabulary and one old
+      // matching pair need an explicit route after the counting split.
+      owner(id) {
+        this._map();
+        if (id === 'unit2-pc1-a::pair::3') return 'unit32';
+        const parent = String(id || '').split('::pair::')[0];
+        const direct = this._lessonOf.get(parent);
+        if (direct) return direct;
+        const vocab = parent.match(/^unit2-vocab-(?:mc-f2e|mc-e2f|typing)-(.+)$/);
+        if (vocab && /^(?:tolu_?sagavulu|lima_?sagavulu|dua_?na_?drau|udolu|veimama)$/.test(vocab[1])) return 'unit32';
+        const m = parent.match(/^(unit\d+)[-:]/);
+        return m && LESSONS[m[1]] ? m[1] : null;
+      },
+
       resolve(id) {
         if (!id || typeof id !== 'string') return null;
+        if (id === 'unit2-pc1-a::pair::3') {
+          const moved = this.resolve('unit2-pc1-b::pair::4');
+          return moved && { ...moved, id };
+        }
         const direct = this._map().get(id);
         if (direct) {
           return direct.type === 'typing' && typeof App !== 'undefined'
@@ -1654,7 +1760,8 @@
         m = id.match(/^(.+?)-vocab-(mc-f2e|mc-e2f|typing)-(.+)$/);
         if (m && LESSONS[m[1]] && typeof App !== 'undefined') {
           if (this._generated.has(id)) return this._generated.get(id);
-          const pool = App.buildVocabPool(LESSONS[m[1]].exercises);
+          const lessonId = this.owner(id) || m[1];
+          const pool = App.vocabPoolOf(lessonId);
           let entry = pool.entries.find(e => e.key.replace(/\s+/g, '_') === m[3]);
           if (!entry) {
             // The word was respelled since this id was stored: find its
@@ -1663,7 +1770,7 @@
             if (lex) entry = pool.entries.find(e => e.key === App.vocabKey(lex.fijian));
           }
           const made = entry
-            ? App.makeVocabExercise(m[1], { format: m[2], lead: 'Which word means' }, entry, pool)
+            ? App.makeVocabExercise(lessonId, { format: m[2], lead: 'Which word means' }, entry, pool)
             : null;
           this._generated.set(id, made);
           return made;
@@ -2340,6 +2447,28 @@
         return Object.keys(words)
           .filter(id => (words[id].lapses || 0) >= TRICKY_LAPSES && App.wordEntry(id))
           .sort((a, b) => words[b].lapses - words[a].lapses);
+      },
+
+      // Short, optional practice for previously missed words. Rank due
+      // words first, then early-stage words, breaking ties by lapse count.
+      // Never create a schedule just because a recommendation was shown.
+      focusEntries(now = Date.now()) {
+        const words = this.progress.words || {};
+        const due = id => Number(words[id].due <= now);
+        const candidates = Object.keys(words)
+          .filter(id => words[id]?.lapses > 0 && !words[id].mastered)
+          .sort((a, b) => due(b) - due(a) ||
+            (words[a].stage || 0) - (words[b].stage || 0) ||
+            words[b].lapses - words[a].lapses || words[a].due - words[b].due);
+        const result = [];
+        for (const id of candidates) {
+          // Verify that this word can be tested and maps back to its own schedule.
+          const ex = App.wordReviewExercise(id);
+          if (!ex || App.wordIdOf(ex) !== id) continue;
+          result.push({ wordId: id, exerciseId: id, nextReviewAt: words[id].due });
+          if (result.length === 6) break;
+        }
+        return result;
       },
 
       // Units the learner has finished.
@@ -3767,8 +3896,7 @@
         if (tab === 'home') {
           const next = App.nextSkill();
           if (next) add('▶️', `${next.completed ? 'Practice' : 'Continue'}: ${next.title}`, () => { from('home'); App.openLesson(next.id); });
-          const startAt = App.placementStartIndex();
-          if (startAt !== -1 && startAt < SKILL_TREE.length - 1) add('🎯', 'Placement test', () => { from('home'); App.startPlacement(); });
+          if (App.canPlace()) add('🎯', 'Placement test', () => { from('home'); App.startPlacement(); });
           progress('home');
         } else if (tab === 'review') {
           const due = DataManager.getReviewCount();
@@ -4139,6 +4267,7 @@
       },
 
       exitLesson() {
+        Insights.followOn = null;
         this.placement = null;
         this.go(this.reviewMode ? 'review' : 'home', 'uncover');
       },
@@ -4471,6 +4600,7 @@
         card.querySelector('button').onclick = () => {
           if (this._completionTooSoon() || this.currentScreen !== 'completion' || this.completionData !== data) return;
           this.openLesson(next.id);
+          Insights.continued(data, this.currentLesson);
         };
         return card;
       },
@@ -4514,12 +4644,10 @@
             body.appendChild(notes);
           }
         } else {
-          const needs = skill.prerequisites
-            .filter(id => !p.completedLessons.includes(id))
-            .map(id => (SKILL_TREE.find(s => s.id === id) || {}).title || id);
+          const next = this.nextSkill();
           const note = document.createElement('p');
           note.className = 'locked-note';
-          note.textContent = `Finish ${needs.join(' and ')} to unlock this unit.`;
+          note.textContent = 'Complete earlier lessons to unlock this one. Start with ' + next.title + '.';
           body.appendChild(note);
           const place = document.createElement('button');
           place.type = 'button';
@@ -4582,21 +4710,14 @@
 
       checkUnlocks() {
         const p = DataManager.progress;
-        // Check prerequisite completion
-        Object.keys(LESSONS).forEach(lessonId => {
-          const lesson = LESSONS[lessonId];
-          // Unlock based on completed prerequisites
-          const skillNode = SKILL_TREE.find(s => s.id === lessonId);
-          if (skillNode) {
-            const prereqsMet = skillNode.prerequisites.every(prereq =>
-              p.completedLessons.includes(prereq)
-            );
-            skillNode.completed = p.completedLessons.includes(lessonId);
-            // A unit already finished stays open even if it was reached
-            // under an older unlock order.
-            skillNode.unlocked = prereqsMet || skillNode.prerequisites.length === 0 || skillNode.completed;
-          }
-        });
+        // Keep every historical pass available. If the path has changed,
+        // only the earliest unfinished checkpoint opens for new work.
+        const done = new Set(p.completedLessons);
+        const next = SKILL_TREE.find(s => !done.has(s.id));
+        for (const skill of SKILL_TREE) {
+          skill.completed = done.has(skill.id);
+          skill.unlocked = skill.completed || skill === next;
+        }
       },
 
       // Record only the exercise result for display (without feeding into spaced repetition)
@@ -4648,6 +4769,7 @@
       // opts.hold: right for the lesson but not clean (a one-letter slip),
       // so the spaced-repetition schedule holds instead of advancing.
       recordResult(exercise, isCorrect, opts = {}) {
+        if (!opts.skipped && !this.currentLesson?.isPlacement) Insights.practice();
         this.exerciseResults.push({ exercise, correct: isCorrect });
         const hold = !!(isCorrect && opts.hold);
         const wordId = this.wordIdOf(exercise);
@@ -4718,6 +4840,7 @@
           container.appendChild(this.renderReview());
         } else if (this.currentScreen === 'completion') {
           container.appendChild(this.renderCompletion());
+          if (container.querySelector('.next-round')) Insights.offered(this.completionData);
         } else if (this.currentScreen === 'words') {
           container.appendChild(this.renderWords());
         } else if (this.currentScreen === 'pronunciation') {
@@ -4947,7 +5070,7 @@
         cue.innerHTML = '<span>Learning path</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
         cue.setAttribute('aria-label', 'Scroll to the learning path');
         cue.addEventListener('click', () => {
-          this.deckScrollTo(0);
+          this.deckScrollTo(Math.max(0, SKILL_TREE.indexOf(next)));
         });
         hero.appendChild(cue);
 
@@ -4966,8 +5089,7 @@
         stage.appendChild(head);
 
         // Placement test, while there are units left that it could skip.
-        const startAt = this.placementStartIndex();
-        if (startAt !== -1 && startAt < SKILL_TREE.length - 1) {
+        if (this.canPlace()) {
           const place = document.createElement('button');
           place.type = 'button';
           place.className = 'link-btn deck-place';
@@ -5016,7 +5138,7 @@
 
         const foot = document.createElement('p');
         foot.className = 'footnote';
-        foot.innerHTML = 'Grammar and pronunciation follow Schütz &amp; Komaitai, <em>Lessons in Fijian</em> (Peace Corps, 1968). Vocabulary comes from that course and the works listed in ';
+        foot.innerHTML = 'The course draws on <em>Lessons in Fijian</em> and the <em>iTaukei Language Training Manual</em>. See ';
         const srcLink = document.createElement('button');
         srcLink.type = 'button';
         srcLink.className = 'link-btn';
@@ -5493,7 +5615,7 @@
       // from the lesson's full exercise list. Words asked about recently
       // (persisted per lesson across reloads) are used last; no word is the
       // target of two slots in one attempt.
-      varyLessonVocab(lessonId, allExercises, selected) {
+      varyLessonVocab(lessonId, allExercises, selected, unaided = false) {
         const pool = this.buildVocabPool(allExercises);
         if (pool.entries.length < 4) return selected;
 
@@ -5533,10 +5655,23 @@
             (inMatching.has(a.key) - inMatching.has(b.key)) || (rank(a.key) - rank(b.key)));
           for (const entry of candidates) {
             const made = this.makeVocabExercise(lessonId, slot, entry, pool);
-            if (!made) continue;
+            if (!made || (unaided && this.revealsTypedAnswer(made))) continue;
             used.add(entry.key);
             targets.push(entry.key);
             return made;
+          }
+          // Some grammar units have no short typing candidates. Restore
+          // recognition from an unused entry instead of repeating a target.
+          if (unaided && slot.format === 'typing' && ex.type === 'multiple_choice') {
+            const original = this.vocabSlotOf(ex);
+            for (const entry of this.shuffleArray(pool.entries)) {
+              if (used.has(entry.key)) continue;
+              const made = this.makeVocabExercise(lessonId, original, entry, pool);
+              if (!made) continue;
+              used.add(entry.key);
+              targets.push(entry.key);
+              return made;
+            }
           }
           return ex; // nothing suitable: keep the authored question
         });
@@ -5867,8 +6002,7 @@
       },
 
       lessonIdOf(exerciseId) {
-        const m = String(exerciseId || '').match(/^(unit\d+)[-:]/);
-        return m && LESSONS[m[1]] ? m[1] : null;
+        return ExerciseIndex.owner(exerciseId);
       },
 
       // The word a vocab question (or a matching pair's question) is about.
@@ -5913,7 +6047,7 @@
           const slot = { format, lead: 'Which word means' };
           if (!this.vocabFitsSlot(entry, slot)) continue;
           const ex = this.makeVocabExercise(lessonId, slot, entry, pool);
-          if (ex) return ex;
+          if (ex && !this.revealsTypedAnswer(ex)) return ex;
         }
         return null;
       },
@@ -5929,7 +6063,53 @@
         return sizes;
       },
 
+      // Avoid copying a target out of the English gloss (e.g. "gas burner
+      // flame" for gas). Match whole words only, including accepted variants.
+      revealsTypedAnswer(ex) {
+        if (ex.type !== 'typing') return false;
+        const tokens = s => ' ' + String(s).normalize('NFD').replace(/\p{M}/gu, '')
+          .toLowerCase().replace(/[^a-z]+/g, ' ').trim() + ' ';
+        const prompt = tokens(ex.prompt);
+        return [ex.answer, ...(ex.altAnswers || [])].some(a => a && prompt.includes(tokens(a)));
+      },
+
+      // Prioritize recall in the draw without rewriting choice questions as
+      // free text. Keep the original prompts, alternatives, sources and grader.
+      // Work in whole groups so multi-part exercises stay together.
+      variedGroupOrder(groups, shuffled, beginner = false) {
+        const rest = [...shuffled], priority = [];
+        const take = types => {
+          const i = rest.findIndex(k => groups[k].some(ex => types.includes(ex.type)));
+          if (i < 0) return false;
+          priority.push(rest.splice(i, 1)[0]);
+          return true;
+        };
+        const recall = ['typing', 'cloze'];
+        const hasRecall = take(recall);
+        // Grammar units with no free-text material use authored word banks.
+        if (!hasRecall) take(['sentence_builder']);
+        const first = priority.length && groups[priority[0]].find(ex => recall.includes(ex.type));
+        if (first) take(recall.filter(type => type !== first.type)) || take(recall);
+        // Open a beginner's first round with one short recognition prompt.
+        // Keep at least one rotating vocabulary target where one is available.
+        const vocab = k => groups[k].length === 1 && this.vocabSlotOf(groups[k][0]);
+        const choice = k => groups[k].length === 1 && groups[k][0].type === 'multiple_choice';
+        if (beginner || !priority.some(vocab)) {
+          const key = rest.find(k => choice(k) && vocab(k)) || (beginner && rest.find(choice));
+          if (key) {
+            rest.splice(rest.indexOf(key), 1);
+            if (beginner) priority.unshift(key);
+            else priority.push(key);
+          }
+        }
+        const seen = new Set(priority.flatMap(k => groups[k].map(ex => ex.type)));
+        take(['dialogue', 'sentence_builder', 'matching'].filter(type => !seen.has(type)));
+        // The rest of the round retains its original randomized order.
+        return [...priority, ...rest];
+      },
+
       startLesson(lessonId) {
+        Insights.followOn = null;
         // Select and shuffle exercises once per lesson start (not on render).
         // Keep Part 1/2/3 groups together: same base ID (before -a/-b/-c) stays ordered.
         //
@@ -5973,7 +6153,8 @@
           const drawSelection = () => {
             const picked = [];
             let count = 0, seconds = 0;
-            for (const k of shuffleKeys(allGroupKeys)) {
+            for (const k of this.variedGroupOrder(groups, shuffleKeys(allGroupKeys),
+              !HardMode.isOn() && !DataManager.progress.completedLessons.includes(lessonId))) {
               if (picked.length >= sessionSize) break;
               if (count + groups[k].length > maxQuestions) continue;
               const cost = groups[k].reduce((n, ex) => n + this.effort(ex), 0);
@@ -6012,15 +6193,23 @@
               attempts++;
             }
           }
-          this.lastPracticeOrder[lessonId] = { setKey: toSetKey(keys), orderKey: keys.join('|') };
-
           this.currentLesson = {
             ...rawLesson,
             id: lessonId,
             exercises: this.varyLessonSentences(lessonId, rawLesson.exercises,
               this.varyLessonVocab(lessonId, rawLesson.exercises,
-                this.varyLessonMatching(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k]))))
+                this.varyLessonMatching(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k])), true))
           };
+          // Replays and hard mode can turn a quick choice into a longer
+          // typed response. Recheck actual costs after all replacements.
+          // Drop whole trailing groups only; never split a set mid-question.
+          const round = this.currentLesson.exercises;
+          let total = round.reduce((n, ex) => n + this.effort(ex), 0);
+          while (keys.length > 1 && total > budget) {
+            const removed = round.splice(-groups[keys.pop()].length);
+            total -= removed.reduce((n, ex) => n + this.effort(ex), 0);
+          }
+          this.lastPracticeOrder[lessonId] = { setKey: toSetKey(keys), orderKey: keys.join('|') };
         } else {
           this.currentLesson = rawLesson;
           if (rawLesson) this.currentLesson.id = lessonId;
@@ -6046,6 +6235,10 @@
       // given; answers feed review like any other answers.
       placement: null,
 
+      canPlace() {
+        return SKILL_TREE.filter(s => !DataManager.progress.completedLessons.includes(s.id)).length > 1;
+      },
+
       placementStartIndex() {
         return SKILL_TREE.findIndex(s => !DataManager.progress.completedLessons.includes(s.id));
       },
@@ -6061,7 +6254,7 @@
         take(ex => ex.type === 'typing' || ex.type === 'cloze');
         take(ex => ex.type === 'multiple_choice' && !this.vocabSlotOf(ex));
         usable.forEach(ex => { if (picked.length < PLACEMENT_PER_UNIT && !picked.includes(ex)) picked.push(ex); });
-        return this.shuffleArray(this.varyLessonVocab(unitId, all, picked));
+        return this.shuffleArray(this.varyLessonVocab(unitId, all, picked, true));
       },
 
       startPlacement() {
@@ -6084,10 +6277,11 @@
 
       placementProgress() {
         const pl = this.placement;
-        const units = SKILL_TREE.length - pl.startIndex;
+        const units = pl.passed.length + SKILL_TREE.slice(pl.unitIndex)
+          .filter(skill => !DataManager.progress.completedLessons.includes(skill.id)).length;
         const blockLen = Math.max(1, this.currentLesson.exercises.length - pl.blockStart);
         const inBlock = (this.currentExerciseIndex - pl.blockStart + 1) / blockLen;
-        return Math.min(1, (pl.unitIndex - pl.startIndex + inBlock) / units);
+        return Math.min(1, (pl.passed.length + inBlock) / Math.max(1, units));
       },
 
       // After the last question of a unit's block: pass it and go on, or stop.
@@ -6103,7 +6297,10 @@
           const unit = SKILL_TREE[pl.unitIndex];
           DataManager.completeLesson(unit.id, Math.round(correct / block.length * 100));
           pl.passed.push(unit.id);
-          pl.unitIndex++;
+          // A learner returning from the numeric path can have completed
+          // checkpoints farther along this topic. Don't test or award them twice.
+          do { pl.unitIndex++; } while (pl.unitIndex < SKILL_TREE.length &&
+            DataManager.progress.completedLessons.includes(SKILL_TREE[pl.unitIndex].id));
           if (pl.unitIndex < SKILL_TREE.length) {
             pl.blockStart = lesson.exercises.length;
             lesson.exercises.push(...this.placementQuestions(SKILL_TREE[pl.unitIndex].id));
@@ -6190,7 +6387,7 @@
           p.textContent = l.note;
           const cite = document.createElement('span');
           cite.className = 'cite';
-          cite.textContent = this.citeLine(['[1]']);
+          cite.textContent = this.citeLine(l.noteSources || ['[1]']);
           g.append(p, cite);
           wrap.appendChild(g);
         }
@@ -6362,7 +6559,8 @@
         div.appendChild(header);
 
         // Lesson-level intro note (grammar-heavy units only, first exercise)
-        if (lesson.note && this.currentExerciseIndex === 0 && !(this.introShown && LESSONS[lesson.id])) {
+        if (lesson.note && this.currentExerciseIndex === 0 && !(this.introShown && LESSONS[lesson.id]) &&
+            (this.reviewMode || placing || !['typing','cloze'].includes(exercise.type))) {
           const note = document.createElement('div');
           note.className = 'sources-note';
           note.innerHTML = `<strong>Note:</strong> ${lesson.note}`;
@@ -6465,11 +6663,11 @@
           <button class="cancel">Cancel</button>`;
         const find = selector => sheet.querySelector(selector);
         const lesson = this.currentLesson || {};
-        const unit = Object.keys(LESSONS).find(id => LESSONS[id].exercises.some(q => q === exercise || (q.id && q.id === exercise.id)));
+        const unit = Object.keys(LESSONS).find(id => LESSONS[id].exercises.some(q => q === exercise || (q.id && q.id === exercise.id))) || this.lessonIdOf?.(exercise.id);
         const choices = [...card.querySelectorAll('.choice-btn,.match-item,.drag-word')].map(el => el.textContent.trim());
         const context = [
-          'iTaukei • beta topics-r2',
-          'Unit: ' + (unit || lesson.id || 'Practice') + ' • ' + (lesson.title || ''),
+          'iTaukei • beta practice-r3',
+          'Unit: ' + (unit || lesson.id || 'Practice') + ' • ' + (LESSONS[unit]?.title || lesson.title || ''),
           'Question: ' + (exercise.id || 'generated') + ' • ' + exercise.type,
           card.querySelector('.exercise-prompt').textContent,
           ...(exercise.turns || []).filter(turn => !turn.choices).map(turn => turn.speaker + ' — ' + turn.fijian),
@@ -6709,6 +6907,7 @@
                 completed = true;
                 const card = document.getElementById(`exercise-${this.currentExerciseIndex}`);
                 // Record exercise result only (for completion screen), plus per-pair results above
+                if (!this.currentLesson?.isPlacement) Insights.practice();
                 this.recordExerciseResultOnly(exercise, wrongCount === 0);
                 const message = wrongCount > 0
                   ? `✓ All matched! (${wrongCount} incorrect attempt${wrongCount > 1 ? 's' : ''} — review recommended)${exercise.explanation ? ' ' + exercise.explanation : ''}`
@@ -7085,7 +7284,7 @@
         if (exercise.type === 'matching') {
           this.recordExerciseResultOnly(exercise, false);
         } else {
-          this.recordResult(exercise, false);
+          this.recordResult(exercise, false, { skipped:true });
         }
         const last = this.exerciseResults[this.exerciseResults.length - 1];
         if (last && last.exercise === exercise) last.skipped = true;
@@ -7160,6 +7359,7 @@
           DataManager.addDailyXP(totalXP);
         }
 
+        Insights.finished(lesson, this.hasAnswered());
         if (this.hasAnswered()) this.noteLessonFinished();
         if (lesson.id && !lesson.isReview) Telemetry.event(`lesson-done/${lesson.id}`);
 
@@ -7314,6 +7514,33 @@
       },
 
       // Review tab: what's due, and a button to start.
+      startFocusPractice() {
+        const entries = DataManager.focusEntries();
+        if (!entries.length) { this.render(); return; }
+        this._transition = 'cover';
+        this.startReviewWith(entries);
+        this.currentLesson.title = 'Focused practice';
+        // Reuse the mixed-practice rule: only due words move their schedule.
+        this.currentLesson.isMixedPractice = true;
+        this.render();
+      },
+
+      renderFocusPractice(div) {
+        const count = DataManager.focusEntries().length;
+        if (!count) return;
+        const card = document.createElement('section');
+        card.className = 'card today-card focus-practice';
+        card.setAttribute('aria-labelledby', 'focus-title');
+        card.innerHTML = `<div class="today-text">
+          <h2 id="focus-title">Recommended for you</h2>
+          <p id="focus-detail">Revisit ${count} ${count === 1 ? 'word' : 'words'} you missed.
+          Only words due now change your review schedule.</p></div>
+          <button type="button" aria-describedby="focus-detail" class="btn btn-secondary btn-block">
+          Focused practice · About ${Math.ceil(count * this.effort({ type: 'typing' }) / 60)} min</button>`;
+        card.querySelector('button').onclick = () => this.startFocusPractice();
+        div.appendChild(card);
+      },
+
       renderReview() {
         const div = document.createElement('div');
         div.className = 'home-screen review-screen';
@@ -7334,6 +7561,7 @@
           toLessons.textContent = 'Go to Lessons';
           toLessons.addEventListener('click', () => this.switchTab('home'));
           empty.appendChild(toLessons);
+          this.renderFocusPractice(div);
           div.appendChild(empty);
           this.renderPracticeExtras(div);
           this.renderUpcoming(div);
@@ -7357,6 +7585,7 @@
         card.appendChild(start);
         div.appendChild(card);
 
+        this.renderFocusPractice(div);
         const preview = this.buildReviewExercises(due.slice(0, 8));
         const labels = { matching: 'Matching', multiple_choice: 'Multiple choice', typing: 'Typing', sentence_builder: 'Sentence building', cloze: 'Fill in the blank', dialogue: 'Conversation' };
         this.makeGroup(div, 'Due now', preview.map(ex => this.makeRow({ title: String(ex.prompt), sub: labels[ex.type] || null })),
@@ -7495,7 +7724,7 @@
         const manual = units.find(u => Number(u.replace(/^unit/, '')) >= 22);
         const u = manual || units[0];
         if (!u) return '';
-        return `Unit ${u.replace(/^unit/, '')}: ${LESSONS[u].title}`;
+        return `Unit ${SKILL_TREE.findIndex(skill => skill.id === u) + 1}: ${LESSONS[u].title}`;
       },
 
       renderWordsResults(box) {
@@ -7690,6 +7919,53 @@
         return wrap;
       },
 
+      learningInsights(div) {
+        const s = Insights.read();
+        const metrics = [
+          ['Chose Continue', 'Up next offers accepted', s.starts, s.offers],
+          ['Finished the next lesson', 'Of those starts, reached the end with at least one answer', s.finishes, s.starts],
+          ['Practised the next day', 'Of practice days whose next calendar day has ended', s.returns, s.eligible]
+        ];
+        const rows = [], lines = ['iTaukei · Learning insights · This device only'];
+        for (const [title, sub, n, d] of metrics) {
+          const value = d ? n + '/' + d + ' · ' + Math.round(100*n/d) + '%' : 'No data yet';
+          rows.push(this.makeRow({ title, sub, value }));
+          lines.push(title + ' (' + sub + ') ' + value);
+        }
+        const status = document.createElement('p');
+        status.className = 'group-footer';
+        status.setAttribute('role','status');
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'switch insights-switch';
+        toggle.setAttribute('role','switch');
+        toggle.setAttribute('aria-label','Count learning activity');
+        toggle.setAttribute('aria-checked',String(Insights.enabled()));
+        toggle.disabled = Insights.browserOptOut();
+        toggle.onclick = () => {
+          if (Insights.setEnabled(!Insights.enabled())) {
+            toggle.setAttribute('aria-checked',String(Insights.enabled()));
+            status.textContent = Insights.enabled() ? 'Counting resumed.' : 'Counting paused. Unfinished return windows were discarded.';
+          } else status.textContent = 'Could not save this preference.';
+        };
+        rows.push(this.makeRow({title:'Count learning activity', trailing:toggle,
+          sub:toggle.disabled ? 'Off by browser preference' : 'Pause without losing past totals'}));
+        rows.push(this.makeRow({ title:'Copy summary', tint:true, onClick:async () => {
+          try {
+            await navigator.clipboard.writeText(lines.join('\n'));
+            status.textContent = 'Copied totals only. Nothing sent.';
+          } catch { status.textContent = 'Copy unavailable. You can share the counts above manually.'; }
+        }}));
+        rows.push(this.makeRow({ title:'Clear insights', destructive:true, onClick:async () => {
+          if (!await Dialog.confirm({ title:'Clear learning insights?', message:'Only these counts on this device will be removed. Your lessons and XP stay saved.', confirmLabel:'Clear', destructive:true })) return;
+          if (!Insights.clear()) status.textContent = 'Could not clear insights.';
+          else if (this.currentScreen === 'progress') this.render();
+        }}));
+        this.makeGroup(div, 'Learning insights', rows,
+          'This browser on this device only, since counting began or was cleared. These totals never sync. Practice means answering a lesson or review question. Next-day results exclude today and yesterday.');
+        div.appendChild(status);
+      },
+
       renderProgress() {
         const div = document.createElement('div');
         div.className = 'home-screen';
@@ -7712,6 +7988,7 @@
           `Dashed line: your daily goal (${goal} XP). ${st.newThisWeek} new word${st.newThisWeek === 1 ? '' : 's'} this week.`);
         summary.style.padding = '14px 16px 0';
         g.classList.add('chart-group');
+        this.learningInsights(div);
         return div;
       },
 
@@ -7731,11 +8008,12 @@
 
         const disclaimer = document.createElement('p');
         disclaimer.className = 'footnote';
-        disclaimer.innerHTML = '<strong>Note:</strong> All vocabulary is verified from at least two independent sources where possible. Words that could not be cross-verified are flagged in the sources section.<br><br><strong>Color discrepancy:</strong> PolyglotClub [4] lists different color words that conflict with cross-verified sources [7,12]. We use the cross-verified set (vulavula=white, loaloa=black, etc.) based on Glosbe confirming drau=leaf, not white.';
+        disclaimer.textContent = 'Some English meanings have several Fijian forms. Lesson notes give the source and context. Use Report a question to suggest a correction.';
         div.appendChild(disclaimer);
         const counting = document.createElement('p');
         counting.className = 'footnote';
-        counting.textContent = 'Counting: the app counts page views, finished lessons per unit and short error messages with GoatCounter, which uses no cookies. It never sends your progress, email or account.';
+        counting.textContent = 'Learning insights stay in this browser. You can pause or clear them in Progress. ' +
+          (Telemetry.enabled() ? 'GoatCounter also counts page views, lessons per unit and short error messages while counting is on.' : 'External counting is off.');
         div.appendChild(counting);
         return div;
       }

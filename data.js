@@ -5,7 +5,7 @@
 
 // Sources reference:
 //  [1] Schütz & Komaitai, Lessons in Fijian (Peace Corps, 1968) / ERIC ED131693
-//      — ALL grammar and pronunciation rules in this app come from [1] only.
+//      — Grammar and pronunciation notes also draw on the training manual [14].
 //  [2] Fijian Reference Grammar, Albert J. Schütz (2015, 2nd ed.)
 //  [3] Vosavakaviti.com online dictionary
 //  [4] PolyglotClub Wiki — Fijian vocabulary
@@ -33,12 +33,12 @@
 
 const LESSONS = {
   "unit1": {
-    title: "Greetings & Basic Phrases",
-    description: "Learn essential Fijian greetings for everyday use",
+    "noteSources": ["[1]", "[14]"],
+    title: "Greetings",
+    description: "Say hello, give thanks and ask someone to slow down",
     xp: 100,
-    sessionSize: 9, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [1, 3, 4],
-    note: "Greetings come in pairs: Sa bula → Ni sa bula, Sa yadra → Ni sa yadra, Sa moce → Ni sa moce. Ni is the polite or plural 'you'. Add saka ('sir, madam') for respect, and mada or beka to soften a request (Lessons in Fijian, Ch. 1). The training manual's version of these words is in the unit “Greetings and Saying Goodbye”; where they differ, use that one.",
+    note: "Greetings come in pairs: Sa bula → Ni sa bula, Sa yadra → Ni sa yadra, Sa moce → Ni sa moce. Ni is the polite or plural 'you'. Add saka ('sir, madam') for respect, and mada or beka to soften a request (Lessons in Fijian, Ch. 1). For the training manual’s preferred forms, see “Polite greetings”.",
     // Culture notes: each line cites its numbered source (see SOURCES).
     culture: [
       { text: "Bula literally means 'health' or 'life'.", sources: ["[9]"] },
@@ -122,7 +122,7 @@ const LESSONS = {
         prompt: "What does 'Vinaka' mean?",
         choices: ["hello", "thank you", "goodbye", "see you later"],
         answer: 1,
-        explanation: "'Vinaka' is the standard Fijian word for 'thank you' — first tested in unit1-2's multiple choice exercise. [1][8]",
+        explanation: "'Vinaka' is the standard Fijian word for 'thank you'. [1][8]",
         sources: ["[1]", "[8]"]
       },
       {
@@ -131,7 +131,7 @@ const LESSONS = {
         prompt: "What does 'Moce' mean?",
         choices: ["hello", "good morning", "goodbye", "see you later"],
         answer: 2,
-        explanation: "'Moce' means goodbye — one of the six basic greetings taught in unit1-1's matching exercise, paired with 'bula' (hello) and 'sota tale' (see you later). [1][8]",
+        explanation: "'Moce' means goodbye. Compare 'bula' (hello) and 'sota tale' (see you later). [1][8]",
         sources: ["[1]", "[8]"]
       },
     
@@ -141,7 +141,7 @@ const LESSONS = {
         prompt: "What does 'Bula' mean?",
         choices: ["Good morning", "See you later", "Good evening / Good night", "Hello / Life"],
         answer: 3,
-        explanation: "'Bula' means Hello / Life — from the vocabulary taught in unit1-1's matching exercise.",
+        explanation: "'Bula' means Hello / Life.",
         sources: ["[1]", "[8]", "[9]"],
       },
       {
@@ -150,7 +150,7 @@ const LESSONS = {
         prompt: "What does 'Ni sa bula' mean?",
         choices: ["Good day (formal)", "Good evening / Good night", "Goodbye", "See you later"],
         answer: 0,
-        explanation: "'Ni sa bula' means Good day (formal) — from the vocabulary taught in unit1-1's matching exercise.",
+        explanation: "'Ni sa bula' means Good day (formal).",
         sources: ["[1]", "[8]", "[9]"],
       },
       {
@@ -159,7 +159,7 @@ const LESSONS = {
         prompt: "What does 'Ni sa yadra' mean?",
         choices: ["Good evening / Good night", "Good morning", "See you later", "Good day (formal)"],
         answer: 1,
-        explanation: "'Ni sa yadra' means Good morning — from the vocabulary taught in unit1-1's matching exercise.",
+        explanation: "'Ni sa yadra' means Good morning.",
         sources: ["[1]", "[8]", "[9]"],
       },
       {
@@ -168,7 +168,7 @@ const LESSONS = {
         prompt: "What does 'Ni sa bogi' mean?",
         choices: ["Good morning", "Hello / Life", "Good evening / Good night", "See you later"],
         answer: 2,
-        explanation: "'Ni sa bogi' means Good evening / Good night — from the vocabulary taught in unit1-1's matching exercise.",
+        explanation: "'Ni sa bogi' means Good evening / Good night.",
         sources: ["[1]", "[8]", "[9]"],
       },
       {
@@ -177,7 +177,7 @@ const LESSONS = {
         prompt: "What does 'Sota tale' mean?",
         choices: ["Goodbye", "See you later", "Good morning", "Good evening / Good night"],
         answer: 1,
-        explanation: "'Sota tale' means See you later — from the vocabulary taught in unit1-1's matching exercise.",
+        explanation: "'Sota tale' means See you later.",
         sources: ["[1]", "[8]", "[9]"],
       },
       {
@@ -416,12 +416,12 @@ const LESSONS = {
   },
 
   "unit2": {
-    title: "Numbers 1-20",
-    description: "Count from one to twenty in Fijian",
+    "noteSources": ["[1]", "[14]"],
+    title: "Numbers 1–20",
+    description: "Count to 20 and say how many people or things there are",
     xp: 100,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [2],
-    note: "Numbers work like verbs: E rua na gone means 'There are two children' (literally 'are-two the children'). E dua na before a noun means 'a / an'. 11–19 are tinika + number (tinikadua = 11); tens put the number first, then sagavulu: ruasagavulu = 20 (iTaukei Language Training Manual, Lesson 9; Lessons in Fijian, Ch. 2, 3, 8). The training manual's version of these words is in the unit “Numbers and counting”; where they differ, use that one.",
+    note: "Numbers work like verbs: E rua na gone means 'There are two children' (literally 'are-two the children'). E dua na before a noun means 'a / an'. 11–19 are tinika + number (tinikadua = 11); tens put the number first, then sagavulu: ruasagavulu = 20 (iTaukei Language Training Manual, Lesson 9; Lessons in Fijian, Ch. 2, 3, 8). For the training manual’s preferred forms, see “Counting and quantities”.",
     exercises: [
             {
         type: "matching",
@@ -474,9 +474,9 @@ const LESSONS = {
         prompt: "Build the number 11 ('ten and one')",
         words: ["tinikadua", "tinikarua", "ruasagavulu", "tolu"],
         answer: "tinikadua",
-        note: "Tens use sagavulu: ruasagavulu (20), tolusagavulu (30) … ciwasagavulu (90). Add ka for the rest: ruasagavulu ka tolu (23). Tini is used only for 10 itself (Lessons in Fijian, Ch. 8).",
-        explanation: "Eleven to nineteen are 'ten and ___': tinikadua (11), tinikalima (15), tinikaciwa (19). Ka means 'and' (Lessons in Fijian, Ch. 8), (Lessons in Fijian, Ch. 14).",
-        sources: ["[1]"],
+        note: "For 11–19, join tini, ka and the last digit into one word (iTaukei Language Training Manual, Lesson 9).",
+        explanation: "Tini + ka + dua gives tinikadua (11). Ka means 'and' (Lessons in Fijian, Ch. 8 and 14).",
+        sources: ["[1]", "[14]"],
       },
       {
         type: "cloze",
@@ -503,7 +503,7 @@ const LESSONS = {
         prompt: "What does 'dua' mean?",
         choices: ["10 (ten)", "5 (five)", "1 (one)", "4 (four)"],
         answer: 2,
-        explanation: "'dua' means 1 (one) — from the vocabulary taught in unit2-1-a's matching exercise.",
+        explanation: "'dua' means 1 (one).",
         sources: ["[1]", "[7]", "[8]"],
       },
       {
@@ -512,7 +512,7 @@ const LESSONS = {
         prompt: "What does 'rua' mean?",
         choices: ["3 (three)", "9 (nine)", "6 (six)", "2 (two)"],
         answer: 3,
-        explanation: "'rua' means 2 (two) — from the vocabulary taught in unit2-1-a's matching exercise.",
+        explanation: "'rua' means 2 (two).",
         sources: ["[1]", "[7]", "[8]"],
       },
       {
@@ -521,7 +521,7 @@ const LESSONS = {
         prompt: "What does 'va' mean?",
         choices: ["2 (two)", "8 (eight)", "4 (four)", "1 (one)"],
         answer: 2,
-        explanation: "'va' means 4 (four) — from the vocabulary taught in unit2-1-a's matching exercise.",
+        explanation: "'va' means 4 (four).",
         sources: ["[1]", "[7]", "[8]"],
       },
       {
@@ -530,7 +530,7 @@ const LESSONS = {
         prompt: "What does 'ono' mean?",
         choices: ["10 (ten)", "9 (nine)", "6 (six)", "3 (three)"],
         answer: 2,
-        explanation: "'ono' means 6 (six) — from the vocabulary taught in unit2-1-a's matching exercise.",
+        explanation: "'ono' means 6 (six).",
         sources: ["[1]", "[7]", "[8]"],
       },
       {
@@ -539,7 +539,7 @@ const LESSONS = {
         prompt: "What does 'vitu' mean?",
         choices: ["3 (three)", "7 (seven)", "6 (six)", "2 (two)"],
         answer: 1,
-        explanation: "'vitu' means 7 (seven) — from the vocabulary taught in unit2-1-b's matching exercise.",
+        explanation: "'vitu' means 7 (seven).",
         sources: ["[1]", "[7]", "[8]"],
       },
       {
@@ -548,7 +548,7 @@ const LESSONS = {
         prompt: "What does 'walu' mean?",
         choices: ["1 (one)", "8 (eight)", "6 (six)", "4 (four)"],
         answer: 1,
-        explanation: "'walu' means 8 (eight) — from the vocabulary taught in unit2-1-b's matching exercise.",
+        explanation: "'walu' means 8 (eight).",
         sources: ["[1]", "[7]", "[8]"],
       },
       {
@@ -557,7 +557,7 @@ const LESSONS = {
         prompt: "What does 'ciwa' mean?",
         choices: ["10 (ten)", "9 (nine)", "5 (five)", "6 (six)"],
         answer: 1,
-        explanation: "'ciwa' means 9 (nine) — from the vocabulary taught in unit2-1-b's matching exercise.",
+        explanation: "'ciwa' means 9 (nine).",
         sources: ["[1]", "[7]", "[8]"],
       },
       {
@@ -575,7 +575,7 @@ const LESSONS = {
         prompt: "How do you say 20?",
         choices: ["ruasagavulu", "rua tini", "tini rua", "sagavulu rua"],
         answer: 0,
-        explanation: "Tens use sagavulu after the number: ruasagavulu (20), tolusagavulu (30) … ciwasagavulu (90). Tini is used only for 10 itself (Lessons in Fijian, Ch. 8).",
+        explanation: "Ruasagavulu means twenty. Think of two tens, rua + sagavulu (Lessons in Fijian, Ch. 8).",
         sources: ["[1]"],
       },
       {
@@ -608,28 +608,39 @@ const LESSONS = {
       {
         type: "matching",
         id: "unit2-pc1-a",
-        prompt: "Match the new Fijian numbers to their English meaning (Part 1 of 2) — from Lessons in Fijian",
+        prompt: "Match 11, 15 and 20 to the Fijian words.",
         pairs: [
           { fijian: "tinikadua", english: "11 (eleven)" },
           { fijian: "tinikalima", english: "15 (fifteen)" },
           { fijian: "ruasagavulu", english: "20 (twenty)" },
-          { fijian: "tolusagavulu", english: "30 (thirty)" },
         ],
-        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): tinikadua (11 (eleven)), tinikalima (15 (fifteen)), ruasagavulu (20 (twenty)), tolusagavulu (30 (thirty)).",
+        explanation: "Tinikadua means 11, tinikalima means 15 and ruasagavulu means 20.",
         sources: ["[1]"],
       },
       {
         type: "matching",
-        id: "unit2-pc1-b",
-        prompt: "Match the new Fijian numbers to their English meaning (Part 2 of 2) — from Lessons in Fijian",
+        id: "unit2-teens-12",
+        prompt: "Match the numbers from 12 to 14.",
         pairs: [
-          { fijian: "limasagavulu", english: "50 (fifty)" },
-          { fijian: "duanadrau", english: "100 (hundred)" },
-          { fijian: "udolu", english: "1,000 (thousand)" },
-          { fijian: "veimāmā", english: "half" },
+          { fijian: "tinikarua", english: "12" },
+          { fijian: "tinikatolu", english: "13" },
+          { fijian: "tinikava", english: "14" },
         ],
-        explanation: "New vocabulary from the Peace Corps course, Lessons in Fijian (1968): limasagavulu (50 (fifty)), duanadrau (100 (hundred)), udolu (1,000 (thousand)), veimāmā (half).",
-        sources: ["[1]"],
+        explanation: "Add tinika before the last digit and write the number as one word (iTaukei Language Training Manual, Lesson 9).",
+        sources: ["[14]"],
+      },
+      {
+        type: "matching",
+        id: "unit2-teens-16",
+        prompt: "Match the numbers from 16 to 19.",
+        pairs: [
+          { fijian: "tinikaono", english: "16" },
+          { fijian: "tinikavitu", english: "17" },
+          { fijian: "tinikawalu", english: "18" },
+          { fijian: "tinikaciwa", english: "19" },
+        ],
+        explanation: "Add tinika before the last digit and write the number as one word (iTaukei Language Training Manual, Lesson 9).",
+        sources: ["[14]"],
       },
       {
         type: "multiple_choice",
@@ -644,7 +655,7 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit2-pc1-mc2",
         prompt: "What does 'tinikalima' mean?",
-        choices: ["20 (twenty)", "30 (thirty)", "15 (fifteen)", "100 (hundred)"],
+        choices: ["20 (twenty)", "11 (eleven)", "15 (fifteen)", "5 (five)"],
         answer: 2,
         explanation: "'tinikalima' means 15 (fifteen) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 14.",
         sources: ["[1]"],
@@ -653,64 +664,19 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit2-pc1-mc3",
         prompt: "What does 'ruasagavulu' mean?",
-        choices: ["100 (hundred)", "2 (two)", "half", "20 (twenty)"],
+        choices: ["10 (ten)", "2 (two)", "12 (twelve)", "20 (twenty)"],
         answer: 3,
         explanation: "'ruasagavulu' means 20 (twenty) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
-        sources: ["[1]"],
-      },
-      {
-        type: "multiple_choice",
-        id: "unit2-pc1-mc4",
-        prompt: "What does 'tolusagavulu' mean?",
-        choices: ["100 (hundred)", "20 (twenty)", "6 (six)", "30 (thirty)"],
-        answer: 3,
-        explanation: "'tolusagavulu' means 30 (thirty) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
-        sources: ["[1]"],
-      },
-      {
-        type: "multiple_choice",
-        id: "unit2-pc1-mc5",
-        prompt: "What does 'limasagavulu' mean?",
-        choices: ["30 (thirty)", "1,000 (thousand)", "7 (seven)", "50 (fifty)"],
-        answer: 3,
-        explanation: "'limasagavulu' means 50 (fifty) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 13.",
-        sources: ["[1]"],
-      },
-      {
-        type: "multiple_choice",
-        id: "unit2-pc1-mc6",
-        prompt: "What does 'drau' mean when counting?",
-        choices: ["100 (hundred)", "4 (four)", "7 (seven)", "15 (fifteen)"],
-        answer: 0,
-        explanation: "'duanadrau' means 100 (hundred) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
-        sources: ["[1]"],
-      },
-      {
-        type: "multiple_choice",
-        id: "unit2-pc1-mc7",
-        prompt: "What does 'udolu' mean?",
-        choices: ["2 (two)", "1,000 (thousand)", "4 (four)", "9 (nine)"],
-        answer: 1,
-        explanation: "'udolu' means 1,000 (thousand) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
-        sources: ["[1]"],
-      },
-      {
-        type: "multiple_choice",
-        id: "unit2-pc1-mc8",
-        prompt: "What does 'veimāmā' mean?",
-        choices: ["4 (four)", "20 (twenty)", "7 (seven)", "half"],
-        answer: 3,
-        explanation: "'veimāmā' means half — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
-        sources: ["[1]"],
+        sources: ["[1]", "[14]"],
       },
     ],
   },
 
   "unit3": {
-    title: "Personal Pronouns",
-    description: "Learn who is speaking — I, you, he, she, we, they",
+    "noteSources": ["[1]"],
+    title: "Personal pronouns",
+    description: "Choose the right “we” for who is included",
     xp: 100,
-    sessionSize: 7, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [4],
     note: "Fijian pronouns count people: one, two, a few, or many. 'We' has two kinds: inclusive forms (daru 'you and I', datou, keda) include the listener; exclusive forms (keirau, keitou, keimami) leave the listener out. Before a verb, short subject markers are used: au 'I', o 'you', e 'he/she', era 'they' (Lessons in Fijian, Ch. 1, 2, 15).",
     exercises: [
@@ -963,12 +929,12 @@ const LESSONS = {
   },
 
   "unit4": {
-    title: "Family Terms",
-    description: "Talk about your family — parents, children, grandparents",
+    "noteSources": ["[1]", "[14]"],
+    title: "Family words",
+    description: "Name relatives and tell siblings apart",
     xp: 120,
-    sessionSize: 5, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [1, 2, 5, 6],
-    note: "Family words take the possessive as an ending, not a separate word: tama 'father' → tamaqu 'my father', tamamu 'your father', tamana 'his/her father'. With a person's name, add -i: tinai Jone 'John's mother' (Lessons in Fijian, Ch. 6). The training manual's version of these words is in the unit “Talking about my family”; where they differ, use that one.",
+    note: "Family words take the possessive as an ending, not a separate word: tama 'father' → tamaqu 'my father', tamamu 'your father', tamana 'his/her father'. With a person's name, add -i: tinai Jone 'John's mother' (Lessons in Fijian, Ch. 6). For the training manual’s preferred forms, see “My family”.",
     exercises: [
             {
               type: "matching",
@@ -1041,7 +1007,7 @@ const LESSONS = {
         prompt: "What does 'vuvale' mean?",
         choices: ["my sister", "family", "my daughter", "my grandmother"],
         answer: 1,
-        explanation: "'vuvale' means family — from the vocabulary taught in unit4-1-a's matching exercise.",
+        explanation: "'vuvale' means family.",
         sources: ["[6]"],
       },
       {
@@ -1050,7 +1016,7 @@ const LESSONS = {
         prompt: "What does 'tamaqu' mean?",
         choices: ["my grandmother", "my daughter", "my brother", "my father"],
         answer: 3,
-        explanation: "'tamaqu' means my father — from the vocabulary taught in unit4-1-a's matching exercise.",
+        explanation: "'tamaqu' means my father.",
         sources: ["[6]"],
       },
       {
@@ -1059,7 +1025,7 @@ const LESSONS = {
         prompt: "What does 'luvequ tagane' mean?",
         choices: ["my brother", "my son", "my grandmother", "my mother"],
         answer: 1,
-        explanation: "'luvequ tagane' means my son — from the vocabulary taught in unit4-1-a's matching exercise.",
+        explanation: "'luvequ tagane' means my son.",
         sources: ["[6]"],
       },
       {
@@ -1068,7 +1034,7 @@ const LESSONS = {
         prompt: "What does 'luvequ yalewa' mean?",
         choices: ["my mother", "my son", "my daughter", "my father"],
         answer: 2,
-        explanation: "'luvequ yalewa' means my daughter — from the vocabulary taught in unit4-1-a's matching exercise.",
+        explanation: "'luvequ yalewa' means my daughter.",
         sources: ["[6]"],
       },
       {
@@ -1077,7 +1043,7 @@ const LESSONS = {
         prompt: "What does 'tukaqu' mean?",
         choices: ["my grandchild", "family", "my daughter", "my grandfather"],
         answer: 3,
-        explanation: "'tukaqu' means my grandfather — from the vocabulary taught in unit4-1-a's matching exercise.",
+        explanation: "'tukaqu' means my grandfather.",
         sources: ["[6]"],
       },
       {
@@ -1086,7 +1052,7 @@ const LESSONS = {
         prompt: "What does 'tubuqu' mean?",
         choices: ["my mother", "my grandmother", "my father", "my daughter"],
         answer: 1,
-        explanation: "'tubuqu' means my grandmother — from the vocabulary taught in unit4-1-b's matching exercise.",
+        explanation: "'tubuqu' means my grandmother.",
         sources: ["[6]"],
       },
       {
@@ -1215,12 +1181,12 @@ const LESSONS = {
   },
 
   "unit5": {
-    title: "Body Parts",
-    description: "Learn the names of body parts in Fijian",
+    "noteSources": ["[1]", "[14]"],
+    title: "Body parts",
+    description: "Name body parts from head to foot",
     xp: 110,
-    sessionSize: 5, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [2],
-    note: "Body parts work like family words: the possessive is an ending. uluqu 'my head', ligamu 'your hand', matana 'his/her eye', matai Jone 'John's eye'. Sa mosi na uluqu = 'My head aches' (Lessons in Fijian, Ch. 6). The training manual's version of these words is in the unit “Lesson 13: Body parts and possessive suffixes”; where they differ, use that one.",
+    note: "Body parts work like family words: the possessive is an ending. uluqu 'my head', ligamu 'your hand', matana 'his/her eye', matai Jone 'John's eye'. Sa mosi na uluqu = 'My head aches' (Lessons in Fijian, Ch. 6). For the training manual’s preferred forms, see “My body, your body”.",
     exercises: [
             {
         type: "matching",
@@ -1284,7 +1250,7 @@ const LESSONS = {
         id: "unit5-5",
         prompt: "What is 'ulu' in English?",
         answer: "head",
-        explanation: "'Ulu' means head — a basic body part taught alongside mata (eye), ucu (nose), and the other words in unit5-1's matching exercise. [6][7][11]",
+        explanation: "'Ulu' means head. Mata means eye and ucu means nose. [6][7][11]",
         sources: ["[6]", "[7]", "[11]"]
       },
     
@@ -1294,7 +1260,7 @@ const LESSONS = {
         prompt: "What does 'ucu' mean?",
         choices: ["knee", "mouth", "tongue", "nose"],
         answer: 3,
-        explanation: "'ucu' means nose — from the vocabulary taught in unit5-1-a's matching exercise.",
+        explanation: "'ucu' means nose.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1303,7 +1269,7 @@ const LESSONS = {
         prompt: "What does 'gusu' mean?",
         choices: ["eye", "ear", "hand", "mouth"],
         answer: 3,
-        explanation: "'gusu' means mouth — from the vocabulary taught in unit5-1-a's matching exercise.",
+        explanation: "'gusu' means mouth.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1312,7 +1278,7 @@ const LESSONS = {
         prompt: "What does 'bati' mean?",
         choices: ["ear", "eye", "teeth", "leg / foot"],
         answer: 2,
-        explanation: "'bati' means teeth (the training manual's gloss) — from the vocabulary taught in unit5-1-a's matching exercise.",
+        explanation: "'bati' means teeth (the training manual's gloss).",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1321,7 +1287,7 @@ const LESSONS = {
         prompt: "What does 'yame' mean?",
         choices: ["tongue", "throat", "ear", "tooth"],
         answer: 0,
-        explanation: "'yame' means tongue — from the vocabulary taught in unit5-1-a's matching exercise.",
+        explanation: "'yame' means tongue.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1330,7 +1296,7 @@ const LESSONS = {
         prompt: "What does 'daliga' mean?",
         choices: ["throat", "nose", "hand", "ear"],
         answer: 3,
-        explanation: "'daliga' means ear — from the vocabulary taught in unit5-1-b's matching exercise.",
+        explanation: "'daliga' means ear.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1339,7 +1305,7 @@ const LESSONS = {
         prompt: "What does 'liga' mean?",
         choices: ["leg / foot", "hand", "eye", "nose"],
         answer: 1,
-        explanation: "'liga' means hand — from the vocabulary taught in unit5-1-b's matching exercise.",
+        explanation: "'liga' means hand.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1348,7 +1314,7 @@ const LESSONS = {
         prompt: "What does 'yava' mean?",
         choices: ["head", "tooth", "leg / foot", "knee"],
         answer: 2,
-        explanation: "'yava' means leg / foot — from the vocabulary taught in unit5-1-b's matching exercise.",
+        explanation: "'yava' means leg / foot.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1357,7 +1323,7 @@ const LESSONS = {
         prompt: "What does 'duru' mean?",
         choices: ["head", "knee", "throat", "heart"],
         answer: 1,
-        explanation: "'duru' means knee — from the vocabulary taught in unit5-1-b's matching exercise.",
+        explanation: "'duru' means knee.",
         sources: ["[6]", "[7]", "[11]"],
       },
       {
@@ -1507,10 +1473,10 @@ const LESSONS = {
   },
 
   "unit6": {
+    "noteSources": ["[1]"],
     title: "Colors",
-    description: "Learn basic colors in Fijian",
+    description: "Describe an object by its color",
     xp: 110,
-    sessionSize: 5, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [2],
     note: "A colour word follows the noun: na waqa damudamu 'the red boat'. It can also stand at the front of the sentence like a verb: Sa vulavula na vale 'The house is white' (Lessons in Fijian, Ch. 2, 3).",
     exercises: [
@@ -1574,8 +1540,8 @@ const LESSONS = {
         id: "unit6-5",
         prompt: "Type the Fijian word for 'red'",
         answer: "damudamu",
-        explanation: "Damudamu means red — one of the six basic colors taught in unit6-1's matching exercise, and it appears in the sentence 'Na waqa damudamu' (the red car). [7][12]",
-        sources: ["[7]", "[12]"]
+        explanation: "Damudamu means red. In 'na waqa damudamu' (the red boat), the color comes after waqa (boat). [1][7][12]",
+        sources: ["[7]", "[12]", "[1]"]
       },
     
       {
@@ -1584,7 +1550,7 @@ const LESSONS = {
         prompt: "What does 'vulavula' mean?",
         choices: ["orange", "green", "white", "pink"],
         answer: 2,
-        explanation: "'vulavula' means white — from the vocabulary taught in unit6-1-a's matching exercise.",
+        explanation: "'vulavula' means white.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1593,7 +1559,7 @@ const LESSONS = {
         prompt: "What does 'loaloa' mean?",
         choices: ["white", "brown", "black", "yellow"],
         answer: 2,
-        explanation: "'loaloa' means black — from the vocabulary taught in unit6-1-a's matching exercise.",
+        explanation: "'loaloa' means black.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1602,7 +1568,7 @@ const LESSONS = {
         prompt: "What does 'karakarawa' mean?",
         choices: ["brown", "blue", "purple", "yellow"],
         answer: 1,
-        explanation: "'karakarawa' means blue — from the vocabulary taught in unit6-1-a's matching exercise.",
+        explanation: "'karakarawa' means blue.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1611,7 +1577,7 @@ const LESSONS = {
         prompt: "What does 'dromodromo' mean?",
         choices: ["red", "yellow", "pink", "purple"],
         answer: 1,
-        explanation: "'dromodromo' means yellow — from the vocabulary taught in unit6-1-a's matching exercise.",
+        explanation: "'dromodromo' means yellow.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1620,7 +1586,7 @@ const LESSONS = {
         prompt: "What does 'lokaloka' mean?",
         choices: ["black", "brown", "purple", "blue"],
         answer: 2,
-        explanation: "'lokaloka' means purple — from the vocabulary taught in unit6-1-b's matching exercise.",
+        explanation: "'lokaloka' means purple.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1629,7 +1595,7 @@ const LESSONS = {
         prompt: "What does 'seninawanawa' mean?",
         choices: ["orange", "black", "brown", "blue"],
         answer: 0,
-        explanation: "'seninawanawa' means orange — from the vocabulary taught in unit6-1-b's matching exercise.",
+        explanation: "'seninawanawa' means orange.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1638,7 +1604,7 @@ const LESSONS = {
         prompt: "What does 'masikuvui' mean?",
         choices: ["white", "brown", "pink", "purple"],
         answer: 1,
-        explanation: "'masikuvui' means brown — from the vocabulary taught in unit6-1-b's matching exercise.",
+        explanation: "'masikuvui' means brown.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1647,7 +1613,7 @@ const LESSONS = {
         prompt: "What does 'piqi' mean?",
         choices: ["white", "blue", "orange", "pink"],
         answer: 3,
-        explanation: "'piqi' means pink — from the vocabulary taught in unit6-1-b's matching exercise.",
+        explanation: "'piqi' means pink.",
         sources: ["[7]", "[12]"],
       },
       {
@@ -1681,10 +1647,10 @@ const LESSONS = {
   },
 
   "unit7": {
-    title: "Food & Drink",
-    description: "Learn words for common foods, drinks, and meals",
+    "noteSources": ["[1]"],
+    title: "Food and drink",
+    description: "Name foods, drinks and meals",
     xp: 120,
-    sessionSize: 7, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [1, 4],
     note: "Food and drink have their own words for 'my': kequ for things you eat (na kequ dalo 'my taro') and mequ for things you drink (na mequ wai 'my water'). Want to eat? Au via kana. Want food? Au vinakata na kakana — via takes a verb, vinakata takes a noun (Lessons in Fijian, Ch. 4, 5).",
     culture: [
@@ -1782,7 +1748,7 @@ const LESSONS = {
         id: "unit7-7",
         prompt: "What is 'dalo' in English?",
         answer: "taro",
-        explanation: "'Dalo' means taro — a staple food taught in unit7-1-a's matching exercise alongside ika (fish), lewe (meat), and other food words. [1][6][7]",
+        explanation: "'Dalo' means taro. Other foods include ika (fish) and lewe (meat). [1][6][7]",
         sources: ["[1]", "[6]", "[7]"]
       },
     
@@ -1792,7 +1758,7 @@ const LESSONS = {
         prompt: "What does 'kakana' mean?",
         choices: ["beer", "food / eat", "fish", "bread"],
         answer: 1,
-        explanation: "'kakana' means food / eat — from the vocabulary taught in unit7-1-a's matching exercise.",
+        explanation: "'kakana' means food / eat.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1801,7 +1767,7 @@ const LESSONS = {
         prompt: "What does 'ika' mean?",
         choices: ["beer", "fish", "food / eat", "tea"],
         answer: 1,
-        explanation: "'ika' means fish — from the vocabulary taught in unit7-1-a's matching exercise.",
+        explanation: "'ika' means fish.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1810,7 +1776,7 @@ const LESSONS = {
         prompt: "What does 'lewe' mean?",
         choices: ["coffee", "greens (Fijian spinach)", "food / eat", "meat"],
         answer: 3,
-        explanation: "'lewe' means meat — from the vocabulary taught in unit7-1-a's matching exercise.",
+        explanation: "'lewe' means meat.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1819,7 +1785,7 @@ const LESSONS = {
         prompt: "What does 'tavioka' mean?",
         choices: ["coconut", "cassava", "taro", "beer"],
         answer: 1,
-        explanation: "'tavioka' means cassava — from the vocabulary taught in unit7-1-a's matching exercise.",
+        explanation: "'tavioka' means cassava.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1828,7 +1794,7 @@ const LESSONS = {
         prompt: "What does 'niu' mean?",
         choices: ["bread", "meat", "coconut", "coffee"],
         answer: 2,
-        explanation: "'niu' means coconut — from the vocabulary taught in unit7-1-b's matching exercise.",
+        explanation: "'niu' means coconut.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1837,7 +1803,7 @@ const LESSONS = {
         prompt: "What does 'raisi' mean?",
         choices: ["meat", "rice", "beer", "taro"],
         answer: 1,
-        explanation: "'raisi' means rice — from the vocabulary taught in unit7-1-b's matching exercise.",
+        explanation: "'raisi' means rice.",
         sources: ["[14]", "[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1846,7 +1812,7 @@ const LESSONS = {
         prompt: "What does 'madrai' mean?",
         choices: ["meat", "bread", "rice", "food / eat"],
         answer: 1,
-        explanation: "'madrai' means bread — from the vocabulary taught in unit7-1-b's matching exercise.",
+        explanation: "'madrai' means bread.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1855,7 +1821,7 @@ const LESSONS = {
         prompt: "What does 'kofi' mean?",
         choices: ["food / eat", "greens (Fijian spinach)", "coffee", "water"],
         answer: 2,
-        explanation: "'kofi' means coffee — from the vocabulary taught in unit7-1-c's matching exercise.",
+        explanation: "'kofi' means coffee.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1864,7 +1830,7 @@ const LESSONS = {
         prompt: "What does 'ti' mean?",
         choices: ["meat", "water", "tea", "greens (Fijian spinach)"],
         answer: 2,
-        explanation: "'ti' means tea — from the vocabulary taught in unit7-1-c's matching exercise.",
+        explanation: "'ti' means tea.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1873,7 +1839,7 @@ const LESSONS = {
         prompt: "What does 'bia' mean?",
         choices: ["greens (Fijian spinach)", "tea", "coffee", "beer"],
         answer: 3,
-        explanation: "'bia' means beer — from the vocabulary taught in unit7-1-c's matching exercise.",
+        explanation: "'bia' means beer.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
@@ -1882,7 +1848,7 @@ const LESSONS = {
         prompt: "What does 'bele' mean?",
         choices: ["greens (Fijian spinach)", "taro", "cassava", "bread"],
         answer: 0,
-        explanation: "'bele' means greens (Fijian spinach) — from the vocabulary taught in unit7-1-c's matching exercise.",
+        explanation: "'bele' means greens (Fijian spinach).",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
     
@@ -2296,10 +2262,10 @@ const LESSONS = {
   },
 
   "unit8": {
-    title: "Question Words",
-    description: "Ask 'what', 'who', 'where', 'when', and 'how many'",
+    "noteSources": ["[1]"],
+    title: "Question words",
+    description: "Ask who, what, where, when and how many",
     xp: 110,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [3, 4],
     note: "Questions keep the statement's word order, and yes/no questions just use question intonation. Question words: cava 'what', cei 'who', vei 'where', naica 'when', vica 'how many'. After a noun, cava means 'which': Na koro cava? 'Which village?' (Lessons in Fijian, Ch. 2, 14).",
     culture: [
@@ -2383,7 +2349,7 @@ const LESSONS = {
         prompt: "What does 'cei' mean?",
         choices: ["what", "who", "how many / how much", "not"],
         answer: 1,
-        explanation: "'cei' means who — from the vocabulary taught in unit8-1-a's matching exercise.",
+        explanation: "'cei' means who.",
         sources: ["[1]", "[5]", "[8]", "[9]"],
       },
       {
@@ -2401,7 +2367,7 @@ const LESSONS = {
         prompt: "What does 'naica' mean?",
         choices: ["when", "how", "where / this place", "how many / how much"],
         answer: 0,
-        explanation: "'naica' means when — from the vocabulary taught in unit8-1-a's matching exercise.",
+        explanation: "'naica' means when.",
         sources: ["[1]", "[5]", "[8]", "[9]"],
       },
       {
@@ -2419,7 +2385,7 @@ const LESSONS = {
         prompt: "What does 'sega ni' mean?",
         choices: ["where / this place", "how", "when", "not"],
         answer: 3,
-        explanation: "'sega ni' means not — from the vocabulary taught in unit8-1-b's matching exercise.",
+        explanation: "'sega ni' means not.",
         sources: ["[1]", "[5]", "[8]", "[9]"],
       },
       {
@@ -2575,10 +2541,10 @@ const LESSONS = {
   },
 
   "unit9": {
-    title: "Basic Verbs",
-    description: "Learn common verbs — eat, drink, go, come, see, know, and more",
+    "noteSources": ["[1]"],
+    title: "Everyday verbs",
+    description: "Say what you do, see and hear",
     xp: 130,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [7, 9, 10],
     note: "The verb usually comes first and the doer last: E cakacaka tiko o koya 'He is working'. Tense markers follow the subject marker: a = past, na = future (E a lako 'he went', E na lako 'he will go'). Tiko after a verb shows ongoing or habitual action. Sa and e are often interchangeable (Lessons in Fijian, Ch. 3, 4).",
     exercises: [
@@ -2652,7 +2618,7 @@ const LESSONS = {
         id: "unit9-6",
         prompt: "Type the Fijian word for 'drink'",
         answer: "gunu",
-        explanation: "'Gunu' means drink — one of the basic action verbs taught in unit9-1-a's matching exercise alongside kana (eat), lako (go), and mai (come). [1][5][7][9]",
+        explanation: "'Gunu' means drink. Compare it with kana (eat). [1][5][7][9]",
         sources: ["[1]", "[5]", "[7]", "[9]"]
       },
     
@@ -2662,7 +2628,7 @@ const LESSONS = {
         prompt: "What does 'kana' mean?",
         choices: ["see", "work/do", "eat", "think/remember"],
         answer: 2,
-        explanation: "'kana' means eat — from the vocabulary taught in unit9-1-a's matching exercise.",
+        explanation: "'kana' means eat.",
         sources: ["[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2671,7 +2637,7 @@ const LESSONS = {
         prompt: "What does 'mai' mean?",
         choices: ["go", "come", "give", "know"],
         answer: 1,
-        explanation: "'mai' means come — from the vocabulary taught in unit9-1-a's matching exercise.",
+        explanation: "'mai' means come.",
         sources: ["[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2680,7 +2646,7 @@ const LESSONS = {
         prompt: "What does 'rai' mean?",
         choices: ["say/tell", "know", "see", "think/remember"],
         answer: 2,
-        explanation: "'rai' means see — from the vocabulary taught in unit9-1-a's matching exercise.",
+        explanation: "'rai' means see.",
         sources: ["[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2689,7 +2655,7 @@ const LESSONS = {
         prompt: "What does 'kila' mean?",
         choices: ["know", "come", "eat", "give"],
         answer: 0,
-        explanation: "'kila' means know — from the vocabulary taught in unit9-1-b's matching exercise.",
+        explanation: "'kila' means know.",
         sources: ["[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2698,7 +2664,7 @@ const LESSONS = {
         prompt: "What does 'nanuma' mean?",
         choices: ["give", "see", "drink", "think/remember"],
         answer: 3,
-        explanation: "'nanuma' means think/remember — from the vocabulary taught in unit9-1-b's matching exercise.",
+        explanation: "'nanuma' means think/remember.",
         sources: ["[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2707,7 +2673,7 @@ const LESSONS = {
         prompt: "What does 'cakacaka' mean?",
         choices: ["eat", "know", "drink", "work/do"],
         answer: 3,
-        explanation: "'cakacaka' means work/do — from the vocabulary taught in unit9-1-b's matching exercise.",
+        explanation: "'cakacaka' means work/do.",
         sources: ["[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2716,7 +2682,7 @@ const LESSONS = {
         prompt: "What does 'vosa' mean?",
         choices: ["speak", "hear", "give", "drink"],
         answer: 0,
-        explanation: "'vosa' means speak — from the vocabulary taught in unit9-1-b's matching exercise.",
+        explanation: "'vosa' means speak.",
         sources: ["[14]", "[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2725,7 +2691,7 @@ const LESSONS = {
         prompt: "What does 'tau' mean?",
         choices: ["go", "know", "fall (of rain)", "see"],
         answer: 2,
-        explanation: "'tau' means fall (of rain: E tau na uca) — from the vocabulary taught in unit9-1-b's matching exercise.",
+        explanation: "'tau' means fall (of rain: E tau na uca).",
         sources: ["[14]", "[1]", "[5]", "[7]", "[9]"],
       },
       {
@@ -2875,10 +2841,10 @@ const LESSONS = {
   },
 
   "unit10": {
-    title: "Simple Sentences & Grammar",
-    description: "Build simple sentences using pronouns, verbs, and nouns",
+    "noteSources": ["[1]"],
+    title: "First sentences",
+    description: "Combine people, actions and places in a sentence",
     xp: 140,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [8, 9, 10, 11],
     note: "A Fijian sentence has a comment (what is happening) and a topic (who or what it is about). English puts the topic first; Fijian usually puts it last: E cici tiko na gone 'The child is running'. In conversation the topic is often left out. Equational sentences link two phrases: O cei oya? 'Who's that?' (Lessons in Fijian, Ch. 2, 3).",
     exercises: [
@@ -3028,10 +2994,10 @@ const LESSONS = {
   },
 
   "unit11": {
+    "noteSources": ["[1]"],
     title: "Animals",
-    description: "Learn animal vocabulary — manumanu, ika, kolī, gata, and more",
+    description: "Name animals on land and in the sea",
     xp: 110,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [11],
     note: "To count animals, put the number in the verb slot: E tolu na ika 'There are three fish'. The line over ī in kolī is a macron: it marks a long vowel, not a plural (Lessons in Fijian, Ch. 3).",
     exercises: [
@@ -3091,7 +3057,7 @@ const LESSONS = {
         id: "unit11-6",
         prompt: "Type the Fijian word for 'dog'",
         answer: "kolī",
-        explanation: "'Kolī' means dog — one of the animal words taught in unit11-1's matching exercise alongside manumanu (animal), ika (fish), and gata (snake). [7][10]",
+        explanation: "'Kolī' means dog. Compare it with manumanu (animal), ika (fish), and gata (snake). [7][10]",
         sources: ["[7]", "[10]"]
       },
     
@@ -3101,7 +3067,7 @@ const LESSONS = {
         prompt: "What does 'manumanu' mean?",
         choices: ["bird", "animal", "snake", "worm"],
         answer: 1,
-        explanation: "'manumanu' means animal — from the vocabulary taught in unit11-1's matching exercise.",
+        explanation: "'manumanu' means animal.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -3110,7 +3076,7 @@ const LESSONS = {
         prompt: "What does 'manumanuvuka' mean?",
         choices: ["snake", "fish", "bird", "dog"],
         answer: 2,
-        explanation: "'manumanuvuka' means bird — from the vocabulary taught in unit11-1's matching exercise.",
+        explanation: "'manumanuvuka' means bird.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -3119,7 +3085,7 @@ const LESSONS = {
         prompt: "What does 'gata' mean (the animal)?",
         choices: ["snake", "animal", "dog", "worm"],
         answer: 0,
-        explanation: "'gata' means snake — from the vocabulary taught in unit11-1's matching exercise.",
+        explanation: "'gata' means snake.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -3128,7 +3094,7 @@ const LESSONS = {
         prompt: "What does 'baca ni qele' mean?",
         choices: ["worm", "animal", "bird", "dog"],
         answer: 0,
-        explanation: "'baca ni qele' means worm — from the vocabulary taught in unit11-1's matching exercise.",
+        explanation: "'baca ni qele' means worm.",
         sources: ["[7]", "[10]"],
       },
     
@@ -3331,10 +3297,10 @@ const LESSONS = {
   },
 
   "unit12": {
-    title: "Nature & Weather",
-    description: "Learn about the sun, moon, stars, water, rain, and seasons",
+    "noteSources": ["[1]"],
+    title: "Nature and weather",
+    description: "Name features of the land, sea and sky",
     xp: 120,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [12],
     note: "Weather sentences put the describing word first: Sa levu na uca 'It's raining hard', Sa buto na vanua 'It's dark'. E tau na uca = 'It's raining' (tau 'fall') (Lessons in Fijian, Ch. 3, 7).",
     exercises: [
@@ -3409,7 +3375,7 @@ const LESSONS = {
         id: "unit12-6",
         prompt: "What is 'siga' in English?",
         answer: "sun",
-        explanation: "'Siga' means sun or day — one of the six nature words taught in unit12-1-a's matching exercise alongside vula (moon), kalokalo (star), and uca (rain). [7]",
+        explanation: "'Siga' means sun or day. Compare it with vula (moon), kalokalo (star), and uca (rain). [7]",
         sources: ["[7]"]
       },
     
@@ -3419,7 +3385,7 @@ const LESSONS = {
         prompt: "What does 'kalokalo' mean?",
         choices: ["star", "year", "rain", "night"],
         answer: 0,
-        explanation: "'kalokalo' means star — from the vocabulary taught in unit12-1-a's matching exercise.",
+        explanation: "'kalokalo' means star.",
         sources: ["[7]"],
       },
       {
@@ -3428,7 +3394,7 @@ const LESSONS = {
         prompt: "What does 'wai' mean?",
         choices: ["wind", "night", "sea", "water"],
         answer: 3,
-        explanation: "'wai' means water — from the vocabulary taught in unit12-1-a's matching exercise.",
+        explanation: "'wai' means water.",
         sources: ["[7]"],
       },
       {
@@ -3437,7 +3403,7 @@ const LESSONS = {
         prompt: "What does 'uciwai' mean?",
         choices: ["sea", "cloud", "star", "river"],
         answer: 3,
-        explanation: "'uciwai' means river — from the vocabulary taught in unit12-1-a's matching exercise.",
+        explanation: "'uciwai' means river.",
         sources: ["[7]"],
       },
       {
@@ -3446,7 +3412,7 @@ const LESSONS = {
         prompt: "What does 'waitui' mean?",
         choices: ["sea", "cloud", "year", "night"],
         answer: 0,
-        explanation: "'waitui' means sea — from the vocabulary taught in unit12-1-b's matching exercise.",
+        explanation: "'waitui' means sea.",
         sources: ["[7]"],
       },
       {
@@ -3455,7 +3421,7 @@ const LESSONS = {
         prompt: "What does 'ō' mean?",
         choices: ["cloud", "rain", "wind", "river"],
         answer: 0,
-        explanation: "'ō' means cloud — from the vocabulary taught in unit12-1-b's matching exercise.",
+        explanation: "'ō' means cloud.",
         sources: ["[7]"],
       },
       {
@@ -3464,7 +3430,7 @@ const LESSONS = {
         prompt: "What does 'cagi' mean?",
         choices: ["fire", "rain", "river", "wind"],
         answer: 3,
-        explanation: "'cagi' means wind — from the vocabulary taught in unit12-1-b's matching exercise.",
+        explanation: "'cagi' means wind.",
         sources: ["[7]"],
       },
       {
@@ -3473,7 +3439,7 @@ const LESSONS = {
         prompt: "What does 'kama' mean?",
         choices: ["sea", "fire", "sun / day", "cloud"],
         answer: 1,
-        explanation: "'kama' means fire — from the vocabulary taught in unit12-1-b's matching exercise.",
+        explanation: "'kama' means fire.",
         sources: ["[7]"],
       },
       {
@@ -3482,7 +3448,7 @@ const LESSONS = {
         prompt: "What does 'bogi' mean?",
         choices: ["wind", "year", "night", "star"],
         answer: 2,
-        explanation: "'bogi' means night — from the vocabulary taught in unit12-1-b's matching exercise.",
+        explanation: "'bogi' means night.",
         sources: ["[7]"],
       },
       {
@@ -3491,7 +3457,7 @@ const LESSONS = {
         prompt: "What does 'yabaki' mean?",
         choices: ["wind", "night", "year", "fire"],
         answer: 2,
-        explanation: "'yabaki' means year — from the vocabulary taught in unit12-1-b's matching exercise.",
+        explanation: "'yabaki' means year.",
         sources: ["[7]"],
       },
     
@@ -3742,10 +3708,10 @@ const LESSONS = {
   },
 
   "unit13": {
-    title: "Descriptive Adjectives",
-    description: "Learn adjectives — big, small, long, short, new, old, and more",
+    "noteSources": ["[1]"],
+    title: "Describing things",
+    description: "Describe size, shape and other qualities",
     xp: 120,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [13],
     note: "Adjectives follow the noun (na vale levu 'the big house') or take the verb slot (E levu na vale 'The house is big'). Some have plural forms for more than one thing: levu → lelevu, lailai → lalai (Lessons in Fijian, Ch. 2, 3, 9, 11).",
     exercises: [
@@ -3820,7 +3786,7 @@ const LESSONS = {
         id: "unit13-6",
         prompt: "Type the Fijian word for 'big'",
         answer: "levu",
-        explanation: "'Levu' means big or many — one of the six basic adjectives taught in unit13-1-a's matching exercise alongside lailai (small), balavu (long), and leka (short). [7]",
+        explanation: "'Levu' means big or many. Compare it with lailai (small), balavu (long), and leka (short). [7]",
         sources: ["[7]"]
       },
     
@@ -3830,7 +3796,7 @@ const LESSONS = {
         prompt: "What does 'lailai' mean?",
         choices: ["small", "old (person)", "narrow", "new"],
         answer: 0,
-        explanation: "'lailai' means small — from the vocabulary taught in unit13-1-a's matching exercise.",
+        explanation: "'lailai' means small.",
         sources: ["[7]"],
       },
       {
@@ -3839,7 +3805,7 @@ const LESSONS = {
         prompt: "What does 'balavu' mean?",
         choices: ["old (person)", "thin (person)", "long / tall", "big / many"],
         answer: 2,
-        explanation: "'balavu' means long / tall — from the vocabulary taught in unit13-1-a's matching exercise.",
+        explanation: "'balavu' means long / tall.",
         sources: ["[7]"],
       },
       {
@@ -3848,7 +3814,7 @@ const LESSONS = {
         prompt: "What does 'leka' mean?",
         choices: ["long / tall", "wide", "short", "heavy"],
         answer: 2,
-        explanation: "'leka' means short — from the vocabulary taught in unit13-1-a's matching exercise.",
+        explanation: "'leka' means short.",
         sources: ["[7]"],
       },
       {
@@ -3857,7 +3823,7 @@ const LESSONS = {
         prompt: "What does 'rabalevu' mean?",
         choices: ["big / many", "thin (person)", "old (person)", "wide"],
         answer: 3,
-        explanation: "'rabalevu' means wide — from the vocabulary taught in unit13-1-a's matching exercise.",
+        explanation: "'rabalevu' means wide.",
         sources: ["[7]"],
       },
       {
@@ -3866,7 +3832,7 @@ const LESSONS = {
         prompt: "What does 'rabalailai' mean?",
         choices: ["narrow", "new", "bad", "wide"],
         answer: 0,
-        explanation: "'rabalailai' means narrow — from the vocabulary taught in unit13-1-a's matching exercise.",
+        explanation: "'rabalailai' means narrow.",
         sources: ["[7]"],
       },
       {
@@ -3875,7 +3841,7 @@ const LESSONS = {
         prompt: "What does 'bībī' mean?",
         choices: ["heavy", "big / many", "wide", "long / tall"],
         answer: 0,
-        explanation: "'bībī' means heavy — from the vocabulary taught in unit13-1-b's matching exercise.",
+        explanation: "'bībī' means heavy.",
         sources: ["[7]"],
       },
       {
@@ -3884,7 +3850,7 @@ const LESSONS = {
         prompt: "What does 'lila' mean?",
         choices: ["new", "big / many", "thin (person)", "wide"],
         answer: 2,
-        explanation: "'lila' means thin (person) — from the vocabulary taught in unit13-1-b's matching exercise.",
+        explanation: "'lila' means thin (person).",
         sources: ["[7]"],
       },
       {
@@ -3893,7 +3859,7 @@ const LESSONS = {
         prompt: "What does 'cā' mean?",
         choices: ["small", "thin (person)", "bad", "short"],
         answer: 2,
-        explanation: "'cā' means bad — from the vocabulary taught in unit13-1-b's matching exercise.",
+        explanation: "'cā' means bad.",
         sources: ["[7]"],
       },
       {
@@ -3902,7 +3868,7 @@ const LESSONS = {
         prompt: "What does 'qase' mean?",
         choices: ["heavy", "long / tall", "old (person)", "wide"],
         answer: 2,
-        explanation: "'qase' means old (person) — from the vocabulary taught in unit13-1-b's matching exercise.",
+        explanation: "'qase' means old (person).",
         sources: ["[7]"],
       },
     
@@ -4478,10 +4444,10 @@ const LESSONS = {
   },
 
   "unit14": {
-    title: "Expanded Verbs",
-    description: "Learn action verbs — swim, fly, walk, sit, stand, give, hold, and more",
+    "noteSources": ["[1]"],
+    title: "Action verbs",
+    description: "Talk about movement, chores and daily activities",
     xp: 130,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt (matches original lesson length)
     skills: [14],
     note: "Many verbs add an ending when they have an object: gunu 'drink' → gunuva na bia 'drink the beer'. The consonant in the ending is fixed for each verb, so learn the full form. Before a pronoun or a person's name the ending is -i: Au raici Jone 'I see John' (Lessons in Fijian, Ch. 6).",
     exercises: [
@@ -4571,7 +4537,7 @@ const LESSONS = {
         prompt: "What does 'vuka' mean?",
         choices: ["to fly", "to swim", "to sing", "to walk"],
         answer: 0,
-        explanation: "'vuka' means to fly — from the vocabulary taught in unit14-1-a's matching exercise.",
+        explanation: "'vuka' means to fly.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4580,7 +4546,7 @@ const LESSONS = {
         prompt: "What does 'taubale' mean?",
         choices: ["to give", "to walk", "to hold", "to know"],
         answer: 1,
-        explanation: "'taubale' means to walk — from the vocabulary taught in unit14-1-a's matching exercise.",
+        explanation: "'taubale' means to walk.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4589,7 +4555,7 @@ const LESSONS = {
         prompt: "What does 'dabe' mean?",
         choices: ["to sit", "to give", "to fear", "to hold"],
         answer: 0,
-        explanation: "'dabe' means to sit — from the vocabulary taught in unit14-1-a's matching exercise.",
+        explanation: "'dabe' means to sit.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4598,7 +4564,7 @@ const LESSONS = {
         prompt: "What does 'soli-a' mean?",
         choices: ["to know", "to sit", "to sing", "to give"],
         answer: 3,
-        explanation: "'soli-a' means to give — from the vocabulary taught in unit14-1-b's matching exercise.",
+        explanation: "'soli-a' means to give.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4607,7 +4573,7 @@ const LESSONS = {
         prompt: "What does 'taura' mean?",
         choices: ["to give", "to fly", "to hold", "to walk"],
         answer: 2,
-        explanation: "'taura' means to hold — from the vocabulary taught in unit14-1-b's matching exercise.",
+        explanation: "'taura' means to hold.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4616,7 +4582,7 @@ const LESSONS = {
         prompt: "What does 'viri-taka' mean?",
         choices: ["to know", "to throw", "to fly", "to hear"],
         answer: 1,
-        explanation: "'viri-taka' means to throw — from the vocabulary taught in unit14-1-b's matching exercise.",
+        explanation: "'viri-taka' means to throw.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4625,7 +4591,7 @@ const LESSONS = {
         prompt: "What does 'laga-ta' mean?",
         choices: ["to sing", "think/remember", "to know", "to hear"],
         answer: 0,
-        explanation: "'laga-ta' means to sing — from the vocabulary taught in unit14-1-b's matching exercise.",
+        explanation: "'laga-ta' means to sing.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4634,7 +4600,7 @@ const LESSONS = {
         prompt: "What does 'rai-ca' mean?",
         choices: ["to know", "to see", "to throw", "to come"],
         answer: 1,
-        explanation: "'rai-ca' means to see — from the vocabulary taught in unit14-1-c's matching exercise.",
+        explanation: "'rai-ca' means to see.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4643,7 +4609,7 @@ const LESSONS = {
         prompt: "What does 'rogo-ca' mean?",
         choices: ["to fly", "to see", "to throw", "to hear"],
         answer: 3,
-        explanation: "'rogo-ca' means to hear — from the vocabulary taught in unit14-1-c's matching exercise.",
+        explanation: "'rogo-ca' means to hear.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4652,7 +4618,7 @@ const LESSONS = {
         prompt: "What does 'kilā' mean?",
         choices: ["to hear", "to walk", "to know", "to swim"],
         answer: 2,
-        explanation: "'kilā' means to know — from the vocabulary taught in unit14-1-c's matching exercise.",
+        explanation: "'kilā' means to know.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4661,7 +4627,7 @@ const LESSONS = {
         prompt: "What does 'nanuma' mean?",
         choices: ["to walk", "to hold", "to know", "think/remember"],
         answer: 3,
-        explanation: "'nanuma' means think/remember — from the vocabulary taught in unit14-1-c's matching exercise.",
+        explanation: "'nanuma' means think/remember.",
         sources: ["[7]", "[10]"],
       },
       {
@@ -4670,7 +4636,7 @@ const LESSONS = {
         prompt: "What does 'rere-vaka' mean?",
         choices: ["to fear", "to hear", "to come", "to stand"],
         answer: 0,
-        explanation: "'rere-vaka' means to fear — from the vocabulary taught in unit14-1-c's matching exercise.",
+        explanation: "'rere-vaka' means to fear.",
         sources: ["[7]", "[10]"],
       },
     
@@ -5455,10 +5421,10 @@ const LESSONS = {
   },
 
   "unit15": {
-    title: "Everyday Objects",
-    description: "Learn words for common household items and objects",
+    "noteSources": ["[1]"],
+    title: "Everyday objects",
+    description: "Name clothes, tools and things around the house",
     xp: 110,
-    sessionSize: 6, // number of exercises drawn from the pool per practice attempt
     skills: [15],
     note: "Several object words are written with i in front (i sele 'knife', ivola 'book'). Ordinary things take no- for 'my': na noqu i sele 'my knife'. Many objects are English borrowings reshaped to Fijian sounds: teveli 'table', kī 'key', kōvate 'cupboard' (Lessons in Fijian, Ch. 5, 13).",
     exercises: [
@@ -5973,10 +5939,10 @@ const LESSONS = {
     ],
   },
   "unit16": {
-    title: "Grammar: Possession",
-    description: "Four ways to say 'my' — food, drink, things and family",
+    "noteSources": ["[1]"],
+    title: "Saying “my”",
+    description: "Choose possessive forms for food, drinks, family and belongings",
     xp: 140,
-    sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
     note: "Fijian has four ways to say 'my', depending on what is owned: kequ for things you eat, mequ for things you drink, noqu for other things, and an ending (-qu) for family and body parts. With names use nei (or kei / mei for food and drink). Order: possessive + noun + adjective: na kemu vuaka vavi 'your baked pork' (Lessons in Fijian, Ch. 5, 6, 12).",
     exercises: [
@@ -6106,10 +6072,10 @@ const LESSONS = {
   },
 
   "unit17": {
-    title: "Grammar: Time & Tense",
-    description: "Past, future, ongoing action and time words",
+    "noteSources": ["[1]"],
+    title: "Time and tense",
+    description: "Say what happened, what is happening and what comes next",
     xp: 140,
-    sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
     note: "Tense markers follow the subject marker: a = past (E a lako e nanoa 'He went yesterday'), na = future (E na lako nimataka 'He'll go tomorrow'). Sega ni makes a negative: E a sega ni lako. Tiko after a verb = ongoing or habitual action; tū is similar but less definite about place. Sa and e are often interchangeable (Lessons in Fijian, Ch. 3, 4, 15).",
     exercises: [
@@ -6223,10 +6189,10 @@ const LESSONS = {
   },
 
   "unit18": {
-    title: "Grammar: Verb Endings",
-    description: "Transitive, passive and vaka- forms",
+    "noteSources": ["[1]"],
+    title: "Verb endings",
+    description: "Recognize objects, passive forms and the prefix vaka-",
     xp: 150,
-    sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
     note: "With an object, a verb takes a transitive ending (usually a consonant + a): gunu → gunuva. Before names and pronouns it ends in -i: Au raici Jone. Change the final -a to -i for the passive: E vaka-yagataka 'He uses it' → E vaka-yagataki 'It is used'. Vaka- often means 'cause to': bera 'late' → vaka-bera 'delay' (Lessons in Fijian, Ch. 6, 9, 18).",
     culture: [
@@ -6361,10 +6327,10 @@ const LESSONS = {
   },
 
   "unit19": {
-    title: "Grammar: Joining Ideas",
-    description: "if, that, when, so that, and, or, lest",
+    "noteSources": ["[1]"],
+    title: "Joining ideas",
+    description: "Connect ideas with “if”, “when”, “and” and “or”",
     xp: 150,
-    sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
     note: "ke = if; ni = that / when / because; me = so that / should (me'u, mo for I / you); kua or kakua ni = don't; E rawa ni … = it's possible / can; ka = 'and' between sentences or verb phrases, kei = 'and' between nouns; se = or / whether; de = lest / or else (Lessons in Fijian, Ch. 7, 8, 9, 17).",
     exercises: [
@@ -6489,10 +6455,10 @@ const LESSONS = {
   },
 
   "unit20": {
-    title: "Grammar: Places & Directions",
-    description: "to, from, here, there, up, down, left, right",
+    "noteSources": ["[1]"],
+    title: "Places and directions",
+    description: "Say where something is and which way to go",
     xp: 140,
-    sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
     note: "ki = to (ki na mākete, but ki Suva — place names need no na). mai = from / toward the speaker; yani = away from the speaker; tani = away. Use e for where you are (E tiko e Suva) and mai for somewhere else. e ke 'here', e keri 'there (by you)', e keyā 'over there'. oqō 'this (by me)', oqori 'that (by you)', oya 'that (over there)' (Lessons in Fijian, Ch. 3, 13, 15).",
     exercises: [
@@ -6618,10 +6584,10 @@ const LESSONS = {
   },
 
   "unit21": {
-    title: "Grammar: Comparing & Emphasis",
-    description: "bigger, biggest, very, just, also, each",
+    "noteSources": ["[1]"],
+    title: "Making comparisons",
+    description: "Compare two things and add emphasis",
     xp: 150,
-    sessionSize: 8, // number of exercises drawn from the pool per practice attempt
     skills: [1],
     note: "Compare with cake … mai: Na noqu vale e levu cake mai na nomu 'My house is bigger than yours' (sobu for 'less'). duadua = most / -est. 'Not as … as' = sega ni … me vaka. rui 'too, very' comes BEFORE the word; ga after a word = 'just'. To emphasise a phrase, move it to the front (Lessons in Fijian, Ch. 11, 12, 16).",
     exercises: [
@@ -6743,8 +6709,9 @@ const LESSONS = {
 
   // ── Units from the 2026 Peace Corps iTaukei Language Training Manual [14] ──
   "unit22": {
-    "title": "Grammar Review",
-    "description": "Parts of speech, tense markers, prepositions, conjunctions and demonstratives",
+    "noteSources": ["[14]"],
+    "title": "Grammar review",
+    "description": "Review tense, location and ways to link ideas",
     "xp": 150,
     "note": "In Fijian the adjective always follows the noun, nouns have no separate plural form (dalo can mean one or several), and pronouns are not gender-specific. Verb tense is shown by markers such as a (past), na (future), sa (new development) and se (still). The prepositions are i, mai, vei and kei, and the demonstratives distinguish near the speaker, near the hearer and distant. (iTaukei Language Training Manual, p. 4-10)",
     "culture": [
@@ -7466,15 +7433,15 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       22
     ],
     "manualPages": "4-6"
   },
   "unit23": {
-    "title": "Tricky Pronouns and Possession",
-    "description": "Short pronouns, long pronouns and possessive forms",
+    "noteSources": ["[14]"],
+    "title": "Pronouns and ownership",
+    "description": "Choose short and long pronouns and say who owns what",
     "xp": 150,
     "note": "Fijian pronouns distinguish singular, dual (two), paucal (a small number) and plural (many), and the first person has an inclusive form that includes the listener. Short pronouns are subjects of verbs (au kila, 'I know'); long pronouns are used on their own after o or as objects, when the verb's final vowel changes from a to i (raica becomes raici). Possession has at least four types: suffixed (tama-, ulu-), general (noqu, nomu), eaten things (ke-) and drunk things (me-), and with names the words i, nei, kei and mei are used. (iTaukei Language Training Manual, p. 4-10)",
     "culture": [
@@ -8950,15 +8917,15 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       23
     ],
     "manualPages": "7-10"
   },
   "unit24": {
-    "title": "Greetings and Saying Goodbye",
-    "description": "Formal and informal greetings, replies and common exclamations",
+    "noteSources": ["[14]"],
+    "title": "Polite greetings",
+    "description": "Respond to formal and informal greetings and farewells",
     "xp": 150,
     "note": "Formal greetings (Ni bula, O'ni bulabula vinaka tiko?) are used with people you meet for the first time or who are respected by the community; informal greetings (Bula!, Vacava tiko?) are for relatives and friends. The grammar focus is personal pronouns and the verb 'to be', as in O yau talega ('me too'). The word tiko marks a present situation (bulabula vinaka tiko, 'healthy now'). (iTaukei Language Training Manual, Lesson 1)",
     "culture": [
@@ -10228,15 +10195,15 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       24
     ],
     "manualPages": "11-14"
   },
   "unit25": {
-    "title": "More Greetings and Introductions",
-    "description": "Morning greetings, where you are coming from, and asking names",
+    "noteSources": ["[14]"],
+    "title": "Introductions",
+    "description": "Greet someone in the morning and ask their name",
     "xp": 150,
     "note": "The morning greeting is (Ni) Yadra! ('wake up'), answered (Ni) Yadra vinaka!. The word beka softens a question (O cei beka na yacamu? 'What might your name be?'). Names are introduced with the article o, and the Who question is O cei? answered by O plus the name. Sentence structure: subject pronoun + verb + tiko/mai + preposition + noun (Au lako tiko i Nausori; Au lesu mai na sitoa). (iTaukei Language Training Manual, Lesson 1)",
     "culture": [
@@ -11359,15 +11326,15 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       25
     ],
     "manualPages": "15-18"
   },
   "unit26": {
+    "noteSources": ["[14]"],
     "title": "What is this?",
-    "description": "Asking and answering the names of common objects",
+    "description": "Ask about objects near you, near someone else or farther away",
     "xp": 150,
     "note": "The demonstratives are qo (this, near the speaker), qori (that, near the person being spoken to) and ya (that, away from both). Common nouns, which are all nouns that are not names, are usually preceded by the article na, which means both 'the' and 'a/an'; use e dua na for 'one, not more' or 'an unknown one'. The word beka softens a question. (iTaukei Language Training Manual, Lesson 2)",
     "culture": [
@@ -12487,15 +12454,15 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       26
     ],
     "manualPages": "19-22"
   },
   "unit27": {
-    "title": "Likes and Dislikes",
-    "description": "Eating, drinking, wanting (via) and being full (mamau)",
+    "noteSources": ["[14]"],
+    "title": "Food preferences",
+    "description": "Accept an invitation to eat or say you are full",
     "xp": 150,
     "note": "Via 'want' is followed only by verbs (Au via kana, 'I want to eat'; Au via gunu, 'I'm thirsty'). Negatives use sega ni: Au sega ni via kana, 'I am not hungry'. When a noun is the object of 'want', vinakata is used (Au vinakata na ka qo, 'I want this thing'). Fijian answers to negative questions fit the structure of the question, so E a sega ni lako? is answered Io, e a sega ni lako. The word beka softens questions, like 'perhaps' or 'might be'. (iTaukei Language Training Manual, Lesson 3)",
     "culture": [
@@ -13538,15 +13505,15 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       27
     ],
     "manualPages": "23-27"
   },
   "unit28": {
+    "noteSources": ["[14]"],
     "title": "Where are you going?",
-    "description": "Asking and telling where you are going, plus common places",
+    "description": "Ask about a destination and name familiar places",
     "xp": 150,
     "note": "Vei is an interrogative meaning 'where?' (O lako i vei? or O lai vei? 'Where are you going?'; O tiko mai vei? 'Where do you live?'; O lesu mai vei? 'Where have you returned from?'). Lai is a contraction of 'lako ki' (go to). Proper nouns, including names of people and places, independent pronouns and the word for 'who', are usually preceded by the article o (O Viti, O iko, O cei?). (iTaukei Language Training Manual, Lesson 4)",
     "culture": [
@@ -14666,15 +14633,15 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       28
     ],
     "manualPages": "28-32"
   },
   "unit29": {
-    "title": "Talking about my family",
-    "description": "Family words, possessive suffixes qu, mu, na and asking about names of relatives",
+    "noteSources": ["[14]"],
+    "title": "My family",
+    "description": "Ask about relatives and say how people are related",
     "xp": 150,
     "note": "Family words take possessive suffixes: -qu (my), -mu (your), -na (his/her), e.g. taciqu, tamamu, yacana. Taci-na is a younger sibling of the same sex, tuaka-na an older sibling of the same sex, and gane-na a sibling of the opposite sex (a male saying ganequ means 'my sister', a female means 'my brother'). The pattern for a relative's name is Na yaca i tamaqu o William, using the possessive marker i and the proper noun article o. (iTaukei Language Training Manual, Lesson 5)",
     "culture": [
@@ -15913,17 +15880,16 @@ const LESSONS = {
         ]
       }
     ],
-    "sessionSize": 10,
     "skills": [
       29
     ],
     "manualPages": "33-38"
   },
   "unit30": {
-    "title": "Catching a bus / boat",
-    "description": "Ask and answer how to get somewhere and whether it is near or far.",
+    "noteSources": ["[14]"],
+    "title": "Catching a bus",
+    "description": "Check the bus destination and ask how far it is",
     "xp": 150,
-    "sessionSize": 10,
     "note": "Fijian has no verb 'to be', so to ask about distance you use a subject and an adverb: E yawa? (Is it far?) and E voleka? (Is it near?). Fijians often use the contraction 'lai' for 'lako ki' or 'lako i' (go to), as in Au la'i Nausori. Add 'beka' after the verb and before the preposition to ask politely; without it you sound rude and forceful. With no question word, intonation alone marks a question. (iTaukei Language Training Manual, Lesson 6)",
     "culture": [
       {
@@ -16734,10 +16700,10 @@ const LESSONS = {
     "manualPages": "39-42"
   },
   "unit31": {
-    "title": "Talking about the weather",
-    "description": "Ask and answer about the weather and compare places.",
+    "noteSources": ["[14]"],
+    "title": "Weather conversations",
+    "description": "Compare the weather in different places and at different times",
     "xp": 150,
-    "sessionSize": 10,
     "note": "To ask about the weather use the question word 'vakacava' (how): E vakacava na draki nikua? Answer with E draki + vinaka/ca/katakata. The marker 'a' shows the past (E a tau na uca = It rained) and 'na' shows the future (E na vakacava na draki ni mataka?). 'dau' means usually and, in front of verbs, adjectives, adverbs and times, can also mean an expert or a habit: daunivakasala = advisor, daukana = big eater. (iTaukei Language Training Manual, Lesson 8)",
     "culture": [
       {
@@ -18153,14 +18119,14 @@ const LESSONS = {
     "manualPages": "51-55"
   },
   "unit32": {
-    "title": "Numbers and counting",
-    "description": "Count from 1 to 100 and ask how many.",
+    "noteSources": ["[14]"],
+    "title": "Counting and quantities",
+    "description": "Ask how many, count beyond 20 and recognize a half",
     "xp": 150,
-    "sessionSize": 10,
     "note": "Numbers 1-10 are dua, rua, tolu, va, lima, ono, vitu, walu, ciwa, tini. For 11-19 add tini and ka (and) in front of the number: tinikadua, tinikarua. Twenty and up put the number first and add sagavulu (-ty): ruasagavulu, tolusagavulu; 21 is ruasagavulu ka dua and 100 is duanadrau. Unlike adjectives, numbers come before the noun after the verbal particle 'e': E rua na motoka. Fijian has no separate plural noun form, so the number shows singular or plural; 'sega' replaces the number for none, and 'vica' means how many (with people add 'lewe'). (iTaukei Language Training Manual, Lesson 9)",
     "culture": [
       {
-        "text": "Fijian time as they say is the enemy of progress; when engaging with the locals it is important to work with time or else there will be no moving forward.",
+        "text": "When arranging a meeting, agree on a time together.",
         "sources": [
           "[14]"
         ],
@@ -19572,6 +19538,65 @@ const LESSONS = {
         "sources": [
           "[14]"
         ]
+      },
+      {
+        type: "matching",
+        id: "unit2-pc1-b",
+        prompt: "Match the larger numbers and the fraction.",
+        pairs: [
+          { fijian: "limasagavulu", english: "50 (fifty)" },
+          { fijian: "duanadrau", english: "100 (hundred)" },
+          { fijian: "udolu", english: "1,000 (thousand)" },
+          { fijian: "veimāmā", english: "half" },
+          { fijian: "tolusagavulu", english: "30 (thirty)" },
+        ],
+        explanation: "Tolusagavulu is 30, limasagavulu is 50, duanadrau is 100, udolu is 1,000 and veimāmā means half.",
+        sources: ["[1]"],
+      },
+      {
+        type: "multiple_choice",
+        id: "unit2-pc1-mc4",
+        prompt: "What does 'tolusagavulu' mean?",
+        choices: ["100 (hundred)", "20 (twenty)", "6 (six)", "30 (thirty)"],
+        answer: 3,
+        explanation: "'tolusagavulu' means 30 (thirty) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
+        sources: ["[1]"],
+      },
+      {
+        type: "multiple_choice",
+        id: "unit2-pc1-mc5",
+        prompt: "What does 'limasagavulu' mean?",
+        choices: ["30 (thirty)", "1,000 (thousand)", "7 (seven)", "50 (fifty)"],
+        answer: 3,
+        explanation: "'limasagavulu' means 50 (fifty) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 13.",
+        sources: ["[1]"],
+      },
+      {
+        type: "multiple_choice",
+        id: "unit2-pc1-mc6",
+        prompt: "What does 'duanadrau' mean?",
+        choices: ["100 (hundred)", "4 (four)", "7 (seven)", "15 (fifteen)"],
+        answer: 0,
+        explanation: "'duanadrau' means 100 (hundred) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
+        sources: ["[1]"],
+      },
+      {
+        type: "multiple_choice",
+        id: "unit2-pc1-mc7",
+        prompt: "What does 'udolu' mean?",
+        choices: ["2 (two)", "1,000 (thousand)", "4 (four)", "9 (nine)"],
+        answer: 1,
+        explanation: "'udolu' means 1,000 (thousand) — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
+        sources: ["[1]"],
+      },
+      {
+        type: "multiple_choice",
+        id: "unit2-pc1-mc8",
+        prompt: "What does 'veimāmā' mean?",
+        choices: ["4 (four)", "20 (twenty)", "7 (seven)", "half"],
+        answer: 3,
+        explanation: "'veimāmā' means half — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
+        sources: ["[1]"],
       }
     ],
     "skills": [
@@ -19580,14 +19605,14 @@ const LESSONS = {
     "manualPages": "56-60"
   },
   "unit33": {
-    "title": "Telling time, days and months",
-    "description": "Ask the time, name days and months, and talk about birthdays.",
+    "noteSources": ["[14]"],
+    "title": "Time and dates",
+    "description": "Tell the time and talk about days, months and birthdays",
     "xp": 150,
-    "sessionSize": 10,
     "note": "Telling time uses e + number + na + noun, with 'e' replaced by 'sa' for the present: Sa vica beka na kaloko? Sa tolu na kaloko. For minutes past use Sa oti na (hour) ena (minutes) na miniti; for minutes to use Sa vo e (minutes) na miniti me (hour); half past is Sa veimama na (hour). Ask the day with Na siga cava nikua? Ordinals are formed with 'i ka' before a number (Na i ka va ni siga), first is imatai, and the prefix 'vaka' makes numbers of frequency (vakatolu, vakarua). (iTaukei Language Training Manual, Lesson 9)",
     "culture": [
       {
-        "text": "Fijian time as they say is the enemy of progress; when engaging with the locals it is important to work with time or else there will be no moving forward.",
+        "text": "When arranging a meeting, agree on a time together.",
         "sources": [
           "[14]"
         ],
@@ -21381,10 +21406,10 @@ const LESSONS = {
     "manualPages": "61-70"
   },
   "unit34": {
-    "title": "Recreation, expressions, gestures",
-    "description": "Talk about free time, use common short phrases and read gestures.",
+    "noteSources": ["[14]"],
+    "title": "Free time and gestures",
+    "description": "Talk about hobbies and recognize everyday gestures",
     "xp": 150,
-    "sessionSize": 10,
     "note": "'dau' means usually and sits between the subject pronoun and the verb: Au dau qiri qita (I usually play guitar). For negative statements add 'sega ni' before 'dau': Au sega ni dau qiri qita. The singular subject pronouns are Au (1st person), O (2nd person) and E (3rd person). Short common phrases show people that you are part of their community, and non-verbal gestures are an important part of learning Fijian. (iTaukei Language Training Manual, Lesson 11)",
     "culture": [
       {
@@ -22934,10 +22959,10 @@ const LESSONS = {
     "manualPages": "77-82"
   },
   "unit35": {
-    "title": "Borrowing and Lending Things",
-    "description": "Ask to borrow household objects and ask for help with housing problems.",
+    "noteSources": ["[14]"],
+    "title": "Borrowing and lending",
+    "description": "Ask to borrow something or get help at home",
     "xp": 150,
-    "sessionSize": 10,
     "note": "In Fijian we don't say 'Can you do me a favor?'; we say 'kerekere', a word that introduces a request. The pattern is a polite apology, a subject pronoun, a verb, a possessive pronoun and a noun: Vosoti au! Au kerea nomu vokete! There is no auxiliary verb in Fijian: E ca tu means 'It is not working'. 'Tu' indicates a state of being, to exist, implying it has been that way for a while, or in that place for a while, as in E lako tu (He/She is gone). (iTaukei Language Training Manual, Lesson 12)",
     "culture": [
       {
@@ -23977,10 +24002,10 @@ const LESSONS = {
     "manualPages": "83-87"
   },
   "unit36": {
-    "title": "Lesson 13: Body parts and possessive suffixes",
-    "description": "External and internal body parts, the question 'What part of the body is this?', and possessive suffixes like ligaqu and uluqu.",
+    "noteSources": ["[14]"],
+    "title": "My body, your body",
+    "description": "Add endings to say whose body part you mean",
     "xp": 150,
-    "sessionSize": 10,
     "note": "Body parts take possessive suffixes: -qu (my), -mu (your), -na (his/her), and the dual, paucal and plural forms such as -drau, -daru, -dratou, -datou, -dra and -da, as in liga + qu = ligaqu (my hand). The suffixes attach to the names of the major body parts and internal parts of the body, with a few exceptions. To ask 'What part of the body is this?' say Na tiki ni yago cava qo? (iTaukei Language Training Manual, Lesson 13)",
     "culture": [
       {
@@ -25353,10 +25378,10 @@ const LESSONS = {
     "manualPages": "88-91"
   },
   "unit37": {
-    "title": "Lesson 13: Sickness and symptoms",
-    "description": "Ask what is wrong, describe pain and injuries, and name symptoms like vuce and drakusi.",
+    "noteSources": ["[14]"],
+    "title": "At the clinic",
+    "description": "Ask what hurts and describe symptoms",
     "xp": 150,
-    "sessionSize": 10,
     "note": "Ask about illness with O tauvimate cava? (What sickness do you have?) or Na cava e manati iko? (What is the matter with you?). Describe symptoms with Au tauvimate (I am sick), E mosi na ____ (My ____ hurts, lit. It hurts, my ____), Au mavoa (I am hurt) and E ramusu na ____ (My ____ is broken), putting a possessive body part such as ketequ, uluqu, ligaqu or yavaqu in the blank. For other people use koya, rau, ratou or ira with Na cava e manati ... ? (iTaukei Language Training Manual, Lesson 13)",
     "culture": [
       {
@@ -26223,10 +26248,10 @@ const LESSONS = {
     "manualPages": "92-97"
   },
   "unit38": {
-    "title": "Lesson 13: Questionnaire, story and emotions",
-    "description": "Ask a health questionnaire, read a story about sick children, and learn emotion words and their cultural meaning.",
+    "noteSources": ["[14]"],
+    "title": "Health and feelings",
+    "description": "Ask about health and follow a story about sick children",
     "xp": 150,
-    "sessionSize": 10,
     "note": "The village questionnaire asks name (O cei na yacamu?), age (O sa yabaki vica?), family size, how many are working, and whether the person was sick in the last five years (O bau tauvimate ena lima na yabaki sa oti?). Some emotions do not translate directly: for example dokadoka means both 'proud' and 'show-off', cudru covers both 'frustrated' and 'anger', and madua means 'embarrassed' but more closely 'ashamed'. (iTaukei Language Training Manual, Lesson 13)",
     "culture": [
       {
@@ -26950,10 +26975,10 @@ const LESSONS = {
     "manualPages": "97-102"
   },
   "unit39": {
-    "title": "Lesson 15: Shopping",
-    "description": "Ask the cost of things, name clothes and colours, and say money amounts.",
+    "noteSources": ["[14]"],
+    "title": "Shopping",
+    "description": "Ask prices, describe clothing and bargain at the market",
     "xp": 150,
-    "sessionSize": 10,
     "note": "Ask the price with E vica na isau ni dua na ______? (What's the cost of one ______?), E ya vica na ______? or E vica na kena isau? (What's the price of this?); the answer is E rua na dola ($2). Kena ('its') often comes before the thing it refers to, as in Na kena isau na dalo (the dalo price). Say money as number + na dola and number + na sede, e.g. 10 na dola, 30 na sede. Colours follow the noun: vinivo karakarawa (blue dress). (iTaukei Language Training Manual, Lesson 15)",
     "culture": [
       {
@@ -28323,9 +28348,9 @@ const LESSONS = {
       },
       {
         "type": "typing",
-        "prompt": "Type the Fijian for 'shop' (as in 'sitoa ni volitaki sote'): the word for shop",
+        "prompt": "Type the Fijian noun for 'shop'",
         "answer": "sitoa",
-        "explanation": "The structure table glosses sitoa as \"shop\".",
+        "explanation": "Sitoa means 'shop', as in 'sitoa ni volitaki sote'.",
         "id": "unit39-m-75",
         "sources": [
           "[14]"
@@ -28754,10 +28779,10 @@ const LESSONS = {
     "manualPages": "107-114"
   },
   "unit40": {
-    "title": "Appendix 2: Handy list of Fijian verbs",
-    "description": "32 base verbs with their English meanings and intransitive and transitive forms, plus the history of the Fijian language.",
+    "noteSources": ["[14]"],
+    "title": "Verbs in context",
+    "description": "Match common verbs to forms used with and without an object",
     "xp": 150,
-    "sessionSize": 10,
     "note": "The handy list gives each base verb with its English meaning, an intransitive form and a transitive form, for example voli (to buy, shop) with volivoli/veivoli (intransitive) and voli-a (transitive). Some verbs have no intransitive form (shown as --), such as vakayaga (to use), whose transitive form is vakayaga-taka. (iTaukei Language Training Manual, Appendix 2)",
     "culture": [
       {
@@ -30063,7 +30088,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Which of these verbs has no intransitive form (printed '--') in Appendix 2?",
+        "prompt": "Which verb is listed only with a transitive form in Appendix 2?",
         "choices": [
           "vakayaga",
           "gunu",
@@ -30185,79 +30210,178 @@ const SKILL_TREE = [
   {
     id: "unit1",
     title: "Greetings",
-    description: "Say hello, goodbye, and thank you",
+    description: "Say hello, give thanks and ask someone to slow down",
     icon: "👋",
     xp: 100,
     prerequisites: [],
     unlocked: true
   },
   {
-    id: "unit2",
-    title: "Numbers",
-    description: "Count from 1 to 20",
-    icon: "🔢",
-    xp: 100,
+    id: "unit24",
+    title: "Polite greetings",
+    description: "Respond to formal and informal greetings and farewells",
+    icon: "👋",
+    xp: 150,
     prerequisites: ["unit1"],
     unlocked: false
   },
   {
-    id: "unit3",
-    title: "Pronouns",
-    description: "I, you, he, she, we, they",
-    icon: "🙋",
+    id: "unit25",
+    title: "Introductions",
+    description: "Greet someone in the morning and ask their name",
+    icon: "🌅",
+    xp: 150,
+    prerequisites: ["unit24"],
+    unlocked: false
+  },
+  {
+    id: "unit2",
+    title: "Numbers 1–20",
+    description: "Count to 20 and say how many people or things there are",
+    icon: "🔢",
     xp: 100,
+    prerequisites: ["unit25"],
+    unlocked: false
+  },
+  {
+    id: "unit32",
+    title: "Counting and quantities",
+    description: "Ask how many, count beyond 20 and recognize a half",
+    icon: "🔢",
+    xp: 150,
     prerequisites: ["unit2"],
     unlocked: false
   },
   {
-    id: "unit4",
-    title: "Family",
-    description: "Family members and relationships",
-    icon: "👨‍👩‍👧",
-    xp: 120,
+    id: "unit3",
+    title: "Personal pronouns",
+    description: "Choose the right “we” for who is included",
+    icon: "🙋",
+    xp: 100,
+    prerequisites: ["unit32"],
+    unlocked: false
+  },
+  {
+    id: "unit16",
+    title: "Saying “my”",
+    description: "Choose possessive forms for food, drinks, family and belongings",
+    icon: "🔑",
+    xp: 140,
     prerequisites: ["unit3"],
     unlocked: false
   },
   {
+    id: "unit23",
+    title: "Pronouns and ownership",
+    description: "Choose short and long pronouns and say who owns what",
+    icon: "👥",
+    xp: 150,
+    prerequisites: ["unit16"],
+    unlocked: false
+  },
+  {
+    id: "unit4",
+    title: "Family words",
+    description: "Name relatives and tell siblings apart",
+    icon: "👨‍👩‍👧",
+    xp: 120,
+    prerequisites: ["unit23"],
+    unlocked: false
+  },
+  {
+    id: "unit29",
+    title: "My family",
+    description: "Ask about relatives and say how people are related",
+    icon: "👨‍👩‍👧",
+    xp: 150,
+    prerequisites: ["unit4"],
+    unlocked: false
+  },
+  {
     id: "unit5",
-    title: "Body Parts",
-    description: "Name parts of the body",
+    title: "Body parts",
+    description: "Name body parts from head to foot",
     icon: "💪",
     xp: 110,
-    prerequisites: ["unit4"],
+    prerequisites: ["unit29"],
+    unlocked: false
+  },
+  {
+    id: "unit36",
+    title: "My body, your body",
+    description: "Add endings to say whose body part you mean",
+    icon: "🧍",
+    xp: 150,
+    prerequisites: ["unit5"],
+    unlocked: false
+  },
+  {
+    id: "unit37",
+    title: "At the clinic",
+    description: "Ask what hurts and describe symptoms",
+    icon: "🤒",
+    xp: 150,
+    prerequisites: ["unit36"],
     unlocked: false
   },
   {
     id: "unit6",
     title: "Colors",
-    description: "Basic color vocabulary",
+    description: "Describe an object by its color",
     icon: "🎨",
     xp: 110,
-    prerequisites: ["unit5"],
+    prerequisites: ["unit37"],
     unlocked: false
   },
   {
-    id: "unit7",
-    title: "Food",
-    description: "Foods, drinks, and meals",
-    icon: "🍽️",
+    id: "unit13",
+    title: "Describing things",
+    description: "Describe size, shape and other qualities",
+    icon: "📏",
     xp: 120,
     prerequisites: ["unit6"],
     unlocked: false
   },
   {
-    id: "unit8",
-    title: "Questions",
-    description: "Ask 'what', 'who', 'where', 'when'",
-    icon: "❓",
-    xp: 110,
+    id: "unit21",
+    title: "Making comparisons",
+    description: "Compare two things and add emphasis",
+    icon: "⚖️",
+    xp: 150,
+    prerequisites: ["unit13"],
+    unlocked: false
+  },
+  {
+    id: "unit7",
+    title: "Food and drink",
+    description: "Name foods, drinks and meals",
+    icon: "🍽️",
+    xp: 120,
+    prerequisites: ["unit21"],
+    unlocked: false
+  },
+  {
+    id: "unit27",
+    title: "Food preferences",
+    description: "Accept an invitation to eat or say you are full",
+    icon: "🍽️",
+    xp: 150,
     prerequisites: ["unit7"],
     unlocked: false
   },
   {
+    id: "unit8",
+    title: "Question words",
+    description: "Ask who, what, where, when and how many",
+    icon: "❓",
+    xp: 110,
+    prerequisites: ["unit27"],
+    unlocked: false
+  },
+  {
     id: "unit9",
-    title: "Verbs",
-    description: "Eat, drink, go, come, see, know",
+    title: "Everyday verbs",
+    description: "Say what you do, see and hear",
     icon: "🏃",
     xp: 130,
     prerequisites: ["unit8"],
@@ -30265,8 +30389,8 @@ const SKILL_TREE = [
   },
   {
     id: "unit10",
-    title: "Sentences",
-    description: "Build simple Fijian sentences",
+    title: "First sentences",
+    description: "Combine people, actions and places in a sentence",
     icon: "📝",
     xp: 140,
     prerequisites: ["unit9"],
@@ -30275,7 +30399,7 @@ const SKILL_TREE = [
   {
     id: "unit11",
     title: "Animals",
-    description: "Learn animal vocabulary — manumanu, ika, kolī, gata, and more",
+    description: "Name animals on land and in the sea",
     icon: "🐾",
     xp: 110,
     prerequisites: ["unit10"],
@@ -30283,263 +30407,164 @@ const SKILL_TREE = [
   },
   {
     id: "unit12",
-    title: "Nature & Weather",
-    description: "Learn about the sun, moon, stars, water, rain, and seasons",
+    title: "Nature and weather",
+    description: "Name features of the land, sea and sky",
     icon: "🌤️",
     xp: 120,
     prerequisites: ["unit11"],
     unlocked: false
   },
   {
-    id: "unit13",
-    title: "Adjectives",
-    description: "Learn descriptive adjectives — big, small, long, short, new, old",
-    icon: "📏",
-    xp: 120,
+    id: "unit31",
+    title: "Weather conversations",
+    description: "Compare the weather in different places and at different times",
+    icon: "🌦️",
+    xp: 150,
     prerequisites: ["unit12"],
     unlocked: false
   },
   {
     id: "unit14",
-    title: "Expanded Verbs",
-    description: "Learn action verbs — swim, fly, walk, sit, stand, give, hold, throw",
+    title: "Action verbs",
+    description: "Talk about movement, chores and daily activities",
     icon: "🏊",
     xp: 130,
-    prerequisites: ["unit13"],
-    unlocked: false
-  },
-  {
-    id: "unit15",
-    title: "Everyday Objects",
-    description: "Learn words for common household items and objects",
-    icon: "🏠",
-    xp: 110,
-    prerequisites: ["unit14"],
-    unlocked: false
-  },
-  {
-    id: "unit16",
-    title: "Possession",
-    description: "Four ways to say 'my'",
-    icon: "🔑",
-    xp: 140,
-    prerequisites: ["unit15"],
-    unlocked: false
-  },
-  {
-    id: "unit17",
-    title: "Time & Tense",
-    description: "Past, future and ongoing actions",
-    icon: "⏳",
-    xp: 140,
-    prerequisites: ["unit16"],
+    prerequisites: ["unit31"],
     unlocked: false
   },
   {
     id: "unit18",
-    title: "Verb Endings",
-    description: "Transitive, passive and vaka-",
+    title: "Verb endings",
+    description: "Recognize objects, passive forms and the prefix vaka-",
     icon: "🔧",
+    xp: 150,
+    prerequisites: ["unit14"],
+    unlocked: false
+  },
+  {
+    id: "unit40",
+    title: "Verbs in context",
+    description: "Match common verbs to forms used with and without an object",
+    icon: "📝",
+    xp: 150,
+    prerequisites: ["unit18"],
+    unlocked: false
+  },
+  {
+    id: "unit15",
+    title: "Everyday objects",
+    description: "Name clothes, tools and things around the house",
+    icon: "🏠",
+    xp: 110,
+    prerequisites: ["unit40"],
+    unlocked: false
+  },
+  {
+    id: "unit26",
+    title: "What is this?",
+    description: "Ask about objects near you, near someone else or farther away",
+    icon: "📖",
+    xp: 150,
+    prerequisites: ["unit15"],
+    unlocked: false
+  },
+  {
+    id: "unit35",
+    title: "Borrowing and lending",
+    description: "Ask to borrow something or get help at home",
+    icon: "🪣",
+    xp: 150,
+    prerequisites: ["unit26"],
+    unlocked: false
+  },
+  {
+    id: "unit17",
+    title: "Time and tense",
+    description: "Say what happened, what is happening and what comes next",
+    icon: "⏳",
+    xp: 140,
+    prerequisites: ["unit35"],
+    unlocked: false
+  },
+  {
+    id: "unit33",
+    title: "Time and dates",
+    description: "Tell the time and talk about days, months and birthdays",
+    icon: "🕒",
     xp: 150,
     prerequisites: ["unit17"],
     unlocked: false
   },
   {
     id: "unit19",
-    title: "Joining Ideas",
-    description: "if, that, when, so that, or",
+    title: "Joining ideas",
+    description: "Connect ideas with “if”, “when”, “and” and “or”",
     icon: "🔗",
-    xp: 150,
-    prerequisites: ["unit18"],
-    unlocked: false
-  },
-  {
-    id: "unit20",
-    title: "Directions",
-    description: "to, from, here, there, up, down",
-    icon: "🧭",
-    xp: 140,
-    prerequisites: ["unit19"],
-    unlocked: false
-  },
-  {
-    id: "unit21",
-    title: "Comparing",
-    description: "bigger, biggest, very, just",
-    icon: "⚖️",
-    xp: 150,
-    prerequisites: ["unit20"],
-    unlocked: false
-  },
-  {
-    id: "unit22",
-    title: "Grammar Basics",
-    description: "Tense markers, prepositions, conjunctions and demonstratives",
-    icon: "📘",
-    xp: 150,
-    prerequisites: ["unit21"],
-    unlocked: false
-  },
-  {
-    id: "unit23",
-    title: "Pronouns & Possession",
-    description: "Short and long pronouns, and the types of possession",
-    icon: "👥",
-    xp: 150,
-    prerequisites: ["unit22"],
-    unlocked: false
-  },
-  {
-    id: "unit24",
-    title: "Greetings",
-    description: "Formal and informal hello, how are you, goodbye",
-    icon: "👋",
-    xp: 150,
-    prerequisites: ["unit23"],
-    unlocked: false
-  },
-  {
-    id: "unit25",
-    title: "Morning & Names",
-    description: "Good morning, returning, asking someone's name",
-    icon: "🌅",
-    xp: 150,
-    prerequisites: ["unit24"],
-    unlocked: false
-  },
-  {
-    id: "unit26",
-    title: "What is this?",
-    description: "Naming objects with qo, qori and ya",
-    icon: "📖",
-    xp: 150,
-    prerequisites: ["unit25"],
-    unlocked: false
-  },
-  {
-    id: "unit27",
-    title: "Likes & Dislikes",
-    description: "Food, drink, wanting and being full",
-    icon: "🍽️",
-    xp: 150,
-    prerequisites: ["unit26"],
-    unlocked: false
-  },
-  {
-    id: "unit28",
-    title: "Where are you going?",
-    description: "Places, directions and the question word vei",
-    icon: "🧭",
-    xp: 150,
-    prerequisites: ["unit27"],
-    unlocked: false
-  },
-  {
-    id: "unit29",
-    title: "My Family",
-    description: "Family members and possessive suffixes",
-    icon: "👨‍👩‍👧",
-    xp: 150,
-    prerequisites: ["unit28"],
-    unlocked: false
-  },
-  {
-    id: "unit30",
-    title: "Catching a bus",
-    description: "Ask where a bus goes and how far it is",
-    icon: "🚌",
-    xp: 150,
-    prerequisites: ["unit29"],
-    unlocked: false
-  },
-  {
-    id: "unit31",
-    title: "The weather",
-    description: "Talk about today's, past and future weather",
-    icon: "🌦️",
-    xp: 150,
-    prerequisites: ["unit30"],
-    unlocked: false
-  },
-  {
-    id: "unit32",
-    title: "Numbers 1-100",
-    description: "Count, possession and 'how many'",
-    icon: "🔢",
-    xp: 150,
-    prerequisites: ["unit31"],
-    unlocked: false
-  },
-  {
-    id: "unit33",
-    title: "Time, days, months",
-    description: "Tell the time, days, months and birthdays",
-    icon: "🕒",
-    xp: 150,
-    prerequisites: ["unit32"],
-    unlocked: false
-  },
-  {
-    id: "unit34",
-    title: "Recreation & phrases",
-    description: "Hobbies, common phrases and gestures",
-    icon: "🎸",
     xp: 150,
     prerequisites: ["unit33"],
     unlocked: false
   },
   {
-    id: "unit35",
-    title: "Borrowing & lending",
-    description: "Kerekere: ask to borrow household items",
-    icon: "🪣",
+    id: "unit22",
+    title: "Grammar review",
+    description: "Review tense, location and ways to link ideas",
+    icon: "📘",
+    xp: 150,
+    prerequisites: ["unit19"],
+    unlocked: false
+  },
+  {
+    id: "unit20",
+    title: "Places and directions",
+    description: "Say where something is and which way to go",
+    icon: "🧭",
+    xp: 140,
+    prerequisites: ["unit22"],
+    unlocked: false
+  },
+  {
+    id: "unit28",
+    title: "Where are you going?",
+    description: "Ask about a destination and name familiar places",
+    icon: "🧭",
+    xp: 150,
+    prerequisites: ["unit20"],
+    unlocked: false
+  },
+  {
+    id: "unit30",
+    title: "Catching a bus",
+    description: "Check the bus destination and ask how far it is",
+    icon: "🚌",
+    xp: 150,
+    prerequisites: ["unit28"],
+    unlocked: false
+  },
+  {
+    id: "unit34",
+    title: "Free time and gestures",
+    description: "Talk about hobbies and recognize everyday gestures",
+    icon: "🎸",
+    xp: 150,
+    prerequisites: ["unit30"],
+    unlocked: false
+  },
+  {
+    id: "unit38",
+    title: "Health and feelings",
+    description: "Ask about health and follow a story about sick children",
+    icon: "📋",
     xp: 150,
     prerequisites: ["unit34"],
     unlocked: false
   },
   {
-    id: "unit36",
-    title: "Body Parts",
-    description: "Name body parts and add possessive suffixes",
-    icon: "🧍",
-    xp: 150,
-    prerequisites: ["unit35"],
-    unlocked: false
-  },
-  {
-    id: "unit37",
-    title: "Sickness",
-    description: "Describe symptoms and ask what is wrong",
-    icon: "🤒",
-    xp: 150,
-    prerequisites: ["unit36"],
-    unlocked: false
-  },
-  {
-    id: "unit38",
-    title: "Survey & Emotions",
-    description: "Health questionnaire, a story and emotion words",
-    icon: "📋",
-    xp: 150,
-    prerequisites: ["unit37"],
-    unlocked: false
-  },
-  {
     id: "unit39",
     title: "Shopping",
-    description: "Prices, clothes, colours and bargaining",
+    description: "Ask prices, describe clothing and bargain at the market",
     icon: "🛍️",
     xp: 150,
     prerequisites: ["unit38"],
-    unlocked: false
-  },
-  {
-    id: "unit40",
-    title: "Handy Verbs",
-    description: "Common verbs and their transitive forms",
-    icon: "📝",
-    xp: 150,
-    prerequisites: ["unit39"],
     unlocked: false
   }
 
