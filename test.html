@@ -100,6 +100,13 @@
         win.DataManager._progressCache = null;
       }
 
+      // Record `count` of a unit's words (all of them by default) as answered.
+      function meetWords(id, count = Infinity) {
+        const App = win.App;
+        App.vocabPoolOf(id).entries.slice(0, count)
+          .forEach(e => win.DataManager.recordWord(App.wordIdForKey(id, e.key), true));
+      }
+
       const cases = [
         {
           name: 'getDailyGoal() default is 50 XP',
@@ -654,6 +661,7 @@
           name: 'Practice Again button on completion screen restarts the lesson',
           fn: () => {
             resetProgress();
+            meetWords('unit1');
             // Set up a mock lesson with exercises and exerciseResults
             win.App.currentLesson = { id: 'unit1', title: 'Greetings', exercises: [{}] };
             win.App.exerciseResults = [{ exercise: {}, correct: true }];
@@ -2524,6 +2532,7 @@
           name: 'finishLesson() at 75% with all answered completes the lesson; XP is still awarded below the pass mark',
           fn: () => {
             resetProgress();
+            meetWords('unit2');
             win.App.currentLesson = { id: 'unit2', title: 'Numbers', xp: 100, exercises: [{}, {}, {}, {}], isReview: false };
             win.App.exerciseResults = [true, true, true, false].map(c => ({ exercise: {}, correct: c }));
             win.App.finishLesson();
@@ -2534,6 +2543,59 @@
             win.App.finishLesson();
             assert(!win.DataManager.progress.completedLessons.includes('unit3'), 'not passed at 25%');
             assert(win.App.completionData.xpEarned === 25, 'partial XP kept: ' + win.App.completionData.xpEarned);
+          }
+        },
+        {
+          name: 'a unit is done only when a round is passed and enough of its words have been met',
+          fn: () => {
+            const App = win.App, DM = win.DataManager;
+            const play = (id, right = 4) => {
+              App.reviewMode = false;
+              App.currentLesson = { id, title: 'x', xp: 100, exercises: [{}, {}, {}, {}], isReview: false };
+              App.exerciseResults = [0, 1, 2, 3].map(i => ({ exercise: {}, correct: i < right }));
+              App.finishLesson();
+              return App.completionData;
+            };
+            try {
+              resetProgress();
+              const { needed, total } = App.unitWords('unit2');
+              assert(needed >= total * 0.8 && needed <= total, 'most of a small unit');
+              assert(App.unitWords('unit14').needed === App.UNIT_WORDS_MAX, 'a big unit is capped');
+              assert(App.needsIntro('unit1'), 'notes come first');
+              meetWords('unit1', 3);
+              let data = play('unit1');
+              assert(data.passed && data.wordsLeft.met === 3, 'round passed, words left');
+              assert(!DM.progress.completedLessons.length && DM.progress.lessonMastery.unit1 === 100, 'score kept, not done');
+              assert(!App.needsIntro('unit1'), 'notes are not repeated');
+              assert(/3 of this unit's/.test(App.nextLessonCard(data).textContent), 'up next offers the same unit');
+              assert(!Array.from(App.renderCompletion().querySelectorAll('button')).some(b => b.textContent === 'Practice Again'), 'one way to go again');
+              meetWords('unit1');
+              assert(!play('unit1', 1).passed && !DM.progress.completedLessons.length, 'words alone do not finish it');
+              data = play('unit1');
+              assert(DM.progress.completedLessons.includes('unit1') && !data.wordsLeft, 'done');
+              assert(App.nextSkill().id !== 'unit1', 'next unit opens');
+              // Units finished under the old rule stay done.
+              resetProgress();
+              DM.progress.completedLessons = ['unit1'];
+              assert(!play('unit1').wordsLeft && DM.progress.completedLessons.includes('unit1'), 'stays done');
+              // Rounds bring in new words until every unit can be finished.
+              const render = App.render;
+              App.render = () => {};
+              try {
+                for (const id of Object.keys(win.LESSONS)) {
+                  let rounds = 0;
+                  while (!App.unitWords(id).enough && rounds < 15) {
+                    App.startLesson(id);
+                    App.currentLesson.exercises.forEach(ex => {
+                      const ids = ex.type === 'matching' ? ex.pairs.map(p => App.wordIdOfPair(ex, p)) : [App.wordIdOf(ex)];
+                      ids.filter(Boolean).forEach(w => DM.recordWord(w, true));
+                    });
+                    rounds++;
+                  }
+                  assert(App.unitWords(id).enough, id + ' can be finished');
+                }
+              } finally { App.render = render; }
+            } finally { App.currentLesson = null; App.currentScreen = 'home'; resetProgress(); App.checkUnlocks(); App.render(); }
           }
         },
         {
