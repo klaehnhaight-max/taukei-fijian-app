@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-EuZCeO2P0F5Kem0tP3VQHkLC9zy9nSysBN+TmDAWLqA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-wDBu2WV6ZyDwaidzPiDStR13Q2vlh6ncejhlhEGYL1s=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1974,17 +1974,21 @@
         App.updateHeader();
       },
 
-      // Marks a lesson complete and keeps the learner's BEST score for it,
-      // so a weaker replay never lowers what the skill tree shows.
+      // Keeps the learner's BEST score for a lesson, so a weaker replay
+      // never lowers what the skill tree shows.
+      recordScore(lessonId, score) {
+        const best = this.progress.lessonMastery;
+        best[lessonId] = best[lessonId] != null ? Math.max(best[lessonId], score) : score;
+        this.saveProgress();
+      },
+
+      // Marks a lesson complete.
       completeLesson(lessonId, scorePercent) {
         const p = this.progress;
         if (!p.completedLessons.includes(lessonId)) {
           p.completedLessons.push(lessonId);
         }
-        const score = scorePercent != null ? scorePercent : 100;
-        const previous = p.lessonMastery[lessonId];
-        p.lessonMastery[lessonId] = previous != null ? Math.max(previous, score) : score;
-        this.saveProgress();
+        this.recordScore(lessonId, scorePercent != null ? scorePercent : 100);
         // A finished lesson goes to the cloud within a few seconds.
         if (window.FirebaseSync && window.FirebaseSync.isSignedIn()) window.FirebaseSync.syncProgress(3000);
         App.checkUnlocks();
@@ -4625,11 +4629,12 @@
         if (!data.passed || this.reviewMode || data.placement || !LESSONS[data.lessonId]) return null;
         this.checkUnlocks();
         const next = this.nextSkill();
-        if (!next || next.completed || next.id === data.lessonId) return null;
+        if (!next || next.completed || (next.id === data.lessonId && !data.wordsLeft)) return null;
+        const more = data.wordsLeft;
         const card = document.createElement('div');
         card.className = 'next-round';
-        card.innerHTML = `<small>Up next · About 5 min</small><strong>${next.title}</strong>
-          <p>${next.description}</p><button type="button" class="btn btn-primary">Continue</button>`;
+        card.innerHTML = `<small>Up next · About 5 min</small><strong>${next.title}${more ? ': more words' : ''}</strong>
+          <p>${more ? `You have met ${more.met} of this unit's ${more.total} words. Meet ${more.needed} to finish it.` : next.description}</p><button type="button" class="btn btn-primary">Continue</button>`;
         card.querySelector('button').onclick = () => {
           if (this._completionTooSoon() || this.currentScreen !== 'completion' || this.completionData !== data) return;
           this.openLesson(next.id);
@@ -4642,7 +4647,7 @@
         const p = DataManager.progress;
         const mastery = p.lessonMastery[skill.id];
         const body = document.createElement('div');
-        const status = !skill.unlocked ? 'Locked' : skill.completed ? 'Done' : 'New';
+        const status = !skill.unlocked ? 'Locked' : skill.completed ? 'Done' : mastery != null ? 'Started' : 'New';
         body.innerHTML = `
           <div class="lesson-hero">
             <div class="skill-icon" aria-hidden="true">${unitIcon(skill)}</div>
@@ -5076,7 +5081,7 @@
           go.className = 'btn btn-primary btn-block';
           go.style.marginTop = '0';
           go.textContent = next.completed ? `Practice ${next.title}`
-            : (p.completedLessons.length ? `Continue: ${next.title}` : `Start: ${next.title}`);
+            : (p.completedLessons.length || p.lessonMastery[next.id] != null ? `Continue: ${next.title}` : `Start: ${next.title}`);
           go.addEventListener('click', () => this.openLesson(next.id));
           today.appendChild(go);
           const topics = document.createElement('button');
@@ -5149,7 +5154,9 @@
           const node = document.createElement('div');
           node.className = `skill-node${skill.completed ? ' completed' : ''}${!skill.unlocked ? ' locked' : ''}`;
           const mastery = p.lessonMastery[skill.id];
-          const status = !skill.unlocked ? 'Locked' : mastery != null ? `Best: ${mastery}%` : `${skill.xp} XP`;
+          const words = !skill.completed && mastery != null ? this.unitWords(skill.id) : null;
+          const status = !skill.unlocked ? 'Locked' : words ? `${words.met} of ${words.needed} words`
+            : mastery != null ? `Best: ${mastery}%` : `${skill.xp} XP`;
           // One quiet mark per card: a lock, a best-score ring, or nothing.
           const trailing = !skill.unlocked ? ICONS.lock
             : mastery != null ? ICONS.ring(mastery) : '';
@@ -5693,6 +5700,7 @@
         // Typing sooner: Hard mode turns every word question into typing; on
         // a replayed unit, every 4th 'Which word means' question becomes typing.
         const hard = HardMode.isOn();
+        const met = this.unmetFirst(lessonId);
         const replay = (DataManager.progress.completedLessons || []).includes(lessonId);
         let e2fCount = 0;
         const targets = [];
@@ -5705,7 +5713,7 @@
           const candidates = this.shuffleArray(pool.entries.filter(e =>
             !used.has(e.key) && this.vocabFitsSlot(e, slot)));
           candidates.sort((a, b) =>
-            (inMatching.has(a.key) - inMatching.has(b.key)) || (rank(a.key) - rank(b.key)));
+            (inMatching.has(a.key) - inMatching.has(b.key)) || (met(a.key) - met(b.key)) || (rank(a.key) - rank(b.key)));
           for (const entry of candidates) {
             const made = this.makeVocabExercise(lessonId, slot, entry, pool);
             if (!made || (unaided && this.revealsTypedAnswer(made))) continue;
@@ -5875,6 +5883,7 @@
         const recentKey = lessonId + ':match';
         const recent = allRecent[recentKey] || [];
         const rank = (key) => recent.indexOf(key);
+        const met = this.unmetFirst(lessonId);
         const usable = pool.entries.filter(e =>
           this.sentenceTokens(e.fijian).length <= 3 && !/\.\.\.|…/.test(e.fijian) &&
           this.vocabKey(e.english) !== e.key);
@@ -5884,7 +5893,7 @@
           if (ex.type !== 'matching' || ex.pairType || groupSize[this.baseId(ex.id)] !== 1) return ex;
           const n = (ex.pairs || []).length;
           const candidates = this.shuffleArray(usable.filter(e => !used.has(e.key)));
-          candidates.sort((a, b) => rank(a.key) - rank(b.key));
+          candidates.sort((a, b) => (met(a.key) - met(b.key)) || (rank(a.key) - rank(b.key)));
           const chosen = [];
           for (const e of candidates) {
             if (chosen.some(c => this.glossesOverlap(c.english, e.english) ||
@@ -6156,6 +6165,8 @@
             else priority.push(key);
           }
         }
+        // Matching brings in the most new words, so a unit in progress has one.
+        if (beginner) take(['matching']);
         const seen = new Set(priority.flatMap(k => groups[k].map(ex => ex.type)));
         take(['dialogue', 'sentence_builder', 'matching'].filter(type => !seen.has(type)));
         // The rest of the round retains its original randomized order.
@@ -6189,8 +6200,7 @@
           const allGroupKeys = Object.keys(groups);
           const sessionSize = Math.min(MAX_LESSON_QUESTIONS, allGroupKeys.length);
           const maxQuestions = MAX_LESSON_QUESTIONS;
-          const budget = 300 - (!DataManager.progress.completedLessons.includes(lessonId) &&
-            this.hasUnitNotes(lessonId) ? 40 : 15);
+          const budget = 300 - (this.needsIntro(lessonId) ? 40 : 15);
 
           const shuffleKeys = (arr) => {
             const keys = [...arr];
@@ -6274,10 +6284,9 @@
         this.currentExerciseIndex = 0;
         this.exerciseResults = [];
         this.reviewMode = false;
-        // A unit's notes come first until the unit has been finished once.
+        // A unit's notes come first until one of its rounds has been passed.
         // introFor names the lesson whose notes are still to be shown.
-        this.introFor = rawLesson && !DataManager.progress.completedLessons.includes(lessonId) &&
-          this.hasUnitNotes(lessonId) ? lessonId : null;
+        this.introFor = rawLesson && this.needsIntro(lessonId) ? lessonId : null;
         this.introShown = !!this.introFor;
         this.currentScreen = 'lesson';
         if (rawLesson?.exercises?.length) window.BetaUsage?.startLesson();
@@ -6422,6 +6431,11 @@
       hasUnitNotes(lessonId) {
         const l = LESSONS[lessonId];
         return !!(l && (l.note || (l.culture || []).length));
+      },
+
+      needsIntro(lessonId) {
+        const p = DataManager.progress;
+        return !p.completedLessons.includes(lessonId) && p.lessonMastery[lessonId] == null && this.hasUnitNotes(lessonId);
       },
 
       shortSource(key) {
@@ -6584,6 +6598,31 @@
           card = more;
         }
         return card;
+      },
+
+      // How many of a unit's words the learner has answered at least once.
+      // Whole sentences (4 words or more) are not counted.
+      // To finish a unit: 80% of its words, and never more than 30, so the
+      // biggest units (about 80 words) stay within a few rounds.
+      UNIT_WORDS_SHARE: 0.8,
+      UNIT_WORDS_MAX: 30,
+
+      unitWords(lessonId) {
+        const pool = this.vocabPoolOf(lessonId);
+        const known = DataManager.progress.words || {};
+        const ids = new Set((pool ? pool.entries : [])
+          .filter(e => this.sentenceTokens(e.fijian).length <= 3 && !/\.\.\.|…/.test(e.fijian))
+          .map(e => this.wordIdForKey(lessonId, e.key)));
+        const met = [...ids].filter(id => known[id]).length;
+        const needed = Math.min(this.UNIT_WORDS_MAX, Math.ceil(ids.size * this.UNIT_WORDS_SHARE));
+        return { met, total: ids.size, needed, enough: met >= needed };
+      },
+
+      // Rounds use words not yet answered first. Returns a sort rank for a
+      // word: 0 first, 1 after.
+      unmetFirst(lessonId) {
+        const known = DataManager.progress.words || {};
+        return key => (known[this.wordIdForKey(lessonId, key)] ? 1 : 0);
       },
 
       renderNewWords(words) {
@@ -7484,8 +7523,10 @@
         this.render();
       },
 
-      // A lesson counts as passed (and opens the next unit) with at least
-      // 60% right and at least half of the questions really answered.
+      // A round counts as passed with at least 60% right and at least half of
+      // the questions really answered. A unit is done (and opens the next one)
+      // when a round is passed and enough of its words have been met (unitWords), over as
+      // many rounds as that takes. Units already done stay done.
       LESSON_PASS_ACCURACY: 0.6,
 
       finishLesson() {
@@ -7514,8 +7555,11 @@
 
         const answeredCount = this.exerciseResults.filter(r => !r.skipped).length;
         const passed = accuracy >= this.LESSON_PASS_ACCURACY && answeredCount * 2 >= total;
+        const unit = LESSONS[lesson.id] && !lesson.isReview ? this.unitWords(lesson.id) : null;
+        const unitDone = passed && (!unit || unit.enough || DataManager.progress.completedLessons.includes(lesson.id));
         if (lesson.id && !lesson.isReview && passed) {
-          DataManager.completeLesson(lesson.id, Math.round(accuracy * 100));
+          if (unitDone) DataManager.completeLesson(lesson.id, Math.round(accuracy * 100));
+          else DataManager.recordScore(lesson.id, Math.round(accuracy * 100));
           // Reward: completing a lesson with 80%+ accuracy earns a streak freeze
           if (accuracy >= 0.8) {
             DataManager.addStreakFreeze(1);
@@ -7543,7 +7587,8 @@
           accuracy: Math.round(accuracy * 100),
           correct,
           total,
-          passed
+          passed,
+          wordsLeft: passed && !unitDone ? unit : null
         };
         this._completionShownAt = Date.now();
 
@@ -7604,7 +7649,7 @@
           ${breakdown ? `<p class="sources-note">${breakdown}</p>` : ''}
           <div class="sources-note">
             ${data.accuracy === 100 ? 'Perfect! All answers correct.' :
-              data.passed && !this.reviewMode ? 'Vinaka! You passed. Your progress is saved.' :
+              data.passed && !this.reviewMode ? 'Vinaka! You passed this round. Your progress is saved.' :
               data.accuracy >= 80 ? 'Great job! Review the mistakes to improve.' :
               'Keep practicing! Try this lesson again.'}
           </div>
@@ -7670,7 +7715,8 @@
           actions.appendChild(nudge);
         }
 
-        if (!this.reviewMode) {
+        // "Up next" already offers this unit again while it isn't done.
+        if (!this.reviewMode && !data.wordsLeft) {
           const practiceBtn = document.createElement('button');
           practiceBtn.className = 'btn btn-secondary';
           practiceBtn.textContent = 'Practice Again';
