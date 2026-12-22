@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-P/TKBFnyT4n1m39apzX7+pGd5s1rqt0IL58n3llF50A=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-/6POtdqgTCVZqQyp95h+T7aMdAeYrQi1FKLSbKXNSzM=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -1366,6 +1366,10 @@
     .unit-intro .intro-head { padding: 22px 4px 16px; }
     .unit-intro .intro-head h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
     .unit-intro .intro-head p { color: var(--text-secondary); font-size: 15px; margin-top: 4px; }
+    .new-words li { display: grid; gap: 2px; }
+    .new-words li + li { border-top: 1px solid var(--separator); padding-top: 12px; }
+    .new-words b { font-size: 20px; font-weight: 600; }
+    .new-words span { color: var(--text-secondary); }
     .sheet-notes-btn { margin-top: 10px; }
 
     /* Popover menu */
@@ -6251,14 +6255,13 @@
                 this.varyLessonMatching(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k])), true))
           };
           // Replays and hard mode can turn a quick choice into a longer
-          // typed response. Recheck actual costs after all replacements.
+          // typed response, and new words take time to read. Recheck actual
+          // costs after all replacements.
           // Drop whole trailing groups only; never split a set mid-question.
           const round = this.currentLesson.exercises;
-          let total = round.reduce((n, ex) => n + this.effort(ex), 0);
-          while (keys.length > 1 && total > budget) {
-            const removed = round.splice(-groups[keys.pop()].length);
-            total -= removed.reduce((n, ex) => n + this.effort(ex), 0);
-          }
+          const cost = () => round.reduce((n, ex) => n + this.effort(ex), 0) +
+            this.NEW_WORD_SECONDS * this.newWordsIn(lessonId, round).length;
+          while (keys.length > 1 && cost() > budget) round.splice(-groups[keys.pop()].length);
           this.lastPracticeOrder[lessonId] = { setKey: toSetKey(keys), orderKey: keys.join('|') };
         } else {
           this.currentLesson = rawLesson;
@@ -6461,8 +6464,8 @@
         return wrap;
       },
 
-      renderUnitIntro() {
-        const lesson = this.currentLesson;
+      // A page shown before questions: the unit's notes, or its new words.
+      introPage({ eyebrow, title, text, body, button, progress, onStart }) {
         const div = document.createElement('div');
         div.className = 'lesson-screen unit-intro';
         const bar = document.createElement('div');
@@ -6474,28 +6477,136 @@
         closeBtn.innerHTML = ICONS.close;
         closeBtn.addEventListener('click', () => this.confirmExitLesson());
         bar.appendChild(closeBtn);
-        bar.insertAdjacentHTML('beforeend', '<div class="lesson-progress-bar" aria-hidden="true"><div class="lesson-progress-fill" style="width:0%"></div></div><div class="lesson-count" aria-hidden="true"></div>');
+        bar.insertAdjacentHTML('beforeend', `<div class="lesson-progress-bar" aria-hidden="true"><div class="lesson-progress-fill" style="width:${progress}%"></div></div><div class="lesson-count" aria-hidden="true"></div>`);
         div.appendChild(bar);
         const head = document.createElement('div');
         head.className = 'intro-head';
-        head.innerHTML = `<div class="lesson-title">Before you start</div><h1></h1><p>A few things to know for this unit.</p>`;
-        head.querySelector('h1').textContent = lesson.title;
+        head.innerHTML = '<div class="lesson-title"></div><h1></h1><p></p>';
+        head.querySelector('.lesson-title').textContent = eyebrow;
+        head.querySelector('h1').textContent = title;
+        head.querySelector('p').textContent = text;
         div.appendChild(head);
-        div.appendChild(this.renderUnitNotes(lesson.id));
+        div.appendChild(body);
         const nav = document.createElement('div');
         nav.className = 'nav-buttons';
         const start = document.createElement('button');
         start.type = 'button';
         start.className = 'btn btn-primary btn-block';
-        start.textContent = 'Start';
+        start.textContent = button;
         start.addEventListener('click', () => {
-          this.introFor = null;
+          if (this._tapTooSoon()) return;
+          onStart();
           this._transition = 'push';
           this.render();
         });
         nav.appendChild(start);
         div.appendChild(nav);
         return div;
+      },
+
+      renderUnitIntro() {
+        const lesson = this.currentLesson;
+        return this.introPage({
+          eyebrow: 'Before you start', title: lesson.title, text: 'A few things to know for this unit.',
+          body: this.renderUnitNotes(lesson.id), button: 'Start', progress: 0,
+          onStart: () => { this.introFor = null; }
+        });
+      },
+
+      // ---- New words -------------------------------------------------------
+      // A lesson shows a word with its meaning before the first question
+      // that needs it. A word is new until it has been answered once (it is
+      // then in progress.words) or shown on this device.
+      SHOWN_WORDS_KEY: 'taukei_shown_words',
+      NEW_WORDS_PER_CARD: 5,
+      NEW_WORD_SECONDS: 3,
+
+      shownWords() {
+        try { return new Set(JSON.parse(localStorage.getItem(this.SHOWN_WORDS_KEY)) || []); }
+        catch (e) { return new Set(); }
+      },
+
+      markWordsShown(words) {
+        const shown = this.shownWords();
+        words.forEach(w => shown.add(w.id));
+        this._shownNow = new Set([...(this._shownNow || []), ...words.map(w => w.id)]);
+        try { localStorage.setItem(this.SHOWN_WORDS_KEY, JSON.stringify([...shown])); }
+        catch (e) { /* storage unavailable: remembered for this visit only */ }
+      },
+
+      // The words a learner needs for a question: [{ id, fijian, english }].
+      wordsNeeded(lessonId, ex) {
+        const pool = this.vocabPoolOf(lessonId);
+        if (!pool || !ex) return [];
+        const out = new Map();
+        const add = (fijian, wordList) => {
+          const key = this.vocabKey(fijian);
+          if (!key) return;
+          const id = this.wordIdForKey(lessonId, key);
+          const entry = pool.entries.find(e => e.key === key);
+          const lex = !entry && wordList ? this.lexEntry(id) : null;
+          if (entry) out.set(id, { id, fijian: entry.fijian, english: entry.english });
+          else if (lex) out.set(id, { id, fijian: lex.fijian, english: lex.english.slice(0, 2).join('; ') });
+        };
+        const slot = this.vocabSlotOf(ex);
+        if (slot) add(slot.fijian);
+        else if (ex.type === 'matching') { if (!ex.pairType) (ex.pairs || []).forEach(p => add(p.fijian)); }
+        else if (ex.type === 'typing' || ex.type === 'cloze') add(ex.answer, true);
+        else if (ex.type === 'sentence_builder') this.sentenceTokens(ex.answer).forEach(t => add(t));
+        return [...out.values()];
+      },
+
+      // The words of `exercises` not yet answered or shown, in order.
+      newWordsIn(lessonId, exercises) {
+        const known = DataManager.progress.words || {};
+        const shown = new Set([...this.shownWords(), ...(this._shownNow || [])]);
+        const fresh = new Map();
+        exercises.forEach(ex => this.wordsNeeded(lessonId, ex).forEach(w => {
+          if (!known[w.id] && !shown.has(w.id)) fresh.set(w.id, w);
+        }));
+        return [...fresh.values()];
+      },
+
+      // New words for the question at `index`, plus those of the questions
+      // right after it while they fit on one card. Empty when the question
+      // itself needs nothing new.
+      newWordsFrom(lesson, index) {
+        if (!lesson || this.reviewMode || lesson.isReview || lesson.isPlacement || !LESSONS[lesson.id]) return [];
+        let card = this.newWordsIn(lesson.id, [lesson.exercises[index]]);
+        if (!card.length) return [];
+        for (let end = index + 2; end <= lesson.exercises.length; end++) {
+          const more = this.newWordsIn(lesson.id, lesson.exercises.slice(index, end));
+          if (more.length > Math.max(card.length, this.NEW_WORDS_PER_CARD)) break;
+          card = more;
+        }
+        return card;
+      },
+
+      renderNewWords(words) {
+        const lesson = this.currentLesson;
+        const body = document.createElement('div');
+        body.className = 'unit-notes new-words';
+        const section = document.createElement('section');
+        const ul = document.createElement('ul');
+        words.forEach(w => {
+          const li = document.createElement('li');
+          const fijian = document.createElement('b');
+          fijian.lang = 'fj';
+          fijian.textContent = w.fijian;
+          const english = document.createElement('span');
+          english.textContent = w.english;
+          li.append(fijian, english);
+          ul.appendChild(li);
+        });
+        section.appendChild(ul);
+        body.appendChild(section);
+        return this.introPage({
+          eyebrow: lesson.title, title: words.length === 1 ? 'New word' : 'New words',
+          text: 'You will use ' + (words.length === 1 ? 'it' : 'them') + ' in the next questions.',
+          body, button: 'Continue',
+          progress: this.currentExerciseIndex / lesson.exercises.length * 100,
+          onStart: () => this.markWordsShown(words)
+        });
       },
 
       // Reconstruct exercise objects from stored wrongAnswers entries, so a
@@ -6577,6 +6688,8 @@
       renderLesson() {
         const lesson = this.currentLesson;
         if (this.introFor && !this.reviewMode && lesson && lesson.id === this.introFor) return this.renderUnitIntro();
+        const newWords = this.newWordsFrom(lesson, this.currentExerciseIndex);
+        if (newWords.length) return this.renderNewWords(newWords);
         const exercise = lesson.exercises[this.currentExerciseIndex];
         const total = lesson.exercises.length;
         const isLast = this.currentExerciseIndex === total - 1;
