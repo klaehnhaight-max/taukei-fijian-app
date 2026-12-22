@@ -1,7 +1,7 @@
 /* iTaukei PWA. Bump APP_VERSION on release, including changes to offline
    assets. Install the complete set before taking control. Existing lessons
    stay in memory and the page decides when it can safely refresh. */
-const APP_VERSION = 'v16.4-spelling';
+const APP_VERSION = 'v16.5-newwords';
 const CACHE_PREFIX = 'taukei-fijian-app-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const NETWORK_TIMEOUT_MS = 4000;

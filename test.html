@@ -2291,11 +2291,17 @@
             assert(text.includes('tulou'), 'culture note from Lessons in Fijian Ch. 1 is shown');
             const start = Array.from(doc.querySelectorAll('button')).find(b => b.textContent === 'Start');
             start.click();
+            assert(!/Before you start/.test(doc.getElementById('app-container').textContent), 'Start leaves the notes');
+            if (doc.querySelector('.new-words')) {
+              App._lastNavAt = 0;
+              Array.from(doc.querySelectorAll('button')).find(b => b.textContent === 'Continue').click();
+            }
             text = doc.getElementById('app-container').textContent;
-            assert(doc.querySelector('.exercise-card'), 'Start goes to the first question');
+            assert(doc.querySelector('.exercise-card'), 'the first question follows');
             assert(!doc.querySelector('.lesson-screen > .sources-note'), 'the grammar note is not repeated on question 1');
             // A finished unit goes straight to the questions, with the note as a reminder.
             win.DataManager.completeLesson('unit1', 90);
+            App.markWordsShown(App.newWordsIn('unit1', win.LESSONS.unit1.exercises));
             App.startLesson('unit1');
             assert(doc.querySelector('.exercise-card') && doc.querySelector('.lesson-screen > .sources-note'), 'practice skips the intro');
             const typing = win.LESSONS.unit1.exercises.find(e => e.type === 'typing' || e.type === 'cloze');
@@ -2304,6 +2310,55 @@
             assert(reminder && !reminder.open && reminder.textContent.includes(win.LESSONS.unit1.note), 'a recall hint stays available but collapsed');
             App.currentScreen = 'home';
             App.render();
+          }
+        },
+        {
+          name: 'new words are shown with their meaning before the question that needs them, once',
+          fn: () => {
+            resetProgress();
+            const App = win.App, doc = win.document, DM = win.DataManager;
+            const saved = win.localStorage.getItem(App.SHOWN_WORDS_KEY), now = App._shownNow;
+            const forget = () => { win.localStorage.removeItem(App.SHOWN_WORDS_KEY); App._shownNow = null; };
+            const tap = () => { App._lastNavAt = 0; Array.from(doc.querySelectorAll('.nav-buttons button')).find(b => b.textContent === 'Continue').click(); };
+            const typing = { id: 'unit7-t1', type: 'typing', prompt: "Type the Fijian word for 'taro'", answer: 'dalo' };
+            const choice = { id: 'unit7-t2', type: 'multiple_choice', prompt: "What does 'dalo' mean?", choices: ['taro', 'fish'], answer: 0 };
+            const show = (exercises, extra = {}) => {
+              App.currentLesson = { id: 'unit7', title: 'Food', xp: 10, exercises, ...extra };
+              App.currentExerciseIndex = 0; App.exerciseResults = []; App.introFor = null;
+              App.reviewMode = false; App.currentScreen = 'lesson'; App.render();
+              return doc.querySelector('.new-words');
+            };
+            try {
+              forget();
+              const card = show([typing, choice]);
+              assert(card && card.querySelectorAll('li').length === 1, 'one card for the one new word');
+              assert(/dalo/.test(card.textContent) && /taro/.test(card.textContent), 'word and meaning');
+              assert(!doc.querySelector('.exercise-card'), 'the question waits');
+              tap();
+              assert(doc.querySelector('.exercise-card'), 'then the question');
+              assert(!show([typing, choice]), 'not shown twice');
+              forget();
+              DM.recordWord(App.wordIdForKey('unit7', 'dalo'), true);
+              assert(!show([typing]), 'an answered word is not new');
+              resetProgress();
+              assert(!show([typing], { isReview: true }) && !show([typing], { isPlacement: true }), 'not in reviews or the placement test');
+              // Every word a real round asks to be typed is shown first.
+              for (const id of Object.keys(win.LESSONS)) {
+                forget();
+                App.startLesson(id); App.introFor = null;
+                const seen = new Set(), xs = App.currentLesson.exercises;
+                xs.forEach((ex, i) => {
+                  const words = App.newWordsFrom(App.currentLesson, i);
+                  words.forEach(w => { assert(w.fijian && w.english, id + ' card needs a meaning'); seen.add(w.id); });
+                  App.markWordsShown(words);
+                  App.wordsNeeded(id, ex).forEach(w => assert(seen.has(w.id), id + ': ' + w.fijian + ' asked before it was shown'));
+                });
+              }
+            } finally {
+              forget(); App._shownNow = now;
+              if (saved) win.localStorage.setItem(App.SHOWN_WORDS_KEY, saved);
+              App.reviewMode = false; App.currentLesson = null; App.currentScreen = 'home'; App.render(); resetProgress();
+            }
           }
         },
         {
