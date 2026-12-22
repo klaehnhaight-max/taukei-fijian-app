@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-/6POtdqgTCVZqQyp95h+T7aMdAeYrQi1FKLSbKXNSzM=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-EuZCeO2P0F5Kem0tP3VQHkLC9zy9nSysBN+TmDAWLqA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -6204,6 +6204,9 @@
 
           // Draw up to sessionSize random groups without going over
           // maxQuestions questions in total; the draw order is the play order.
+          // Leave time to read the new words first.
+          const drawBudget = budget - Math.min(this.NEW_WORDS_SECONDS,
+            3 * this.newWordsIn(lessonId, rawLesson.exercises).length);
           const drawSelection = () => {
             const picked = [];
             let count = 0, seconds = 0;
@@ -6212,7 +6215,7 @@
               if (picked.length >= sessionSize) break;
               if (count + groups[k].length > maxQuestions) continue;
               const cost = groups[k].reduce((n, ex) => n + this.effort(ex), 0);
-              if (seconds + cost > budget) continue;
+              if (seconds + cost > drawBudget) continue;
               seconds += cost;
               picked.push(k);
               count += groups[k].length;
@@ -6255,13 +6258,14 @@
                 this.varyLessonMatching(lessonId, rawLesson.exercises, keys.flatMap(k => groups[k])), true))
           };
           // Replays and hard mode can turn a quick choice into a longer
-          // typed response, and new words take time to read. Recheck actual
-          // costs after all replacements.
+          // typed response. Recheck actual costs after all replacements.
           // Drop whole trailing groups only; never split a set mid-question.
           const round = this.currentLesson.exercises;
-          const cost = () => round.reduce((n, ex) => n + this.effort(ex), 0) +
-            this.NEW_WORD_SECONDS * this.newWordsIn(lessonId, round).length;
-          while (keys.length > 1 && cost() > budget) round.splice(-groups[keys.pop()].length);
+          let total = round.reduce((n, ex) => n + this.effort(ex), 0);
+          while (keys.length > 1 && total > budget) {
+            const removed = round.splice(-groups[keys.pop()].length);
+            total -= removed.reduce((n, ex) => n + this.effort(ex), 0);
+          }
           this.lastPracticeOrder[lessonId] = { setKey: toSetKey(keys), orderKey: keys.join('|') };
         } else {
           this.currentLesson = rawLesson;
@@ -6519,7 +6523,7 @@
       // then in progress.words) or shown on this device.
       SHOWN_WORDS_KEY: 'taukei_shown_words',
       NEW_WORDS_PER_CARD: 5,
-      NEW_WORD_SECONDS: 3,
+      NEW_WORDS_SECONDS: 25, // reading time kept free in a round
 
       shownWords() {
         try { return new Set(JSON.parse(localStorage.getItem(this.SHOWN_WORDS_KEY)) || []); }
