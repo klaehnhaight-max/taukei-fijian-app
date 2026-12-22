@@ -8305,15 +8305,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit23-m-41",
-        "prompt": "How many main types of possession does the manual say Fijian has?",
+        "prompt": "How do you say 'my head'?",
         "choices": [
-          "At least four",
-          "Only one",
-          "Two",
-          "Exactly ten"
+          "uluqu",
+          "noqu ulu",
+          "kequ ulu",
+          "mequ ulu"
         ],
         "answer": 0,
-        "explanation": "In English there is really only one type, but in Fijian there are at least four.",
+        "explanation": "Body parts take the ending: ulu + -qu = uluqu.",
         "sources": [
           "[14]"
         ]
@@ -8321,15 +8321,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit23-m-42",
-        "prompt": "Suffixed possession is used only with which kinds of nouns?",
+        "prompt": "Which of these words takes the ending -qu to mean 'my ...'?",
         "choices": [
-          "Foods and drinks",
-          "Names of places",
-          "Vehicles",
-          "Relationships, body parts and parts of things"
+          "motoka (car)",
+          "tavioka (cassava)",
+          "bia (beer)",
+          "tama (father)"
         ],
         "answer": 3,
-        "explanation": "Examples are tama- 'father', ulu- 'head' and drau- 'leaf'.",
+        "explanation": "tama + -qu = tamaqu 'my father'. Relatives, body parts and parts of things take the ending.",
         "sources": [
           "[14]"
         ]
@@ -8561,15 +8561,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit23-m-57",
-        "prompt": "If the person eats the noun, no changes to what?",
+        "prompt": "Which is right for 'my cassava' (which I eat)?",
         "choices": [
-          "ke-",
-          "me-",
-          "mu-",
-          "qu"
+          "kequ tavioka",
+          "mequ tavioka",
+          "noqu tavioka",
+          "tavioka noqu"
         ],
         "answer": 0,
-        "explanation": "For something eaten, no becomes ke-.",
+        "explanation": "For something you eat, no- becomes ke-: kequ.",
         "sources": [
           "[14]"
         ]
@@ -8577,15 +8577,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit23-m-58",
-        "prompt": "If the person drinks the noun, no changes to what?",
+        "prompt": "Which is right for 'my water' (which I drink)?",
         "choices": [
-          "ke-",
-          "mu-",
-          "nei",
-          "me-"
+          "kequ wai",
+          "noqu wai",
+          "waiqu",
+          "mequ wai"
         ],
         "answer": 3,
-        "explanation": "For something drunk, no becomes me-.",
+        "explanation": "For something you drink, no- becomes me-: mequ.",
         "sources": [
           "[14]"
         ]
@@ -8689,15 +8689,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit23-m-65",
-        "prompt": "Which words are used when the possessor is a person's name?",
+        "prompt": "Which is right for 'Isoa's beer' (which he drinks)?",
         "choices": [
-          "i, nei, kei, mei",
-          "qu, mu, na",
-          "ke, me, no",
-          "au, o, e"
+          "Na bia mei Isoa",
+          "Na bia kei Isoa",
+          "Na bia nei Isoa",
+          "Na bia i Isoa"
         ],
         "answer": 0,
-        "explanation": "The words are i, nei, kei and mei.",
+        "explanation": "With a person's name, use mei for something they drink.",
         "sources": [
           "[14]"
         ]
@@ -9051,7 +9051,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit24-m-1",
-        "prompt": "Match the formal Dialogue 1 lines.",
+        "prompt": "Match the formal greetings.",
         "pairs": [
           {
             "fijian": "Ni bula",
@@ -9078,7 +9078,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit24-m-2",
-        "prompt": "Match the formal Dialogue 1 lines.",
+        "prompt": "Match the formal greetings.",
         "pairs": [
           {
             "fijian": "Oni la'i vei?",
@@ -9109,7 +9109,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit24-m-3",
-        "prompt": "Match the informal Dialogue 2 lines.",
+        "prompt": "Match the informal greetings.",
         "pairs": [
           {
             "fijian": "Bula!",
@@ -9455,7 +9455,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit24-m-19",
-        "prompt": "What does 'Bula!' mean in Dialogue 2?",
+        "prompt": "Someone calls out 'Bula!' as you pass. What are they saying?",
         "choices": [
           "Goodbye",
           "Thank you",
@@ -9503,7 +9503,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit24-m-22",
-        "prompt": "What does 'Yeah! Me too.' translate to (Dialogue 2)?",
+        "prompt": "How do you say 'Yeah! Me too.'?",
         "choices": [
           "Io, o yau talega.",
           "Au la'i taoni.",
@@ -9511,7 +9511,7 @@ const LESSONS = {
           "Bula!"
         ],
         "answer": 0,
-        "explanation": "The same phrase as in Dialogue 1.",
+        "explanation": "Io = yes, o yau = me, talega = also.",
         "sources": [
           "[14]"
         ]
@@ -9823,7 +9823,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit24-m-42",
-        "prompt": "What does 'Oni' mean in the vocabulary list?",
+        "prompt": "What does 'Oni' mean?",
         "choices": [
           "you (plural/formal)",
           "I, me",
@@ -9991,7 +9991,7 @@ const LESSONS = {
           "the word for 'town'"
         ],
         "answer": 2,
-        "explanation": "The manual lists sa as a verb marker.",
+        "explanation": "sa goes before the verb and emphasizes the action done.",
         "sources": [
           "[14]"
         ]
@@ -10357,7 +10357,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit25-m-1",
-        "prompt": "Match the Dialogue 3 lines (morning greeting).",
+        "prompt": "Match the morning greeting lines.",
         "pairs": [
           {
             "fijian": "(Ni) Yadra!",
@@ -10380,7 +10380,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit25-m-2",
-        "prompt": "Match the Dialogue 3 lines.",
+        "prompt": "Match the lines about where you're going.",
         "pairs": [
           {
             "fijian": "Daumaka tiko! O kemuni (iko)?",
@@ -10402,12 +10402,12 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Dialogue 3 about travel."
+        "explanation": "la'i and lako both mean 'go'."
       },
       {
         "type": "matching",
         "id": "unit25-m-3",
-        "prompt": "Match the Dialogue 3 closing lines.",
+        "prompt": "Match the closing lines.",
         "pairs": [
           {
             "fijian": "Au lesu mai na sitoa",
@@ -10438,7 +10438,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit25-m-4",
-        "prompt": "Match the name dialogue lines.",
+        "prompt": "Match the lines about names.",
         "pairs": [
           {
             "fijian": "O cei beka na yacamu (ni)?",
@@ -10469,7 +10469,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit25-m-5",
-        "prompt": "Match the name dialogue lines.",
+        "prompt": "Match the lines about names.",
         "pairs": [
           {
             "fijian": "O cei?",
@@ -11029,7 +11029,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit25-m-36",
-        "prompt": "What does 'sega' mean in the vocabulary list?",
+        "prompt": "What does 'sega' mean?",
         "choices": [
           "yes",
           "who",
@@ -11045,15 +11045,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit25-m-37",
-        "prompt": "In 'Au lako tiko i Nausori', what kind of word is 'i'?",
+        "prompt": "Which word fills the gap? 'Au lako tiko ___ Nausori.' (I'm going to Nausori.)",
         "choices": [
-          "a subject pronoun",
-          "a preposition before the place",
-          "a verb",
-          "a noun"
+          "na",
+          "i",
+          "o",
+          "e"
         ],
         "answer": 1,
-        "explanation": "Structure: pronoun + verb + tiko + preposition + noun.",
+        "explanation": "i goes before the place you are going to.",
         "sources": [
           "[14]"
         ]
@@ -11061,7 +11061,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit25-m-38",
-        "prompt": "In the structure 'Au lesu mai na sitoa', which word is the subject pronoun?",
+        "prompt": "In 'Au lesu mai na sitoa' (I'm returning from the store), which word means 'I'?",
         "choices": [
           "Au",
           "lesu",
@@ -11069,7 +11069,7 @@ const LESSONS = {
           "sitoa"
         ],
         "answer": 0,
-        "explanation": "Au is the subject pronoun.",
+        "explanation": "Au means 'I' and comes before the verb.",
         "sources": [
           "[14]"
         ]
@@ -11248,7 +11248,7 @@ const LESSONS = {
         "prompt": "Oni la'i ___?",
         "translation": "Where are you going?",
         "answer": "vei",
-        "explanation": "Activity 1B: the missing word is vei.",
+        "explanation": "vei = where.",
         "sources": [
           "[14]"
         ]
@@ -11259,7 +11259,7 @@ const LESSONS = {
         "prompt": "Oni ___ vinaka tiko?",
         "translation": "How are you? (formal)",
         "answer": "bulabula",
-        "explanation": "Activity 1B: Oni bulabula vinaka tiko?",
+        "explanation": "bulabula vinaka = well, in good health.",
         "sources": [
           "[14]"
         ]
@@ -11270,7 +11270,7 @@ const LESSONS = {
         "prompt": "Au ___ cakacaka.",
         "translation": "I'm going to work.",
         "answer": "la'i",
-        "explanation": "Activity 1B: Au la'i cakacaka.",
+        "explanation": "la'i = go (to).",
         "sources": [
           "[14]"
         ]
@@ -11281,7 +11281,7 @@ const LESSONS = {
         "prompt": "Io, au ___ vinaka tiko.",
         "translation": "Yes, I'm fine.",
         "answer": "bula",
-        "explanation": "Activity 1B: Io, au bula vinaka tiko.",
+        "explanation": "bula vinaka = well, fine.",
         "sources": [
           "[14]"
         ]
@@ -11292,7 +11292,7 @@ const LESSONS = {
         "prompt": "O Maikeli na ___.",
         "translation": "Michael is his name.",
         "answer": "yacana",
-        "explanation": "Activity B: yacana fills the blank.",
+        "explanation": "yacana = his/her name.",
         "sources": [
           "[14]"
         ]
@@ -11303,7 +11303,7 @@ const LESSONS = {
         "prompt": "Tukuna ___ mada.",
         "translation": "Say it again please.",
         "answer": "tale",
-        "explanation": "Activity B: tale fills the blank.",
+        "explanation": "tale = again.",
         "sources": [
           "[14]"
         ]
@@ -11314,7 +11314,7 @@ const LESSONS = {
         "prompt": "E ___ na leqa.",
         "translation": "No problem.",
         "answer": "sega",
-        "explanation": "Activity B: sega fills the blank.",
+        "explanation": "sega = no, none.",
         "sources": [
           "[14]"
         ]
@@ -11325,7 +11325,7 @@ const LESSONS = {
         "prompt": "Sa ___.",
         "translation": "Good (thank you).",
         "answer": "vinaka",
-        "explanation": "Activity B: vinaka fills the blank.",
+        "explanation": "vinaka = good.",
         "sources": [
           "[14]"
         ]
@@ -11571,7 +11571,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit26-m-4",
-        "prompt": "Match the Dialogue 1 questions.",
+        "prompt": "Match the questions.",
         "pairs": [
           {
             "fijian": "Na cava (beka) qo?",
@@ -11598,7 +11598,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit26-m-5",
-        "prompt": "Match the Dialogue 1 answers.",
+        "prompt": "Match the answers.",
         "pairs": [
           {
             "fijian": "Oqori na peni.",
@@ -11625,7 +11625,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit26-m-6",
-        "prompt": "Match the Dialogue 1 requests.",
+        "prompt": "Match the requests.",
         "pairs": [
           {
             "fijian": "Tukuna tale mada!",
@@ -12123,15 +12123,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit26-m-36",
-        "prompt": "What are 'common nouns'?",
+        "prompt": "Which is right for 'the house'?",
         "choices": [
-          "Only names of people",
-          "All nouns which are not names",
-          "Only names of places",
-          "Only verbs"
+          "o vale",
+          "na vale",
+          "e vale",
+          "vale na"
         ],
         "answer": 1,
-        "explanation": "They are the general words.",
+        "explanation": "na goes before nouns that are not names.",
         "sources": [
           "[14]"
         ]
@@ -12219,7 +12219,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit26-m-42",
-        "prompt": "Which word is the 'softner' in the question?",
+        "prompt": "In 'Na cava beka qo?', which word makes the question softer and more polite?",
         "choices": [
           "na",
           "cava",
@@ -12235,7 +12235,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit26-m-43",
-        "prompt": "Select the appropriate answer to 'Sa vakacava tiko?'",
+        "prompt": "Someone asks 'Sa vakacava tiko?' (How are you?). Which answer fits?",
         "choices": [
           "O Maciu",
           "Oqo na ivolanivuli",
@@ -12243,7 +12243,7 @@ const LESSONS = {
           "Oqori na peni"
         ],
         "answer": 2,
-        "explanation": "Practice 3D answers 'How are you?' with Daumaka tiko.",
+        "explanation": "Daumaka tiko answers 'How are you?'.",
         "sources": [
           "[14]"
         ]
@@ -12251,7 +12251,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit26-m-44",
-        "prompt": "Select the appropriate answer to 'O cei na yacana?'",
+        "prompt": "Someone asks 'O cei na yacana?' (What's his/her name?). Which answer fits?",
         "choices": [
           "Daumaka tiko",
           "O Maciu",
@@ -12339,7 +12339,7 @@ const LESSONS = {
           "beka"
         ],
         "answer": "Na ivola cava beka qo",
-        "explanation": "Practice 3C: unscrambled question.",
+        "explanation": "ivola = book, cava = what, qo = this.",
         "sources": [
           "[14]"
         ]
@@ -12357,7 +12357,7 @@ const LESSONS = {
           "na"
         ],
         "answer": "E dua na vale",
-        "explanation": "Practice 3C: e dua na vale.",
+        "explanation": "e dua na = one.",
         "sources": [
           "[14]"
         ]
@@ -12375,7 +12375,7 @@ const LESSONS = {
           "beka"
         ],
         "answer": "Na cava beka qori",
-        "explanation": "Practice 3C: unscrambled question.",
+        "explanation": "qori = that, near the listener.",
         "sources": [
           "[14]"
         ]
@@ -12393,7 +12393,7 @@ const LESSONS = {
           "beka"
         ],
         "answer": "Na cava beka ya",
-        "explanation": "Practice 3C: unscrambled question.",
+        "explanation": "ya = that, away from both of you.",
         "sources": [
           "[14]"
         ]
@@ -12410,7 +12410,7 @@ const LESSONS = {
           "mada"
         ],
         "answer": "Vosa mada vakamalua",
-        "explanation": "Practice 3C: unscrambled request.",
+        "explanation": "vosa = speak, vakamalua = slowly.",
         "sources": [
           "[14]"
         ]
@@ -12421,7 +12421,7 @@ const LESSONS = {
         "prompt": "Na cava ___ qo?",
         "translation": "What (perhaps) is this?",
         "answer": "beka",
-        "explanation": "Practice 3B: beka softens the question.",
+        "explanation": "beka softens the question.",
         "sources": [
           "[14]"
         ]
@@ -12432,7 +12432,7 @@ const LESSONS = {
         "prompt": "Tukuna ___ mada.",
         "translation": "Say it again please.",
         "answer": "tale",
-        "explanation": "Practice 3B: tale means again.",
+        "explanation": "tale = again.",
         "sources": [
           "[14]"
         ]
@@ -12443,7 +12443,7 @@ const LESSONS = {
         "prompt": "___ mada vakamalua.",
         "translation": "Please speak slowly.",
         "answer": "Vosa",
-        "explanation": "Practice 3B: vosa is speak.",
+        "explanation": "vosa = speak.",
         "sources": [
           "[14]"
         ]
@@ -12454,7 +12454,7 @@ const LESSONS = {
         "prompt": "Vinaka na ___.",
         "translation": "Thank you for your help.",
         "answer": "veivuke",
-        "explanation": "Practice 3B: veivuke is the help.",
+        "explanation": "veivuke = help.",
         "sources": [
           "[14]"
         ]
@@ -12666,7 +12666,7 @@ const LESSONS = {
         "type": "matching",
         "id": "unit27-m-4",
         "pairType": "reply",
-        "prompt": "Match each question with its answer (dialogue).",
+        "prompt": "Match each question with its answer.",
         "pairs": [
           {
             "fijian": "Lako mai, kana!",
@@ -12684,13 +12684,13 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Dialogue 1 pairs of lines."
+        "explanation": "Each answer replies to the line beside it."
       },
       {
         "type": "matching",
         "id": "unit27-m-5",
         "pairType": "reply",
-        "prompt": "Match each question with its answer (dialogue 2).",
+        "prompt": "Match each question with its answer.",
         "pairs": [
           {
             "fijian": "Au via kana!",
@@ -12712,7 +12712,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Dialogue 2 pairs of lines."
+        "explanation": "Each answer replies to the line beside it."
       },
       {
         "type": "matching",
@@ -13049,7 +13049,7 @@ const LESSONS = {
           "Moce"
         ],
         "answer": 0,
-        "explanation": "The manual says to say Io, then kerekere.",
+        "explanation": "Say Io, then kerekere.",
         "sources": [
           "[14]"
         ]
@@ -13265,7 +13265,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit27-m-39",
-        "prompt": "Which word is 'walk' in the spelling list?",
+        "prompt": "Which word means 'walk'?",
         "choices": [
           "dredre",
           "sogota",
@@ -13281,7 +13281,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit27-m-40",
-        "prompt": "Which word is 'laugh'?",
+        "prompt": "Which word means 'laugh'?",
         "choices": [
           "taubale",
           "dredre",
@@ -13297,7 +13297,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit27-m-41",
-        "prompt": "Which word is 'to close'?",
+        "prompt": "Which word means 'to close'?",
         "choices": [
           "sogota",
           "taubale",
@@ -13755,7 +13755,7 @@ const LESSONS = {
       {
         "type": "matching",
         "id": "unit28-m-5",
-        "prompt": "Match the words with the meanings (Practice 5B).",
+        "prompt": "Match the words with the meanings.",
         "pairs": [
           {
             "fijian": "cakacaka",
@@ -13791,7 +13791,7 @@ const LESSONS = {
         "type": "matching",
         "id": "unit28-m-6",
         "pairType": "reply",
-        "prompt": "Match the questions with the answers (Dialogue).",
+        "prompt": "Match the questions with the answers.",
         "pairs": [
           {
             "fijian": "O (ni) lai vei?",
@@ -14364,15 +14364,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit28-m-40",
-        "prompt": "What does the word 'sega' do in 'Sega'?",
+        "prompt": "How do you answer 'No' in Fijian?",
         "choices": [
-          "It means where",
-          "It means yes",
-          "It means no",
-          "It means busy"
+          "Io",
+          "Vei",
+          "Sega",
+          "Osooso"
         ],
         "answer": 2,
-        "explanation": "sega is no.",
+        "explanation": "Sega means 'no'.",
         "sources": [
           "[14]"
         ]
@@ -14380,15 +14380,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit28-m-41",
-        "prompt": "In the Bible language, the proper noun article 'o' becomes:",
+        "prompt": "Which word goes before a person's name, as in '___ Maciu'?",
         "choices": [
-          "na",
-          "ko",
-          "i",
-          "e"
+          "Na",
+          "O",
+          "I",
+          "E"
         ],
         "answer": 1,
-        "explanation": "The manual says 'o' (or in the Bible language 'ko').",
+        "explanation": "o goes before the names of people.",
         "sources": [
           "[14]"
         ]
@@ -15452,7 +15452,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit29-m-39",
-        "prompt": "Which word in 'O cei beka na yaca i tamamu?' is the possessive marker?",
+        "prompt": "Which word fills the gap? 'Na yaca ___ tamaqu' (my father's name)",
         "choices": [
           "i",
           "na",
@@ -15468,15 +15468,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit29-m-40",
-        "prompt": "Which word is the proper noun article in 'Na yaca i tamaqu o William'?",
+        "prompt": "Which word fills the gap? 'Na yaca i tamaqu ___ William.' (My father's name is William.)",
         "choices": [
           "na",
           "i",
-          "qu",
+          "e",
           "o"
         ],
         "answer": 3,
-        "explanation": "o precedes names.",
+        "explanation": "o goes before names.",
         "sources": [
           "[14]"
         ]
@@ -15580,7 +15580,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit29-m-47",
-        "prompt": "Practice 7: 'O cei o Maciu? E ___na Sera.' (He is Sera's husband)",
+        "prompt": "'O cei o Maciu? E ___na Sera.' (He is Sera's husband)",
         "choices": [
           "wati",
           "tina",
@@ -15596,7 +15596,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit29-m-48",
-        "prompt": "Practice 7: 'O cei o Sera? E ___na Daiana.' (She is Diana's mother)",
+        "prompt": "'O cei o Sera? E ___na Daiana.' (She is Diana's mother)",
         "choices": [
           "wati",
           "gane",
@@ -15612,7 +15612,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit29-m-49",
-        "prompt": "Practice 7: 'O cei o Daiana? E ___na Maikeli.' (She is Maikeli's sister)",
+        "prompt": "'O cei o Daiana? E ___na Maikeli.' (She is Maikeli's sister)",
         "choices": [
           "taci",
           "wati",
@@ -15628,7 +15628,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit29-m-50",
-        "prompt": "Practice 7: 'O cei o Etuate? E ___na Tomasi.' (He is Tomasi's brother)",
+        "prompt": "'O cei o Etuate? E ___na Tomasi.' (He is Tomasi's brother)",
         "choices": [
           "gane",
           "taci",
@@ -15644,7 +15644,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit29-m-51",
-        "prompt": "Practice 7: 'O cei o Maciu? E ___na Etuate.' (He is Etuate's grandfather)",
+        "prompt": "'O cei o Maciu? E ___na Etuate.' (He is Etuate's grandfather)",
         "choices": [
           "bu",
           "tina",
@@ -15827,10 +15827,10 @@ const LESSONS = {
       {
         "type": "cloze",
         "id": "unit29-m-64",
-        "prompt": "Na yaca i tamaqu o ___.",
+        "prompt": "Na yaca i ___ o William.",
         "translation": "My father's name is William.",
-        "answer": "William",
-        "explanation": "The name follows the proper noun article o.",
+        "answer": "tamaqu",
+        "explanation": "tama 'father' + -qu 'my' = tamaqu.",
         "sources": [
           "[14]"
         ]
@@ -16063,7 +16063,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -16090,7 +16090,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -16121,12 +16121,12 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
         "id": "unit30-m-4",
-        "prompt": "Match the dialogue lines.",
+        "prompt": "Match the lines with the English.",
         "pairs": [
           {
             "fijian": "Au la'i Serea.",
@@ -16152,7 +16152,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "multiple_choice",
@@ -16165,7 +16165,7 @@ const LESSONS = {
           "I'm getting off here."
         ],
         "answer": 1,
-        "explanation": "Dialogue 1 line A: 'Are you going to Nausori?'",
+        "explanation": "la'i = go (to).",
         "sources": [
           "[14]"
         ]
@@ -16181,7 +16181,7 @@ const LESSONS = {
           "Not yet."
         ],
         "answer": 0,
-        "explanation": "The manual glosses 'Sa voleka?' as 'Is it getting close?'",
+        "explanation": "'Sa voleka?' = 'Is it getting close?'.",
         "sources": [
           "[14]"
         ]
@@ -16261,7 +16261,7 @@ const LESSONS = {
           "Is this Sawani?"
         ],
         "answer": 3,
-        "explanation": "The manual translates it 'Is this Sawani?'",
+        "explanation": "'Qo beka o Sawani?' = 'Is this Sawani?'.",
         "sources": [
           "[14]"
         ]
@@ -16277,7 +16277,7 @@ const LESSONS = {
           "Where's the bus stop?"
         ],
         "answer": 2,
-        "explanation": "The manual translates it 'Does this bus go to Matailobau?'",
+        "explanation": "'E lako beka i Matailobau na basi qo?' = 'Does this bus go to Matailobau?'.",
         "sources": [
           "[14]"
         ]
@@ -16341,7 +16341,7 @@ const LESSONS = {
           "Not yet."
         ],
         "answer": 2,
-        "explanation": "The manual glosses it 'Two dollars.'",
+        "explanation": "'E ya rua na dola.' = 'Two dollars.'.",
         "sources": [
           "[14]"
         ]
@@ -16357,7 +16357,7 @@ const LESSONS = {
           "Oni la'i vei?"
         ],
         "answer": 1,
-        "explanation": "The manual gives 'I vei na ikelekele ni basi?'",
+        "explanation": "'I vei na ikelekele ni basi?' = 'Where's the bus stand/bus stop?'.",
         "sources": [
           "[14]"
         ]
@@ -16373,7 +16373,7 @@ const LESSONS = {
           "E vica na ivodovodo?"
         ],
         "answer": 0,
-        "explanation": "The manual gives 'I vei na sala i Nadi?'",
+        "explanation": "'I vei na sala i Nadi?' = 'How do I get to Nadi?'.",
         "sources": [
           "[14]"
         ]
@@ -16389,7 +16389,7 @@ const LESSONS = {
           "beka"
         ],
         "answer": 3,
-        "explanation": "The manual: 'beka' is used when we ask questions politely; without it you sound rude and forceful.",
+        "explanation": "'beka' is used when we ask questions politely; without it you sound rude and forceful.",
         "sources": [
           "[14]"
         ]
@@ -16397,7 +16397,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit30-m-20",
-        "prompt": "In Fijian, 'lai' means the same as which pair?",
+        "prompt": "In 'Au lai Nausori', what is 'lai' short for?",
         "choices": [
           "sa oti",
           "e se yawa",
@@ -16405,7 +16405,7 @@ const LESSONS = {
           "qo beka"
         ],
         "answer": 2,
-        "explanation": "'Lai, lako ki or lako i' means 'go to'.",
+        "explanation": "lai is short for lako ki or lako i, 'go to'.",
         "sources": [
           "[14]"
         ]
@@ -16413,15 +16413,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit30-m-21",
-        "prompt": "How does the manual say a yes/no question without a question word is shown?",
+        "prompt": "How do you turn 'E yawa.' (It's far.) into 'Is it far?'",
         "choices": [
-          "By adding 'beka' only",
-          "By intonation",
-          "By adding the verb 'to be'",
-          "By dropping the subject"
+          "Add a word for 'is'",
+          "Say it with question intonation",
+          "Drop the e",
+          "Put na in front"
         ],
         "answer": 1,
-        "explanation": "Grammar focus: 'Questions without question words, intonation is used.'",
+        "explanation": "Without a question word, your voice makes it a question: E yawa?",
         "sources": [
           "[14]"
         ]
@@ -16485,7 +16485,7 @@ const LESSONS = {
           "E vica na ivodavoda?"
         ],
         "answer": 1,
-        "explanation": "Homework D: the article is 'na': E vica na ivodovodo?",
+        "explanation": "The article is na: E vica na ivodovodo?",
         "sources": [
           "[14]"
         ]
@@ -16501,7 +16501,7 @@ const LESSONS = {
           "E voleki?"
         ],
         "answer": 0,
-        "explanation": "Homework D: the word is 'voleka' (near).",
+        "explanation": "The word is voleka (near).",
         "sources": [
           "[14]"
         ]
@@ -16562,7 +16562,7 @@ const LESSONS = {
           "qo"
         ],
         "answer": "I vei na ikelekele ni basi?",
-        "explanation": "Homework C unscramble: I vei na ikelekele ni basi?",
+        "explanation": "i vei = where; ikelekele ni basi = bus stop.",
         "sources": [
           "[14]"
         ]
@@ -16579,7 +16579,7 @@ const LESSONS = {
           "sobu"
         ],
         "answer": "Au la'i Serea.",
-        "explanation": "Dialogue 1: Au la'i Serea.",
+        "explanation": "la'i = go (to).",
         "sources": [
           "[14]"
         ]
@@ -16630,7 +16630,7 @@ const LESSONS = {
         "prompt": "Au ___ sobu i ke.",
         "translation": "I'm getting off here.",
         "answer": "sa",
-        "explanation": "Homework B: Au sa sobu i ke.",
+        "explanation": "sa shows it is happening now; sobu = get off.",
         "sources": [
           "[14]"
         ]
@@ -16652,7 +16652,7 @@ const LESSONS = {
         "prompt": "Sega, au ___ Vunidawa.",
         "translation": "No, I'm going to Vunidawa.",
         "answer": "la'i",
-        "explanation": "Dialogue 1: Sega, au la'i Vunidawa.",
+        "explanation": "la'i = go (to).",
         "sources": [
           "[14]"
         ]
@@ -16844,7 +16844,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -16871,7 +16871,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -16898,7 +16898,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -16925,7 +16925,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -16960,7 +16960,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -16995,7 +16995,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -17030,7 +17030,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -17065,7 +17065,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -17092,7 +17092,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "multiple_choice",
@@ -17265,7 +17265,7 @@ const LESSONS = {
           "vakacava"
         ],
         "answer": 3,
-        "explanation": "The manual: question word 'vakacava' (how).",
+        "explanation": "question word 'vakacava' (how).",
         "sources": [
           "[14]"
         ]
@@ -17345,8 +17345,10 @@ const LESSONS = {
           "ga"
         ],
         "answer": 2,
-        "explanation": "The manual: a = past tense marker.",
-        "choiceNotes": { "na": "na marks the future tense." },
+        "explanation": "a = past tense marker.",
+        "choiceNotes": {
+          "na": "na marks the future tense."
+        },
         "sources": [
           "[14]"
         ]
@@ -17490,7 +17492,7 @@ const LESSONS = {
           "The wind is blowing"
         ],
         "answer": 1,
-        "explanation": "The manual's gloss: There was lightening.",
+        "explanation": "'E a lidi na yaseyase' = 'There was lightening'.",
         "sources": [
           "[14]"
         ]
@@ -17594,15 +17596,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit31-m-41",
-        "prompt": "Practice 4 (dina or lasu): 'E cila na vula.' The moon is shining.",
+        "prompt": "What does 'E cila na vula.' mean?",
         "choices": [
-          "lasu (false)",
-          "it means the sun",
-          "dina (true)",
-          "it is a question"
+          "The sun is shining.",
+          "The wind is blowing.",
+          "The moon is shining.",
+          "It is drizzling."
         ],
         "answer": 2,
-        "explanation": "cila na siga/kalokalo/vula: the sun, stars or moon shine.",
+        "explanation": "cila = to shine; vula = moon.",
         "sources": [
           "[14]"
         ]
@@ -17610,15 +17612,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit31-m-42",
-        "prompt": "Practice 4 (dina or lasu): 'E mirimiri na siga.'",
+        "prompt": "What does 'E mirimiri na uca' tell you about the rain?",
         "choices": [
-          "dina (true)",
-          "lasu (false)",
-          "dina, it is heavy rain",
-          "it is a question"
+          "It is drizzling",
+          "It has stopped",
+          "It is a storm",
+          "It is snowing"
         ],
-        "answer": 1,
-        "explanation": "mirimiri describes drizzling rain, not the sun.",
+        "answer": 0,
+        "explanation": "mirimiri describes drizzling rain.",
         "sources": [
           "[14]"
         ]
@@ -17626,15 +17628,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit31-m-43",
-        "prompt": "Practice 4 (dina or lasu): 'E cila na cagi.'",
+        "prompt": "Which means 'The wind is blowing'?",
         "choices": [
-          "lasu (false)",
-          "dina (true)",
-          "dina, the wind shines",
-          "it means the rain"
+          "E liwa na cagi.",
+          "E cila na cagi.",
+          "E tau na cagi.",
+          "E liwa na uca."
         ],
         "answer": 0,
-        "explanation": "cila goes with siga, kalokalo or vula; the wind blows (liwa).",
+        "explanation": "liwa is for the wind; cila is for the sun, moon and stars; tau is for rain.",
         "sources": [
           "[14]"
         ]
@@ -17642,7 +17644,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit31-m-44",
-        "prompt": "What does 'dina se lasu' ask you to decide?",
+        "prompt": "What does 'dina se lasu' mean?",
         "choices": [
           "day or night",
           "hot or cold",
@@ -17650,7 +17652,7 @@ const LESSONS = {
           "true or false"
         ],
         "answer": 3,
-        "explanation": "Practice 4: True or False (dina se lasu).",
+        "explanation": "dina = true, se = or, lasu = false.",
         "sources": [
           "[14]"
         ]
@@ -17938,7 +17940,7 @@ const LESSONS = {
           "How different?"
         ],
         "answer": 1,
-        "explanation": "Jeff's answer in the dialogue.",
+        "explanation": "sega = no; duidui = different.",
         "sources": [
           "[14]"
         ]
@@ -17978,7 +17980,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit31-m-69",
-        "prompt": "What does 'E tautauvata kei na draki i Viti?' ask in the dialogue?",
+        "prompt": "What does 'E tautauvata kei na draki i Viti?' ask?",
         "choices": [
           "Is it different from America?",
           "How is Fiji?",
@@ -17986,7 +17988,7 @@ const LESSONS = {
           "Is it cold in Fiji?"
         ],
         "answer": 2,
-        "explanation": "Jo asks Jeff: is it the same as in Fiji?",
+        "explanation": "tautauvata = the same; kei na draki i Viti = with the weather in Fiji.",
         "sources": [
           "[14]"
         ]
@@ -17994,7 +17996,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit31-m-70",
-        "prompt": "In the dialogue, what does Emosi say about yesterday's afternoon?",
+        "prompt": "Emosi says of yesterday afternoon: 'E a taubi na uca ka bula talega na cagi.' What was it like?",
         "choices": [
           "It snowed",
           "It rained and was windy",
@@ -18010,7 +18012,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit31-m-71",
-        "prompt": "In the dialogue, 'E dau lutu na uca cevata ena vula i batabata' says what about America?",
+        "prompt": "Someone says of America: 'E dau lutu na uca cevata ena vula i batabata.' What do they mean?",
         "choices": [
           "It sometimes snows",
           "It is always hot",
@@ -18018,7 +18020,7 @@ const LESSONS = {
           "It is humid"
         ],
         "answer": 0,
-        "explanation": "uca cevata = snow; the dialogue says it snows and is very cold in America.",
+        "explanation": "uca cevata = snow; dau = usually; vula i batabata = the cold season.",
         "sources": [
           "[14]"
         ]
@@ -18116,10 +18118,10 @@ const LESSONS = {
       {
         "type": "cloze",
         "id": "unit31-m-78",
-        "prompt": "Vakacava na draki mai ___?",
+        "prompt": "Vakacava na ___ mai Merika?",
         "translation": "What's the weather like in America?",
-        "answer": "Merika",
-        "explanation": "Jo's question to Jeff.",
+        "answer": "draki",
+        "explanation": "draki = weather.",
         "sources": [
           "[14]"
         ]
@@ -18189,7 +18191,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -18220,7 +18222,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -18251,7 +18253,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -18282,7 +18284,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -18317,7 +18319,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -18344,7 +18346,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -18375,7 +18377,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -18402,7 +18404,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "multiple_choice",
@@ -19093,7 +19095,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit32-m-56",
-        "prompt": "Which possessive is used in 'I have two trucks'?",
+        "prompt": "Which word fills the gap? 'E rua na ___ lori.' (I have two trucks.)",
         "choices": [
           "nomu",
           "noqu",
@@ -19109,7 +19111,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit32-m-57",
-        "prompt": "Which possessive is used in 'You have one dog'?",
+        "prompt": "Which word fills the gap? 'E dua na ___ koli.' (You have one dog.)",
         "choices": [
           "nomu",
           "noqu",
@@ -19125,7 +19127,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit32-m-58",
-        "prompt": "Which possessive is used in 'She has three phones'?",
+        "prompt": "Which word fills the gap? 'E tolu na ___ talevoni.' (She has three phones.)",
         "choices": [
           "noqu",
           "nomu",
@@ -19727,7 +19729,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19750,7 +19752,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19785,7 +19787,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19820,7 +19822,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19855,7 +19857,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19890,7 +19892,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19925,7 +19927,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19956,7 +19958,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -19987,7 +19989,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -20018,12 +20020,12 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
         "id": "unit33-m-11",
-        "prompt": "Match the birthday dialogue.",
+        "prompt": "Match the birthday questions and answers.",
         "pairs": [
           {
             "fijian": "O sa yabaki vica?",
@@ -20045,7 +20047,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "multiple_choice",
@@ -21539,7 +21541,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -21570,7 +21572,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -21601,7 +21603,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -21632,7 +21634,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -21663,7 +21665,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -21694,7 +21696,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -21725,7 +21727,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -21752,12 +21754,12 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
         "id": "unit34-m-9",
-        "prompt": "Match the dialogue lines.",
+        "prompt": "Match the lines with the English.",
         "pairs": [
           {
             "fijian": "Na cava o dau cakava ena nomu gauna galala?",
@@ -21783,7 +21785,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "multiple_choice",
@@ -21956,7 +21958,7 @@ const LESSONS = {
           "Anybody home?"
         ],
         "answer": 3,
-        "explanation": "The manual translates it: Anybody home?",
+        "explanation": "'E dua beka e tiko i vale?' = 'Anybody home?'.",
         "sources": [
           "[14]"
         ]
@@ -21972,7 +21974,7 @@ const LESSONS = {
           "Gole na imatau."
         ],
         "answer": 2,
-        "explanation": "The manual gives: Au sa lako sara ga qo.",
+        "explanation": "'Au sa lako sara ga qo.' = 'I'm going now. (immediately act on)'.",
         "sources": [
           "[14]"
         ]
@@ -21988,7 +21990,7 @@ const LESSONS = {
           "What place is this?"
         ],
         "answer": 1,
-        "explanation": "The manual translates it: Can I help you?",
+        "explanation": "'Me'u vukei iko?' = 'Can I help you?'.",
         "sources": [
           "[14]"
         ]
@@ -22004,7 +22006,7 @@ const LESSONS = {
           "What's the name of this village?"
         ],
         "answer": 0,
-        "explanation": "The manual translates it: It's getting late (in the night)",
+        "explanation": "'Sa bogi levu.' = 'It's getting late (in the night)'.",
         "sources": [
           "[14]"
         ]
@@ -22020,7 +22022,7 @@ const LESSONS = {
           "E rawa beka ni'u curu yani?"
         ],
         "answer": 3,
-        "explanation": "The manual gives: E rawa beka ni'u curu yani?",
+        "explanation": "'E rawa beka ni'u curu yani?' = 'Can I come in?'.",
         "sources": [
           "[14]"
         ]
@@ -22036,7 +22038,7 @@ const LESSONS = {
           "Excuse me./ I'm sorry."
         ],
         "answer": 2,
-        "explanation": "The manual translates it: Please, sit down.",
+        "explanation": "'Dabe mada.' = 'Please, sit down.'.",
         "sources": [
           "[14]"
         ]
@@ -22052,7 +22054,7 @@ const LESSONS = {
           "I beg you pardon. (To get someone's attention)"
         ],
         "answer": 1,
-        "explanation": "The manual translates it: We'll meet again later.",
+        "explanation": "'Daru qai sota tale.' = 'We'll meet again later.'.",
         "sources": [
           "[14]"
         ]
@@ -22068,7 +22070,7 @@ const LESSONS = {
           "Vosota."
         ],
         "answer": 0,
-        "explanation": "The manual gives: O lako beka i nakoro?",
+        "explanation": "'O lako beka i nakoro?' = 'Are you going to the village?'.",
         "sources": [
           "[14]"
         ]
@@ -22084,7 +22086,7 @@ const LESSONS = {
           "May I ask you something?"
         ],
         "answer": 3,
-        "explanation": "The manual translates it: May I ask you something?",
+        "explanation": "'Au via tarogi iko ena dua naka.' = 'May I ask you something?'.",
         "sources": [
           "[14]"
         ]
@@ -22100,7 +22102,7 @@ const LESSONS = {
           "Just a minute/ One moment please."
         ],
         "answer": 2,
-        "explanation": "The manual translates it: Please show me the place.",
+        "explanation": "'O rawa ni vakaraitaka vei au na vanua e tiko kina?' = 'Please show me the place.'.",
         "sources": [
           "[14]"
         ]
@@ -22116,7 +22118,7 @@ const LESSONS = {
           "Tilou (Jilou)."
         ],
         "answer": 1,
-        "explanation": "The manual gives: E tiko ena koro e tarava.",
+        "explanation": "'E tiko ena koro e tarava.' = 'It's in the next village.'.",
         "sources": [
           "[14]"
         ]
@@ -22132,7 +22134,7 @@ const LESSONS = {
           "I didn't get it."
         ],
         "answer": 0,
-        "explanation": "The manual translates it: Turn to the left.",
+        "explanation": "'Gole na imawi.' = 'Turn to the left.'.",
         "sources": [
           "[14]"
         ]
@@ -22148,7 +22150,7 @@ const LESSONS = {
           "Turn to the right."
         ],
         "answer": 3,
-        "explanation": "The manual translates it: Turn to the right.",
+        "explanation": "'Gole na imatau.' = 'Turn to the right.'.",
         "sources": [
           "[14]"
         ]
@@ -22164,7 +22166,7 @@ const LESSONS = {
           "Mai!"
         ],
         "answer": 2,
-        "explanation": "The manual gives: O cei na vanua qo?",
+        "explanation": "'O cei na vanua qo?' = 'What place is this?'.",
         "sources": [
           "[14]"
         ]
@@ -22180,7 +22182,7 @@ const LESSONS = {
           "Please repeat."
         ],
         "answer": 1,
-        "explanation": "The manual translates it: What's the name of this village?",
+        "explanation": "'O cei na yaca ni koro qo?' = 'What's the name of this village?'.",
         "sources": [
           "[14]"
         ]
@@ -22196,7 +22198,7 @@ const LESSONS = {
           "Anybody home?"
         ],
         "answer": 0,
-        "explanation": "The manual translates it: Where will I get off?",
+        "explanation": "'Au na la'i sobu ivei?' = 'Where will I get off?'.",
         "sources": [
           "[14]"
         ]
@@ -22212,7 +22214,7 @@ const LESSONS = {
           "Vosoti au."
         ],
         "answer": 3,
-        "explanation": "The manual gives: Vosoti au.",
+        "explanation": "'Vosoti au.' = 'Excuse me./ I'm sorry.'.",
         "sources": [
           "[14]"
         ]
@@ -22228,7 +22230,7 @@ const LESSONS = {
           "Can I help you?"
         ],
         "answer": 2,
-        "explanation": "The manual translates it: I beg you pardon. (To get someone's attention)",
+        "explanation": "'Kemuni.' = 'I beg you pardon. (To get someone's attention)'.",
         "sources": [
           "[14]"
         ]
@@ -22244,7 +22246,7 @@ const LESSONS = {
           "Are you going to the village?"
         ],
         "answer": 1,
-        "explanation": "The manual translates it: I'm sorry (for offending, hurting someone)",
+        "explanation": "'Vosota.' = 'I'm sorry (for offending, hurting someone)'.",
         "sources": [
           "[14]"
         ]
@@ -22260,7 +22262,7 @@ const LESSONS = {
           "E rawa beka ni'u curu yani?"
         ],
         "answer": 0,
-        "explanation": "The manual gives: Au sega ni kila.",
+        "explanation": "'Au sega ni kila.' = 'I don't know.'.",
         "sources": [
           "[14]"
         ]
@@ -22276,7 +22278,7 @@ const LESSONS = {
           "Just a minute/ One moment please."
         ],
         "answer": 3,
-        "explanation": "The manual translates it: Just a minute/ One moment please.",
+        "explanation": "'Wawa mada.' = 'Just a minute/ One moment please.'.",
         "sources": [
           "[14]"
         ]
@@ -22292,7 +22294,7 @@ const LESSONS = {
           "We'll meet again later."
         ],
         "answer": 2,
-        "explanation": "The manual translates it: Sorry. (If invading someone's space)",
+        "explanation": "'Tilou (Jilou).' = 'Sorry. (If invading someone's space)'.",
         "sources": [
           "[14]"
         ]
@@ -22308,7 +22310,7 @@ const LESSONS = {
           "O lako beka i nakoro?"
         ],
         "answer": 1,
-        "explanation": "The manual gives: Au sega ni taura rawa.",
+        "explanation": "'Au sega ni taura rawa.' = 'I didn't get it.'.",
         "sources": [
           "[14]"
         ]
@@ -22324,7 +22326,7 @@ const LESSONS = {
           "May I ask you something?"
         ],
         "answer": 0,
-        "explanation": "The manual translates it: Excuse me (may I go past you)?",
+        "explanation": "'Au lako mada yani.' = 'Excuse me (may I go past you)?'.",
         "sources": [
           "[14]"
         ]
@@ -22340,7 +22342,7 @@ const LESSONS = {
           "Sure (you may come past me)!"
         ],
         "answer": 3,
-        "explanation": "The manual translates it: Sure (you may come past me)!",
+        "explanation": "'Mai!' = 'Sure (you may come past me)!'.",
         "sources": [
           "[14]"
         ]
@@ -22356,7 +22358,7 @@ const LESSONS = {
           "E tiko ena koro e tarava."
         ],
         "answer": 2,
-        "explanation": "The manual gives: Tukuna tale mada.",
+        "explanation": "'Tukuna tale mada.' = 'Please repeat.'.",
         "sources": [
           "[14]"
         ]
@@ -22591,15 +22593,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit34-m-60",
-        "prompt": "What is a phrase, according to the manual?",
+        "prompt": "You want a guest to take a seat. What do you say?",
         "choices": [
-          "A single word",
-          "A question word",
-          "A gesture",
-          "A unit of meaning that can be put together to make sentences"
+          "Wawa mada.",
+          "Vosoti au.",
+          "Tukuna tale mada.",
+          "Dabe mada."
         ],
         "answer": 3,
-        "explanation": "Phrases are units of meaning that can be put together to make up sentences.",
+        "explanation": "Dabe mada means 'Please, sit down.'",
         "sources": [
           "[14]"
         ]
@@ -22607,7 +22609,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit34-m-61",
-        "prompt": "In the gestures list, how do you indicate 'yes'?",
+        "prompt": "In Fiji, which gesture means 'yes'?",
         "choices": [
           "Shake head side to side",
           "Wave hand",
@@ -22615,7 +22617,7 @@ const LESSONS = {
           "Finger in circles near head"
         ],
         "answer": 2,
-        "explanation": "Gestures table: yes = raise eyebrows.",
+        "explanation": "Raising the eyebrows means yes.",
         "sources": [
           "[14]"
         ]
@@ -22623,7 +22625,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit34-m-62",
-        "prompt": "In the gestures list, how do you indicate 'money'?",
+        "prompt": "In Fiji, which gesture means 'money'?",
         "choices": [
           "Both palms up",
           "Palm outstretched",
@@ -22631,7 +22633,7 @@ const LESSONS = {
           "Arm stretched out"
         ],
         "answer": 1,
-        "explanation": "Gestures table: money = palm outstretched.",
+        "explanation": "An outstretched palm means money.",
         "sources": [
           "[14]"
         ]
@@ -22639,7 +22641,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit34-m-63",
-        "prompt": "In the gestures list, what does 'both palms up' mean?",
+        "prompt": "In Fiji, what does holding both palms up mean?",
         "choices": [
           "Done, finished",
           "Yes",
@@ -22647,7 +22649,7 @@ const LESSONS = {
           "Goodbye"
         ],
         "answer": 0,
-        "explanation": "Gestures table: done, finished = both palms up.",
+        "explanation": "Both palms up means done, finished.",
         "sources": [
           "[14]"
         ]
@@ -23094,7 +23096,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -23125,12 +23127,12 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
         "id": "unit35-m-3",
-        "prompt": "Match the dialogue lines.",
+        "prompt": "Match the lines with the English.",
         "pairs": [
           {
             "fijian": "Vosoti au!",
@@ -23160,7 +23162,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -23191,7 +23193,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "matching",
@@ -23222,7 +23224,7 @@ const LESSONS = {
         "sources": [
           "[14]"
         ],
-        "explanation": "Matched exactly as printed in the manual."
+        "explanation": "Every pair comes from the iTaukei training manual."
       },
       {
         "type": "multiple_choice",
@@ -23427,7 +23429,7 @@ const LESSONS = {
           "No problem."
         ],
         "answer": 1,
-        "explanation": "Dialogue 1: Vosoti au! = Excuse me!",
+        "explanation": "Vosoti au! = Excuse me!",
         "sources": [
           "[14]"
         ]
@@ -23507,7 +23509,7 @@ const LESSONS = {
           "Sure!"
         ],
         "answer": 0,
-        "explanation": "Dialogue 2: B refuses; the iron is not working.",
+        "explanation": "E ca tu = it is not working.",
         "sources": [
           "[14]"
         ]
@@ -23571,7 +23573,7 @@ const LESSONS = {
           "Do you have a stove?"
         ],
         "answer": 0,
-        "explanation": "Practice 10 expression.",
+        "explanation": "livaliva = electricity; boko = to go out.",
         "sources": [
           "[14]"
         ]
@@ -23627,7 +23629,7 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit35-m-31",
-        "prompt": "What does 'E ca tu' mean literally in the grammar table?",
+        "prompt": "What does 'E ca tu' mean?",
         "choices": [
           "It is not working",
           "It is gone",
@@ -23635,7 +23637,7 @@ const LESSONS = {
           "It is mine"
         ],
         "answer": 0,
-        "explanation": "Subject E + negative word ca + tu: It is not working; there is no auxiliary verb.",
+        "explanation": "ca = bad; tu shows a state that lasts. Together: it is not working.",
         "sources": [
           "[14]"
         ]
@@ -23691,15 +23693,15 @@ const LESSONS = {
       {
         "type": "multiple_choice",
         "id": "unit35-m-35",
-        "prompt": "What is the sentence pattern for asking to borrow?",
+        "prompt": "How do you politely ask to borrow someone's bucket?",
         "choices": [
-          "Polite apology + subject + verb + possessive + noun",
-          "Noun + verb + article",
-          "Question word + number",
-          "Possessive + sega + noun"
+          "Vosoti au! Au kerea nomu vokete!",
+          "Vosoti au! Au kerea noqu vokete!",
+          "Isa! E ca tu nomu vokete!",
+          "Sega na leqa, nomu vokete!"
         ],
         "answer": 0,
-        "explanation": "Vosoti au! Au kerea nomu vokete!",
+        "explanation": "Apologize first, then Au kerea (I ask for) + nomu (your) + the thing.",
         "sources": [
           "[14]"
         ]
@@ -24151,7 +24153,7 @@ const LESSONS = {
           "neck"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"ulu\" as \"head\".",
+        "explanation": "ulu = head.",
         "id": "unit36-m-4",
         "sources": [
           "[14]"
@@ -24167,7 +24169,7 @@ const LESSONS = {
           "daku"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"ucu\" as \"nose\".",
+        "explanation": "ucu = nose.",
         "id": "unit36-m-5",
         "sources": [
           "[14]"
@@ -24183,7 +24185,7 @@ const LESSONS = {
           "mouth"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"gusu\" as \"mouth\".",
+        "explanation": "gusu = mouth.",
         "id": "unit36-m-6",
         "sources": [
           "[14]"
@@ -24199,7 +24201,7 @@ const LESSONS = {
           "domo"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"domo\" as \"neck\".",
+        "explanation": "domo = neck.",
         "id": "unit36-m-7",
         "sources": [
           "[14]"
@@ -24215,7 +24217,7 @@ const LESSONS = {
           "knee"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"daku\" as \"back\".",
+        "explanation": "daku = back.",
         "id": "unit36-m-8",
         "sources": [
           "[14]"
@@ -24231,7 +24233,7 @@ const LESSONS = {
           "yava"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"kete\" as \"stomach\".",
+        "explanation": "kete = stomach.",
         "id": "unit36-m-9",
         "sources": [
           "[14]"
@@ -24247,7 +24249,7 @@ const LESSONS = {
           "hand"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"liga\" as \"hand\".",
+        "explanation": "liga = hand.",
         "id": "unit36-m-10",
         "sources": [
           "[14]"
@@ -24263,7 +24265,7 @@ const LESSONS = {
           "duru"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"duru\" as \"knee\".",
+        "explanation": "duru = knee.",
         "id": "unit36-m-11",
         "sources": [
           "[14]"
@@ -24279,7 +24281,7 @@ const LESSONS = {
           "face"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"yava\" as \"leg\".",
+        "explanation": "yava = leg.",
         "id": "unit36-m-12",
         "sources": [
           "[14]"
@@ -24295,7 +24297,7 @@ const LESSONS = {
           "daliga"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"draunilulu\" as \"hair\".",
+        "explanation": "draunilulu = hair.",
         "id": "unit36-m-13",
         "sources": [
           "[14]"
@@ -24311,7 +24313,7 @@ const LESSONS = {
           "forehead"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"yadre\" as \"forehead\".",
+        "explanation": "yadre = forehead.",
         "id": "unit36-m-14",
         "sources": [
           "[14]"
@@ -24327,7 +24329,7 @@ const LESSONS = {
           "mata"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"mata\" as \"face\".",
+        "explanation": "mata = face.",
         "id": "unit36-m-15",
         "sources": [
           "[14]"
@@ -24343,7 +24345,7 @@ const LESSONS = {
           "nose"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"daliga\" as \"ear\".",
+        "explanation": "daliga = ear.",
         "id": "unit36-m-16",
         "sources": [
           "[14]"
@@ -24359,7 +24361,7 @@ const LESSONS = {
           "gusu"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"balu\" as \"cheek\".",
+        "explanation": "balu = cheek.",
         "id": "unit36-m-17",
         "sources": [
           "[14]"
@@ -24369,7 +24371,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'head'",
         "answer": "ulu",
-        "explanation": "The manual glosses \"ulu\" as \"head\".",
+        "explanation": "ulu = head.",
         "id": "unit36-m-18",
         "sources": [
           "[14]"
@@ -24379,7 +24381,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'stomach'",
         "answer": "kete",
-        "explanation": "The manual glosses \"kete\" as \"stomach\".",
+        "explanation": "kete = stomach.",
         "id": "unit36-m-19",
         "sources": [
           "[14]"
@@ -24389,7 +24391,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'hand'",
         "answer": "liga",
-        "explanation": "The manual glosses \"liga\" as \"hand\".",
+        "explanation": "liga = hand.",
         "id": "unit36-m-20",
         "sources": [
           "[14]"
@@ -24494,7 +24496,7 @@ const LESSONS = {
           "kidney"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"dra\" as \"blood\".",
+        "explanation": "dra = blood.",
         "id": "unit36-m-24",
         "sources": [
           "[14]"
@@ -24510,7 +24512,7 @@ const LESSONS = {
           "yate"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"sui\" as \"bone\".",
+        "explanation": "sui = bone.",
         "id": "unit36-m-25",
         "sources": [
           "[14]"
@@ -24526,7 +24528,7 @@ const LESSONS = {
           "heart"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"uto\" as \"heart\".",
+        "explanation": "uto = heart.",
         "id": "unit36-m-26",
         "sources": [
           "[14]"
@@ -24542,7 +24544,7 @@ const LESSONS = {
           "ivi"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"ivi\" as \"kidney\".",
+        "explanation": "ivi = kidney.",
         "id": "unit36-m-27",
         "sources": [
           "[14]"
@@ -24558,7 +24560,7 @@ const LESSONS = {
           "skin"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"yate\" as \"liver\".",
+        "explanation": "yate = liver.",
         "id": "unit36-m-28",
         "sources": [
           "[14]"
@@ -24574,7 +24576,7 @@ const LESSONS = {
           "bati"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"yatevuso\" as \"lung\".",
+        "explanation": "yatevuso = lung.",
         "id": "unit36-m-29",
         "sources": [
           "[14]"
@@ -24590,7 +24592,7 @@ const LESSONS = {
           "rib"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"saresare\" as \"rib\".",
+        "explanation": "saresare = rib.",
         "id": "unit36-m-30",
         "sources": [
           "[14]"
@@ -24606,7 +24608,7 @@ const LESSONS = {
           "kuli"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"kuli\" as \"skin\".",
+        "explanation": "kuli = skin.",
         "id": "unit36-m-31",
         "sources": [
           "[14]"
@@ -24622,7 +24624,7 @@ const LESSONS = {
           "intestine"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"bati\" as \"teeth\".",
+        "explanation": "bati = teeth.",
         "id": "unit36-m-32",
         "sources": [
           "[14]"
@@ -24638,7 +24640,7 @@ const LESSONS = {
           "mona"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"itilotilo\" as \"throat\".",
+        "explanation": "itilotilo = throat.",
         "id": "unit36-m-33",
         "sources": [
           "[14]"
@@ -24654,7 +24656,7 @@ const LESSONS = {
           "tongue"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"yame\" as \"tongue\".",
+        "explanation": "yame = tongue.",
         "id": "unit36-m-34",
         "sources": [
           "[14]"
@@ -24670,7 +24672,7 @@ const LESSONS = {
           "wawa"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"wawa\" as \"intestine\".",
+        "explanation": "wawa = intestine.",
         "id": "unit36-m-35",
         "sources": [
           "[14]"
@@ -24686,7 +24688,7 @@ const LESSONS = {
           "bone"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"mona\" as \"brains\".",
+        "explanation": "mona = brains.",
         "id": "unit36-m-36",
         "sources": [
           "[14]"
@@ -24702,7 +24704,7 @@ const LESSONS = {
           "uto"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"ua\" as \"veins\".",
+        "explanation": "ua = veins.",
         "id": "unit36-m-37",
         "sources": [
           "[14]"
@@ -24712,7 +24714,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'heart'",
         "answer": "uto",
-        "explanation": "The manual glosses \"uto\" as \"heart\".",
+        "explanation": "uto = heart.",
         "id": "unit36-m-38",
         "sources": [
           "[14]"
@@ -24722,7 +24724,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'liver'",
         "answer": "yate",
-        "explanation": "The manual glosses \"yate\" as \"liver\".",
+        "explanation": "yate = liver.",
         "id": "unit36-m-39",
         "sources": [
           "[14]"
@@ -24759,7 +24761,7 @@ const LESSONS = {
           "oqo"
         ],
         "answer": "Na tiki ni yago cava qo?",
-        "explanation": "Printed as \"What part of the body is this?\" (the, part, of, body, what, this).",
+        "explanation": "tiki = part, yago = body, cava = what, qo = this.",
         "id": "unit36-m-41",
         "sources": [
           "[14]"
@@ -24786,7 +24788,7 @@ const LESSONS = {
           "Kete"
         ],
         "answer": 3,
-        "explanation": "Dialogue 1: Isoa answers \"Kete\" (stomach).",
+        "explanation": "Kete means stomach.",
         "id": "unit36-m-43",
         "sources": [
           "[14]"
@@ -24802,7 +24804,7 @@ const LESSONS = {
           "What sickness do you have?"
         ],
         "answer": 0,
-        "explanation": "Printed gloss: \"What part of the body is this?\"",
+        "explanation": "'Na tiki ni yago cava qo?' = 'What part of the body is this?'.",
         "id": "unit36-m-44",
         "sources": [
           "[14]"
@@ -24866,7 +24868,7 @@ const LESSONS = {
           "-da"
         ],
         "answer": 0,
-        "explanation": "ligaqu is printed as \"my hand\".",
+        "explanation": "liga + -qu = ligaqu, 'my hand'.",
         "id": "unit36-m-48",
         "sources": [
           "[14]"
@@ -25135,7 +25137,7 @@ const LESSONS = {
           "his/ her veins"
         ],
         "answer": 1,
-        "explanation": "Printed gloss: \"our(many) lungs\".",
+        "explanation": "'noda yatevuso' = 'our (many) lungs'.",
         "id": "unit36-m-63",
         "sources": [
           "[14]"
@@ -25167,7 +25169,7 @@ const LESSONS = {
           "our (many) brains"
         ],
         "answer": 0,
-        "explanation": "Printed gloss: \"your (2) brains\".",
+        "explanation": "'nomudrau mona' = 'your (2) brains'.",
         "id": "unit36-m-65",
         "sources": [
           "[14]"
@@ -25183,7 +25185,7 @@ const LESSONS = {
           "their (many) veins"
         ],
         "answer": 2,
-        "explanation": "Printed gloss: \"his/ her veins\".",
+        "explanation": "'nona ua' = 'his/ her veins'.",
         "id": "unit36-m-66",
         "sources": [
           "[14]"
@@ -25193,7 +25195,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'my intestine'",
         "answer": "noqu wawa",
-        "explanation": "Printed example: \"noqu wawa\" = my intestine.",
+        "explanation": "noqu = my; wawa = intestine.",
         "id": "unit36-m-67",
         "sources": [
           "[14]"
@@ -25263,7 +25265,7 @@ const LESSONS = {
           "his/ her head"
         ],
         "answer": 3,
-        "explanation": "Practice 5: uluna = his/ her head.",
+        "explanation": "uluna = his/ her head.",
         "id": "unit36-m-70",
         "sources": [
           "[14]"
@@ -25279,7 +25281,7 @@ const LESSONS = {
           "ulu"
         ],
         "answer": 1,
-        "explanation": "Practice 5: ulumu = your head.",
+        "explanation": "ulumu = your head.",
         "id": "unit36-m-71",
         "sources": [
           "[14]"
@@ -25295,7 +25297,7 @@ const LESSONS = {
           "na uluqu"
         ],
         "answer": 0,
-        "explanation": "Practice 5: oqo na uluqu = this is my head.",
+        "explanation": "oqo na uluqu = this is my head.",
         "id": "unit36-m-72",
         "sources": [
           "[14]"
@@ -25311,7 +25313,7 @@ const LESSONS = {
           "na ulumu"
         ],
         "answer": 2,
-        "explanation": "Practice 5: oya na uluna = that is his/ her head.",
+        "explanation": "oya na uluna = that is his/ her head.",
         "id": "unit36-m-73",
         "sources": [
           "[14]"
@@ -25329,7 +25331,7 @@ const LESSONS = {
           "oqori"
         ],
         "answer": "Oqo na uluqu.",
-        "explanation": "Practice 5: oqo na uluqu = this is my head.",
+        "explanation": "oqo na uluqu = this is my head.",
         "id": "unit36-m-74",
         "sources": [
           "[14]"
@@ -25347,7 +25349,7 @@ const LESSONS = {
           "oya"
         ],
         "answer": "Oqori na ulumu.",
-        "explanation": "Practice 5: oqori na ulumu = that is your head.",
+        "explanation": "oqori na ulumu = that is your head.",
         "id": "unit36-m-75",
         "sources": [
           "[14]"
@@ -25379,7 +25381,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'your head'",
         "answer": "ulumu",
-        "explanation": "Practice 5: ulumu = your head.",
+        "explanation": "ulumu = your head.",
         "id": "unit36-m-78",
         "sources": [
           "[14]"
@@ -25521,7 +25523,7 @@ const LESSONS = {
           "reddish"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"vulaci\" as \"pale\".",
+        "explanation": "vulaci = pale.",
         "id": "unit37-m-3",
         "sources": [
           "[14]"
@@ -25537,7 +25539,7 @@ const LESSONS = {
           "vulaci"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"buno batabata\" as \"cold sweat\".",
+        "explanation": "buno batabata = cold sweat.",
         "id": "unit37-m-4",
         "sources": [
           "[14]"
@@ -25553,7 +25555,7 @@ const LESSONS = {
           "swollen"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"vuce\" as \"swollen\".",
+        "explanation": "vuce = swollen.",
         "id": "unit37-m-5",
         "sources": [
           "[14]"
@@ -25569,7 +25571,7 @@ const LESSONS = {
           "wadadamu"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"wadadamu\" as \"reddish\".",
+        "explanation": "wadadamu = reddish.",
         "id": "unit37-m-6",
         "sources": [
           "[14]"
@@ -25585,7 +25587,7 @@ const LESSONS = {
           "reddish"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"buno\" as \"sweat\".",
+        "explanation": "buno = sweat.",
         "id": "unit37-m-7",
         "sources": [
           "[14]"
@@ -25601,7 +25603,7 @@ const LESSONS = {
           "buno batabata"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"drakusi\" as \"rash\".",
+        "explanation": "drakusi = rash.",
         "id": "unit37-m-8",
         "sources": [
           "[14]"
@@ -25617,7 +25619,7 @@ const LESSONS = {
           "red"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"damudamu\" as \"red\".",
+        "explanation": "damudamu = red.",
         "id": "unit37-m-9",
         "sources": [
           "[14]"
@@ -25627,7 +25629,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'pale'",
         "answer": "vulaci",
-        "explanation": "The manual glosses \"vulaci\" as \"pale\".",
+        "explanation": "vulaci = pale.",
         "id": "unit37-m-10",
         "sources": [
           "[14]"
@@ -25637,7 +25639,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'rash'",
         "answer": "drakusi",
-        "explanation": "The manual glosses \"drakusi\" as \"rash\".",
+        "explanation": "drakusi = rash.",
         "id": "unit37-m-11",
         "sources": [
           "[14]"
@@ -25695,7 +25697,7 @@ const LESSONS = {
           "I am hurt."
         ],
         "answer": 0,
-        "explanation": "Printed gloss: \"What sickness do you have?\"",
+        "explanation": "'O tauvimate cava?' = 'What sickness do you have?'.",
         "id": "unit37-m-14",
         "sources": [
           "[14]"
@@ -25711,7 +25713,7 @@ const LESSONS = {
           "I am sick."
         ],
         "answer": 1,
-        "explanation": "Printed gloss: \"What is the matter with you?\"",
+        "explanation": "'Na cava e manati iko?' = 'What is the matter with you?'.",
         "id": "unit37-m-15",
         "sources": [
           "[14]"
@@ -25727,7 +25729,7 @@ const LESSONS = {
           "What's your name?"
         ],
         "answer": 2,
-        "explanation": "Printed gloss: \"What sickness do you catch?\"",
+        "explanation": "'Na mate cava e tauvi iko?' = 'What sickness do you catch?'.",
         "id": "unit37-m-16",
         "sources": [
           "[14]"
@@ -25759,7 +25761,7 @@ const LESSONS = {
           "My head hurts."
         ],
         "answer": 1,
-        "explanation": "Printed gloss: \"I am hurt. (I have a wound)\"",
+        "explanation": "'Au mavoa.' = 'I am hurt. (I have a wound)'.",
         "id": "unit37-m-18",
         "sources": [
           "[14]"
@@ -25934,7 +25936,7 @@ const LESSONS = {
           "mavoa"
         ],
         "answer": "Na cava e manati iko?",
-        "explanation": "Printed gloss: \"What is the matter with you?\"",
+        "explanation": "'Na cava e manati iko?' = 'What is the matter with you?'.",
         "id": "unit37-m-28",
         "sources": [
           "[14]"
@@ -25952,7 +25954,7 @@ const LESSONS = {
           "mosi"
         ],
         "answer": "O tauvimate cava?",
-        "explanation": "Printed gloss: \"What sickness do you have?\"",
+        "explanation": "'O tauvimate cava?' = 'What sickness do you have?'.",
         "id": "unit37-m-29",
         "sources": [
           "[14]"
@@ -26024,7 +26026,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In the dialogue, Filipe greets Mita with 'Yadra vinaka Mita. Na cava e manati iko?'. What does the second sentence ask?",
+        "prompt": "Filipe greets Mita: 'Yadra vinaka Mita. Na cava e manati iko?' What is he asking?",
         "choices": [
           "What is your name?",
           "How much is it?",
@@ -26040,7 +26042,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In the dialogue, Mita says 'Au tauvimate.' What is she telling Filipe?",
+        "prompt": "Mita says 'Au tauvimate.' What does that mean?",
         "choices": [
           "I am sick.",
           "I am hurt.",
@@ -26056,7 +26058,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In the dialogue, Mita says 'E mosi na ketequ.' Which body part hurts?",
+        "prompt": "Mita says 'E mosi na ketequ.' Which body part hurts?",
         "choices": [
           "head",
           "stomach",
@@ -26072,7 +26074,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In the dialogue, Filipe says 'E vuce levu na yavaqu.' Which body part is affected?",
+        "prompt": "Filipe says 'E vuce levu na yavaqu.' Which body part is swollen?",
         "choices": [
           "stomach",
           "head",
@@ -26088,7 +26090,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In the second dialogue Epeli says 'Au tauvimate tiko.' What does the printed table gloss this as?",
+        "prompt": "Epeli says 'Au tauvimate tiko.' What does that mean?",
         "choices": [
           "I am hurt.",
           "What sickness do you have?",
@@ -26096,7 +26098,7 @@ const LESSONS = {
           "My stomach hurts."
         ],
         "answer": 2,
-        "explanation": "The table glosses \"Au tauvimate tiko.\" as \"I am sick.\"",
+        "explanation": "Au tauvimate tiko = I am sick; tiko marks a present situation.",
         "id": "unit37-m-40",
         "sources": [
           "[14]"
@@ -26104,7 +26106,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In the second dialogue, Maciu answers 'E mosi na ketequ' to the question 'Na cava e manati iko?'. What is he saying?",
+        "prompt": "Asked 'Na cava e manati iko?', Maciu answers 'E mosi na ketequ.' What does that mean?",
         "choices": [
           "My stomach hurts.",
           "My head hurts.",
@@ -26130,7 +26132,7 @@ const LESSONS = {
           "iko"
         ],
         "answer": "Au tauvimate tiko.",
-        "explanation": "The second dialogue and table use \"Au tauvimate tiko.\"",
+        "explanation": "tiko marks a present situation.",
         "id": "unit37-m-42",
         "sources": [
           "[14]"
@@ -26202,7 +26204,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "The practice example answers 'Na cava e manati koya?' with 'E mosi na uluna.' What does the answer say?",
+        "prompt": "Someone answers 'Na cava e manati koya?' with 'E mosi na uluna.' What does the answer say?",
         "choices": [
           "My head hurts.",
           "His/her head hurts.",
@@ -26229,7 +26231,7 @@ const LESSONS = {
           "ligana"
         ],
         "answer": "E mosi na uluna.",
-        "explanation": "Practice 13's printed example answer: E mosi na uluna.",
+        "explanation": "ulu + -na 'his/her' = uluna.",
         "id": "unit37-m-48",
         "sources": [
           "[14]"
@@ -26309,7 +26311,7 @@ const LESSONS = {
     "exercises": [
       {
         "type": "matching",
-        "prompt": "Match the questionnaire questions with the English.",
+        "prompt": "Match the village survey questions with the English.",
         "pairs": [
           {
             "fijian": "O cei na yacamu?",
@@ -26332,7 +26334,7 @@ const LESSONS = {
       },
       {
         "type": "matching",
-        "prompt": "Match the questionnaire questions with the English.",
+        "prompt": "Match the village survey questions with the English.",
         "pairs": [
           {
             "fijian": "E vica e cakacaka tiko?",
@@ -26363,7 +26365,7 @@ const LESSONS = {
           "Did you get sick in the last 5 years?"
         ],
         "answer": 1,
-        "explanation": "Printed gloss: \"What's your name?\"",
+        "explanation": "'O cei na yacamu?' = 'What's your name?'.",
         "id": "unit38-m-3",
         "sources": [
           "[14]"
@@ -26379,7 +26381,7 @@ const LESSONS = {
           "O sa yabaki vica?"
         ],
         "answer": 3,
-        "explanation": "Printed gloss: \"How old are you?\"",
+        "explanation": "'O sa yabaki vica?' = 'How old are you?'.",
         "id": "unit38-m-4",
         "sources": [
           "[14]"
@@ -26395,7 +26397,7 @@ const LESSONS = {
           "How many are there in the family?"
         ],
         "answer": 3,
-        "explanation": "Printed gloss: \"How many are there in the family?\"",
+        "explanation": "'Dou lewe vica na lewe ni vuvale?' = 'How many are there in the family?'.",
         "id": "unit38-m-5",
         "sources": [
           "[14]"
@@ -26411,7 +26413,7 @@ const LESSONS = {
           "Dou lewe vica na lewe ni vuvale?"
         ],
         "answer": 1,
-        "explanation": "Printed gloss: \"How many are working?\"",
+        "explanation": "'E vica e cakacaka tiko?' = 'How many are working?'.",
         "id": "unit38-m-6",
         "sources": [
           "[14]"
@@ -26427,7 +26429,7 @@ const LESSONS = {
           "How many are there in the family?"
         ],
         "answer": 1,
-        "explanation": "Printed gloss: \"Did you get sick in the last 5 years?\"",
+        "explanation": "'O bau tauvimate ena lima na yabaki sa oti?' = 'Did you get sick in the last 5 years?'.",
         "id": "unit38-m-7",
         "sources": [
           "[14]"
@@ -26443,7 +26445,7 @@ const LESSONS = {
           "Ke io, o a tauvimate cava?"
         ],
         "answer": 3,
-        "explanation": "Printed gloss: \"If yes, what sickness did you get?\"",
+        "explanation": "'Ke io, o a tauvimate cava?' = 'If yes, what sickness did you get?'.",
         "id": "unit38-m-8",
         "sources": [
           "[14]"
@@ -26462,7 +26464,7 @@ const LESSONS = {
           "sa"
         ],
         "answer": "O cei na yacamu?",
-        "explanation": "Printed gloss: \"What's your name?\"",
+        "explanation": "'O cei na yacamu?' = 'What's your name?'.",
         "id": "unit38-m-9",
         "sources": [
           "[14]"
@@ -26481,7 +26483,7 @@ const LESSONS = {
           "na"
         ],
         "answer": "O sa yabaki vica?",
-        "explanation": "Printed gloss: \"How old are you?\"",
+        "explanation": "'O sa yabaki vica?' = 'How old are you?'.",
         "id": "unit38-m-10",
         "sources": [
           "[14]"
@@ -26501,7 +26503,7 @@ const LESSONS = {
           "dou"
         ],
         "answer": "E vica e cakacaka tiko?",
-        "explanation": "Printed gloss: \"How many are working?\"",
+        "explanation": "'E vica e cakacaka tiko?' = 'How many are working?'.",
         "id": "unit38-m-11",
         "sources": [
           "[14]"
@@ -26552,7 +26554,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Which Fijian word in the questionnaire means 'family'?",
+        "prompt": "Which Fijian word means 'family'?",
         "choices": [
           "vuvale",
           "yabaki",
@@ -26560,7 +26562,7 @@ const LESSONS = {
           "cakacaka"
         ],
         "answer": 0,
-        "explanation": "The questionnaire uses lewe ni vuvale for the number in the family.",
+        "explanation": "vuvale = family.",
         "id": "unit38-m-16",
         "sources": [
           "[14]"
@@ -26614,7 +26616,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "How is the English 'proud' translated in the manual?",
+        "prompt": "Which word means 'proud'?",
         "choices": [
           "vakavucesa",
           "dokadoka",
@@ -26622,7 +26624,7 @@ const LESSONS = {
           "madua"
         ],
         "answer": 1,
-        "explanation": "The manual translates \"proud\" as dokadoka.",
+        "explanation": "dokadoka = proud, or a show-off.",
         "id": "unit38-m-19",
         "sources": [
           "[14]"
@@ -26638,7 +26640,7 @@ const LESSONS = {
           "frustrated"
         ],
         "answer": 3,
-        "explanation": "The manual translates \"frustrated\" as cudru.",
+        "explanation": "'cudru' = 'frustrated'.",
         "id": "unit38-m-20",
         "sources": [
           "[14]"
@@ -26646,7 +26648,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "How is the English 'bored' translated in the manual?",
+        "prompt": "Which word means 'bored'?",
         "choices": [
           "viavia kila",
           "madua",
@@ -26654,7 +26656,7 @@ const LESSONS = {
           "vakavucesa"
         ],
         "answer": 3,
-        "explanation": "The manual translates \"bored\" as vakavucesa.",
+        "explanation": "vakavucesa = bored (making you lazy).",
         "id": "unit38-m-21",
         "sources": [
           "[14]"
@@ -26670,7 +26672,7 @@ const LESSONS = {
           "bored"
         ],
         "answer": 1,
-        "explanation": "The manual translates \"sorry\" as veivutuni.",
+        "explanation": "'veivutuni' = 'sorry'.",
         "id": "unit38-m-22",
         "sources": [
           "[14]"
@@ -26678,7 +26680,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "How is the English 'curious' translated in the manual?",
+        "prompt": "Which word means 'curious'?",
         "choices": [
           "dokadoka",
           "viavia kila",
@@ -26686,7 +26688,7 @@ const LESSONS = {
           "veivutuni"
         ],
         "answer": 1,
-        "explanation": "The manual translates \"curious\" as viavia kila.",
+        "explanation": "viavia kila = curious.",
         "id": "unit38-m-23",
         "sources": [
           "[14]"
@@ -26702,7 +26704,7 @@ const LESSONS = {
           "embarrassed"
         ],
         "answer": 3,
-        "explanation": "The manual translates \"embarrassed\" as madua.",
+        "explanation": "'madua' = 'embarrassed'.",
         "id": "unit38-m-24",
         "sources": [
           "[14]"
@@ -26842,7 +26844,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Story question: 'Na cava e manati Pita?' What does the story say?",
+        "prompt": "Read: 'Na luvedrau yabaki tini o Pita. E mosi na tabana.' How do you answer 'Na cava e manati Pita?' (What is the matter with Pita?)",
         "choices": [
           "E mosi na tabana.",
           "E buno katakata o koya.",
@@ -26850,7 +26852,7 @@ const LESSONS = {
           "E sa oca o rau."
         ],
         "answer": 0,
-        "explanation": "Pita (age ten, yabaki tini): \"E mosi na tabana.\"",
+        "explanation": "The story says of Pita: E mosi na tabana.",
         "id": "unit38-m-34",
         "sources": [
           "[14]"
@@ -26858,7 +26860,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Story question: 'Na mate cava e tauvi Ana?' What does the story say?",
+        "prompt": "Read: 'Na luvedrau yabaki lima o Ana. E buno katakata o koya.' How do you answer 'Na mate cava e tauvi Ana?' (What sickness does Ana have?)",
         "choices": [
           "E mosi na tabana.",
           "E buno katakata o koya.",
@@ -26866,7 +26868,7 @@ const LESSONS = {
           "E vuce na baluna."
         ],
         "answer": 1,
-        "explanation": "Ana (age five): \"E buno katakata o koya.\"",
+        "explanation": "The story says of Ana: E buno katakata o koya.",
         "id": "unit38-m-35",
         "sources": [
           "[14]"
@@ -26874,7 +26876,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Story question: 'Na cava e manati Miri?' What does the story say?",
+        "prompt": "Read: 'Na luvedrau vula vitu o Miri. E vulaci na yagona ka vuce na baluna.' How do you answer 'Na cava e manati Miri?' (What is the matter with Miri?)",
         "choices": [
           "E mosi na tabana.",
           "E buno katakata o koya.",
@@ -26882,7 +26884,7 @@ const LESSONS = {
           "E vulaci na yagona ka vuce na baluna."
         ],
         "answer": 3,
-        "explanation": "Miri: \"E vulaci na yagona ka vuce na baluna.\"",
+        "explanation": "vulaci = pale, vuce = swollen, baluna = her cheek.",
         "id": "unit38-m-36",
         "sources": [
           "[14]"
@@ -26890,7 +26892,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Complete: 'E sa yabaki ___ o Ana.'",
+        "prompt": "Ana is five years old. Which word fills the gap? 'E sa yabaki ___ o Ana.'",
         "choices": [
           "lima",
           "vitu",
@@ -26898,7 +26900,7 @@ const LESSONS = {
           "tinikarua"
         ],
         "answer": 0,
-        "explanation": "Story: \"Na luvedrau yabaki lima o Ana.\"",
+        "explanation": "lima = five.",
         "id": "unit38-m-37",
         "sources": [
           "[14]"
@@ -26906,7 +26908,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Complete: 'E rau sa ___ na veiwatini.'",
+        "prompt": "Jone and Mere are tired. Which word fills the gap? 'E rau sa ___ na veiwatini.'",
         "choices": [
           "marau",
           "tauvimate",
@@ -26914,7 +26916,7 @@ const LESSONS = {
           "rarawa"
         ],
         "answer": 2,
-        "explanation": "The story ends: \"E sa oca o rau na veiwatini.\"",
+        "explanation": "oca = tired.",
         "id": "unit38-m-38",
         "sources": [
           "[14]"
@@ -26922,7 +26924,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Story: 'E ratou tiko e vei na matavuvale nei Jone kei Mere?' What is the printed answer?",
+        "prompt": "Read: 'E tolu na luvedrau ka ratou sa tiko e valenibula kei Vuniwai.' How do you answer 'E ratou tiko e vei na matavuvale nei Jone kei Mere?' (Where is Jone and Mere's family?)",
         "choices": [
           "E ratou tiko e vale na matavuvale nei Jone kei Mere.",
           "E ratou tiko e valenibula kei Vuniwai na matavuvale nei Jone kei Mere.",
@@ -26930,7 +26932,7 @@ const LESSONS = {
           "E sa oca o rau na veiwatini."
         ],
         "answer": 1,
-        "explanation": "The manual prints this as the example answer.",
+        "explanation": "valenibula = hospital, so the family is at the hospital.",
         "id": "unit38-m-39",
         "sources": [
           "[14]"
@@ -26938,15 +26940,13 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "True or false? 'E luvei Jone kei Mere o Pita. E buno katakata o koya.' (Pita has a fever.)",
+        "prompt": "Read: 'Na luvedrau yabaki tini o Pita. E mosi na tabana.' True or false? 'E buno katakata o Pita.'",
         "choices": [
           "False",
-          "True",
-          "Not stated",
-          "Both Pita and Ana"
+          "True"
         ],
         "answer": 0,
-        "explanation": "Pita has a sore tabana; it is Ana who is buno katakata.",
+        "explanation": "Pita's trouble is E mosi na tabana, not buno katakata.",
         "id": "unit38-m-40",
         "sources": [
           "[14]"
@@ -26954,15 +26954,13 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "True or false? 'E buno katakata o Ana.'",
+        "prompt": "Read: 'Na luvedrau yabaki lima o Ana. E buno katakata o koya.' True or false? 'E buno katakata o Ana.'",
         "choices": [
           "True",
-          "False",
-          "Not stated",
-          "Only Miri"
+          "False"
         ],
         "answer": 0,
-        "explanation": "Story: \"Na luvedrau yabaki lima o Ana. E buno katakata o koya.\"",
+        "explanation": "koya 'he/she' is Ana here.",
         "id": "unit38-m-41",
         "sources": [
           "[14]"
@@ -26970,7 +26968,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In the story, which two parents' names appear in 'E rau veiwatini o ___ kei ___'?",
+        "prompt": "Read: 'E rau veiwatini o Jone kei Mere. Na luvedrau yabaki tini o Pita.' Who are the parents?",
         "choices": [
           "Pita kei Ana",
           "Ana kei Miri",
@@ -26978,7 +26976,7 @@ const LESSONS = {
           "Jone kei Mere"
         ],
         "answer": 3,
-        "explanation": "The story opens: \"E rau veiwatini o Jone kei Mere.\"",
+        "explanation": "veiwatini = married couple; luvedrau = their (two) child.",
         "id": "unit38-m-42",
         "sources": [
           "[14]"
@@ -27204,7 +27202,7 @@ const LESSONS = {
           "socks"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"sote\" as \"shirt\".",
+        "explanation": "sote = shirt.",
         "id": "unit39-m-4",
         "sources": [
           "[14]"
@@ -27220,7 +27218,7 @@ const LESSONS = {
           "sulu vakataga"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"tarausese balavu\" as \"long trousers\".",
+        "explanation": "tarausese balavu = long trousers.",
         "id": "unit39-m-5",
         "sources": [
           "[14]"
@@ -27236,7 +27234,7 @@ const LESSONS = {
           "short trousers"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"tarausese lekaleka\" as \"short trousers\".",
+        "explanation": "tarausese lekaleka = short trousers.",
         "id": "unit39-m-6",
         "sources": [
           "[14]"
@@ -27252,7 +27250,7 @@ const LESSONS = {
           "sitokini"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"sitokini\" as \"socks\".",
+        "explanation": "sitokini = socks.",
         "id": "unit39-m-7",
         "sources": [
           "[14]"
@@ -27268,7 +27266,7 @@ const LESSONS = {
           "T-shirt"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"sulu vakataga\" as \"sulu with pockets\".",
+        "explanation": "sulu vakataga = sulu with pockets.",
         "id": "unit39-m-8",
         "sources": [
           "[14]"
@@ -27284,7 +27282,7 @@ const LESSONS = {
           "vinivo"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"beleti\" as \"belt\".",
+        "explanation": "beleti = belt.",
         "id": "unit39-m-9",
         "sources": [
           "[14]"
@@ -27300,7 +27298,7 @@ const LESSONS = {
           "necktie"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"neketai\" as \"necktie\".",
+        "explanation": "neketai = necktie.",
         "id": "unit39-m-10",
         "sources": [
           "[14]"
@@ -27316,7 +27314,7 @@ const LESSONS = {
           "siqeleti"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"siqeleti\" as \"T-shirt\".",
+        "explanation": "siqeleti = T-shirt.",
         "id": "unit39-m-11",
         "sources": [
           "[14]"
@@ -27332,7 +27330,7 @@ const LESSONS = {
           "wrap around sulu"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"vinivo\" as \"dress\".",
+        "explanation": "vinivo = dress.",
         "id": "unit39-m-12",
         "sources": [
           "[14]"
@@ -27348,7 +27346,7 @@ const LESSONS = {
           "tavoi"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"liku\" as \"skirt\".",
+        "explanation": "liku = skirt.",
         "id": "unit39-m-13",
         "sources": [
           "[14]"
@@ -27364,7 +27362,7 @@ const LESSONS = {
           "long skirt"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"suluira\" as \"long skirt\".",
+        "explanation": "suluira = long skirt.",
         "id": "unit39-m-14",
         "sources": [
           "[14]"
@@ -27380,7 +27378,7 @@ const LESSONS = {
           "suluvakatoga"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"suluvakatoga\" as \"wrap around sulu\".",
+        "explanation": "suluvakatoga = wrap around sulu.",
         "id": "unit39-m-15",
         "sources": [
           "[14]"
@@ -27396,7 +27394,7 @@ const LESSONS = {
           "long trousers"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"tavoi\" as \"handkerchief\".",
+        "explanation": "tavoi = handkerchief.",
         "id": "unit39-m-16",
         "sources": [
           "[14]"
@@ -27412,7 +27410,7 @@ const LESSONS = {
           "tarausese lekaleka"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"kote\" as \"top\".",
+        "explanation": "kote = top.",
         "id": "unit39-m-17",
         "sources": [
           "[14]"
@@ -27422,7 +27420,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'shirt'",
         "answer": "sote",
-        "explanation": "The manual glosses \"sote\" as \"shirt\".",
+        "explanation": "sote = shirt.",
         "id": "unit39-m-18",
         "sources": [
           "[14]"
@@ -27432,7 +27430,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'socks'",
         "answer": "sitokini",
-        "explanation": "The manual glosses \"sitokini\" as \"socks\".",
+        "explanation": "sitokini = socks.",
         "id": "unit39-m-19",
         "sources": [
           "[14]"
@@ -27442,7 +27440,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'dress'",
         "answer": "vinivo",
-        "explanation": "The manual glosses \"vinivo\" as \"dress\".",
+        "explanation": "vinivo = dress.",
         "id": "unit39-m-20",
         "sources": [
           "[14]"
@@ -27539,7 +27537,7 @@ const LESSONS = {
           "green"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"loaloa\" as \"black\".",
+        "explanation": "loaloa = black.",
         "id": "unit39-m-24",
         "sources": [
           "[14]"
@@ -27555,7 +27553,7 @@ const LESSONS = {
           "lokaloka"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"vulavula\" as \"white\".",
+        "explanation": "vulavula = white.",
         "id": "unit39-m-25",
         "sources": [
           "[14]"
@@ -27571,7 +27569,7 @@ const LESSONS = {
           "blue"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"karakarawa\" as \"blue\".",
+        "explanation": "karakarawa = blue.",
         "id": "unit39-m-26",
         "sources": [
           "[14]"
@@ -27587,7 +27585,7 @@ const LESSONS = {
           "drokadroka"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"drokadroka\" as \"green\".",
+        "explanation": "drokadroka = green.",
         "id": "unit39-m-27",
         "sources": [
           "[14]"
@@ -27603,7 +27601,7 @@ const LESSONS = {
           "brown"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"lokaloka\" as \"purple\".",
+        "explanation": "lokaloka = purple.",
         "id": "unit39-m-28",
         "sources": [
           "[14]"
@@ -27619,7 +27617,7 @@ const LESSONS = {
           "seninawanawa"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"damudamu\" as \"red\".",
+        "explanation": "damudamu = red.",
         "id": "unit39-m-29",
         "sources": [
           "[14]"
@@ -27635,7 +27633,7 @@ const LESSONS = {
           "yellow"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"dromodromo\" as \"yellow\".",
+        "explanation": "dromodromo = yellow.",
         "id": "unit39-m-30",
         "sources": [
           "[14]"
@@ -27651,7 +27649,7 @@ const LESSONS = {
           "masikuvui"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"masikuvui\" as \"brown\".",
+        "explanation": "masikuvui = brown.",
         "id": "unit39-m-31",
         "sources": [
           "[14]"
@@ -27667,7 +27665,7 @@ const LESSONS = {
           "green"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"seninawanawa\" as \"orange\".",
+        "explanation": "seninawanawa = orange.",
         "id": "unit39-m-32",
         "sources": [
           "[14]"
@@ -27683,7 +27681,7 @@ const LESSONS = {
           "loaloa"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"tavutonotono\" as \"spotted\".",
+        "explanation": "tavutonotono = spotted.",
         "id": "unit39-m-33",
         "sources": [
           "[14]"
@@ -27699,7 +27697,7 @@ const LESSONS = {
           "striped"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"oriori\" as \"striped\".",
+        "explanation": "oriori = striped.",
         "id": "unit39-m-34",
         "sources": [
           "[14]"
@@ -27715,7 +27713,7 @@ const LESSONS = {
           "duiroka"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"duiroka\" as \"multicolored\".",
+        "explanation": "duiroka = multicolored.",
         "id": "unit39-m-35",
         "sources": [
           "[14]"
@@ -27725,7 +27723,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'blue'",
         "answer": "karakarawa",
-        "explanation": "The manual glosses \"karakarawa\" as \"blue\".",
+        "explanation": "karakarawa = blue.",
         "id": "unit39-m-36",
         "sources": [
           "[14]"
@@ -27735,7 +27733,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'red'",
         "answer": "damudamu",
-        "explanation": "The manual glosses \"damudamu\" as \"red\".",
+        "explanation": "damudamu = red.",
         "id": "unit39-m-37",
         "sources": [
           "[14]"
@@ -27743,7 +27741,7 @@ const LESSONS = {
       },
       {
         "type": "matching",
-        "prompt": "Match the shop dialogue lines with the English.",
+        "prompt": "Match the shopping lines with the English.",
         "pairs": [
           {
             "fijian": "Yadra vinaka!",
@@ -27778,7 +27776,7 @@ const LESSONS = {
           "Where can one buy a shirt?"
         ],
         "answer": 0,
-        "explanation": "Printed gloss on p. 108.",
+        "explanation": "'E vica na isau ni dua na ibinibini maqo?' = 'How much is the cost of one heap of mangoes?'.",
         "id": "unit39-m-39",
         "sources": [
           "[14]"
@@ -27810,7 +27808,7 @@ const LESSONS = {
           "Thank you very much."
         ],
         "answer": 2,
-        "explanation": "Printed gloss: \"Can I have one heap?\"",
+        "explanation": "'Au kerea e dua na ibinibini' = 'Can I have one heap?'.",
         "id": "unit39-m-41",
         "sources": [
           "[14]"
@@ -27826,7 +27824,7 @@ const LESSONS = {
           "There you are! Thank you very much for shopping."
         ],
         "answer": 3,
-        "explanation": "Printed gloss on p. 108.",
+        "explanation": "'Qori. Vinaka vakalevu na volivoli.' = 'There you are! Thank you very much for shopping.'.",
         "id": "unit39-m-42",
         "sources": [
           "[14]"
@@ -27850,7 +27848,7 @@ const LESSONS = {
           "qori"
         ],
         "answer": "E vica na isau ni dua na ibinibini maqo?",
-        "explanation": "Dialogue 1, Peter's question.",
+        "explanation": "isau = price; ibinibini = heap.",
         "id": "unit39-m-43",
         "sources": [
           "[14]"
@@ -27869,7 +27867,7 @@ const LESSONS = {
           "ni"
         ],
         "answer": "E rua na dola.",
-        "explanation": "Dialogue 1: E rua na dola.",
+        "explanation": "rua = two; dola = dollar.",
         "id": "unit39-m-44",
         "sources": [
           "[14]"
@@ -27890,7 +27888,7 @@ const LESSONS = {
           "vica"
         ],
         "answer": "Au kerea e dua na ibinibini.",
-        "explanation": "Dialogue 1, Peter's request.",
+        "explanation": "Au kerea = I ask for; e dua = one.",
         "id": "unit39-m-45",
         "sources": [
           "[14]"
@@ -27986,7 +27984,7 @@ const LESSONS = {
           "Na cava qo?"
         ],
         "answer": 0,
-        "explanation": "Printed in the list of ways to ask for the cost.",
+        "explanation": "kena isau = its price.",
         "id": "unit39-m-51",
         "sources": [
           "[14]"
@@ -28002,7 +28000,7 @@ const LESSONS = {
           "What is this?"
         ],
         "answer": 1,
-        "explanation": "Printed in the list of ways to ask for cost.",
+        "explanation": "vica = how much.",
         "id": "unit39-m-52",
         "sources": [
           "[14]"
@@ -28018,7 +28016,7 @@ const LESSONS = {
           "What's the cost of one ______?"
         ],
         "answer": 3,
-        "explanation": "Printed gloss: \"What's the cost of one ______?\"",
+        "explanation": "'E vica na isau ni dua na ______?' = 'What's the cost of one ______?'.",
         "id": "unit39-m-53",
         "sources": [
           "[14]"
@@ -28084,7 +28082,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "How do you say $10.30 in the manual's formula?",
+        "prompt": "How do you say $10.30?",
         "choices": [
           "30 na dola, 10 na sede",
           "10 na sede, 30 na dola",
@@ -28092,7 +28090,7 @@ const LESSONS = {
           "10 na dola, 30 na sede"
         ],
         "answer": 3,
-        "explanation": "Printed: \"$10.30 - 10 na dola, 30 na sede\".",
+        "explanation": "dola = dollars, sede = cents.",
         "id": "unit39-m-58",
         "sources": [
           "[14]"
@@ -28108,7 +28106,7 @@ const LESSONS = {
           "38 na sede"
         ],
         "answer": 0,
-        "explanation": "Printed on p. 110.",
+        "explanation": "tolusagavulu ka walu = thirty-eight.",
         "id": "unit39-m-59",
         "sources": [
           "[14]"
@@ -28124,7 +28122,7 @@ const LESSONS = {
           "lima na sede"
         ],
         "answer": 1,
-        "explanation": "Printed: \"$0.95 - 95 na sede ciwasagavulu ka lima na sede.\"",
+        "explanation": "ciwasagavulu ka lima = ninety-five; sede = cents.",
         "id": "unit39-m-60",
         "sources": [
           "[14]"
@@ -28167,7 +28165,7 @@ const LESSONS = {
       },
       {
         "type": "matching",
-        "prompt": "Match the Dialogue 2 lines with the English.",
+        "prompt": "Match the shopping lines with the English.",
         "pairs": [
           {
             "fijian": "I vei na sitoa ni volitaki sote?",
@@ -28202,7 +28200,7 @@ const LESSONS = {
           "What is this?"
         ],
         "answer": 1,
-        "explanation": "Printed gloss on p. 111.",
+        "explanation": "'I vei na sitoa ni volitaki sote?' = 'Where can one buy a shirt?'.",
         "id": "unit39-m-64",
         "sources": [
           "[14]"
@@ -28250,7 +28248,7 @@ const LESSONS = {
           "It is a good price."
         ],
         "answer": 2,
-        "explanation": "Printed gloss: \"You can buy a shirt from Jacks.\"",
+        "explanation": "'O rawa ni voli sote vei Jacks' = 'You can buy a shirt from Jacks.'.",
         "id": "unit39-m-67",
         "sources": [
           "[14]"
@@ -28258,7 +28256,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "In Dialogue 2 the shirt costs 'e ruasagavulu na dola'. How much is that?",
+        "prompt": "A shirt costs 'e ruasagavulu na dola'. How much is that?",
         "choices": [
           "$10",
           "$20",
@@ -28304,7 +28302,7 @@ const LESSONS = {
           "dola"
         ],
         "answer": "I vei na sitoa ni volitaki sote?",
-        "explanation": "Dialogue 2, Ura's question.",
+        "explanation": "i vei = where; volitaka = sell.",
         "id": "unit39-m-70",
         "sources": [
           "[14]"
@@ -28323,7 +28321,7 @@ const LESSONS = {
           "voli"
         ],
         "answer": "E rawa ni lutusobu?",
-        "explanation": "Dialogue 2: E rawa ni lutusobu?",
+        "explanation": "rawa = can; lutusobu = go down.",
         "id": "unit39-m-71",
         "sources": [
           "[14]"
@@ -28374,7 +28372,7 @@ const LESSONS = {
       },
       {
         "type": "matching",
-        "prompt": "Match the Dialogue 3 questions with the English.",
+        "prompt": "Match the questions with the English.",
         "pairs": [
           {
             "fijian": "Na cava qo?",
@@ -28436,7 +28434,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "Which word means 'this' in Dialogue 3?",
+        "prompt": "Which word means 'this'?",
         "choices": [
           "qo",
           "qori",
@@ -28492,7 +28490,7 @@ const LESSONS = {
           "Na isulu cava qo?"
         ],
         "answer": 3,
-        "explanation": "Printed gloss: \"What clothing is this?\"",
+        "explanation": "'Na isulu cava qo?' = 'What clothing is this?'.",
         "id": "unit39-m-81",
         "sources": [
           "[14]"
@@ -28508,7 +28506,7 @@ const LESSONS = {
           "What is that?"
         ],
         "answer": 1,
-        "explanation": "Printed gloss: \"What trousers are these?\"",
+        "explanation": "'Na tarausese cava?' = 'What trousers are these?'.",
         "id": "unit39-m-82",
         "sources": [
           "[14]"
@@ -28524,7 +28522,7 @@ const LESSONS = {
           "What is this?"
         ],
         "answer": 0,
-        "explanation": "Printed gloss: \"What dress is this?\"",
+        "explanation": "'Na vinivo cava?' = 'What dress is this?'.",
         "id": "unit39-m-83",
         "sources": [
           "[14]"
@@ -28532,7 +28530,7 @@ const LESSONS = {
       },
       {
         "type": "multiple_choice",
-        "prompt": "What does 'Qori na siqeleti.' mean in Dialogue 3?",
+        "prompt": "What does 'Qori na siqeleti.' mean?",
         "choices": [
           "That's a top.",
           "Those are a pair of socks.",
@@ -28540,7 +28538,7 @@ const LESSONS = {
           "It's a long dress."
         ],
         "answer": 2,
-        "explanation": "Dialogue 3 glosses it as \"That's a singlet.\" (the vocabulary list glosses siqeleti as T-shirt).",
+        "explanation": "qori = that (near you); siqeleti = singlet or T-shirt.",
         "id": "unit39-m-84",
         "sources": [
           "[14]"
@@ -28556,7 +28554,7 @@ const LESSONS = {
           "Those are a pair of socks."
         ],
         "answer": 3,
-        "explanation": "Printed gloss: \"Those are a pair of socks.\"",
+        "explanation": "'Oya na sitokini.' = 'Those are a pair of socks.'.",
         "id": "unit39-m-85",
         "sources": [
           "[14]"
@@ -28574,7 +28572,7 @@ const LESSONS = {
           "oya"
         ],
         "answer": "Qo na vinivo.",
-        "explanation": "Dialogue 3: Qo na vinivo.",
+        "explanation": "qo = this; vinivo = dress.",
         "id": "unit39-m-86",
         "sources": [
           "[14]"
@@ -28592,7 +28590,7 @@ const LESSONS = {
           "oya"
         ],
         "answer": "Qori na kote.",
-        "explanation": "Dialogue 3: Qori na kote.",
+        "explanation": "qori = that (near you).",
         "id": "unit39-m-87",
         "sources": [
           "[14]"
@@ -28610,7 +28608,7 @@ const LESSONS = {
           "vinivo"
         ],
         "answer": "Na cava oya?",
-        "explanation": "Dialogue 3: Na cava oya?",
+        "explanation": "oya = that (over there).",
         "id": "unit39-m-88",
         "sources": [
           "[14]"
@@ -28686,7 +28684,7 @@ const LESSONS = {
           "blue dress"
         ],
         "answer": 1,
-        "explanation": "Printed gloss on p. 114.",
+        "explanation": "'na noqu vinivo e karakarawa' = '(the) my dress is blue'.",
         "id": "unit39-m-93",
         "sources": [
           "[14]"
@@ -28702,7 +28700,7 @@ const LESSONS = {
           "blue dress"
         ],
         "answer": 2,
-        "explanation": "Printed gloss on p. 114.",
+        "explanation": "'na noqu vinivo e roka karakarawa' = '(the) my dress is blue in color'.",
         "id": "unit39-m-94",
         "sources": [
           "[14]"
@@ -28718,7 +28716,7 @@ const LESSONS = {
           "vinivo e karakarawa"
         ],
         "answer": 0,
-        "explanation": "Practice 15: vinivo karakarawa = blue dress.",
+        "explanation": "vinivo karakarawa = blue dress.",
         "id": "unit39-m-95",
         "sources": [
           "[14]"
@@ -28734,7 +28732,7 @@ const LESSONS = {
           "noqu vinivo karakarawa"
         ],
         "answer": 3,
-        "explanation": "Practice 15: noqu vinivo karakarawa = my blue dress.",
+        "explanation": "noqu vinivo karakarawa = my blue dress.",
         "id": "unit39-m-96",
         "sources": [
           "[14]"
@@ -28754,7 +28752,7 @@ const LESSONS = {
           "sote"
         ],
         "answer": "na noqu vinivo e karakarawa",
-        "explanation": "Practice 15 build-up.",
+        "explanation": "noqu goes before the thing, the color after it.",
         "id": "unit39-m-97",
         "sources": [
           "[14]"
@@ -28771,7 +28769,7 @@ const LESSONS = {
           "loaloa"
         ],
         "answer": "vinivo karakarawa",
-        "explanation": "Practice 15 build-up.",
+        "explanation": "noqu goes before the thing, the color after it.",
         "id": "unit39-m-98",
         "sources": [
           "[14]"
@@ -29085,7 +29083,7 @@ const LESSONS = {
           "to know, to understand"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"voli\" as \"to buy, shop\".",
+        "explanation": "voli = to buy, shop.",
         "id": "unit40-m-9",
         "sources": [
           "[14]"
@@ -29101,7 +29099,7 @@ const LESSONS = {
           "sara"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"kau\" as \"to take\".",
+        "explanation": "kau = to take.",
         "id": "unit40-m-10",
         "sources": [
           "[14]"
@@ -29117,7 +29115,7 @@ const LESSONS = {
           "to leave, to place, to put"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"biu\" as \"to leave, to place, to put\".",
+        "explanation": "biu = to leave, to place, to put.",
         "id": "unit40-m-11",
         "sources": [
           "[14]"
@@ -29133,7 +29131,7 @@ const LESSONS = {
           "tei"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"tei\" as \"to farm, to plant\".",
+        "explanation": "tei = to farm, to plant.",
         "id": "unit40-m-12",
         "sources": [
           "[14]"
@@ -29149,7 +29147,7 @@ const LESSONS = {
           "to show, display"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"lave\" as \"to lift, raise\".",
+        "explanation": "lave = to lift, raise.",
         "id": "unit40-m-13",
         "sources": [
           "[14]"
@@ -29165,7 +29163,7 @@ const LESSONS = {
           "rere"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"caqe\" as \"to kick\".",
+        "explanation": "caqe = to kick.",
         "id": "unit40-m-14",
         "sources": [
           "[14]"
@@ -29181,7 +29179,7 @@ const LESSONS = {
           "to use"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"vakayaga\" as \"to use\".",
+        "explanation": "vakayaga = to use.",
         "id": "unit40-m-15",
         "sources": [
           "[14]"
@@ -29197,7 +29195,7 @@ const LESSONS = {
           "talei"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"talei\" as \"to treasure, to value\".",
+        "explanation": "talei = to treasure, to value.",
         "id": "unit40-m-16",
         "sources": [
           "[14]"
@@ -29213,7 +29211,7 @@ const LESSONS = {
           "to answer, to respond"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"qoli\" as \"to fish\".",
+        "explanation": "qoli = to fish.",
         "id": "unit40-m-17",
         "sources": [
           "[14]"
@@ -29229,7 +29227,7 @@ const LESSONS = {
           "caka"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"vakania\" as \"to feed\".",
+        "explanation": "vakania = to feed.",
         "id": "unit40-m-18",
         "sources": [
           "[14]"
@@ -29245,7 +29243,7 @@ const LESSONS = {
           "to raise, to grow"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"susu\" as \"to raise, to grow\".",
+        "explanation": "susu = to raise, to grow.",
         "id": "unit40-m-19",
         "sources": [
           "[14]"
@@ -29261,7 +29259,7 @@ const LESSONS = {
           "siko"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"siko\" as \"to visit\".",
+        "explanation": "siko = to visit.",
         "id": "unit40-m-20",
         "sources": [
           "[14]"
@@ -29277,7 +29275,7 @@ const LESSONS = {
           "to close"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"vuli\" as \"to study\".",
+        "explanation": "vuli = to study.",
         "id": "unit40-m-21",
         "sources": [
           "[14]"
@@ -29293,7 +29291,7 @@ const LESSONS = {
           "dola"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"gunu\" as \"to drink\".",
+        "explanation": "gunu = to drink.",
         "id": "unit40-m-22",
         "sources": [
           "[14]"
@@ -29309,7 +29307,7 @@ const LESSONS = {
           "to request"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"kerea\" as \"to request\".",
+        "explanation": "kerea = to request.",
         "id": "unit40-m-23",
         "sources": [
           "[14]"
@@ -29325,7 +29323,7 @@ const LESSONS = {
           "vinakata"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"vinakata\" as \"to want, to need\".",
+        "explanation": "vinakata = to want, to need.",
         "id": "unit40-m-24",
         "sources": [
           "[14]"
@@ -29341,7 +29339,7 @@ const LESSONS = {
           "to dig"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"rai\" as \"to see\".",
+        "explanation": "rai = to see.",
         "id": "unit40-m-25",
         "sources": [
           "[14]"
@@ -29357,7 +29355,7 @@ const LESSONS = {
           "biu"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"kila\" as \"to know, to understand\".",
+        "explanation": "kila = to know, to understand.",
         "id": "unit40-m-26",
         "sources": [
           "[14]"
@@ -29373,7 +29371,7 @@ const LESSONS = {
           "to observe, to witness"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"sara\" as \"to observe, to witness\".",
+        "explanation": "sara = to observe, to witness.",
         "id": "unit40-m-27",
         "sources": [
           "[14]"
@@ -29389,7 +29387,7 @@ const LESSONS = {
           "keli"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"keli\" as \"to dig\".",
+        "explanation": "keli = to dig.",
         "id": "unit40-m-28",
         "sources": [
           "[14]"
@@ -29405,7 +29403,7 @@ const LESSONS = {
           "to kick"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"vakamacala\" as \"to explain\".",
+        "explanation": "vakamacala = to explain.",
         "id": "unit40-m-29",
         "sources": [
           "[14]"
@@ -29421,7 +29419,7 @@ const LESSONS = {
           "vakayaga"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"vakarai\" as \"to show, display\".",
+        "explanation": "vakarai = to show, display.",
         "id": "unit40-m-30",
         "sources": [
           "[14]"
@@ -29437,7 +29435,7 @@ const LESSONS = {
           "to fear"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"rere\" as \"to fear\".",
+        "explanation": "rere = to fear.",
         "id": "unit40-m-31",
         "sources": [
           "[14]"
@@ -29453,7 +29451,7 @@ const LESSONS = {
           "vesu"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"vesu\" as \"to tie\".",
+        "explanation": "vesu = to tie.",
         "id": "unit40-m-32",
         "sources": [
           "[14]"
@@ -29469,7 +29467,7 @@ const LESSONS = {
           "to feed"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"taro\" as \"to ask, to question\".",
+        "explanation": "taro = to ask, to question.",
         "id": "unit40-m-33",
         "sources": [
           "[14]"
@@ -29485,7 +29483,7 @@ const LESSONS = {
           "susu"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"sau\" as \"to answer, to respond\".",
+        "explanation": "sau = to answer, to respond.",
         "id": "unit40-m-34",
         "sources": [
           "[14]"
@@ -29501,7 +29499,7 @@ const LESSONS = {
           "to do, to make"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"caka\" as \"to do, to make\".",
+        "explanation": "caka = to do, to make.",
         "id": "unit40-m-35",
         "sources": [
           "[14]"
@@ -29517,7 +29515,7 @@ const LESSONS = {
           "sava"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"sava\" as \"to clean clothes\".",
+        "explanation": "sava = to clean clothes.",
         "id": "unit40-m-36",
         "sources": [
           "[14]"
@@ -29533,7 +29531,7 @@ const LESSONS = {
           "to drink"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"were\" as \"to weed, cut grass\".",
+        "explanation": "were = to weed, cut grass.",
         "id": "unit40-m-37",
         "sources": [
           "[14]"
@@ -29549,7 +29547,7 @@ const LESSONS = {
           "kerea"
         ],
         "answer": 1,
-        "explanation": "The manual glosses \"sogo\" as \"to close\".",
+        "explanation": "sogo = to close.",
         "id": "unit40-m-38",
         "sources": [
           "[14]"
@@ -29565,7 +29563,7 @@ const LESSONS = {
           "to open"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"dola\" as \"to open\".",
+        "explanation": "dola = to open.",
         "id": "unit40-m-39",
         "sources": [
           "[14]"
@@ -29581,7 +29579,7 @@ const LESSONS = {
           "cabe"
         ],
         "answer": 3,
-        "explanation": "The manual glosses \"cabe\" as \"to climb, to ascend\".",
+        "explanation": "cabe = to climb, to ascend.",
         "id": "unit40-m-40",
         "sources": [
           "[14]"
@@ -29591,7 +29589,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to buy, shop'",
         "answer": "voli",
-        "explanation": "The manual glosses \"voli\" as \"to buy, shop\".",
+        "explanation": "voli = to buy, shop.",
         "id": "unit40-m-41",
         "sources": [
           "[14]"
@@ -29601,7 +29599,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to study'",
         "answer": "vuli",
-        "explanation": "The manual glosses \"vuli\" as \"to study\".",
+        "explanation": "vuli = to study.",
         "id": "unit40-m-42",
         "sources": [
           "[14]"
@@ -29611,7 +29609,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to drink'",
         "answer": "gunu",
-        "explanation": "The manual glosses \"gunu\" as \"to drink\".",
+        "explanation": "gunu = to drink.",
         "id": "unit40-m-43",
         "sources": [
           "[14]"
@@ -29621,8 +29619,10 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to see'",
         "answer": "rai",
-        "altAnswers": ["gunuva"],
-        "explanation": "The manual glosses \"rai\" as \"to see\".",
+        "altAnswers": [
+          "gunuva"
+        ],
+        "explanation": "rai = to see.",
         "id": "unit40-m-44",
         "sources": [
           "[14]"
@@ -29632,8 +29632,10 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to ask, to question'",
         "answer": "taro",
-        "altAnswers": ["raica"],
-        "explanation": "The manual glosses \"taro\" as \"to ask, to question\".",
+        "altAnswers": [
+          "raica"
+        ],
+        "explanation": "taro = to ask, to question.",
         "id": "unit40-m-45",
         "sources": [
           "[14]"
@@ -29643,8 +29645,10 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to open'",
         "answer": "dola",
-        "altAnswers": ["taroga"],
-        "explanation": "The manual glosses \"dola\" as \"to open\".",
+        "altAnswers": [
+          "taroga"
+        ],
+        "explanation": "dola = to open.",
         "id": "unit40-m-46",
         "sources": [
           "[14]"
@@ -29744,8 +29748,10 @@ const LESSONS = {
           "sogo-ta"
         ],
         "answer": 1,
-        "altAnswers": ["dolava"],
-        "explanation": "The manual lists voli with the transitive form voli-a.",
+        "altAnswers": [
+          "dolava"
+        ],
+        "explanation": "voli: transitive form voli-a.",
         "id": "unit40-m-50",
         "sources": [
           "[14]"
@@ -29761,7 +29767,7 @@ const LESSONS = {
           "dola-va"
         ],
         "answer": 2,
-        "explanation": "The manual lists kau with the transitive form kau-ta.",
+        "explanation": "kau: transitive form kau-ta.",
         "id": "unit40-m-51",
         "sources": [
           "[14]"
@@ -29777,7 +29783,7 @@ const LESSONS = {
           "qoli-va"
         ],
         "answer": 3,
-        "explanation": "The manual lists qoli with the transitive form qoli-va.",
+        "explanation": "qoli: transitive form qoli-va.",
         "id": "unit40-m-52",
         "sources": [
           "[14]"
@@ -29793,7 +29799,7 @@ const LESSONS = {
           "voli-a"
         ],
         "answer": 0,
-        "explanation": "The manual lists gunu with the transitive form gunu-va.",
+        "explanation": "gunu: transitive form gunu-va.",
         "id": "unit40-m-53",
         "sources": [
           "[14]"
@@ -29809,7 +29815,7 @@ const LESSONS = {
           "kau-ta"
         ],
         "answer": 1,
-        "explanation": "The manual lists rai with the transitive form rai-ca.",
+        "explanation": "rai: transitive form rai-ca.",
         "id": "unit40-m-54",
         "sources": [
           "[14]"
@@ -29825,7 +29831,7 @@ const LESSONS = {
           "qoli-va"
         ],
         "answer": 2,
-        "explanation": "The manual lists keli with the transitive form keli-a.",
+        "explanation": "keli: transitive form keli-a.",
         "id": "unit40-m-55",
         "sources": [
           "[14]"
@@ -29841,7 +29847,7 @@ const LESSONS = {
           "vesu-ka"
         ],
         "answer": 3,
-        "explanation": "The manual lists vesu with the transitive form vesu-ka.",
+        "explanation": "vesu: transitive form vesu-ka.",
         "id": "unit40-m-56",
         "sources": [
           "[14]"
@@ -29857,7 +29863,7 @@ const LESSONS = {
           "rai-ca"
         ],
         "answer": 0,
-        "explanation": "The manual lists taro with the transitive form taro-ga.",
+        "explanation": "taro: transitive form taro-ga.",
         "id": "unit40-m-57",
         "sources": [
           "[14]"
@@ -29873,7 +29879,7 @@ const LESSONS = {
           "keli-a"
         ],
         "answer": 1,
-        "explanation": "The manual lists sau with the transitive form sau-ma.",
+        "explanation": "sau: transitive form sau-ma.",
         "id": "unit40-m-58",
         "sources": [
           "[14]"
@@ -29889,7 +29895,7 @@ const LESSONS = {
           "vesu-ka"
         ],
         "answer": 2,
-        "explanation": "The manual lists sogo with the transitive form sogo-ta.",
+        "explanation": "sogo: transitive form sogo-ta.",
         "id": "unit40-m-59",
         "sources": [
           "[14]"
@@ -29905,7 +29911,7 @@ const LESSONS = {
           "dola-va"
         ],
         "answer": 3,
-        "explanation": "The manual lists dola with the transitive form dola-va.",
+        "explanation": "dola: transitive form dola-va.",
         "id": "unit40-m-60",
         "sources": [
           "[14]"
@@ -29921,7 +29927,7 @@ const LESSONS = {
           "sau-ma"
         ],
         "answer": 0,
-        "explanation": "The manual lists cabe with the transitive form cabe-ta.",
+        "explanation": "cabe: transitive form cabe-ta.",
         "id": "unit40-m-61",
         "sources": [
           "[14]"
@@ -29993,7 +29999,7 @@ const LESSONS = {
           "vesuvesu"
         ],
         "answer": 2,
-        "explanation": "The manual lists voli with the intransitive form volivoli, veivoli.",
+        "explanation": "voli: intransitive form volivoli, veivoli.",
         "id": "unit40-m-64",
         "sources": [
           "[14]"
@@ -30009,7 +30015,7 @@ const LESSONS = {
           "teitei"
         ],
         "answer": 3,
-        "explanation": "The manual lists tei with the intransitive form teitei.",
+        "explanation": "tei: intransitive form teitei.",
         "id": "unit40-m-65",
         "sources": [
           "[14]"
@@ -30025,7 +30031,7 @@ const LESSONS = {
           "volivoli, veivoli"
         ],
         "answer": 0,
-        "explanation": "The manual lists kerea with the intransitive form kerekere.",
+        "explanation": "kerea: intransitive form kerekere.",
         "id": "unit40-m-66",
         "sources": [
           "[14]"
@@ -30041,7 +30047,7 @@ const LESSONS = {
           "teitei"
         ],
         "answer": 1,
-        "explanation": "The manual lists siko with the intransitive form veisiko.",
+        "explanation": "siko: intransitive form veisiko.",
         "id": "unit40-m-67",
         "sources": [
           "[14]"
@@ -30057,7 +30063,7 @@ const LESSONS = {
           "kerekere"
         ],
         "answer": 2,
-        "explanation": "The manual lists sara with the intransitive form sarasara.",
+        "explanation": "sara: intransitive form sarasara.",
         "id": "unit40-m-68",
         "sources": [
           "[14]"
@@ -30073,7 +30079,7 @@ const LESSONS = {
           "kelikeli"
         ],
         "answer": 3,
-        "explanation": "The manual lists keli with the intransitive form kelikeli.",
+        "explanation": "keli: intransitive form kelikeli.",
         "id": "unit40-m-69",
         "sources": [
           "[14]"
@@ -30089,7 +30095,7 @@ const LESSONS = {
           "sarasara"
         ],
         "answer": 0,
-        "explanation": "The manual lists vesu with the intransitive form vesuvesu.",
+        "explanation": "vesu: intransitive form vesuvesu.",
         "id": "unit40-m-70",
         "sources": [
           "[14]"
@@ -30105,7 +30111,7 @@ const LESSONS = {
           "kelikeli"
         ],
         "answer": 1,
-        "explanation": "The manual lists sava with the intransitive form savasava.",
+        "explanation": "sava: intransitive form savasava.",
         "id": "unit40-m-71",
         "sources": [
           "[14]"

@@ -21,6 +21,7 @@
  *      word question has a permanent word id (run node scripts/build-lexicon.js).
  *  13. Every multiple_choice choiceNotes key is one of its choices (not the
  *      answer), and each note is at most 2 sentences / 160 characters.
+ *  15. No question asks about the manual or a dialogue the learner can't see.
  *  14. Every dialogue: turns have speaker + Fijian; player turns have 3-4 choices and an in-range answer.
  *
  * Exits non-zero and prints offending ids if any check fails.
@@ -401,6 +402,18 @@ for (const unitId of Object.keys(LESSONS)) {
       if (typeof note !== 'string' || !note.trim()) { failures.push(`${ex.id}: choiceNotes "${choice}" is empty`); continue; }
       if (note.length > 160) failures.push(`${ex.id}: choiceNotes "${choice}" is ${note.length} characters (max 160)`);
       if (sentenceCount(note) > 2) failures.push(`${ex.id}: choiceNotes "${choice}" is more than 2 sentences`);
+    }
+  }
+}
+
+// ─── Check 15: questions stand on their own ───────────────────────
+// Learners don't have the manual open: a question may not ask what it
+// says, or point at its numbered dialogues, practices or lists.
+for (const unitId of Object.keys(LESSONS)) {
+  for (const ex of (LESSONS[unitId] && LESSONS[unitId].exercises) || []) {
+    checked++;
+    if (/\b(the manual|the (second )?dialogue\b|dialogue \d|practice \d|homework|printed (answer|table)|the (vocabulary|spelling|gestures) list|the questionnaire)/i.test(ex.prompt || '')) {
+      failures.push(`${ex.id}: the question refers to something the learner can't see: "${ex.prompt}"`);
     }
   }
 }
