@@ -1663,7 +1663,7 @@ const LESSONS = {
         id: "unit7-1-a",
         prompt: "Match the Fijian food word to its English (Part 1 of 3)",
         pairs: [
-          { english: "food / eat", fijian: "kakana" },
+          { english: "food", fijian: "kakana" },
           { english: "fish", fijian: "ika" },
           { english: "meat", fijian: "lewe" },
           { english: "taro", fijian: "dalo" },
@@ -1756,16 +1756,16 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit7-pool1",
         prompt: "What does 'kakana' mean?",
-        choices: ["beer", "food / eat", "fish", "bread"],
+        choices: ["beer", "food", "fish", "bread"],
         answer: 1,
-        explanation: "'kakana' means food / eat.",
+        explanation: "'kakana' means food.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
       },
       {
         type: "multiple_choice",
         id: "unit7-pool2",
         prompt: "What does 'ika' mean?",
-        choices: ["beer", "fish", "food / eat", "tea"],
+        choices: ["beer", "fish", "food", "tea"],
         answer: 1,
         explanation: "'ika' means fish.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
@@ -1774,7 +1774,7 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit7-pool3",
         prompt: "What does 'lewe' mean?",
-        choices: ["coffee", "greens (Fijian spinach)", "food / eat", "meat"],
+        choices: ["coffee", "greens (Fijian spinach)", "food", "meat"],
         answer: 3,
         explanation: "'lewe' means meat.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
@@ -1810,7 +1810,7 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit7-pool7",
         prompt: "What does 'madrai' mean?",
-        choices: ["meat", "bread", "rice", "food / eat"],
+        choices: ["meat", "bread", "rice", "food"],
         answer: 1,
         explanation: "'madrai' means bread.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
@@ -1819,7 +1819,7 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit7-pool8",
         prompt: "What does 'kofi' mean?",
-        choices: ["food / eat", "greens (Fijian spinach)", "coffee", "water"],
+        choices: ["food", "greens (Fijian spinach)", "coffee", "water"],
         answer: 2,
         explanation: "'kofi' means coffee.",
         sources: ["[1]", "[6]", "[7]", "[8]"],
@@ -1891,7 +1891,7 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit7-d1-mc2",
         prompt: "What does 'aisi' mean?",
-        choices: ["breadfruit", "apple", "ice", "food / eat"],
+        choices: ["breadfruit", "apple", "ice", "food"],
         answer: 2,
         explanation: "'aisi' means ice — new vocabulary from Gatty's Fijian-English Dictionary (2009).",
         sources: ["[13]"],
@@ -1900,7 +1900,7 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit7-d1-mc3",
         prompt: "What does 'kawai' mean?",
-        choices: ["yam", "food / eat", "cabbage / mustard greens", "biscuit"],
+        choices: ["yam", "food", "cabbage / mustard greens", "biscuit"],
         answer: 0,
         explanation: "'kawai' means yam — new vocabulary from Gatty's Fijian-English Dictionary (2009).",
         sources: ["[13]"],
@@ -2136,7 +2136,7 @@ const LESSONS = {
         type: "multiple_choice",
         id: "unit7-pc1-mc7",
         prompt: "What does 'jaina' mean?",
-        choices: ["apple", "citrus fruit", "Chinese banana", "food / eat"],
+        choices: ["apple", "citrus fruit", "Chinese banana", "food"],
         answer: 2,
         explanation: "'jaina' means Chinese banana — from the Peace Corps course, Lessons in Fijian (1968), Ch. 8.",
         sources: ["[1]"],
@@ -2322,6 +2322,7 @@ const LESSONS = {
         id: "unit8-4",
         prompt: "Type the Fijian word for 'how many'",
         answer: "e vica",
+        altAnswers: ["vica"],
         explanation: "E vica ...? = 'How many / how much ...?'. Vica takes the same slot as a number: E vica na gone? 'How many children?' — answer E rua na gone 'There are two children' (Lessons in Fijian, Ch. 3), (Lessons in Fijian, Ch. 14).",
         sources: ["[1]"],
       },
@@ -2601,6 +2602,7 @@ const LESSONS = {
         id: "unit9-4",
         prompt: "Type the Fijian verb for 'to hear/listen'",
         answer: "rogo",
+        altAnswers: ["rogoca"],
         explanation: "Rogo means hear. With an object it becomes rogoca: O rogoca vei cei na i tukutuku oqō? 'Who did you hear this news from?' (Lessons in Fijian, Ch. 10), (Lessons in Fijian, Ch. 14).",
         sources: ["[7]", "[1]"],
       },
@@ -3375,6 +3377,7 @@ const LESSONS = {
         id: "unit12-6",
         prompt: "What is 'siga' in English?",
         answer: "sun",
+        altAnswers: ["day"],
         explanation: "'Siga' means sun or day. Compare it with vula (moon), kalokalo (star), and uca (rain). [7]",
         sources: ["[7]"]
       },
@@ -10048,6 +10051,7 @@ const LESSONS = {
         "id": "unit24-m-58",
         "prompt": "Type the Fijian for 'where (to)?'",
         "answer": "vei",
+        "altAnswers": ["ivei", "i vei"],
         "explanation": "vei means where (to)?",
         "sources": [
           "[14]"
@@ -11091,6 +11095,7 @@ const LESSONS = {
         "id": "unit25-m-40",
         "prompt": "Type the Fijian for 'Who?'",
         "answer": "cei",
+        "altAnswers": ["o cei"],
         "explanation": "cei means who.",
         "sources": [
           "[14]"
@@ -12284,6 +12289,7 @@ const LESSONS = {
         "id": "unit26-m-47",
         "prompt": "Type the Fijian for 'what'.",
         "answer": "cava",
+        "altAnswers": ["na cava"],
         "explanation": "cava means what.",
         "sources": [
           "[14]"
@@ -16525,6 +16531,7 @@ const LESSONS = {
         "id": "unit30-m-29",
         "prompt": "Type the Fijian for 'Bye.'",
         "answer": "Moce mada",
+        "altAnswers": ["moce"],
         "explanation": "Moce mada = Bye.",
         "sources": [
           "[14]"
@@ -22700,6 +22707,7 @@ const LESSONS = {
         "id": "unit34-m-69",
         "prompt": "Type the Fijian for 'Please repeat.'",
         "answer": "Tukuna tale mada",
+        "altAnswers": ["tale mada"],
         "explanation": "Tukuna tale mada. = Please repeat.",
         "sources": [
           "[14]"
@@ -23771,6 +23779,7 @@ const LESSONS = {
         "id": "unit35-m-43",
         "prompt": "Type the Fijian for 'Excuse me!'",
         "answer": "Vosoti au",
+        "altAnswers": ["tulou", "tilou"],
         "explanation": "Vosoti au! = Excuse me!",
         "sources": [
           "[14]"
@@ -29612,6 +29621,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to see'",
         "answer": "rai",
+        "altAnswers": ["gunuva"],
         "explanation": "The manual glosses \"rai\" as \"to see\".",
         "id": "unit40-m-44",
         "sources": [
@@ -29622,6 +29632,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to ask, to question'",
         "answer": "taro",
+        "altAnswers": ["raica"],
         "explanation": "The manual glosses \"taro\" as \"to ask, to question\".",
         "id": "unit40-m-45",
         "sources": [
@@ -29632,6 +29643,7 @@ const LESSONS = {
         "type": "typing",
         "prompt": "Type the Fijian for 'to open'",
         "answer": "dola",
+        "altAnswers": ["taroga"],
         "explanation": "The manual glosses \"dola\" as \"to open\".",
         "id": "unit40-m-46",
         "sources": [
@@ -29732,6 +29744,7 @@ const LESSONS = {
           "sogo-ta"
         ],
         "answer": 1,
+        "altAnswers": ["dolava"],
         "explanation": "The manual lists voli with the transitive form voli-a.",
         "id": "unit40-m-50",
         "sources": [
