@@ -26311,7 +26311,7 @@ const LESSONS = {
     "exercises": [
       {
         "type": "matching",
-        "prompt": "Match the questionnaire questions with the English.",
+        "prompt": "Match the village survey questions with the English.",
         "pairs": [
           {
             "fijian": "O cei na yacamu?",
@@ -26334,7 +26334,7 @@ const LESSONS = {
       },
       {
         "type": "matching",
-        "prompt": "Match the questionnaire questions with the English.",
+        "prompt": "Match the village survey questions with the English.",
         "pairs": [
           {
             "fijian": "E vica e cakacaka tiko?",
