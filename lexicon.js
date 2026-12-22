@@ -125,7 +125,7 @@ const LEXICON = [
   {"id":"w0108","fijian":"seninawanawa","english":["orange"],"units":["unit6","unit39"],"sources":["[7]","[12]","[14]"],"aliases":[]},
   {"id":"w0109","fijian":"masikuvui","english":["brown"],"units":["unit6","unit39"],"sources":["[7]","[12]","[14]"],"aliases":[]},
   {"id":"w0110","fijian":"piqi","english":["pink"],"units":["unit6"],"sources":["[7]","[12]"],"aliases":[]},
-  {"id":"w0111","fijian":"kakana","english":["food","food / eat"],"units":["unit7","unit27","unit32"],"sources":["[1]","[6]","[7]","[8]","[14]"],"aliases":[]},
+  {"id":"w0111","fijian":"kakana","english":["food"],"units":["unit7","unit27","unit32"],"sources":["[1]","[6]","[7]","[8]","[14]"],"aliases":[]},
   {"id":"w0112","fijian":"ika","english":["fish"],"units":["unit7","unit11"],"sources":["[1]","[6]","[7]","[8]","[10]"],"aliases":[]},
   {"id":"w0113","fijian":"lewe","english":["meat"],"units":["unit7"],"sources":["[1]","[6]","[7]","[8]"],"aliases":[]},
   {"id":"w0114","fijian":"dalo","english":["taro"],"units":["unit7"],"sources":["[1]","[6]","[7]","[8]"],"aliases":[]},

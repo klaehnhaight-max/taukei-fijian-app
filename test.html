@@ -1738,6 +1738,32 @@
           }
         },
         {
+          name: 'typing: a slip that spells another taught word is wrong, not "almost"',
+          fn: () => {
+            const byId = {};
+            Object.values(win.LESSONS).forEach(l => l.exercises.forEach(e => { byId[e.id] = e; }));
+            const g = (id, typed) => win.gradeTextAnswer(byId[id], typed).kind;
+            assert(g('unit36-m-78', 'uluqu') === 'wrong', '"my head" is not "your head"');
+            assert(g('unit36-m-59', 'ligamu') === 'wrong', '"your hand" is not "my hand"');
+            assert(g('unit29-m-57', 'tacimu') === 'wrong', 'swapped ending, even on a form the word list lacks');
+            assert(g('unit11-6', 'qoli') === 'wrong', 'qoli (to fish) is not kolī (dog)');
+            assert(g('unit11-6', 'kolu') === 'almost', 'a real typo is still almost');
+            assert(g('unit27-m-47', 'vinaka vaka levu') === 'almost', 'a stray space is still almost');
+          }
+        },
+        {
+          name: 'typing: right answers in another form count (articles, second meanings, same-meaning words)',
+          fn: () => {
+            const byId = {};
+            Object.values(win.LESSONS).forEach(l => l.exercises.forEach(e => { byId[e.id] = e; }));
+            const ok = (id, typed) => assert(win.gradeTextAnswer(byId[id], typed).kind === 'exact', `${id} should accept "${typed}"`);
+            ok('unit12-6', 'day'); ok('unit12-6', 'the sun'); ok('unit7-7', 'the taro');
+            ok('unit26-m-48', 'vale'); ok('unit25-m-45', 'sitoa'); ok('unit30-m-29', 'moce'); ok('unit25-m-40', 'o cei');
+            assert(win.gradeTextAnswer(byId['unit22-m-35'], 'na').kind === 'exact', 'na on its own is still an answer');
+            assert(win.gradeTextAnswer({ type: 'cloze', prompt: 'E rua ___ vale', answer: 'na vale' }, 'vale').kind === 'wrong', 'fill-ins stay strict about na');
+          }
+        },
+        {
           name: 'typing: manual spelling variants match both ways (la\'i/lai, Vacava/Vakacava)',
           fn: () => {
             const g = (answer, typed) => win.gradeTextAnswer({ answer }, typed);

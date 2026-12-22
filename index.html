@@ -5,7 +5,7 @@
   <!-- Inline scripts are allowed only by hash: after editing one, run
        node scripts/update-csp.js (CI checks this). Inline style attributes
        are still used, hence style-src 'unsafe-inline'. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-qxKH63doVg4xHnX46/iq6ZBTE/thjvLuAvUYAonttXI=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OnQdcHL7Y0dV1jq/ZjBIH4xeNjkGGBEDne0u8xJTR3c=' 'sha256-P/TKBFnyT4n1m39apzX7+pGd5s1rqt0IL58n3llF50A=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://fijian-langue-app.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#F7F4EE">
   <script>
@@ -2999,6 +2999,53 @@
         .normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\s]/gu, '');
     }
 
+    // Every single word the course teaches, plus the possessive endings
+    // swapped on words that take them. A slip that lands on one of these is
+    // a different word (uluqu 'my head' for ulumu 'your head'), not a typo.
+    let taughtWords = null;
+    function isOtherTaughtWord(typed, key) {
+      if (!taughtWords) {
+        taughtWords = new Set();
+        (typeof LEXICON === 'undefined' ? [] : LEXICON).forEach(entry => {
+          if (entry.retired) return;
+          canonicalSpelling(entry.fijian).split(' ').forEach(w => taughtWords.add(w));
+        });
+      }
+      const a = typed.split(' ');
+      const b = key.split(' ');
+      if (a.length !== b.length) return false; // a slip in the spacing only
+      return a.some((w, i) => {
+        if (w === b[i]) return false;
+        if (taughtWords.has(w)) return true;
+        const ending = /(qu|mu|na)$/;
+        return ending.test(w) && ending.test(b[i]) && w.slice(0, -2) === b[i].slice(0, -2);
+      });
+    }
+
+    // Other words the course gives exactly the meaning a typing question asks
+    // for, from any unit. "the" in front of the English doesn't count, but "to"
+    // does: ika is 'fish', qoli is 'to fish'.
+    function wordsMeaning(exercise) {
+      const m = exercise.type === 'typing' && typeof LEXICON !== 'undefined' &&
+        /^Type the Fijian (?:word |verb |noun )?for '(.+)'[.?]?$/.exec(exercise.prompt || '');
+      if (!m) return [];
+      const plain = g => normalizeForCompare(g).replace(/^the /, '');
+      const wanted = plain(m[1]);
+      return LEXICON.filter(entry => !entry.retired && !/[\/….]/.test(entry.fijian) &&
+        (entry.english || []).some(g => g.split(/[\/;]/).some(x => plain(x) === wanted)))
+        .map(entry => entry.fijian);
+    }
+    window.wordsMeaning = wordsMeaning;
+
+    // Articles that don't change whether the learner knew the word: a leading
+    // "na" in Fijian, "the", "a", "an" or "to" in English. Typing questions
+    // only: in a fill-in sentence the article is part of the grammar.
+    function withoutArticle(exercise, text) {
+      if (exercise.type !== 'typing') return text;
+      return / in English\?$/.test(exercise.prompt || '')
+        ? text.replace(/^(the|an?|to) (?=.)/, '') : text.replace(/^na (?=.)/, '');
+    }
+
     // Grade a typed answer against exercise.answer and its altAnswers.
     // Returns { correct, kind, answer } where answer is the key it matched
     // (as written in data.js) and kind is one of:
@@ -3006,7 +3053,8 @@
     //   'variant' - same once manual spelling variants are allowed (lai/la'i)
     //   'macron'  - same once long-vowel marks are ignored (tu for tū)
     //   'almost'  - one letter off on an answer of 4+ letters; counts as
-    //               right for the lesson but the word's schedule holds
+    //               right for the lesson but the word's schedule holds.
+    //               Not when the slip spells another taught word.
     //   'wrong'
     function gradeTextAnswer(exercise, typedValue) {
       const typedRaw = String(typedValue || '');
@@ -3023,10 +3071,17 @@
       for (const key of keys) {
         if (typedCanon === canonicalSpelling(key)) return { correct: true, kind: 'variant', answer: key };
       }
+      const typedBare = withoutArticle(exercise, typedCanon);
+      for (const key of [...keys, ...wordsMeaning(exercise)]) {
+        if (typedBare && typedBare === withoutArticle(exercise, canonicalSpelling(key))) {
+          return { correct: true, kind: 'exact', answer: key };
+        }
+      }
       if (typedCanon) {
         for (const key of keys) {
           const keyCanon = canonicalSpelling(key);
-          if (keyCanon.replace(/[^\p{L}]/gu, '').length >= 4 && levenshtein(typedCanon, keyCanon) === 1) {
+          if (keyCanon.replace(/[^\p{L}]/gu, '').length >= 4 && levenshtein(typedCanon, keyCanon) === 1 &&
+              !isOtherTaughtWord(typedCanon, keyCanon)) {
             return { correct: true, kind: 'almost', answer: key };
           }
         }
