@@ -17,5 +17,5 @@
 - e keya (there, far) vs manual "(e)kea"; e keri "by you" vs manual p.5 "(e)keri close to the speaker" (manual contradicts its own p.21 for qori).
 - tubuqu/makubuqu (grandmother/grandchild) vs manual "buqu", "maku"; bu = drinking coconut vs manual "bu" = grandmother (homonyms, manual does not deny the app meaning).
 - Tulou vs manual "Tilou (Jilou)": app culture note already accepts tilou.
-- "ena bogi" = "last night" in the manual's time-word table vs app "e na bogi" = at night (manual likely loose).
-- Hyphenated vaka- forms (vaka-levu vs vakalevu) treated as morpheme-boundary notation.
+- "ena bogi" = "last night" in the manual's time-word table vs app "e na bogi" = at night (manual likely loose). Resolved 2026-12-22: unit 17 now teaches the manual's "bogi nikua" (tonight) instead.
+- Hyphenated vaka- forms (vaka-levu vs vakalevu) treated as morpheme-boundary notation. Resolved 2026-12-22: units 1-21 now print them joined, as the manual does.
